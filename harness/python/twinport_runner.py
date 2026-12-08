@@ -34,6 +34,9 @@ from __future__ import annotations
 
 import sys
 
+# The Unit's checkout is read-only to the harness: no __pycache__ written into it.
+sys.dont_write_bytecode = True
+
 # The real stdout carries the one Observation line; capture it before anything can replace it.
 _PROTO_OUT = sys.stdout.buffer
 _STDERR = sys.stderr
