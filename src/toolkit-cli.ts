@@ -24,47 +24,45 @@ import { GuardBlockedError } from "./engine/sandbox.js";
 import { PRODUCT, type Product } from "./product.js";
 import { redact } from "./redact.js";
 import { EXIT_USAGE, type CommandContext, type CommandSpec, type Io, commandHelp, commandUsage, findCommand, parseFlags } from "./toolkit-cli/command.js";
+import { renderHelp, renderUsageLine } from "./toolkit-cli/help.js";
+import { auditVerifyCommand } from "./toolkit-cli/commands/audit-verify.js";
+import { fuzzCommand } from "./toolkit-cli/commands/fuzz.js";
 import { gateCommand } from "./toolkit-cli/commands/gate.js";
+import { initCommand } from "./toolkit-cli/commands/init.js";
+import { pairsCommand } from "./toolkit-cli/commands/pairs.js";
+import { planCommand } from "./toolkit-cli/commands/plan.js";
 import { portCommand } from "./toolkit-cli/commands/port.js";
+import { recordCommand } from "./toolkit-cli/commands/record.js";
+import { replayCommand } from "./toolkit-cli/commands/replay.js";
+import { reportCommand } from "./toolkit-cli/commands/report.js";
 import { CliStop, defaultRunsDir, newRunId } from "./toolkit-cli/shared.js";
 
 export { EXIT_USAGE, type CommandContext, type CommandSpec, type Io };
 
 /**
- * The dispatch table. Task 20.2 adds `init`, `pairs`, `plan`, `record`,
- * `replay`, `fuzz`, `report` and `audit verify`; `bench` comes later.
+ * The dispatch table, in the order the top-level `--help` lists the commands.
+ * Task 20.2 adds `init`, `pairs`, `plan`, `record`, `replay`, `fuzz`, `report`
+ * and `audit verify`; `bench` comes later.
  */
 export const COMMANDS: readonly CommandSpec[] = [
+  initCommand,
+  pairsCommand,
+  planCommand,
+  recordCommand,
+  replayCommand,
+  fuzzCommand,
   gateCommand,
   portCommand,
+  reportCommand,
+  auditVerifyCommand,
 ];
 
 export function usageLine(product: Product = PRODUCT): string {
-  return `Usage: ${product.cliName} [--help] [--version] <command> [flags]`;
+  return renderUsageLine(product);
 }
 
 export function helpText(product: Product = PRODUCT, commands: readonly CommandSpec[] = COMMANDS): string {
-  const width = Math.max(0, ...commands.map((c) => c.name.length));
-  return [
-    `${product.displayName}: check that a port behaves like the original.`,
-    "",
-    usageLine(product),
-    "",
-    "Flags:",
-    "  -h, --help     Print this help and exit.",
-    "  -V, --version  Print the version and exit.",
-    "",
-    "Commands:",
-    ...(commands.length === 0 ? ["  None in this build yet."] : commands.map((c) => `  ${c.name.padEnd(width)}  ${c.summary}`)),
-    "",
-    `Run \`${product.cliName} <command> --help\` for a command's flags and examples.`,
-    "",
-    "Examples:",
-    `  ${product.cliName} --help`,
-    `  ${product.cliName} --version`,
-    ...commands.slice(0, 1).map((c) => `  ${product.cliName} ${c.name} --help`),
-    "",
-  ].join("\n");
+  return renderHelp(product, commands);
 }
 
 export function versionText(version: string, product: Product = PRODUCT): string {

@@ -66,7 +66,7 @@ describe("dispatch", () => {
   it("top-level help lists the registered commands", () => {
     const text = helpText();
     for (const c of COMMANDS) expect(text).toContain(`  ${c.name}`);
-    expect(COMMANDS.map((c) => c.name)).toEqual(["gate", "port"]);
+    expect(COMMANDS.map((c) => c.name)).toEqual(["init", "pairs", "plan", "record", "replay", "fuzz", "gate", "port", "report", "audit verify"]);
   });
 
   it.each(["gate", "port"])("%s --help exits 0 and prints every flag and an example", async (name) => {
