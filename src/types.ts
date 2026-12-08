@@ -1,0 +1,98 @@
+/**
+ * Shared types for the Verifiable Migration Agent.
+ * Mirrors the typed contracts in the spec plan (section 4.7).
+ * No engine imports another engine's internals — only these types.
+ */
+
+export type Difficulty = "trivial" | "medium" | "hard" | "ambiguous" | "pending";
+
+export interface FunctionUnit {
+  /** e.g. "isValid" */
+  name: string;
+  /** Path of the function directory, relative to the repo root, e.g. "pkgs/core/src/isValid" */
+  sourcePath: string;
+  sourceLines: number;
+  testLines: number;
+  /** Other date-fns functions it imports (by function name). */
+  internalDeps: string[];
+  /** Bare npm imports, if any. */
+  externalDeps: string[];
+  /** Files elsewhere in the repo that import this function (relative paths). */
+  callers: string[];
+  /** From SIE classification. "pending" until the classification job runs. */
+  difficulty: Difficulty;
+}
+
+export interface SIEContext {
+  callers: string[];
+  /** Already-ported Go types this function can reuse. */
+  migratedTypes: string[];
+  rankedChunks: { text: string; score: number; source: string }[];
+  extracted: { purpose: string; signature: string; edgeCases: string[] };
+  /** "sie" when the context came from a real SIE call, "local-scaffold"
+   *  when it came from the AST-only scaffold (never presented as SIE),
+   *  "none" for the without-SIE A/B control arm (source + tests only). */
+  contextSource: "sie" | "local-scaffold" | "none";
+}
+
+export interface GoArtifact {
+  /** One .go file. */
+  code: string;
+  /** One _test.go file, table tests built from the TS test cases. */
+  tests: string;
+  inputTokens: number;
+  outputTokens: number;
+  model: string;
+}
+
+export type Arm = "with-sie" | "without-sie";
+
+export interface Verdict {
+  functionName: string;
+  build: "pass" | "fail";
+  testsPassed: number;
+  testsTotal: number;
+  failingCases: string[];
+  durationMs: number;
+  arm: Arm;
+  repairsUsed: number;
+  /** Raw command logs, saved to disk alongside the verdict. */
+  buildLog: string;
+  testLog: string;
+}
+
+export type GuardAction =
+  | { kind: "write"; path: string }
+  | { kind: "exec"; command: string; args: string[] }
+  | { kind: "network"; url: string }
+  | { kind: "git"; command: string }
+  | { kind: "read"; path: string };
+
+export interface GuardDecision {
+  decision: "allowed" | "denied" | "needs-approval";
+  ruleId: string;
+  reason: string;
+}
+
+export interface MigrationPlan {
+  repo: string;
+  /** Pinned commit SHA the plan was built against. */
+  commitSha: string;
+  module: string;
+  generatedAt: string;
+  functions: FunctionUnit[];
+  /** Deterministic migration order: dependency-light functions first,
+   *  ambiguous functions flagged, never ordered for migration. */
+  order: string[];
+  ambiguous: string[];
+}
+
+export interface RunResult {
+  runId: string;
+  functionName: string;
+  arm: Arm;
+  status: "pass" | "fail" | "refused";
+  verdict?: Verdict;
+  refusalReason?: string;
+  goArtifact?: GoArtifact;
+}

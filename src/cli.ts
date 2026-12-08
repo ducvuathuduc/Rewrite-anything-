@@ -1,0 +1,482 @@
+#!/usr/bin/env node
+/**
+ * CLI — one process, one CLI, seven engines.
+ *
+ * Commands:
+ *   plan                          Build plan.json from the date-fns checkout
+ *                                 + prepare the SIE classification job files.
+ *   classify                      Run the SIE classification job (needs SIE key).
+ *   migrate <fn>                  Migrate one function end to end.
+ *   verify <fn>                   Verify existing sandbox output for a function.
+ *   ab <fn>                       Run both A/B arms for one function.
+ *   demo                          Scripted demo: 3 cases + blocked action.
+ *   report <run-id>               Print the report for a run.
+ *
+ * Flags: --approve (human approval for writes), --dry-run (plan only,
+ *   write nothing), --arm with-sie|without-sie (default with-sie),
+ *   --local-context (labelled AST-only scaffold instead of SIE),
+ *   --mock-llm (offline fixture generator; isValid and format only),
+ *   --plan <path> (plan.json to use; default ./plan.json).
+ *
+ * No key on the machine, no live call: migrate without LEBREL_API_KEY
+ * fails with a clear error. Migrate with SIE arm without SIE_API_KEY
+ * fails with a clear error. Nothing is faked.
+ */
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { mockFixtureFor } from "./analyst/fixtures.js";
+import { LebrelClient, MockLLMClient } from "./analyst/llm.js";
+import { AuditLog } from "./audit.js";
+import { abTable, runAB } from "./ab.js";
+import { PROJECT_ROOT, REPO_ROOT, RUNS_DIR, SIE_JOBS_DIR, SOURCE_DIR, allowedHosts, goBin, readEnv } from "./config.js";
+import { blockedActionStep } from "./demo.js";
+import { Guard } from "./guard.js";
+import { plan as buildPlan } from "./planner/index.js";
+import { migrateFunction, newRunId } from "./run.js";
+import { HttpSIEClient, SIECache, SIEError } from "./sie/client.js";
+import { buildClassifyJob, countByLabel, pickRefuseCandidate, runClassifyJob } from "./sie/classify-job.js";
+import type { Arm, Difficulty, FunctionUnit, MigrationPlan, RunResult } from "./types.js";
+import { verify } from "./verifier/index.js";
+
+function usage(): string {
+  return [
+    "migration-agent — Verifiable Migration Agent (Infer-a-Thon Track 2)",
+    "",
+    "  plan | classify | migrate <fn> | verify <fn> | ab <fn> | demo | report <run-id>",
+    "  flags: --approve --dry-run --arm with-sie|without-sie --local-context --mock-llm --plan <path>",
+  ].join("\n");
+}
+
+function parseFlags(argv: string[]): Record<string, string | boolean> {
+  const out: Record<string, string | boolean> = {};
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a.startsWith("--")) {
+      const key = a.slice(2);
+      const next = argv[i + 1];
+      if (next && !next.startsWith("--")) {
+        out[key] = next;
+        i++;
+      } else {
+        out[key] = true;
+      }
+    }
+  }
+  return out;
+}
+
+function die(message: string): never {
+  console.error(`error: ${message}`);
+  process.exit(1);
+}
+
+function pinnedSha(): string {
+  try {
+    return execFileSync("git", ["rev-parse", "HEAD"], { cwd: REPO_ROOT, encoding: "utf-8" }).trim();
+  } catch {
+    return "";
+  }
+}
+
+function loadPlan(planPath: string): MigrationPlan {
+  if (!existsSync(planPath)) {
+    die(`no plan found at ${planPath} — run "plan" first`);
+  }
+  return JSON.parse(readFileSync(planPath, "utf-8")) as MigrationPlan;
+}
+
+function findUnit(planData: MigrationPlan, name: string): FunctionUnit {
+  const unit = planData.functions.find((f) => f.name === name);
+  if (!unit) die(`function "${name}" not in plan (check plan.json)`);
+  return unit;
+}
+
+function makeRunDir(): { runId: string; dir: string; outputDir: string } {
+  const runId = newRunId();
+  const dir = join(RUNS_DIR, runId);
+  mkdirSync(dir, { recursive: true });
+  const outputDir = join(dir, "output");
+  mkdirSync(outputDir, { recursive: true });
+  return { runId, dir, outputDir };
+}
+
+function writeReport(dir: string, lines: string[]): void {
+  writeFileSync(join(dir, "report.md"), lines.join("\n") + "\n");
+}
+
+function buildLlm(flags: Record<string, string | boolean>, env: ReturnType<typeof readEnv>) {
+  if (flags["mock-llm"]) {
+    return { llm: new MockLLMClient((_s, u) => mockFixtureFor(u)), model: "mock-fixture" };
+  }
+  if (!env.lebrelApiKey) {
+    die("LEBREL_API_KEY is not set — no LLM key on this machine. Set it in .env (see .env.example) or use --mock-llm for the offline fixture path.");
+  }
+  return {
+    llm: new LebrelClient({ apiKey: env.lebrelApiKey, baseUrl: env.lebrelBaseUrl, model: env.lebrelModel }),
+    model: env.lebrelModel,
+  };
+}
+
+function buildSie(env: ReturnType<typeof readEnv>) {
+  if (!env.sieApiKey) {
+    die("SIE_API_KEY is not set — the Default key is held by the user, never in this repo. Use --local-context for the labelled scaffold, or --arm without-sie for the no-context arm.");
+  }
+  return new HttpSIEClient(
+    { baseUrl: env.sieBaseUrl, apiKey: env.sieApiKey },
+    new SIECache(join(PROJECT_ROOT, "sie-cache")),
+  );
+}
+
+async function cmdPlan(): Promise<void> {
+  const sha = pinnedSha();
+  if (!sha) die("could not read commit SHA from vendor/date-fns — is the checkout present?");
+  const planData = buildPlan(SOURCE_DIR, "date-fns/date-fns", sha);
+  const { runId, dir } = makeRunDir();
+  writeFileSync(join(dir, "plan.json"), JSON.stringify(planData, null, 2));
+  writeFileSync(join(PROJECT_ROOT, "plan.json"), JSON.stringify(planData, null, 2));
+
+  // Prepare the SIE classification job (no SIE calls).
+  const jobDir = join(SIE_JOBS_DIR, "classify-253");
+  mkdirSync(jobDir, { recursive: true });
+  const items = buildClassifyJob(planData, SOURCE_DIR);
+  writeFileSync(join(jobDir, "functions.json"), JSON.stringify(items.map((i) => i.functionName), null, 2));
+  writeFileSync(
+    join(jobDir, "prompt.md"),
+    [
+      "# SIE classification job — all " + planData.functions.length + " functions (see functions.json)",
+      "",
+      "One classification call per function. Labels: trivial, medium, hard, ambiguous (see src/sie/classify-job.ts for definitions).",
+      "Result schema: { label, reason, confidence } (confidence 0..1).",
+      "",
+      "Example prompt (isValid):",
+      "",
+      items.find((i) => i.functionName === "isValid")?.prompt ?? "(isValid prompt missing)",
+      "",
+      "Run with: `migration-agent classify` once SIE_API_KEY is set.",
+      "No SIE calls have been made to prepare this job.",
+    ].join("\n"),
+  );
+  writeFileSync(
+    join(jobDir, "schema.json"),
+    JSON.stringify(
+      {
+        type: "object",
+        required: ["label", "reason", "confidence"],
+        properties: {
+          label: { type: "string", enum: ["trivial", "medium", "hard", "ambiguous"] },
+          reason: { type: "string", minLength: 1 },
+          confidence: { type: "number", minimum: 0, maximum: 1 },
+        },
+      },
+      null,
+      2,
+    ),
+  );
+  writeFileSync(
+    join(jobDir, "README.md"),
+    [
+      "# Classification job: 253 functions",
+      "",
+      `- Target: date-fns/date-fns, commit ${sha}`,
+      `- Module: pkgs/core/src — ${planData.functions.length} function directories with index.ts`,
+      `- Functions with tests: ${planData.functions.filter((f) => f.testLines > 0).length}`,
+      "- Status: PREPARED, not run. No SIE API key on this machine (Dec 4, 2026).",
+      "- Run: `migration-agent classify` once SIE_API_KEY is set. Results land in results.jsonl; plan.json difficulties update from the results.",
+      "- Case 3 rule: the refuse candidate is the highest-confidence ambiguous function from this job — never hand-picked.",
+    ].join("\n"),
+  );
+
+  console.log(`plan: ${planData.functions.length} functions, commit ${sha}`);
+  console.log(`plan.json: ${join(dir, "plan.json")} (also ./plan.json)`);
+  console.log(`classification job prepared: ${jobDir} (not run — no SIE key)`);
+  console.log(`run id: ${runId}`);
+}
+
+async function cmdClassify(): Promise<void> {
+  const env = readEnv();
+  const planPath = join(PROJECT_ROOT, "plan.json");
+  const planData = loadPlan(planPath);
+  const client = buildSie(env);
+  const jobDir = join(SIE_JOBS_DIR, "classify-253");
+  const items = buildClassifyJob(planData, SOURCE_DIR);
+  const outFile = join(jobDir, "results.jsonl");
+  const results = await runClassifyJob(items, client, outFile);
+  const counts = countByLabel(results);
+  const byName = new Map(results.map((r) => [r.functionName, r.result]));
+  for (const fn of planData.functions) {
+    const r = byName.get(fn.name);
+    if (r) fn.difficulty = r.label;
+  }
+  planData.ambiguous = results.filter((r) => r.result.label === "ambiguous").map((r) => r.functionName);
+  writeFileSync(planPath, JSON.stringify(planData, null, 2));
+  const refuse = pickRefuseCandidate(results);
+  console.log(`classified ${results.length} functions: ${JSON.stringify(counts)}`);
+  console.log(`results: ${outFile}`);
+  console.log(refuse ? `refuse candidate (Case 3): ${refuse.functionName} — ${refuse.result.reason}` : "no ambiguous function found — Case 3 has no candidate yet");
+}
+
+interface MigrateOpts {
+  arm: Arm;
+  approved: boolean;
+  dryRun: boolean;
+  localContext: boolean;
+  mockLlm: boolean;
+  planPath: string;
+  difficulty?: Difficulty;
+}
+
+async function runMigrate(name: string, opts: MigrateOpts): Promise<RunResult> {
+  const env = readEnv();
+  const planData = loadPlan(opts.planPath);
+  const unit = findUnit(planData, name);
+
+  if (opts.dryRun) {
+    console.log(`dry-run: would migrate ${name}`);
+    console.log(`  source lines: ${unit.sourceLines}, test lines: ${unit.testLines}`);
+    console.log(`  internal deps: ${unit.internalDeps.join(", ") || "(none)"}`);
+    console.log(`  difficulty: ${unit.difficulty}`);
+    console.log(`  arm: ${opts.arm}, writes: none (dry-run)`);
+    return { runId: "dry-run", functionName: name, arm: opts.arm, status: "fail" };
+  }
+
+  const { llm, model } = buildLlm({ "mock-llm": opts.mockLlm }, env);
+  const sie = opts.arm === "with-sie" && !opts.localContext ? buildSie(env) : null;
+
+  const { runId, dir, outputDir } = makeRunDir();
+  const audit = new AuditLog(join(dir, "audit.jsonl"), runId);
+  const guard = new Guard({
+    sourceDir: REPO_ROOT,
+    sandboxDir: outputDir,
+    allowedHosts: allowedHosts(env),
+    approved: opts.approved,
+    dryRun: false,
+  });
+
+  const result = await migrateFunction(unit, {
+    llm,
+    llmModel: model,
+    sie,
+    guard,
+    audit,
+    goBin: goBin(),
+    arm: opts.arm,
+    localContext: opts.localContext,
+    difficultyOverride: opts.difficulty,
+    sourceDir: SOURCE_DIR,
+    sandboxDir: outputDir,
+  });
+
+  writeFileSync(join(dir, "results.json"), JSON.stringify(result, null, 2));
+  const chain = AuditLog.verifyChain(join(dir, "audit.jsonl"));
+  writeReport(dir, [
+    `# Migration report — ${name}`,
+    "",
+    `- Run: ${runId}`,
+    `- Function: ${name} (difficulty: ${opts.difficulty ?? unit.difficulty}${opts.difficulty ? " — operator override, not SIE classification" : ""})`,
+    `- Arm: ${opts.arm}, context: ${opts.localContext ? "local-scaffold" : opts.arm === "with-sie" ? "sie" : "none"}`,
+    `- Model: ${model}`,
+    `- Status: ${result.status}`,
+    result.verdict
+      ? `- Build: ${result.verdict.build}, tests: ${result.verdict.testsPassed}/${result.verdict.testsTotal}, repairs: ${result.verdict.repairsUsed}, time: ${result.verdict.durationMs}ms`
+      : "",
+    result.verdict && result.verdict.failingCases.length > 0
+      ? `- Failing cases: ${result.verdict.failingCases.join("; ")}`
+      : "",
+    result.refusalReason ? `- Refusal: ${result.refusalReason}` : "",
+    `- Audit log: ${join(dir, "audit.jsonl")} — chain ${chain.ok ? `intact (${chain.lines} lines)` : `BROKEN at line ${chain.brokenLine}`}`,
+    `- Output: ${outputDir}`,
+  ]);
+  console.log(`migrate ${name}: ${result.status} (run ${runId})`);
+  if (result.verdict) {
+    console.log(`  build: ${result.verdict.build}, tests: ${result.verdict.testsPassed}/${result.verdict.testsTotal}, repairs: ${result.verdict.repairsUsed}`);
+  }
+  if (result.refusalReason) console.log(`  ${result.refusalReason}`);
+  console.log(`  report: ${join(dir, "report.md")}`);
+  return result;
+}
+
+async function main(): Promise<void> {
+  const [cmd, ...rest] = process.argv.slice(2);
+  const flags = parseFlags(rest);
+  const positional = rest.filter((a) => !a.startsWith("--") && a !== flags["plan"] && a !== flags["arm"]);
+  const planPath = typeof flags["plan"] === "string" ? flags["plan"] : join(PROJECT_ROOT, "plan.json");
+
+  try {
+    switch (cmd) {
+      case "plan":
+        await cmdPlan();
+        break;
+      case "classify":
+        await cmdClassify();
+        break;
+      case "migrate": {
+        const name = positional[0];
+        if (!name) die("usage: migrate <function>");
+        const arm = flags["arm"] === "without-sie" ? "without-sie" : "with-sie";
+        const diff = typeof flags["difficulty"] === "string" ? flags["difficulty"] : undefined;
+        if (diff && !["trivial", "medium", "hard", "ambiguous"].includes(diff)) {
+          die("--difficulty must be one of trivial|medium|hard|ambiguous");
+        }
+        await runMigrate(name, {
+          arm,
+          approved: flags["approve"] === true,
+          dryRun: flags["dry-run"] === true,
+          localContext: flags["local-context"] === true,
+          mockLlm: flags["mock-llm"] === true,
+          planPath,
+          difficulty: diff as MigrateOpts["difficulty"],
+        });
+        break;
+      }
+      case "verify": {
+        const name = positional[0];
+        if (!name) die("usage: verify <function>");
+        const sandbox = typeof flags["sandbox"] === "string" ? flags["sandbox"] : join(process.cwd(), "output");
+        const verdict = await verify(sandbox, name, { goBin: goBin() });
+        console.log(`verify ${name}: build ${verdict.build}, tests ${verdict.testsPassed}/${verdict.testsTotal}`);
+        if (verdict.failingCases.length > 0) console.log(`  failing: ${verdict.failingCases.join("; ")}`);
+        break;
+      }
+      case "ab": {
+        const name = positional[0];
+        if (!name) die("usage: ab <function>");
+        const env = readEnv();
+        const planData = loadPlan(planPath);
+        const unit = findUnit(planData, name);
+        const { llm, model } = buildLlm(flags, env);
+        const { withSie, withoutSie } = await runAB(unit, (arm) => {
+          const { runId, outputDir } = makeRunDir();
+          const audit = new AuditLog(join(RUNS_DIR, runId, "audit.jsonl"), runId);
+          return {
+            llm,
+            llmModel: model,
+            sie: arm === "with-sie" ? buildSie(env) : null,
+            guard: new Guard({
+              sourceDir: REPO_ROOT,
+              sandboxDir: outputDir,
+              allowedHosts: allowedHosts(env),
+              approved: flags["approve"] === true,
+              dryRun: false,
+            }),
+            audit,
+            goBin: goBin(),
+            arm,
+            localContext: false,
+            sourceDir: SOURCE_DIR,
+            sandboxDir: outputDir,
+          };
+        });
+        console.log(abTable([withSie, withoutSie]));
+        break;
+      }
+      case "demo": {
+        const env = readEnv();
+        const planData = loadPlan(planPath);
+        const { runId, dir } = makeRunDir();
+        const audit = new AuditLog(join(dir, "audit.jsonl"), runId);
+        const guard = new Guard({
+          sourceDir: REPO_ROOT,
+          sandboxDir: join(dir, "output"),
+          allowedHosts: allowedHosts(env),
+          approved: flags["approve"] === true,
+          dryRun: false,
+        });
+        const steps: string[] = [`# Demo run ${runId}`, ""];
+        // Spec-plan demo cases (section 3.3). Difficulties are operator
+        // overrides recorded as such — the SIE classification job has not
+        // run yet, so plan.json still says "pending".
+        const demoCases: { name: string; difficulty: "trivial" | "hard" }[] = [
+          { name: "isValid", difficulty: "trivial" },
+          { name: "format", difficulty: "hard" },
+        ];
+        for (const { name, difficulty } of demoCases) {
+          const unit = planData.functions.find((f) => f.name === name);
+          if (!unit) {
+            steps.push(`- ${name}: skipped (not in plan)`);
+            continue;
+          }
+          try {
+            const { llm, model } = buildLlm(flags, env);
+            const result = await migrateFunction(unit, {
+              llm,
+              llmModel: model,
+              sie: null,
+              guard,
+              audit,
+              goBin: goBin(),
+              arm: "without-sie",
+              localContext: flags["local-context"] === true,
+              difficultyOverride: difficulty,
+              sourceDir: SOURCE_DIR,
+              sandboxDir: join(dir, "output"),
+            });
+            steps.push(`- ${name}: ${result.status} (build ${result.verdict?.build}, tests ${result.verdict?.testsPassed}/${result.verdict?.testsTotal})`);
+          } catch (e) {
+            steps.push(`- ${name}: skipped — ${(e as Error).message}`);
+            audit.append("cli", "run_done", { functionName: name, status: "skipped", reason: (e as Error).message });
+          }
+        }
+        const case3 = planData.ambiguous[0];
+        if (case3) {
+          steps.push(`- Case 3 refuse candidate: ${case3} (classification pending until SIE key lands)`);
+        } else {
+          // No classifier-picked candidate yet (SIE key not landed).
+          // Run the spec-plan section 3.3 candidate (parse) through the
+          // refuse path with an operator override, labelled as such: the
+          // SIE classification job will confirm or replace the pick when
+          // the key lands. What this step proves is the refusal mechanics
+          // (zero files written, reason logged in the audit chain).
+          const parseUnit = planData.functions.find((f) => f.name === "parse");
+          if (!parseUnit) {
+            steps.push("- Case 3: no ambiguous function yet — classification job not run");
+          } else {
+            try {
+              const { llm, model } = buildLlm(flags, env);
+              const result = await migrateFunction(parseUnit, {
+                llm,
+                llmModel: model,
+                sie: null,
+                guard,
+                audit,
+                goBin: goBin(),
+                arm: "without-sie",
+                localContext: flags["local-context"] === true,
+                difficultyOverride: "ambiguous",
+                sourceDir: SOURCE_DIR,
+                sandboxDir: join(dir, "output"),
+              });
+              steps.push(`- Case 3 (parse, spec-plan candidate, operator override — SIE classification pending): ${result.status} — ${result.refusalReason ?? ""} (zero files written by this step)`);
+            } catch (e) {
+              steps.push(`- Case 3: skipped — ${(e as Error).message}`);
+              audit.append("cli", "run_done", { functionName: "parse", status: "skipped", reason: (e as Error).message });
+            }
+          }
+        }
+        const blocked = blockedActionStep((a) => guard.check(a));
+        audit.append("guard", "guard_decision", { action: "git push", decision: blocked.status === "blocked" ? "denied" : "allowed", ruleId: "G-DENY-3" });
+        steps.push(`- ${blocked.name}: ${blocked.status} — ${blocked.detail}`);
+        writeReport(dir, steps);
+        console.log(steps.join("\n"));
+        break;
+      }
+      case "report": {
+        const runId = positional[0];
+        if (!runId) die("usage: report <run-id>");
+        const p = join(RUNS_DIR, runId, "report.md");
+        if (!existsSync(p)) die(`no report for run ${runId}`);
+        console.log(readFileSync(p, "utf-8"));
+        break;
+      }
+      default:
+        console.log(usage());
+        process.exit(cmd ? 1 : 0);
+    }
+  } catch (e) {
+    if (e instanceof SIEError) die(e.message);
+    if (e instanceof Error) die(e.message);
+    die(String(e));
+  }
+}
+
+void main();

@@ -1,0 +1,4466 @@
+{
+  "repo": "date-fns/date-fns",
+  "commitSha": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+  "module": "pkgs/core/src",
+  "generatedAt": "2026-12-04T07:19:52.585Z",
+  "functions": [
+    {
+      "name": "add",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/add",
+      "sourceLines": 136,
+      "testLines": 143,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "add/index.tp.ts",
+        "addDays",
+        "addMonths",
+        "constructFrom",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "intervalToDuration"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "addBusinessDays",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/addBusinessDays",
+      "sourceLines": 145,
+      "testLines": 151,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "addBusinessDays/index.tp.ts",
+        "constructFrom",
+        "isSaturday",
+        "isSunday",
+        "isWeekend",
+        "toDate",
+        "tp/isSaturday/index.ts",
+        "tp/isSunday/index.ts",
+        "tp/isWeekend/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "subBusinessDays"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "addDays",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/addDays",
+      "sourceLines": 94,
+      "testLines": 136,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "addDays/index.tp.ts",
+        "constructFrom",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "add",
+        "addWeeks",
+        "differenceInBusinessDays",
+        "isTomorrow",
+        "nextDay",
+        "setDay",
+        "setISODay",
+        "subDays"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "addHours",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/addHours",
+      "sourceLines": 85,
+      "testLines": 72,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "addHours/index.tp.ts",
+        "addMilliseconds",
+        "constants",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "subHours"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "addISOWeekYears",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/addISOWeekYears",
+      "sourceLines": 78,
+      "testLines": 78,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "addISOWeekYears/index.tp.ts",
+        "getISOWeekYear",
+        "setISOWeekYear",
+        "tp/addISOWeekYears/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "subISOWeekYears"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "addMilliseconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/addMilliseconds",
+      "sourceLines": 88,
+      "testLines": 73,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "addMilliseconds/index.tp.ts",
+        "constructFrom",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "addHours",
+        "addSeconds",
+        "subMilliseconds"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "addMinutes",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/addMinutes",
+      "sourceLines": 89,
+      "testLines": 72,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "addMinutes/index.tp.ts",
+        "constants",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "eachMinuteOfInterval",
+        "subMinutes"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "addMonths",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/addMonths",
+      "sourceLines": 126,
+      "testLines": 183,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "addMonths/index.tp.ts",
+        "constructFrom",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "add",
+        "addQuarters",
+        "addYears",
+        "subMonths"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "addQuarters",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/addQuarters",
+      "sourceLines": 82,
+      "testLines": 81,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "addMonths",
+        "addQuarters/index.tp.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "eachQuarterOfInterval",
+        "subQuarters"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "addSeconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/addSeconds",
+      "sourceLines": 84,
+      "testLines": 66,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "addMilliseconds",
+        "addSeconds/index.tp.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "subSeconds"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "addWeeks",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/addWeeks",
+      "sourceLines": 81,
+      "testLines": 55,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "addDays",
+        "addWeeks/index.tp.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "eachWeekOfInterval",
+        "getISOWeeksInYear",
+        "subWeeks"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "addYears",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/addYears",
+      "sourceLines": 82,
+      "testLines": 79,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "addMonths",
+        "addYears/index.tp.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "subYears"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "areIntervalsOverlapping",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/areIntervalsOverlapping",
+      "sourceLines": 114,
+      "testLines": 227,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "areIntervalsOverlapping/index.tp.ts",
+        "toDate",
+        "tp/areIntervalsOverlapping/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "clamp",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/clamp",
+      "sourceLines": 130,
+      "testLines": 111,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "_lib/tp/index.ts",
+        "clamp/index.tp.ts",
+        "max",
+        "min",
+        "tp/clamp/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "closestIndexTo",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/closestIndexTo",
+      "sourceLines": 91,
+      "testLines": 57,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "closestIndexTo/index.tp.ts",
+        "toDate",
+        "tp/closestIndexTo/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "closestTo"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "closestTo",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/closestTo",
+      "sourceLines": 129,
+      "testLines": 108,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "closestIndexTo",
+        "closestIndexTo/index.tp.ts",
+        "closestTo/index.tp.ts",
+        "constructFrom",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "compareAsc",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/compareAsc",
+      "sourceLines": 79,
+      "testLines": 70,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "compareAsc/index.tp.ts",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "differenceInISOWeekYears",
+        "differenceInMonths",
+        "differenceInYears",
+        "formatDistance",
+        "formatDistanceStrict"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "compareDesc",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/compareDesc",
+      "sourceLines": 79,
+      "testLines": 70,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "compareDesc/index.tp.ts",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "constants",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/constants",
+      "sourceLines": 216,
+      "testLines": 0,
+      "internalDeps": [],
+      "externalDeps": [],
+      "callers": [
+        "addHours",
+        "addMinutes",
+        "constructFrom",
+        "daysToWeeks",
+        "differenceInCalendarDays",
+        "differenceInCalendarISOWeeks",
+        "differenceInCalendarWeeks",
+        "differenceInHours",
+        "differenceInMinutes",
+        "formatDistance",
+        "formatDistanceStrict",
+        "getISOWeek",
+        "getISOWeeksInYear",
+        "getOverlappingDaysInIntervals",
+        "getWeek",
+        "hoursToMilliseconds",
+        "hoursToMinutes",
+        "hoursToSeconds",
+        "intlFormatDistance",
+        "milliseconds",
+        "millisecondsToHours",
+        "millisecondsToMinutes",
+        "millisecondsToSeconds",
+        "minutesToHours",
+        "minutesToMilliseconds",
+        "minutesToSeconds",
+        "monthsToQuarters",
+        "monthsToYears",
+        "parseISO",
+        "quartersToMonths",
+        "quartersToYears",
+        "secondsToHours",
+        "secondsToMilliseconds",
+        "secondsToMinutes",
+        "weeksToDays",
+        "yearsToDays",
+        "yearsToMonths",
+        "yearsToQuarters"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "constructFrom",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/constructFrom",
+      "sourceLines": 60,
+      "testLines": 107,
+      "internalDeps": [
+        "constants",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "add",
+        "addBusinessDays",
+        "addDays",
+        "addMilliseconds",
+        "addMonths",
+        "closestTo",
+        "constructNow",
+        "eachDayOfInterval",
+        "eachHourOfInterval",
+        "eachMinuteOfInterval",
+        "eachMonthOfInterval",
+        "eachQuarterOfInterval",
+        "eachWeekOfInterval",
+        "eachWeekendOfInterval",
+        "eachYearOfInterval",
+        "endOfISOWeekYear",
+        "endOfYesterday",
+        "getDaysInMonth",
+        "getISOWeekYear",
+        "getWeekYear",
+        "isThisISOWeek",
+        "isThisMonth",
+        "isThisQuarter",
+        "isThisWeek",
+        "isThisYear",
+        "isToday",
+        "isYesterday",
+        "lastDayOfISOWeekYear",
+        "max",
+        "min",
+        "parse",
+        "parseISO",
+        "roundToNearestHours",
+        "roundToNearestMinutes",
+        "set",
+        "setISOWeekYear",
+        "setMonth",
+        "setWeekYear",
+        "setYear",
+        "startOfISOWeekYear",
+        "startOfTomorrow",
+        "startOfWeekYear",
+        "sub",
+        "toDate",
+        "transpose"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "constructNow",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/constructNow",
+      "sourceLines": 37,
+      "testLines": 63,
+      "internalDeps": [
+        "constructFrom",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "endOfTomorrow",
+        "endOfYesterday",
+        "formatDistanceToNow",
+        "formatDistanceToNowStrict",
+        "isThisHour",
+        "isThisISOWeek",
+        "isThisMinute",
+        "isThisMonth",
+        "isThisQuarter",
+        "isThisSecond",
+        "isThisWeek",
+        "isThisYear",
+        "isToday",
+        "isTomorrow",
+        "isYesterday",
+        "startOfTomorrow",
+        "startOfYesterday"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "daysToWeeks",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/daysToWeeks",
+      "sourceLines": 48,
+      "testLines": 36,
+      "internalDeps": [
+        "constants",
+        "daysToWeeks/index.tp.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInBusinessDays",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInBusinessDays",
+      "sourceLines": 129,
+      "testLines": 176,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "_lib/tp/index.ts",
+        "addDays",
+        "differenceInBusinessDays/index.tp.ts",
+        "differenceInCalendarDays",
+        "isSameDay",
+        "isValid",
+        "isWeekend",
+        "tp/differenceInBusinessDays/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInCalendarDays",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInCalendarDays",
+      "sourceLines": 110,
+      "testLines": 278,
+      "internalDeps": [
+        "_lib/getTimezoneOffsetInMilliseconds/index.ts",
+        "_lib/normalizeDates/index.ts",
+        "_lib/tp/index.ts",
+        "constants",
+        "differenceInCalendarDays/index.tp.ts",
+        "startOfDay",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "differenceInBusinessDays",
+        "differenceInDays",
+        "formatRelative",
+        "getDayOfYear",
+        "intlFormatDistance",
+        "setISOWeekYear",
+        "setWeekYear"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInCalendarISOWeeks",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInCalendarISOWeeks",
+      "sourceLines": 95,
+      "testLines": 151,
+      "internalDeps": [
+        "_lib/getTimezoneOffsetInMilliseconds/index.ts",
+        "_lib/normalizeDates/index.ts",
+        "_lib/tp/index.ts",
+        "constants",
+        "differenceInCalendarISOWeeks/index.tp.ts",
+        "startOfISOWeek",
+        "tp/differenceInCalendarWeeks/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInCalendarISOWeekYears",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInCalendarISOWeekYears",
+      "sourceLines": 92,
+      "testLines": 158,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "_lib/tp/index.ts",
+        "differenceInCalendarISOWeekYears/index.tp.ts",
+        "getISOWeekYear",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "differenceInISOWeekYears"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInCalendarMonths",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInCalendarMonths",
+      "sourceLines": 93,
+      "testLines": 144,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "_lib/tp/index.ts",
+        "differenceInCalendarMonths/index.tp.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "differenceInMonths",
+        "intlFormatDistance"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInCalendarQuarters",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInCalendarQuarters",
+      "sourceLines": 85,
+      "testLines": 144,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "_lib/tp/index.ts",
+        "differenceInCalendarQuarters/index.tp.ts",
+        "getQuarter",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "intlFormatDistance"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInCalendarWeeks",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInCalendarWeeks",
+      "sourceLines": 114,
+      "testLines": 198,
+      "internalDeps": [
+        "_lib/defaultOptions/index.ts",
+        "_lib/getTimezoneOffsetInMilliseconds/index.ts",
+        "_lib/normalizeDates/index.ts",
+        "_lib/tp/index.ts",
+        "constants",
+        "differenceInCalendarWeeks/index.tp.ts",
+        "startOfWeek",
+        "tp/differenceInCalendarWeeks/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "getWeeksInMonth",
+        "intlFormatDistance"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInCalendarYears",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInCalendarYears",
+      "sourceLines": 84,
+      "testLines": 144,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "_lib/tp/index.ts",
+        "differenceInCalendarYears/index.tp.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "differenceInYears",
+        "intlFormatDistance"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInDays",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInDays",
+      "sourceLines": 147,
+      "testLines": 250,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "_lib/tp/index.ts",
+        "differenceInCalendarDays",
+        "differenceInDays/index.tp.ts",
+        "tp/differenceInDays/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "differenceInWeeks",
+        "intervalToDuration"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInHours",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInHours",
+      "sourceLines": 96,
+      "testLines": 192,
+      "internalDeps": [
+        "_lib/getRoundingMethod/index.ts",
+        "_lib/normalizeDates/index.ts",
+        "_lib/tp/index.ts",
+        "constants",
+        "differenceInHours/index.tp.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "intervalToDuration",
+        "intlFormatDistance"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInISOWeekYears",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInISOWeekYears",
+      "sourceLines": 97,
+      "testLines": 155,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "_lib/tp/index.ts",
+        "compareAsc",
+        "differenceInCalendarISOWeekYears",
+        "differenceInISOWeekYears/index.tp.ts",
+        "subISOWeekYears",
+        "tp/differenceInISOWeekYears/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInMilliseconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInMilliseconds",
+      "sourceLines": 65,
+      "testLines": 62,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "differenceInMilliseconds/index.tp.ts",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "differenceInMinutes",
+        "differenceInSeconds"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInMinutes",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInMinutes",
+      "sourceLines": 89,
+      "testLines": 141,
+      "internalDeps": [
+        "_lib/getRoundingMethod/index.ts",
+        "constants",
+        "differenceInMilliseconds",
+        "differenceInMilliseconds/index.tp.ts",
+        "differenceInMinutes/index.tp.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "intervalToDuration",
+        "intlFormatDistance"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInMonths",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInMonths",
+      "sourceLines": 100,
+      "testLines": 188,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "_lib/tp/index.ts",
+        "compareAsc",
+        "differenceInCalendarMonths",
+        "differenceInMonths/index.tp.ts",
+        "isLastDayOfMonth",
+        "tp/differenceInMonths/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "differenceInQuarters",
+        "formatDistance",
+        "intervalToDuration"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInQuarters",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInQuarters",
+      "sourceLines": 64,
+      "testLines": 189,
+      "internalDeps": [
+        "_lib/getRoundingMethod/index.ts",
+        "differenceInMonths",
+        "differenceInMonths/index.tp.ts",
+        "differenceInQuarters/index.tp.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInSeconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInSeconds",
+      "sourceLines": 78,
+      "testLines": 156,
+      "internalDeps": [
+        "_lib/getRoundingMethod/index.ts",
+        "differenceInMilliseconds",
+        "differenceInMilliseconds/index.tp.ts",
+        "differenceInSeconds/index.tp.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "formatDistance",
+        "intervalToDuration",
+        "intlFormatDistance"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInWeeks",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInWeeks",
+      "sourceLines": 85,
+      "testLines": 187,
+      "internalDeps": [
+        "_lib/getRoundingMethod/index.ts",
+        "differenceInDays",
+        "differenceInDays/index.tp.ts",
+        "differenceInWeeks/index.tp.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "differenceInYears",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/differenceInYears",
+      "sourceLines": 102,
+      "testLines": 182,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "_lib/tp/index.ts",
+        "compareAsc",
+        "differenceInCalendarYears",
+        "differenceInYears/index.tp.ts",
+        "tp/differenceInYears/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "intervalToDuration"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "eachDayOfInterval",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/eachDayOfInterval",
+      "sourceLines": 129,
+      "testLines": 260,
+      "internalDeps": [
+        "_lib/normalizeInterval/index.ts",
+        "_lib/tp/index.ts",
+        "constructFrom",
+        "eachDayOfInterval/index.tp.ts",
+        "tp/eachDayOfInterval/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "eachWeekendOfInterval"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "eachHourOfInterval",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/eachHourOfInterval",
+      "sourceLines": 125,
+      "testLines": 262,
+      "internalDeps": [
+        "_lib/normalizeInterval/index.ts",
+        "_lib/tp/index.ts",
+        "constructFrom",
+        "eachHourOfInterval/index.tp.ts",
+        "tp/eachHourOfInterval/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "eachMinuteOfInterval",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/eachMinuteOfInterval",
+      "sourceLines": 129,
+      "testLines": 270,
+      "internalDeps": [
+        "_lib/normalizeInterval/index.ts",
+        "_lib/tp/index.ts",
+        "addMinutes",
+        "constructFrom",
+        "eachMinuteOfInterval/index.tp.ts",
+        "tp/eachMinuteOfInterval/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "eachMonthOfInterval",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/eachMonthOfInterval",
+      "sourceLines": 128,
+      "testLines": 276,
+      "internalDeps": [
+        "_lib/normalizeInterval/index.ts",
+        "_lib/tp/index.ts",
+        "constructFrom",
+        "eachMonthOfInterval/index.tp.ts",
+        "tp/eachMonthOfInterval/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "eachQuarterOfInterval",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/eachQuarterOfInterval",
+      "sourceLines": 127,
+      "testLines": 249,
+      "internalDeps": [
+        "_lib/normalizeInterval/index.ts",
+        "_lib/tp/index.ts",
+        "addQuarters",
+        "constructFrom",
+        "eachQuarterOfInterval/index.tp.ts",
+        "startOfQuarter",
+        "tp/eachQuarterOfInterval/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "eachWeekendOfInterval",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/eachWeekendOfInterval",
+      "sourceLines": 113,
+      "testLines": 184,
+      "internalDeps": [
+        "_lib/normalizeInterval/index.ts",
+        "_lib/tp/index.ts",
+        "constructFrom",
+        "eachDayOfInterval",
+        "eachWeekendOfInterval/index.tp.ts",
+        "isWeekend",
+        "tp/eachWeekendOfInterval/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "eachWeekendOfMonth",
+        "eachWeekendOfYear"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "eachWeekendOfMonth",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/eachWeekendOfMonth",
+      "sourceLines": 85,
+      "testLines": 79,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "eachWeekendOfInterval",
+        "eachWeekendOfMonth/index.tp.ts",
+        "endOfMonth",
+        "startOfMonth",
+        "tp/eachWeekendOfMonth/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "eachWeekendOfYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/eachWeekendOfYear",
+      "sourceLines": 82,
+      "testLines": 76,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "eachWeekendOfInterval",
+        "eachWeekendOfYear/index.tp.ts",
+        "endOfYear",
+        "startOfYear",
+        "tp/eachWeekendOfYear/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "eachWeekOfInterval",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/eachWeekOfInterval",
+      "sourceLines": 164,
+      "testLines": 285,
+      "internalDeps": [
+        "_lib/defaultOptions/index.ts",
+        "_lib/normalizeInterval/index.ts",
+        "_lib/tp/index.ts",
+        "addWeeks",
+        "constructFrom",
+        "eachWeekOfInterval/index.tp.ts",
+        "startOfWeek",
+        "tp/eachWeekOfInterval/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "eachYearOfInterval",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/eachYearOfInterval",
+      "sourceLines": 127,
+      "testLines": 254,
+      "internalDeps": [
+        "_lib/normalizeInterval/index.ts",
+        "_lib/tp/index.ts",
+        "constructFrom",
+        "eachYearOfInterval/index.tp.ts",
+        "tp/eachYearOfInterval/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "endOfDay",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/endOfDay",
+      "sourceLines": 78,
+      "testLines": 66,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "endOfDay/index.tp.ts",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "endOfToday",
+        "isLastDayOfMonth"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "endOfDecade",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/endOfDecade",
+      "sourceLines": 77,
+      "testLines": 75,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "endOfDecade/index.tp.ts",
+        "toDate",
+        "tp/endOfDecade/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "endOfHour",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/endOfHour",
+      "sourceLines": 78,
+      "testLines": 65,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "endOfHour/index.tp.ts",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "endOfISOWeek",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/endOfISOWeek",
+      "sourceLines": 72,
+      "testLines": 66,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "endOfISOWeek/index.tp.ts",
+        "endOfWeek",
+        "tp/endOfISOWeek/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "endOfISOWeekYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/endOfISOWeekYear",
+      "sourceLines": 83,
+      "testLines": 77,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "constructFrom",
+        "endOfISOWeekYear/index.tp.ts",
+        "getISOWeekYear",
+        "startOfISOWeek",
+        "tp/endOfISOWeekYear/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "endOfMinute",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/endOfMinute",
+      "sourceLines": 75,
+      "testLines": 65,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "endOfMinute/index.tp.ts",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "endOfMonth",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/endOfMonth",
+      "sourceLines": 86,
+      "testLines": 80,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "endOfMonth/index.tp.ts",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "eachWeekendOfMonth",
+        "isLastDayOfMonth"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "endOfQuarter",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/endOfQuarter",
+      "sourceLines": 75,
+      "testLines": 66,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "endOfQuarter/index.tp.ts",
+        "toDate",
+        "tp/endOfQuarter/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "endOfSecond",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/endOfSecond",
+      "sourceLines": 75,
+      "testLines": 65,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "endOfSecond/index.tp.ts",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "endOfToday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/endOfToday",
+      "sourceLines": 57,
+      "testLines": 45,
+      "internalDeps": [
+        "endOfDay",
+        "endOfDay/index.tp.ts",
+        "endOfToday/index.tp.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "endOfTomorrow",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/endOfTomorrow",
+      "sourceLines": 70,
+      "testLines": 58,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "constructNow",
+        "endOfTomorrow/index.tp.ts",
+        "tp/_lib/endOfRelativeDay/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "endOfWeek",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/endOfWeek",
+      "sourceLines": 97,
+      "testLines": 129,
+      "internalDeps": [
+        "_lib/defaultOptions/index.ts",
+        "_lib/tp/index.ts",
+        "endOfWeek/index.tp.ts",
+        "toDate",
+        "tp/endOfWeek/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "endOfISOWeek"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "endOfYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/endOfYear",
+      "sourceLines": 81,
+      "testLines": 65,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "endOfYear/index.tp.ts",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "eachWeekendOfYear"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "endOfYesterday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/endOfYesterday",
+      "sourceLines": 66,
+      "testLines": 61,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "constructFrom",
+        "constructNow",
+        "endOfYesterday/index.tp.ts",
+        "tp/_lib/endOfRelativeDay/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "format",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/format",
+      "sourceLines": 452,
+      "testLines": 1022,
+      "internalDeps": [
+        "_lib/defaultLocale/index.ts",
+        "_lib/defaultOptions/index.ts",
+        "_lib/format/formatters/index.ts",
+        "_lib/format/longFormatters/index.ts",
+        "_lib/protectedTokens/index.ts",
+        "isValid",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "formatRelative"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "formatDistance",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/formatDistance",
+      "sourceLines": 208,
+      "testLines": 291,
+      "internalDeps": [
+        "_lib/defaultLocale/index.ts",
+        "_lib/defaultOptions/index.ts",
+        "_lib/getTimezoneOffsetInMilliseconds/index.ts",
+        "_lib/normalizeDates/index.ts",
+        "compareAsc",
+        "constants",
+        "differenceInMonths",
+        "differenceInSeconds",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "formatDistanceToNow"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "formatDistanceStrict",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/formatDistanceStrict",
+      "sourceLines": 213,
+      "testLines": 475,
+      "internalDeps": [
+        "_lib/defaultLocale/index.ts",
+        "_lib/defaultOptions/index.ts",
+        "_lib/getRoundingMethod/index.ts",
+        "_lib/getTimezoneOffsetInMilliseconds/index.ts",
+        "_lib/normalizeDates/index.ts",
+        "compareAsc",
+        "constants",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "formatDistanceToNowStrict"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "formatDistanceToNow",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/formatDistanceToNow",
+      "sourceLines": 98,
+      "testLines": 193,
+      "internalDeps": [
+        "constructNow",
+        "formatDistance",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "formatDistanceToNowStrict",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/formatDistanceToNowStrict",
+      "sourceLines": 88,
+      "testLines": 374,
+      "internalDeps": [
+        "constructNow",
+        "formatDistanceStrict",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "formatDuration",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/formatDuration",
+      "sourceLines": 114,
+      "testLines": 76,
+      "internalDeps": [
+        "_lib/defaultLocale/index.ts",
+        "_lib/defaultOptions/index.ts",
+        "locale/types.ts",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "formatISO",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/formatISO",
+      "sourceLines": 107,
+      "testLines": 83,
+      "internalDeps": [
+        "_lib/addLeadingZeros/index.ts",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "formatISO9075",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/formatISO9075",
+      "sourceLines": 89,
+      "testLines": 60,
+      "internalDeps": [
+        "_lib/addLeadingZeros/index.ts",
+        "isValid",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "formatISODuration",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/formatISODuration",
+      "sourceLines": 38,
+      "testLines": 75,
+      "internalDeps": [
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "formatRelative",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/formatRelative",
+      "sourceLines": 101,
+      "testLines": 168,
+      "internalDeps": [
+        "_lib/defaultLocale/index.ts",
+        "_lib/defaultOptions/index.ts",
+        "_lib/normalizeDates/index.ts",
+        "differenceInCalendarDays",
+        "format",
+        "locale/types.ts",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "formatRFC3339",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/formatRFC3339",
+      "sourceLines": 86,
+      "testLines": 65,
+      "internalDeps": [
+        "_lib/addLeadingZeros/index.ts",
+        "isValid",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "formatRFC7231",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/formatRFC7231",
+      "sourceLines": 61,
+      "testLines": 18,
+      "internalDeps": [
+        "_lib/addLeadingZeros/index.ts",
+        "isValid",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "fp",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/fp",
+      "sourceLines": 529,
+      "testLines": 0,
+      "internalDeps": [],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "fromUnixTime",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/fromUnixTime",
+      "sourceLines": 36,
+      "testLines": 40,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getDate",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getDate",
+      "sourceLines": 32,
+      "testLines": 41,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "getWeekOfMonth"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getDay",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getDay",
+      "sourceLines": 32,
+      "testLines": 41,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "getWeekOfMonth",
+        "nextDay",
+        "previousDay"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getDayOfYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getDayOfYear",
+      "sourceLines": 37,
+      "testLines": 53,
+      "internalDeps": [
+        "differenceInCalendarDays",
+        "startOfYear",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getDaysInMonth",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getDaysInMonth",
+      "sourceLines": 39,
+      "testLines": 59,
+      "internalDeps": [
+        "constructFrom",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "setMonth"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getDaysInYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getDaysInYear",
+      "sourceLines": 35,
+      "testLines": 61,
+      "internalDeps": [
+        "isLeapYear",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getDecade",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getDecade",
+      "sourceLines": 38,
+      "testLines": 44,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getDefaultOptions",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getDefaultOptions",
+      "sourceLines": 30,
+      "testLines": 52,
+      "internalDeps": [
+        "_lib/defaultOptions/index.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "parse"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getHours",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getHours",
+      "sourceLines": 32,
+      "testLines": 41,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getISODay",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getISODay",
+      "sourceLines": 36,
+      "testLines": 50,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "setISODay"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getISOWeek",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getISOWeek",
+      "sourceLines": 43,
+      "testLines": 76,
+      "internalDeps": [
+        "constants",
+        "startOfISOWeek",
+        "startOfISOWeekYear",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "setISOWeek"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getISOWeeksInYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getISOWeeksInYear",
+      "sourceLines": 43,
+      "testLines": 58,
+      "internalDeps": [
+        "addWeeks",
+        "constants",
+        "startOfISOWeekYear",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getISOWeekYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getISOWeekYear",
+      "sourceLines": 55,
+      "testLines": 63,
+      "internalDeps": [
+        "constructFrom",
+        "startOfISOWeek",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "addISOWeekYears",
+        "differenceInCalendarISOWeekYears",
+        "endOfISOWeekYear",
+        "lastDayOfISOWeekYear",
+        "startOfISOWeekYear"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getMilliseconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getMilliseconds",
+      "sourceLines": 23,
+      "testLines": 23,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getMinutes",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getMinutes",
+      "sourceLines": 32,
+      "testLines": 45,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getMonth",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getMonth",
+      "sourceLines": 32,
+      "testLines": 47,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getOverlappingDaysInIntervals",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getOverlappingDaysInIntervals",
+      "sourceLines": 67,
+      "testLines": 247,
+      "internalDeps": [
+        "_lib/getTimezoneOffsetInMilliseconds/index.ts",
+        "constants",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getQuarter",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getQuarter",
+      "sourceLines": 34,
+      "testLines": 47,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "differenceInCalendarQuarters"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getSeconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getSeconds",
+      "sourceLines": 23,
+      "testLines": 21,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getTime",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getTime",
+      "sourceLines": 23,
+      "testLines": 21,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getUnixTime",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getUnixTime",
+      "sourceLines": 23,
+      "testLines": 26,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getWeek",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getWeek",
+      "sourceLines": 68,
+      "testLines": 84,
+      "internalDeps": [
+        "constants",
+        "startOfWeek",
+        "startOfWeekYear",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "setWeek"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getWeekOfMonth",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getWeekOfMonth",
+      "sourceLines": 59,
+      "testLines": 103,
+      "internalDeps": [
+        "_lib/defaultOptions/index.ts",
+        "getDate",
+        "getDay",
+        "startOfMonth",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getWeeksInMonth",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getWeeksInMonth",
+      "sourceLines": 54,
+      "testLines": 89,
+      "internalDeps": [
+        "differenceInCalendarWeeks",
+        "lastDayOfMonth",
+        "startOfMonth",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getWeekYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getWeekYear",
+      "sourceLines": 89,
+      "testLines": 89,
+      "internalDeps": [
+        "_lib/defaultOptions/index.ts",
+        "constructFrom",
+        "startOfWeek",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "startOfWeekYear"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "getYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/getYear",
+      "sourceLines": 32,
+      "testLines": 55,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "hoursToMilliseconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/hoursToMilliseconds",
+      "sourceLines": 22,
+      "testLines": 23,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "hoursToMinutes",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/hoursToMinutes",
+      "sourceLines": 22,
+      "testLines": 25,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "hoursToSeconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/hoursToSeconds",
+      "sourceLines": 22,
+      "testLines": 25,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "interval",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/interval",
+      "sourceLines": 78,
+      "testLines": 84,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "intervalToDuration",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/intervalToDuration",
+      "sourceLines": 68,
+      "testLines": 301,
+      "internalDeps": [
+        "_lib/normalizeInterval/index.ts",
+        "add",
+        "differenceInDays",
+        "differenceInHours",
+        "differenceInMinutes",
+        "differenceInMonths",
+        "differenceInSeconds",
+        "differenceInYears",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "intlFormat",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/intlFormat",
+      "sourceLines": 145,
+      "testLines": 94,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "intlFormatDistance",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/intlFormatDistance",
+      "sourceLines": 225,
+      "testLines": 852,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "constants",
+        "differenceInCalendarDays",
+        "differenceInCalendarMonths",
+        "differenceInCalendarQuarters",
+        "differenceInCalendarWeeks",
+        "differenceInCalendarYears",
+        "differenceInHours",
+        "differenceInMinutes",
+        "differenceInSeconds",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isAfter",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isAfter",
+      "sourceLines": 27,
+      "testLines": 51,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isBefore",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isBefore",
+      "sourceLines": 27,
+      "testLines": 51,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isDate",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isDate",
+      "sourceLines": 39,
+      "testLines": 75,
+      "internalDeps": [],
+      "externalDeps": [],
+      "callers": [
+        "isValid"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isEqual",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isEqual",
+      "sourceLines": 30,
+      "testLines": 43,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isExists",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isExists",
+      "sourceLines": 32,
+      "testLines": 14,
+      "internalDeps": [],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isFirstDayOfMonth",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isFirstDayOfMonth",
+      "sourceLines": 32,
+      "testLines": 61,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isFriday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isFriday",
+      "sourceLines": 32,
+      "testLines": 60,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isFuture",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isFuture",
+      "sourceLines": 24,
+      "testLines": 27,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isLastDayOfMonth",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isLastDayOfMonth",
+      "sourceLines": 32,
+      "testLines": 61,
+      "internalDeps": [
+        "endOfDay",
+        "endOfMonth",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "differenceInMonths"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isLeapYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isLeapYear",
+      "sourceLines": 31,
+      "testLines": 61,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "getDaysInYear"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isMatch",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isMatch",
+      "sourceLines": 310,
+      "testLines": 21,
+      "internalDeps": [
+        "isValid",
+        "parse",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isMonday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isMonday",
+      "sourceLines": 32,
+      "testLines": 60,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isPast",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isPast",
+      "sourceLines": 24,
+      "testLines": 27,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isSameDay",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isSameDay",
+      "sourceLines": 50,
+      "testLines": 86,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "startOfDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "differenceInBusinessDays",
+        "isToday",
+        "isTomorrow",
+        "isYesterday"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isSameHour",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isSameHour",
+      "sourceLines": 45,
+      "testLines": 86,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "startOfHour",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "isThisHour"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isSameISOWeek",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isSameISOWeek",
+      "sourceLines": 41,
+      "testLines": 92,
+      "internalDeps": [
+        "isSameWeek",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "isThisISOWeek"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isSameISOWeekYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isSameISOWeekYear",
+      "sourceLines": 42,
+      "testLines": 113,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "startOfISOWeekYear",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isSameMinute",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isSameMinute",
+      "sourceLines": 38,
+      "testLines": 43,
+      "internalDeps": [
+        "startOfMinute",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "isThisMinute"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isSameMonth",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isSameMonth",
+      "sourceLines": 47,
+      "testLines": 86,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "isThisMonth"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isSameQuarter",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isSameQuarter",
+      "sourceLines": 45,
+      "testLines": 108,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "startOfQuarter",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "isThisQuarter"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isSameSecond",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isSameSecond",
+      "sourceLines": 46,
+      "testLines": 43,
+      "internalDeps": [
+        "startOfSecond",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "isThisSecond"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isSameWeek",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isSameWeek",
+      "sourceLines": 57,
+      "testLines": 125,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "startOfWeek",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "isSameISOWeek",
+        "isThisWeek"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isSameYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isSameYear",
+      "sourceLines": 39,
+      "testLines": 70,
+      "internalDeps": [
+        "_lib/normalizeDates/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "isThisYear"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isSaturday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isSaturday",
+      "sourceLines": 62,
+      "testLines": 60,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "isSaturday/index.tp.ts",
+        "toDate",
+        "tp/isSaturday/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "addBusinessDays"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isSunday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isSunday",
+      "sourceLines": 62,
+      "testLines": 60,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "isSunday/index.tp.ts",
+        "toDate",
+        "tp/isSunday/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "addBusinessDays"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isThisHour",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isThisHour",
+      "sourceLines": 39,
+      "testLines": 53,
+      "internalDeps": [
+        "constructNow",
+        "isSameHour",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isThisISOWeek",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isThisISOWeek",
+      "sourceLines": 40,
+      "testLines": 55,
+      "internalDeps": [
+        "constructFrom",
+        "constructNow",
+        "isSameISOWeek",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isThisMinute",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isThisMinute",
+      "sourceLines": 27,
+      "testLines": 31,
+      "internalDeps": [
+        "constructNow",
+        "isSameMinute",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isThisMonth",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isThisMonth",
+      "sourceLines": 38,
+      "testLines": 56,
+      "internalDeps": [
+        "constructFrom",
+        "constructNow",
+        "isSameMonth",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isThisQuarter",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isThisQuarter",
+      "sourceLines": 38,
+      "testLines": 56,
+      "internalDeps": [
+        "constructFrom",
+        "constructNow",
+        "isSameQuarter",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isThisSecond",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isThisSecond",
+      "sourceLines": 26,
+      "testLines": 31,
+      "internalDeps": [
+        "constructNow",
+        "isSameSecond",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isThisWeek",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isThisWeek",
+      "sourceLines": 51,
+      "testLines": 61,
+      "internalDeps": [
+        "constructFrom",
+        "constructNow",
+        "isSameWeek",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isThisYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isThisYear",
+      "sourceLines": 38,
+      "testLines": 54,
+      "internalDeps": [
+        "constructFrom",
+        "constructNow",
+        "isSameYear",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isThursday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isThursday",
+      "sourceLines": 32,
+      "testLines": 46,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isToday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isToday",
+      "sourceLines": 38,
+      "testLines": 45,
+      "internalDeps": [
+        "constructFrom",
+        "constructNow",
+        "isSameDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isTomorrow",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isTomorrow",
+      "sourceLines": 39,
+      "testLines": 52,
+      "internalDeps": [
+        "addDays",
+        "constructNow",
+        "isSameDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isTuesday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isTuesday",
+      "sourceLines": 32,
+      "testLines": 60,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isValid",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isValid",
+      "sourceLines": 37,
+      "testLines": 24,
+      "internalDeps": [
+        "isDate",
+        "toDate"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "differenceInBusinessDays",
+        "format",
+        "formatISO9075",
+        "formatRFC3339",
+        "formatRFC7231",
+        "isMatch",
+        "lightFormat"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isWednesday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isWednesday",
+      "sourceLines": 32,
+      "testLines": 50,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isWeekend",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isWeekend",
+      "sourceLines": 63,
+      "testLines": 60,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "isWeekend/index.tp.ts",
+        "toDate",
+        "tp/isWeekend/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "addBusinessDays",
+        "differenceInBusinessDays",
+        "eachWeekendOfInterval"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isWithinInterval",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isWithinInterval",
+      "sourceLines": 61,
+      "testLines": 123,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "isYesterday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/isYesterday",
+      "sourceLines": 39,
+      "testLines": 52,
+      "internalDeps": [
+        "constructFrom",
+        "constructNow",
+        "isSameDay",
+        "subDays",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "lastDayOfDecade",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/lastDayOfDecade",
+      "sourceLines": 45,
+      "testLines": 85,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "lastDayOfISOWeek",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/lastDayOfISOWeek",
+      "sourceLines": 43,
+      "testLines": 75,
+      "internalDeps": [
+        "lastDayOfWeek",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "lastDayOfISOWeekYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/lastDayOfISOWeekYear",
+      "sourceLines": 53,
+      "testLines": 76,
+      "internalDeps": [
+        "constructFrom",
+        "getISOWeekYear",
+        "startOfISOWeek",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "lastDayOfMonth",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/lastDayOfMonth",
+      "sourceLines": 45,
+      "testLines": 70,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "getWeeksInMonth"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "lastDayOfQuarter",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/lastDayOfQuarter",
+      "sourceLines": 46,
+      "testLines": 65,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "lastDayOfWeek",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/lastDayOfWeek",
+      "sourceLines": 56,
+      "testLines": 138,
+      "internalDeps": [
+        "_lib/defaultOptions/index.ts",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "lastDayOfISOWeek"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "lastDayOfYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/lastDayOfYear",
+      "sourceLines": 45,
+      "testLines": 65,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "lightFormat",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/lightFormat",
+      "sourceLines": 138,
+      "testLines": 142,
+      "internalDeps": [
+        "_lib/format/lightFormatters/index.ts",
+        "isValid",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "locale",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/locale",
+      "sourceLines": 500,
+      "testLines": 0,
+      "internalDeps": [
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "max",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/max",
+      "sourceLines": 54,
+      "testLines": 79,
+      "internalDeps": [
+        "constructFrom",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "clamp"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "milliseconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/milliseconds",
+      "sourceLines": 56,
+      "testLines": 62,
+      "internalDeps": [
+        "constants",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "millisecondsToHours",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/millisecondsToHours",
+      "sourceLines": 28,
+      "testLines": 24,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "millisecondsToMinutes",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/millisecondsToMinutes",
+      "sourceLines": 28,
+      "testLines": 24,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "millisecondsToSeconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/millisecondsToSeconds",
+      "sourceLines": 28,
+      "testLines": 24,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "min",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/min",
+      "sourceLines": 54,
+      "testLines": 79,
+      "internalDeps": [
+        "constructFrom",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "clamp"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "minutesToHours",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/minutesToHours",
+      "sourceLines": 28,
+      "testLines": 24,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "minutesToMilliseconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/minutesToMilliseconds",
+      "sourceLines": 22,
+      "testLines": 23,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "minutesToSeconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/minutesToSeconds",
+      "sourceLines": 22,
+      "testLines": 23,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "monthsToQuarters",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/monthsToQuarters",
+      "sourceLines": 28,
+      "testLines": 24,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "monthsToYears",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/monthsToYears",
+      "sourceLines": 27,
+      "testLines": 24,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "nextDay",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/nextDay",
+      "sourceLines": 48,
+      "testLines": 108,
+      "internalDeps": [
+        "addDays",
+        "getDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "nextFriday",
+        "nextMonday",
+        "nextSaturday",
+        "nextSunday",
+        "nextThursday",
+        "nextTuesday",
+        "nextWednesday"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "nextFriday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/nextFriday",
+      "sourceLines": 40,
+      "testLines": 76,
+      "internalDeps": [
+        "nextDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "nextMonday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/nextMonday",
+      "sourceLines": 40,
+      "testLines": 76,
+      "internalDeps": [
+        "nextDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "nextSaturday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/nextSaturday",
+      "sourceLines": 40,
+      "testLines": 76,
+      "internalDeps": [
+        "nextDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "nextSunday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/nextSunday",
+      "sourceLines": 40,
+      "testLines": 70,
+      "internalDeps": [
+        "nextDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "nextThursday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/nextThursday",
+      "sourceLines": 40,
+      "testLines": 76,
+      "internalDeps": [
+        "nextDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "nextTuesday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/nextTuesday",
+      "sourceLines": 40,
+      "testLines": 76,
+      "internalDeps": [
+        "nextDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "nextWednesday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/nextWednesday",
+      "sourceLines": 40,
+      "testLines": 76,
+      "internalDeps": [
+        "nextDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "parse",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/parse",
+      "sourceLines": 536,
+      "testLines": 2554,
+      "internalDeps": [
+        "_lib/defaultLocale/index.ts",
+        "_lib/format/longFormatters/index.ts",
+        "_lib/protectedTokens/index.ts",
+        "constructFrom",
+        "getDefaultOptions",
+        "parse/_lib/Setter.ts",
+        "parse/_lib/parsers/index.ts",
+        "parse/_lib/types.ts",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "isMatch"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "parseISO",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/parseISO",
+      "sourceLines": 320,
+      "testLines": 439,
+      "internalDeps": [
+        "constants",
+        "constructFrom",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "parseJSON",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/parseJSON",
+      "sourceLines": 65,
+      "testLines": 160,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "previousDay",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/previousDay",
+      "sourceLines": 51,
+      "testLines": 99,
+      "internalDeps": [
+        "getDay",
+        "subDays",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "previousFriday",
+        "previousMonday",
+        "previousSaturday",
+        "previousSunday",
+        "previousThursday",
+        "previousTuesday",
+        "previousWednesday"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "previousFriday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/previousFriday",
+      "sourceLines": 40,
+      "testLines": 72,
+      "internalDeps": [
+        "previousDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "previousMonday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/previousMonday",
+      "sourceLines": 40,
+      "testLines": 72,
+      "internalDeps": [
+        "previousDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "previousSaturday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/previousSaturday",
+      "sourceLines": 40,
+      "testLines": 73,
+      "internalDeps": [
+        "previousDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "previousSunday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/previousSunday",
+      "sourceLines": 40,
+      "testLines": 72,
+      "internalDeps": [
+        "previousDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "previousThursday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/previousThursday",
+      "sourceLines": 40,
+      "testLines": 72,
+      "internalDeps": [
+        "previousDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "previousTuesday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/previousTuesday",
+      "sourceLines": 40,
+      "testLines": 72,
+      "internalDeps": [
+        "previousDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "previousWednesday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/previousWednesday",
+      "sourceLines": 40,
+      "testLines": 74,
+      "internalDeps": [
+        "previousDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "quartersToMonths",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/quartersToMonths",
+      "sourceLines": 22,
+      "testLines": 24,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "quartersToYears",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/quartersToYears",
+      "sourceLines": 28,
+      "testLines": 24,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "roundToNearestHours",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/roundToNearestHours",
+      "sourceLines": 92,
+      "testLines": 294,
+      "internalDeps": [
+        "_lib/getRoundingMethod/index.ts",
+        "constructFrom",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "roundToNearestMinutes",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/roundToNearestMinutes",
+      "sourceLines": 82,
+      "testLines": 307,
+      "internalDeps": [
+        "_lib/getRoundingMethod/index.ts",
+        "constructFrom",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "secondsToHours",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/secondsToHours",
+      "sourceLines": 28,
+      "testLines": 24,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "secondsToMilliseconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/secondsToMilliseconds",
+      "sourceLines": 22,
+      "testLines": 14,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "secondsToMinutes",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/secondsToMinutes",
+      "sourceLines": 28,
+      "testLines": 24,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "set",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/set",
+      "sourceLines": 66,
+      "testLines": 164,
+      "internalDeps": [
+        "constructFrom",
+        "setMonth",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "setDate",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/setDate",
+      "sourceLines": 73,
+      "testLines": 69,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "setDate/index.tp.ts",
+        "toDate",
+        "tp/setDate/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "setDay",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/setDay",
+      "sourceLines": 72,
+      "testLines": 150,
+      "internalDeps": [
+        "_lib/defaultOptions/index.ts",
+        "addDays",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "setDayOfYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/setDayOfYear",
+      "sourceLines": 45,
+      "testLines": 68,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "setDefaultOptions",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/setDefaultOptions",
+      "sourceLines": 77,
+      "testLines": 571,
+      "internalDeps": [
+        "_lib/defaultOptions/index.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "setHours",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/setHours",
+      "sourceLines": 44,
+      "testLines": 68,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "setISODay",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/setISODay",
+      "sourceLines": 49,
+      "testLines": 90,
+      "internalDeps": [
+        "addDays",
+        "getISODay",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "setISOWeek",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/setISOWeek",
+      "sourceLines": 48,
+      "testLines": 79,
+      "internalDeps": [
+        "getISOWeek",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "setISOWeekYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/setISOWeekYear",
+      "sourceLines": 58,
+      "testLines": 92,
+      "internalDeps": [
+        "constructFrom",
+        "differenceInCalendarDays",
+        "startOfISOWeekYear",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "addISOWeekYears"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "setMilliseconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/setMilliseconds",
+      "sourceLines": 44,
+      "testLines": 77,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "setMinutes",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/setMinutes",
+      "sourceLines": 44,
+      "testLines": 71,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "setMonth",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/setMonth",
+      "sourceLines": 84,
+      "testLines": 84,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "constructFrom",
+        "getDaysInMonth",
+        "setMonth/index.tp.ts",
+        "toDate",
+        "tp/setMonth/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "set",
+        "setQuarter"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "setQuarter",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/setQuarter",
+      "sourceLines": 46,
+      "testLines": 84,
+      "internalDeps": [
+        "setMonth",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "setSeconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/setSeconds",
+      "sourceLines": 44,
+      "testLines": 77,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "setWeek",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/setWeek",
+      "sourceLines": 71,
+      "testLines": 101,
+      "internalDeps": [
+        "getWeek",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "setWeekYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/setWeekYear",
+      "sourceLines": 92,
+      "testLines": 113,
+      "internalDeps": [
+        "_lib/defaultOptions/index.ts",
+        "constructFrom",
+        "differenceInCalendarDays",
+        "startOfWeekYear",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "setYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/setYear",
+      "sourceLines": 49,
+      "testLines": 68,
+      "internalDeps": [
+        "constructFrom",
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "startOfDay",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/startOfDay",
+      "sourceLines": 43,
+      "testLines": 66,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "differenceInCalendarDays",
+        "isSameDay",
+        "startOfToday"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "startOfDecade",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/startOfDecade",
+      "sourceLines": 48,
+      "testLines": 71,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "startOfHour",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/startOfHour",
+      "sourceLines": 43,
+      "testLines": 66,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "isSameHour"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "startOfISOWeek",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/startOfISOWeek",
+      "sourceLines": 43,
+      "testLines": 76,
+      "internalDeps": [
+        "startOfWeek",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "differenceInCalendarISOWeeks",
+        "endOfISOWeekYear",
+        "getISOWeek",
+        "getISOWeekYear",
+        "lastDayOfISOWeekYear",
+        "startOfISOWeekYear"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "startOfISOWeekYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/startOfISOWeekYear",
+      "sourceLines": 83,
+      "testLines": 92,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "constructFrom",
+        "getISOWeekYear",
+        "startOfISOWeek",
+        "startOfISOWeekYear/index.tp.ts",
+        "tp/startOfISOWeekYear/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "getISOWeek",
+        "getISOWeeksInYear",
+        "isSameISOWeekYear",
+        "setISOWeekYear"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "startOfMinute",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/startOfMinute",
+      "sourceLines": 43,
+      "testLines": 66,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "isSameMinute"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "startOfMonth",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/startOfMonth",
+      "sourceLines": 45,
+      "testLines": 67,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "eachWeekendOfMonth",
+        "getWeekOfMonth",
+        "getWeeksInMonth"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "startOfQuarter",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/startOfQuarter",
+      "sourceLines": 74,
+      "testLines": 59,
+      "internalDeps": [
+        "_lib/tp/index.ts",
+        "startOfQuarter/index.tp.ts",
+        "toDate",
+        "tp/startOfQuarter/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "eachQuarterOfInterval",
+        "isSameQuarter"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "startOfSecond",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/startOfSecond",
+      "sourceLines": 43,
+      "testLines": 65,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "isSameSecond"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "startOfToday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/startOfToday",
+      "sourceLines": 35,
+      "testLines": 48,
+      "internalDeps": [
+        "startOfDay",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "startOfTomorrow",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/startOfTomorrow",
+      "sourceLines": 44,
+      "testLines": 61,
+      "internalDeps": [
+        "constructFrom",
+        "constructNow",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "startOfWeek",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/startOfWeek",
+      "sourceLines": 105,
+      "testLines": 135,
+      "internalDeps": [
+        "_lib/defaultOptions/index.ts",
+        "_lib/tp/index.ts",
+        "startOfWeek/index.tp.ts",
+        "toDate",
+        "tp/startOfWeek/index.ts",
+        "types.ts"
+      ],
+      "externalDeps": [
+        "vitest"
+      ],
+      "callers": [
+        "differenceInCalendarWeeks",
+        "eachWeekOfInterval",
+        "getWeek",
+        "getWeekYear",
+        "isSameWeek",
+        "startOfISOWeek",
+        "startOfWeekYear"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "startOfWeekYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/startOfWeekYear",
+      "sourceLines": 81,
+      "testLines": 125,
+      "internalDeps": [
+        "_lib/defaultOptions/index.ts",
+        "constructFrom",
+        "getWeekYear",
+        "startOfWeek",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "getWeek",
+        "setWeekYear"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "startOfYear",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/startOfYear",
+      "sourceLines": 44,
+      "testLines": 87,
+      "internalDeps": [
+        "toDate",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "eachWeekendOfYear",
+        "getDayOfYear"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "startOfYesterday",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/startOfYesterday",
+      "sourceLines": 43,
+      "testLines": 61,
+      "internalDeps": [
+        "constructNow",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "sub",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/sub",
+      "sourceLines": 78,
+      "testLines": 124,
+      "internalDeps": [
+        "constructFrom",
+        "subDays",
+        "subMonths",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "subBusinessDays",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/subBusinessDays",
+      "sourceLines": 42,
+      "testLines": 92,
+      "internalDeps": [
+        "addBusinessDays",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "subDays",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/subDays",
+      "sourceLines": 39,
+      "testLines": 67,
+      "internalDeps": [
+        "addDays",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "isYesterday",
+        "previousDay",
+        "sub"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "subHours",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/subHours",
+      "sourceLines": 42,
+      "testLines": 69,
+      "internalDeps": [
+        "addHours",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "subISOWeekYears",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/subISOWeekYears",
+      "sourceLines": 44,
+      "testLines": 83,
+      "internalDeps": [
+        "addISOWeekYears",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "differenceInISOWeekYears"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "subMilliseconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/subMilliseconds",
+      "sourceLines": 32,
+      "testLines": 72,
+      "internalDeps": [
+        "addMilliseconds",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "subMinutes",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/subMinutes",
+      "sourceLines": 42,
+      "testLines": 66,
+      "internalDeps": [
+        "addMinutes",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "subMonths",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/subMonths",
+      "sourceLines": 42,
+      "testLines": 80,
+      "internalDeps": [
+        "addMonths",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "sub"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "subQuarters",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/subQuarters",
+      "sourceLines": 42,
+      "testLines": 80,
+      "internalDeps": [
+        "addQuarters",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "subSeconds",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/subSeconds",
+      "sourceLines": 37,
+      "testLines": 66,
+      "internalDeps": [
+        "addSeconds",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "subWeeks",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/subWeeks",
+      "sourceLines": 42,
+      "testLines": 68,
+      "internalDeps": [
+        "addWeeks",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "subYears",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/subYears",
+      "sourceLines": 42,
+      "testLines": 79,
+      "internalDeps": [
+        "addYears",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "toDate",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/toDate",
+      "sourceLines": 51,
+      "testLines": 65,
+      "internalDeps": [
+        "constructFrom",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [
+        "add",
+        "addBusinessDays",
+        "addDays",
+        "addMilliseconds",
+        "addMinutes",
+        "addMonths",
+        "areIntervalsOverlapping",
+        "closestIndexTo",
+        "compareAsc",
+        "compareDesc",
+        "differenceInMilliseconds",
+        "endOfDay",
+        "endOfDecade",
+        "endOfHour",
+        "endOfMinute",
+        "endOfMonth",
+        "endOfQuarter",
+        "endOfSecond",
+        "endOfWeek",
+        "endOfYear",
+        "format",
+        "formatISO",
+        "formatISO9075",
+        "formatRFC3339",
+        "formatRFC7231",
+        "fromUnixTime",
+        "getDate",
+        "getDay",
+        "getDayOfYear",
+        "getDaysInMonth",
+        "getDaysInYear",
+        "getDecade",
+        "getHours",
+        "getISODay",
+        "getISOWeek",
+        "getISOWeekYear",
+        "getMilliseconds",
+        "getMinutes",
+        "getMonth",
+        "getOverlappingDaysInIntervals",
+        "getQuarter",
+        "getSeconds",
+        "getTime",
+        "getUnixTime",
+        "getWeek",
+        "getWeekOfMonth",
+        "getWeekYear",
+        "getWeeksInMonth",
+        "getYear",
+        "intlFormat",
+        "isAfter",
+        "isBefore",
+        "isEqual",
+        "isFirstDayOfMonth",
+        "isFriday",
+        "isFuture",
+        "isLastDayOfMonth",
+        "isLeapYear",
+        "isMonday",
+        "isPast",
+        "isSaturday",
+        "isSunday",
+        "isThisHour",
+        "isThursday",
+        "isTuesday",
+        "isValid",
+        "isWednesday",
+        "isWeekend",
+        "isWithinInterval",
+        "lastDayOfDecade",
+        "lastDayOfMonth",
+        "lastDayOfQuarter",
+        "lastDayOfWeek",
+        "lastDayOfYear",
+        "lightFormat",
+        "max",
+        "min",
+        "parse",
+        "parseISO",
+        "parseJSON",
+        "roundToNearestHours",
+        "roundToNearestMinutes",
+        "set",
+        "setDate",
+        "setDay",
+        "setDayOfYear",
+        "setHours",
+        "setISODay",
+        "setISOWeek",
+        "setISOWeekYear",
+        "setMilliseconds",
+        "setMinutes",
+        "setMonth",
+        "setQuarter",
+        "setSeconds",
+        "setWeek",
+        "setWeekYear",
+        "setYear",
+        "startOfDay",
+        "startOfDecade",
+        "startOfHour",
+        "startOfMinute",
+        "startOfMonth",
+        "startOfQuarter",
+        "startOfSecond",
+        "startOfWeek",
+        "startOfYear"
+      ],
+      "difficulty": "pending"
+    },
+    {
+      "name": "transpose",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/transpose",
+      "sourceLines": 59,
+      "testLines": 18,
+      "internalDeps": [
+        "constructFrom",
+        "types.ts"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "weeksToDays",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/weeksToDays",
+      "sourceLines": 22,
+      "testLines": 24,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "yearsToDays",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/yearsToDays",
+      "sourceLines": 22,
+      "testLines": 24,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "yearsToMonths",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/yearsToMonths",
+      "sourceLines": 22,
+      "testLines": 24,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    },
+    {
+      "name": "yearsToQuarters",
+      "sourcePath": "vendor/date-fns/pkgs/core/src/yearsToQuarters",
+      "sourceLines": 22,
+      "testLines": 24,
+      "internalDeps": [
+        "constants"
+      ],
+      "externalDeps": [],
+      "callers": [],
+      "difficulty": "pending"
+    }
+  ],
+  "order": [
+    "isExists",
+    "isDate",
+    "constants",
+    "fp",
+    "hoursToMilliseconds",
+    "hoursToMinutes",
+    "hoursToSeconds",
+    "minutesToMilliseconds",
+    "minutesToSeconds",
+    "quartersToMonths",
+    "secondsToMilliseconds",
+    "weeksToDays",
+    "yearsToDays",
+    "yearsToMonths",
+    "yearsToQuarters",
+    "monthsToYears",
+    "millisecondsToHours",
+    "millisecondsToMinutes",
+    "millisecondsToSeconds",
+    "minutesToHours",
+    "monthsToQuarters",
+    "quartersToYears",
+    "secondsToHours",
+    "secondsToMinutes",
+    "getDefaultOptions",
+    "formatISODuration",
+    "setDefaultOptions",
+    "locale",
+    "getMilliseconds",
+    "getSeconds",
+    "getTime",
+    "getUnixTime",
+    "isFuture",
+    "isPast",
+    "isAfter",
+    "isBefore",
+    "isEqual",
+    "isLeapYear",
+    "getDate",
+    "getDay",
+    "getHours",
+    "getMinutes",
+    "getMonth",
+    "getYear",
+    "isFirstDayOfMonth",
+    "isFriday",
+    "isMonday",
+    "isThursday",
+    "isTuesday",
+    "isWednesday",
+    "subMilliseconds",
+    "getQuarter",
+    "startOfToday",
+    "fromUnixTime",
+    "getISODay",
+    "constructNow",
+    "isValid",
+    "subSeconds",
+    "getDecade",
+    "isSameMinute",
+    "isSameYear",
+    "subDays",
+    "nextFriday",
+    "nextMonday",
+    "nextSaturday",
+    "nextSunday",
+    "nextThursday",
+    "nextTuesday",
+    "nextWednesday",
+    "previousFriday",
+    "previousMonday",
+    "previousSaturday",
+    "previousSunday",
+    "previousThursday",
+    "previousTuesday",
+    "previousWednesday",
+    "isSameISOWeek",
+    "subBusinessDays",
+    "subHours",
+    "subMinutes",
+    "subMonths",
+    "subQuarters",
+    "subWeeks",
+    "subYears",
+    "lastDayOfISOWeek",
+    "startOfDay",
+    "startOfHour",
+    "startOfISOWeek",
+    "startOfMinute",
+    "startOfSecond",
+    "startOfYesterday",
+    "setHours",
+    "setMilliseconds",
+    "setMinutes",
+    "setSeconds",
+    "startOfYear",
+    "subISOWeekYears",
+    "lastDayOfDecade",
+    "lastDayOfMonth",
+    "lastDayOfYear",
+    "setDayOfYear",
+    "startOfMonth",
+    "isSameSecond",
+    "lastDayOfQuarter",
+    "isSameMonth",
+    "daysToWeeks",
+    "startOfDecade",
+    "toDate",
+    "milliseconds",
+    "transpose",
+    "constructFrom",
+    "isWithinInterval",
+    "parseJSON",
+    "interval",
+    "intlFormat",
+    "isThisSecond",
+    "isThisMinute",
+    "getDaysInYear",
+    "getDaysInMonth",
+    "isSameISOWeekYear",
+    "startOfTomorrow",
+    "isSameHour",
+    "isSameQuarter",
+    "setQuarter",
+    "nextDay",
+    "setISOWeek",
+    "setYear",
+    "isSameDay",
+    "previousDay",
+    "max",
+    "min",
+    "lastDayOfWeek",
+    "isSameWeek",
+    "setWeek",
+    "formatDistanceToNowStrict",
+    "formatDistanceToNow",
+    "formatISO",
+    "isMatch",
+    "isLastDayOfMonth",
+    "getDayOfYear",
+    "isThisMonth",
+    "isThisQuarter",
+    "isThisYear",
+    "isToday",
+    "isThisHour",
+    "isTomorrow",
+    "isThisISOWeek",
+    "getISOWeeksInYear",
+    "setISODay",
+    "isThisWeek",
+    "lastDayOfISOWeekYear",
+    "getISOWeekYear",
+    "endOfToday",
+    "formatRFC7231",
+    "differenceInMilliseconds",
+    "set",
+    "getOverlappingDaysInIntervals",
+    "setDay",
+    "endOfMinute",
+    "endOfSecond",
+    "endOfDay",
+    "endOfHour",
+    "sub",
+    "compareAsc",
+    "compareDesc",
+    "addWeeks",
+    "endOfYear",
+    "addQuarters",
+    "addYears",
+    "roundToNearestMinutes",
+    "addSeconds",
+    "differenceInCalendarYears",
+    "endOfMonth",
+    "formatRFC3339",
+    "formatISO9075",
+    "roundToNearestHours",
+    "differenceInCalendarMonths",
+    "formatDuration",
+    "lightFormat",
+    "parseISO",
+    "isYesterday",
+    "getISOWeek",
+    "getWeeksInMonth",
+    "setISOWeekYear",
+    "isSaturday",
+    "isSunday",
+    "isWeekend",
+    "differenceInQuarters",
+    "getWeek",
+    "endOfTomorrow",
+    "endOfISOWeek",
+    "setDate",
+    "startOfQuarter",
+    "endOfQuarter",
+    "endOfDecade",
+    "differenceInSeconds",
+    "startOfWeekYear",
+    "addHours",
+    "differenceInCalendarQuarters",
+    "differenceInWeeks",
+    "addMilliseconds",
+    "addMinutes",
+    "getWeekYear",
+    "closestIndexTo",
+    "differenceInCalendarISOWeekYears",
+    "addDays",
+    "areIntervalsOverlapping",
+    "addMonths",
+    "getWeekOfMonth",
+    "endOfYesterday",
+    "addISOWeekYears",
+    "differenceInMinutes",
+    "setWeekYear",
+    "differenceInHours",
+    "endOfWeek",
+    "startOfWeek",
+    "eachHourOfInterval",
+    "eachYearOfInterval",
+    "eachMonthOfInterval",
+    "closestTo",
+    "eachDayOfInterval",
+    "differenceInDays",
+    "eachWeekendOfYear",
+    "endOfISOWeekYear",
+    "startOfISOWeekYear",
+    "setMonth",
+    "eachWeekendOfMonth",
+    "formatRelative",
+    "differenceInYears",
+    "differenceInCalendarDays",
+    "eachMinuteOfInterval",
+    "clamp",
+    "add",
+    "differenceInCalendarISOWeeks",
+    "differenceInISOWeekYears",
+    "differenceInMonths",
+    "eachWeekendOfInterval",
+    "eachQuarterOfInterval",
+    "formatDistanceStrict",
+    "format",
+    "intervalToDuration",
+    "differenceInCalendarWeeks",
+    "eachWeekOfInterval",
+    "formatDistance",
+    "differenceInBusinessDays",
+    "parse",
+    "addBusinessDays",
+    "intlFormatDistance"
+  ],
+  "ambiguous": []
+}
