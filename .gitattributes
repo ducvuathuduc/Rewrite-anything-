@@ -4,6 +4,7 @@
 # Catalog sources and output are byte-compared (Requirement 17.4, 17.5).
 templates/** text eol=lf
 plugins/** text eol=lf
+site/docs-src/** text eol=lf
 
 # The Fuzzer golden Cases are compared byte for byte (Requirement 7.9).
 tests/fixtures/fuzzer/*.json text eol=lf

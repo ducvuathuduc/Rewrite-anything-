@@ -1,0 +1,25 @@
+{
+  "name": "twinport",
+  "displayName": "Twinport",
+  "version": "0.1.0",
+  "description": "Parity skills, subagents and MCP server for porting code between languages; a port lands only at parity gate verdict parity.",
+  "author": {
+    "name": "Twinport contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "porting",
+    "parity",
+    "migration",
+    "mcp"
+  ],
+  "mcpServers": {
+    "twinport": {
+      "command": "twinport-mcp",
+      "args": [],
+      "env": {
+        "SIE_API_KEY": "${SIE_API_KEY:-}"
+      }
+    }
+  }
+}

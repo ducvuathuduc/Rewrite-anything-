@@ -1,0 +1,21 @@
+{
+  "name": "{{plugin}}",
+  "version": "{{version}}",
+  "description": "Parity skills and MCP server for porting code between languages; a port lands only at parity gate verdict parity.",
+  "author": {
+    "name": "{{product}} contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "porting",
+    "parity",
+    "migration",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "{{product}}",
+    "shortDescription": "Behavioral parity for code ports"
+  }
+}

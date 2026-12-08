@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "{{mcpServer}}": {
+      "command": "{{mcpCommand}}",
+      "args": [],
+      "env": {
+        "SIE_API_KEY": "${env:SIE_API_KEY}"
+      }
+    }
+  }
+}

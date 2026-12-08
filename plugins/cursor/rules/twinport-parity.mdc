@@ -1,0 +1,34 @@
+---
+description: Twinport parity rule. A port lands only at parity gate verdict parity. Record, replay, fuzz and gate commands.
+alwaysApply: true
+---
+
+A port lands only when the Twinport parity gate returns verdict `parity`.
+
+### Record the source behavior
+
+```sh
+twinport record --pair "typescript->go" --unit addDays --config twinport.config.json
+```
+
+### Replay the trace against the port
+
+```sh
+twinport replay --pair "typescript->go" --unit addDays --trace traces/addDays.trace.jsonl --port-dir port
+```
+
+### Fuzz the unit
+
+```sh
+twinport fuzz --pair "typescript->go" --unit addDays --seed 1 --budget 200 --port-dir port
+```
+
+### Run the parity gate
+
+```sh
+twinport gate --pair "typescript->go" --unit addDays --trace traces/addDays.trace.jsonl --port-dir port
+```
+
+When `twinport gate` exits with any code other than 0, stop, do not claim the port is done, and report the Parity_Report path it prints and each divergence.
+
+Never edit a trace file or the source unit to make a case pass. Take the verdict from the `gate` tool or command only.
