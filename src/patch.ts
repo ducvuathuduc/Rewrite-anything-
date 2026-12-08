@@ -288,3 +288,58 @@ export function writePatchArtifact(runDir: string, input: PatchInput): PatchArti
   writeFileSync(prBodyPath, prBody, "utf8");
   return { patchPath, prBodyPath, patch, prBody };
 }
+
+// ---------------------------------------------------------------- Twinport
+
+/** What the pull-request body of a Unit that reached "parity" needs
+ *  (Twinport, Requirement 10.5). */
+export interface ParityPrInput {
+  /** Unit identifier, `<file>#<symbol>`. */
+  unit: string;
+  /** Language_Pair name. */
+  pair: string;
+  runId: string;
+  /** Parity_Report summary lines: Case counts by origin, seed, Divergence
+   *  count, verdict, numeric policy (with the tolerance and its reason when
+   *  one is declared), Trace_File digest. */
+  summary: string[];
+  traceDigest: string;
+  /** Ported files in the patch, relative paths. */
+  files: string[];
+}
+
+/** Markdown pull-request body for a Unit whose Parity_Gate verdict is
+ *  "parity". */
+export function renderParityPrBody(input: ParityPrInput): string {
+  const files = input.files.length === 0 ? "none" : [...input.files].sort().map((f) => `- ${f.replace(/\\/g, "/")}`).join("\n");
+  return [
+    `# ${input.unit}: port (${input.pair})`,
+    "## Summary",
+    `Twinport recorded the original Unit, replayed every recorded Case against the port and fuzzed it; the Parity_Gate verdict is "parity" with 0 Divergences.`,
+    "## Parity_Report summary",
+    input.summary.join("\n"),
+    "## Trace_File digest",
+    input.traceDigest,
+    "## Files",
+    files,
+    "## Run id",
+    input.runId,
+    "## Risks",
+    [
+      "- Parity covers the recorded and generated Cases only.",
+      "- Review the port before merging.",
+    ].join("\n"),
+    CLOSING_LINE,
+  ].join("\n\n") + "\n";
+}
+
+/** The changes.patch and pr-body.md contents of a Twinport Patch_Artifact.
+ *  The engine writes them through its Sandbox so the Guard checks the
+ *  writes; nothing is pushed. */
+export function renderParityPatchArtifact(
+  before: Record<string, string>,
+  after: Record<string, string>,
+  input: ParityPrInput,
+): { patch: string; prBody: string } {
+  return { patch: renderPatch(before, after), prBody: renderParityPrBody(input) };
+}
