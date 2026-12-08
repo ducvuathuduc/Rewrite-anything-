@@ -155,6 +155,7 @@ export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promis
       repairsUsed,
       tsTestText,
       goTestText: artifact.tests,
+      goCodeText: artifact.code,
     });
     audit.append("verifier", "verdict", {
       functionName: unit.name,
@@ -162,10 +163,16 @@ export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promis
       testsPassed: verdict.testsPassed,
       testsTotal: verdict.testsTotal,
       failingCases: verdict.failingCases,
+      potemkinFindings: verdict.potemkinFindings,
       repairsUsed,
     });
 
-    const passed = verdict.build === "pass" && verdict.testsPassed === verdict.testsTotal && verdict.testsTotal > 0;
+    const passed =
+      verdict.build === "pass" &&
+      verdict.testsPassed === verdict.testsTotal &&
+      verdict.testsTotal > 0 &&
+      verdict.testsSkipped === verdict.skippedDocumented.length &&
+      verdict.potemkinFindings.length === 0;
     if (passed) break;
     if (attempt === maxRepairs) break;
     repairsUsed = attempt + 1;
@@ -174,6 +181,12 @@ export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promis
       verdict.buildLog.slice(-2000),
       `go test: ${verdict.testsPassed}/${verdict.testsTotal} passed`,
       verdict.testLog.slice(-2000),
+      ...(verdict.testsSkipped > verdict.skippedDocumented.length
+        ? [
+            `Undocumented skipped cases (assert them, or skip with a reason naming the JavaScript-only feature that makes the case unportable, e.g. iframe/custom locale/TZDate): ${verdict.failingCases.filter((f) => f.startsWith("skipped: ")).join("; ")}`,
+          ]
+        : []),
+      ...(verdict.potemkinFindings.length > 0 ? ["Potemkin/stub gate — fix the implementation, do not weaken the tests:", ...verdict.potemkinFindings] : []),
     ].join("\n");
     artifact = await generateRepair({ unit, context, sourceDir: deps.sourceDir }, deps.llm, deps.llmModel, artifact, failureText);
     audit.append("analyst", "llm_call", {
@@ -185,7 +198,15 @@ export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promis
     });
   }
 
-  const status = verdict && verdict.build === "pass" && verdict.testsPassed === verdict.testsTotal && verdict.testsTotal > 0 ? "pass" : "fail";
+  const status =
+    verdict &&
+    verdict.build === "pass" &&
+    verdict.testsPassed === verdict.testsTotal &&
+    verdict.testsTotal > 0 &&
+    verdict.testsSkipped === verdict.skippedDocumented.length &&
+    verdict.potemkinFindings.length === 0
+      ? "pass"
+      : "fail";
   audit.append("cli", "run_done", { functionName: unit.name, status, verdict });
   return { runId, functionName: unit.name, arm, status, verdict, goArtifact: artifact };
 }

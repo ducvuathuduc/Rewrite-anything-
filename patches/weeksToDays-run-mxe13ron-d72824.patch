@@ -1,0 +1,71 @@
+diff --git a/go/go.mod b/go/go.mod
+new file mode 100644
+--- /dev/null
++++ b/go/go.mod
+@@ -0,0 +1,3 @@
++module datefns-port
++
++go 1.23
+diff --git a/go/weeksToDays.go b/go/weeksToDays.go
+new file mode 100644
+--- /dev/null
++++ b/go/weeksToDays.go
+@@ -0,0 +1,17 @@
++package datefns
++
++import "math"
++
++// daysInWeek is the number of days in a week.
++const daysInWeek = 7
++
++// WeeksToDays converts a number of weeks to a full number of days.
++//
++// Example:
++//
++//	// Convert 2 weeks into days
++//	result := WeeksToDays(2)
++//	// => 14
++func WeeksToDays(weeks float64) float64 {
++	return math.Trunc(weeks * daysInWeek)
++}
+diff --git a/go/weeksToDays_test.go b/go/weeksToDays_test.go
+new file mode 100644
+--- /dev/null
++++ b/go/weeksToDays_test.go
+@@ -0,0 +1,36 @@
++package datefns
++
++import "testing"
++
++func TestWeeksToDays(t *testing.T) {
++	tests := []struct {
++		name  string
++		weeks float64
++		want  float64
++	}{
++		// "converts weeks to days"
++		{name: "converts 1 week to days", weeks: 1, want: 7},
++		{name: "converts 2 weeks to days", weeks: 2, want: 14},
++
++		// "uses floor rounding"
++		{name: "uses floor rounding for 1.5 weeks", weeks: 1.5, want: 10},
++		{name: "uses floor rounding for 0.1 weeks", weeks: 0.1, want: 0},
++
++		// "handles border values"
++		{name: "handles border value 1.5 weeks", weeks: 1.5, want: 10},
++		{name: "handles border value 0 weeks", weeks: 0, want: 0},
++
++		// "properly works with negative numbers"
++		{name: "converts 1.23 weeks", weeks: 1.23, want: 8},
++		{name: "converts -1.23 weeks", weeks: -1.23, want: -8},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			got := WeeksToDays(tt.weeks)
++			if got != tt.want {
++				t.Errorf("WeeksToDays(%v) = %v, want %v", tt.weeks, got, tt.want)
++			}
++		})
++	}
++}

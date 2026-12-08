@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { generate } from "../src/analyst/index.js";
 import { mockFixtureFor } from "../src/analyst/fixtures.js";
 import { LebrelClient, LebrelError, MockLLMClient } from "../src/analyst/llm.js";
-import { buildGeneratePrompt, parseGoArtifact } from "../src/analyst/prompts.js";
+import { buildCodePrompt, buildGeneratePrompt, buildTestsPrompt, parseGoArtifact, parseGoBlocks } from "../src/analyst/prompts.js";
 import type { FunctionUnit, SIEContext } from "../src/types.js";
 
 const REAL_SRC = new URL("../vendor/date-fns/pkgs/core/src", import.meta.url).pathname;
@@ -57,6 +57,22 @@ describe("analyst prompts", () => {
   it("parseGoArtifact throws on a malformed completion", () => {
     expect(() => parseGoArtifact("only one block\n```go\npackage a\n```")).toThrow(/two .*go blocks/);
   });
+
+  it("split prompts: code prompt has source but no test bodies; tests prompt has tests but no ranked chunks", () => {
+    const codeP = buildCodePrompt(unit(), sieContext(), "export function isValid() {}");
+    expect(codeP).toContain("export function isValid()");
+    expect(codeP).toContain("isDate checks Date instances");
+    expect(codeP).not.toContain("it('works'");
+    const testsP = buildTestsPrompt(unit(), sieContext(), "export function isValid() {}", "it('works', () => {})");
+    expect(testsP).toContain("it('works'");
+    expect(testsP).toContain("Extracted purpose");
+    expect(testsP).not.toContain("isDate checks Date instances");
+  });
+
+  it("parseGoBlocks returns every block in order", () => {
+    expect(parseGoBlocks("```go\nA\n```\ntext\n```go\nB\n```")).toEqual(["A", "B"]);
+    expect(parseGoBlocks("no blocks")).toEqual([]);
+  });
 });
 
 describe("LLM clients", () => {
@@ -77,7 +93,10 @@ describe("LLM clients", () => {
     expect(artifact.code).toContain("func IsValid");
     expect(artifact.tests).toContain("TestIsValid");
     expect(artifact.model).toBe("mock-fixture");
-    expect(mock.calls).toBe(1);
+    expect(mock.calls).toBe(2); // split generation: code call + tests call
+    // the two calls use different system prompts
+    expect(mock.seen[0].system).toContain("one fenced");
+    expect(mock.seen[1].system).toContain("Go tests");
   });
 
   it("generate() returns the format fixture through the mock", async () => {
@@ -87,7 +106,7 @@ describe("LLM clients", () => {
     expect(artifact.code).toContain("func Format");
     expect(artifact.tests).toContain("TestFormat");
     expect(artifact.model).toBe("mock-fixture");
-    expect(mock.calls).toBe(1);
+    expect(mock.calls).toBe(2);
   });
 
   it("generate() throws for a function with no mock fixture", async () => {

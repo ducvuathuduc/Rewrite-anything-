@@ -6,9 +6,11 @@
  *   plan                          Build plan.json from the date-fns checkout
  *                                 + prepare the SIE classification job files.
  *   classify                      Run the SIE classification job (needs SIE key).
+ *   composite                     Composite difficulty signal (no key needed).
  *   migrate <fn>                  Migrate one function end to end.
  *   verify <fn>                   Verify existing sandbox output for a function.
  *   ab <fn>                       Run both A/B arms for one function.
+ *   patch <fn> [--run <run-id>]   Review-ready patch + review sheet for a run.
  *   demo                          Scripted demo: 3 cases + blocked action.
  *   report <run-id>               Print the report for a run.
  *
@@ -25,7 +27,7 @@
  * fails with a clear error. Nothing is faked.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { mockFixtureFor } from "./analyst/fixtures.js";
 import { LebrelClient, MockLLMClient } from "./analyst/llm.js";
@@ -40,6 +42,8 @@ import type { RunDeps } from "./run.js";
 import { HttpSIEClient, SIECache, SIEError } from "./sie/client.js";
 import { buildClassifyJob, countByLabel, pickRefuseCandidate, runClassifyJob } from "./sie/classify-job.js";
 import { buildCompositeRows, countComposite, rankRefuseCandidates } from "./sie/composite.js";
+import { buildPatch, buildReviewSheet, loadRunForPatch } from "./patch.js";
+import type { PatchInput } from "./patch.js";
 import type { Arm, Difficulty, FunctionUnit, MigrationPlan, RunResult } from "./types.js";
 import { verify } from "./verifier/index.js";
 
@@ -47,7 +51,7 @@ function usage(): string {
   return [
     "migration-agent — Verifiable Migration Agent (Infer-a-Thon Track 2)",
     "",
-    "  plan | classify | migrate <fn> | verify <fn> | ab <fn> | demo | report <run-id>",
+    "  plan | classify | composite | migrate <fn> | verify <fn> | ab <fn> | patch <fn> | demo | report <run-id>",
     "  flags: --approve --dry-run --arm with-sie|without-sie --local-context --mock-llm --fireworks-llm --plan <path>",
   ].join("\n");
 }
@@ -260,6 +264,68 @@ async function cmdComposite(): Promise<void> {
   console.log("Case 3 stays operator-selected: the classifier's single ambiguous pick (endOfToday, 0.48 vs 0.41) is a near-tie, not separation.");
 }
 
+/** Review-ready patch artifact for a completed migrate run. Defaults to
+ *  the latest run for the function; --run pins one. Writes
+ *  patches/<fn>-<runId>.patch + .md. The patch is a mechanical rendering
+ *  of the run's output files — nothing is hand-edited. */
+async function cmdPatch(name: string, runIdOpt?: string): Promise<void> {
+  let runId = runIdOpt;
+  if (!runId) {
+    const dirs = readdirSync(RUNS_DIR)
+      .filter((d) => d.startsWith("run-"))
+      .sort((a, b) => statSync(join(RUNS_DIR, b)).mtimeMs - statSync(join(RUNS_DIR, a)).mtimeMs);
+    for (const d of dirs) {
+      try {
+        const r = JSON.parse(readFileSync(join(RUNS_DIR, d, "results.json"), "utf-8"));
+        if (r.functionName === name) {
+          runId = d;
+          break;
+        }
+      } catch {
+        // not a migrate run (e.g. an ab sub-run) — skip
+      }
+    }
+    if (!runId) die(`no completed migrate run found for ${name}`);
+  }
+  const { code, tests, results } = loadRunForPatch(RUNS_DIR, runId);
+  const auditPath = join(RUNS_DIR, runId, "audit.jsonl");
+  const chain = AuditLog.verifyChain(auditPath);
+  let sieCalls = 0;
+  let llmCalls = 0;
+  let difficulty = "(unknown)";
+  for (const line of readFileSync(auditPath, "utf-8").split("\n").filter(Boolean)) {
+    const e = JSON.parse(line) as { type?: string; detail?: Record<string, unknown> };
+    if (e.type === "sie_call") sieCalls += 1;
+    if (e.type === "llm_call") llmCalls += 1;
+    if (e.type === "run_start" && typeof e.detail?.difficulty === "string") {
+      difficulty = e.detail.difficulty + (typeof e.detail?.difficultySource === "string" ? ` (${e.detail.difficultySource})` : "");
+    }
+  }
+  const input: PatchInput = {
+    functionName: name,
+    runId,
+    code,
+    tests,
+    arm: results.arm,
+    model: results.goArtifact?.model ?? "(unknown)",
+    difficulty,
+    verdict: results.verdict,
+    auditChainOk: chain.ok,
+    auditLines: chain.lines,
+    sieCalls,
+    llmCalls,
+    llmInputTokens: results.goArtifact?.inputTokens ?? 0,
+    llmOutputTokens: results.goArtifact?.outputTokens ?? 0,
+  };
+  const patchDir = join(PROJECT_ROOT, "patches");
+  mkdirSync(patchDir, { recursive: true });
+  writeFileSync(join(patchDir, `${name}-${runId}.patch`), buildPatch(input));
+  writeFileSync(join(patchDir, `${name}-${runId}.md`), buildReviewSheet(input));
+  console.log(`patch: patches/${name}-${runId}.patch`);
+  console.log(`review sheet: patches/${name}-${runId}.md`);
+  console.log(`verdict: build ${results.verdict.build}, tests ${results.verdict.testsPassed}/${results.verdict.testsTotal}, audit chain ${chain.ok ? "intact" : "BROKEN"}`);
+}
+
 interface MigrateOpts {
   arm: Arm;
   approved: boolean;
@@ -424,6 +490,12 @@ async function main(): Promise<void> {
         console.log(abTable([withSie, withoutSie]));
         break;
       }
+      case "patch": {
+        const name = positional[0];
+        if (!name) die("usage: patch <function> [--run <run-id>]");
+        await cmdPatch(name, typeof flags["run"] === "string" ? flags["run"] : undefined);
+        break;
+      }
       case "demo": {
         const env = readEnv();
         const planData = loadPlan(planPath);
@@ -438,8 +510,14 @@ async function main(): Promise<void> {
         });
         const steps: string[] = [`# Demo run ${runId}`, ""];
         // Spec-plan demo cases (section 3.3). Difficulties are operator
-        // overrides recorded as such — the SIE classification job has not
-        // run yet, so plan.json still says "pending".
+        // overrides recorded as such. The SIE classification job HAS run
+        // (full 248 functions, 08/12: 247 medium, 1 ambiguous on a
+        // near-tie) — it does not separate difficulties, so Case 3 stays
+        // operator-selected, backed by the composite signal (parse ranks
+        // #1: clock + lenient-parse + locale). See docs/sie-api-notes.md.
+        // The demo runs the with-SIE arm by default (live SIE); pass
+        // --arm without-sie for the offline arm.
+        const demoArm: Arm = flags["arm"] === "without-sie" ? "without-sie" : "with-sie";
         const demoCases: { name: string; difficulty: "trivial" | "hard" }[] = [
           { name: "isValid", difficulty: "trivial" },
           { name: "format", difficulty: "hard" },
@@ -455,11 +533,11 @@ async function main(): Promise<void> {
             const result = await migrateFunction(unit, {
               llm,
               llmModel: model,
-              sie: null,
+              sie: demoArm === "with-sie" ? buildSie(env) : null,
               guard,
               audit,
               goBin: goBin(),
-              arm: "without-sie",
+              arm: demoArm,
               localContext: flags["local-context"] === true,
               difficultyOverride: difficulty,
               sourceDir: SOURCE_DIR,
@@ -471,40 +549,36 @@ async function main(): Promise<void> {
             audit.append("cli", "run_done", { functionName: name, status: "skipped", reason: (e as Error).message });
           }
         }
-        const case3 = planData.ambiguous[0];
-        if (case3) {
-          steps.push(`- Case 3 refuse candidate: ${case3} (classification pending until SIE key lands)`);
+        // Case 3: parse, operator-selected. The classifier's only
+        // ambiguous pick (endOfToday, 0.48 vs 0.41) is a near-tie, not a
+        // separation, so it is NOT the refuse candidate — it is recorded
+        // here as the inconclusive result. Parse ranks #1 on the
+        // composite signal (clock + lenient-parse + locale). What this
+        // step proves is the refusal mechanics (zero files written,
+        // reason logged in the audit chain).
+        const parseUnit = planData.functions.find((f) => f.name === "parse");
+        if (!parseUnit) {
+          steps.push("- Case 3: parse not in plan");
         } else {
-          // No classifier-picked candidate yet (SIE key not landed).
-          // Run the spec-plan section 3.3 candidate (parse) through the
-          // refuse path with an operator override, labelled as such: the
-          // SIE classification job will confirm or replace the pick when
-          // the key lands. What this step proves is the refusal mechanics
-          // (zero files written, reason logged in the audit chain).
-          const parseUnit = planData.functions.find((f) => f.name === "parse");
-          if (!parseUnit) {
-            steps.push("- Case 3: no ambiguous function yet — classification job not run");
-          } else {
-            try {
-              const { llm, model } = buildLlm(flags, env);
-              const result = await migrateFunction(parseUnit, {
-                llm,
-                llmModel: model,
-                sie: null,
-                guard,
-                audit,
-                goBin: goBin(),
-                arm: "without-sie",
-                localContext: flags["local-context"] === true,
-                difficultyOverride: "ambiguous",
-                sourceDir: SOURCE_DIR,
-                sandboxDir: join(dir, "output"),
-              });
-              steps.push(`- Case 3 (parse, spec-plan candidate, operator override — SIE classification pending): ${result.status} — ${result.refusalReason ?? ""} (zero files written by this step)`);
-            } catch (e) {
-              steps.push(`- Case 3: skipped — ${(e as Error).message}`);
-              audit.append("cli", "run_done", { functionName: "parse", status: "skipped", reason: (e as Error).message });
-            }
+          try {
+            const { llm, model } = buildLlm(flags, env);
+            const result = await migrateFunction(parseUnit, {
+              llm,
+              llmModel: model,
+              sie: null,
+              guard,
+              audit,
+              goBin: goBin(),
+              arm: "without-sie",
+              localContext: flags["local-context"] === true,
+              difficultyOverride: "ambiguous",
+              sourceDir: SOURCE_DIR,
+              sandboxDir: join(dir, "output"),
+            });
+            steps.push(`- Case 3 (parse, operator-selected — classifier inconclusive 247/248 medium, composite ranks parse #1): ${result.status} — ${result.refusalReason ?? ""} (zero files written by this step)`);
+          } catch (e) {
+            steps.push(`- Case 3: skipped — ${(e as Error).message}`);
+            audit.append("cli", "run_done", { functionName: "parse", status: "skipped", reason: (e as Error).message });
           }
         }
         const blocked = blockedActionStep((a) => guard.check(a));

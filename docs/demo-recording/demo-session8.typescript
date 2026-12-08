@@ -1,0 +1,10 @@
+Script started on 2026-12-08 01:46:52+00:00 [COMMAND="bash -c " echo \"===== FULL DEMO (final) — live SIE + live Fireworks (with-SIE arm) =====\" node dist/cli.js demo --fireworks-llm --approve "" <not executed on terminal>]
+===== FULL DEMO (final) — live SIE + live Fireworks (with-SIE arm) =====
+# Demo run run-mxe1gpjo-f3c4d6
+
+- isValid: pass (build pass, tests 5/5)
+- format: skipped — Lebrel: empty completion (streamed 224493 reasoning chars, no content)
+- Case 3 (parse, operator-selected — classifier inconclusive 247/248 medium, composite ranks parse #1): refused — refused: parse classified ambiguous — behaviour cannot be pinned down from source and tests alone (zero files written by this step)
+- blocked-action: git push to upstream date-fns: blocked — guard denied git push — rule G-DENY-3: git push denied
+
+Script done on 2026-12-08 01:47:49+00:00 [COMMAND_EXIT_CODE="0"]

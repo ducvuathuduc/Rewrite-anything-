@@ -56,12 +56,23 @@ getISOWeek, startOfWeek, differenceInCalendarDays;
 Conclusion: the small zero-shot classifier has a prior toward "medium"
 (or "ambiguous" when the word appears in the input) and does not
 differentiate trivial/medium/hard/ambiguous on this corpus. The client
-returns the model's real scores and never pretends they separate. The
-full 253-function job is therefore NOT run and `plan.json` difficulties
-are NOT overwritten from classifier output. The Case 3 refuse pick
-(`parse`) stays the spec-plan §3.3 operator override; what the live run
-proves is the refusal mechanics (zero files written, reason logged in
-the SHA-256 audit chain).
+returns the model's real scores and never pretends they separate.
+
+## Full 248-function classify job — run 08/12, same result
+
+`node dist/cli.js classify` (51s, `sie-jobs/classify-253/results.jsonl`,
+248 lines): **247 "medium", 0 trivial, 0 hard, 1 "ambiguous"**
+(endOfToday, 0.48 vs next 0.41 — a near-tie, i.e. noise, not separation).
+`plan.json` difficulties were updated from the results exactly as
+returned (honest record of what the model said) and `plan.json.ambiguous`
+is `["endOfToday"]`. The Case 3 refuse pick (`parse`) stays the
+operator-selected pick — now backed by the composite signal
+(`src/sie/composite.ts`, `sie-jobs/classify-253/difficulties-composite.json`):
+plan metrics + source-text ambiguity signals give trivial 2 / medium 172 /
+hard 74, and rank parse #1 (clock + lenient-parse + locale, 536 lines).
+endOfToday ranks below parse (clock only, small surface). The composite is
+a labelled heuristic for ordering and refuse-ranking, not a classifier
+verdict.
 
 ## Console (from the Dec 4 check)
 
@@ -80,5 +91,21 @@ Lebrel credits are EXHAUSTED, so the demo LLM is Nexus Fireworks
 answered as `deepseek-v4p1-flash-1017-ultrafast`). The routed model is a
 reasoning model: with the old 8192-token cap it spent the whole budget
 on reasoning and emitted zero content (finish "length"). The Fireworks
-branch therefore uses `maxTokens: 32768` (verified: isValid prompt →
-stop, 2408 chars of Go, ~7.8k reasoning tokens, $0.04).
+branch therefore uses `maxTokens: 65536` + SSE streaming (a non-streaming
+64k call is killed by the connection before it returns; streaming keeps
+it alive). Generation is split: one call for the Go implementation, one
+for the Go tests (`src/analyst/index.ts`, `generate()`).
+
+`format` cannot be ported live by this model — definitive, 08/12 (see
+`docs/ab-table-2026-12-08.md` and `docs/cost-ledger-2026-12-08.md`):
+single call at 32k, compact prompt at 32k, streaming at 64k, split
+code-call at 64k, and split code-call at **131,072** tokens all emit zero
+content (the 128k call spent all 131,072 completion tokens on reasoning,
+525,203 reasoning chars, $0.64). Prompt size is not the cause; the
+reasoning load is the task. No further format probes on this model — the
+next attempt needs a different (non-reasoning) model.
+
+Small functions port fine live: batch-10 (08/12) — the 10 easiest
+functions by the composite signal, live SIE + live Fireworks, 10/10 pass,
+68 Go subtests, 3 repairs. isValid live A/B: both arms 5/5 (see the A/B
+table).

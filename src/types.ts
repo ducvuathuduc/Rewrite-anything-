@@ -67,7 +67,15 @@ export interface Verdict {
   build: "pass" | "fail";
   testsPassed: number;
   testsTotal: number;
+  /** Skipped subtests — an unproven case, fails the run (see verifier). */
+  testsSkipped: number;
+  /** Skipped subtests whose reason names a JS-only feature (documented,
+   *  does not fail the run). */
+  skippedDocumented: string[];
   failingCases: string[];
+  /** Potemkin/stub gate findings (empty when the port is genuine). A
+   *  non-empty list fails the run even when build + tests pass. */
+  potemkinFindings: string[];
   durationMs: number;
   arm: Arm;
   repairsUsed: number;

@@ -1,0 +1,13 @@
+Script started on 2026-12-08 01:32:27+00:00 [COMMAND="bash -c " echo \"===== SHOT 2+4 — ab format, SPLIT generation + streaming 64k (live SIE + live Fireworks) =====\" node dist/cli.js ab format --fireworks-llm --approve --difficulty hard echo echo \"===== RUN DIRS =====\" ls -t runs/ | head -6 "" <not executed on terminal>]
+===== SHOT 2+4 — ab format, SPLIT generation + streaming 64k (live SIE + live Fireworks) =====
+error: Lebrel: empty completion (streamed 249705 reasoning chars, no content)
+
+===== RUN DIRS =====
+run-mxe0y5v3-56d079
+run-mxe0m0nz-002889
+ab-table-2026-12-08.md
+run-mxe0e96u-e2f2d1
+run-mxe0e3cj-60aaac
+run-mxe0cafa-a2cca5
+
+Script done on 2026-12-08 01:33:05+00:00 [COMMAND_EXIT_CODE="0"]
