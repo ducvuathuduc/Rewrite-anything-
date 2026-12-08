@@ -12,9 +12,10 @@ what must still be true before the 9 Dec 2026 deadline.
 UPDATE 08/12 (after the first draft of this plan): live SIE is verified —
 rerank smoke, isValid 0.979 top. Two listed model IDs 404 live and were
 corrected: gliclass-large-v3.0 → gliclass-instruct-large-v1.0,
-gliner_medium-v2.5 → fastino/gliner2-large-v1 (the live README still lists
-the stale IDs). Fireworks `auto` routes to deepseek-v4p1-flash-1017-ultrafast
-($0.04/isValid prompt, maxTokens 32768 fix). **Classifier does NOT separate
+gliner_medium-v2.5 → fastino/gliner2-large-v1 (README + SIE_MODELS + the
+goals-folder endpoints doc corrected 08/12; the live README was swapped
+to the FreeHand draft with final numbers). Fireworks `auto` routes to deepseek-v4p1-flash-1017-ultrafast
+($0.04/isValid prompt, maxTokens 65536 + streaming + split generation). **Classifier does NOT separate
 difficulties on a 12-function subset (negative result; full 248-function job
 not run).** A FreeHand-style README draft exists at
 `docs/README-freehand-style-DRAFT.md` (322 lines, 0 hype words); the swap to
@@ -302,22 +303,13 @@ are listed so the parent can verify them, not to reassign them.
   evidence.
 - Size: S. Fits 9 Dec: yes.
 
-**9. Correct the SIE model IDs everywhere (rides on the README swap)**
-- Why: two of the five model IDs in the live README 404 on the live
-  endpoint (gliclass-large-v3.0, gliner_medium-v2.5). A judge or user who
-  tries them hits a dead end — and the README is the first thing a judge
-  reads.
-- Change: replace with the live-verified IDs (gliclass-instruct-large-v1.0,
-  fastino/gliner2-large-v1) in the README, `docs/sie-api-notes.md`, and
-  any code that names the old IDs; re-verify each of the five IDs with
-  one live call. Coordinate with the FreeHand-style README draft
-  (`docs/README-freehand-style-DRAFT.md`) — the fix belongs in the swap,
-  not in a separate edit war.
-- Files: `README.md` (via the draft swap), `docs/sie-api-notes.md`,
-  `src/sie/*`.
-- Acceptance: all five IDs resolve live; no stale ID remains in README,
-  docs, or code.
-- Size: S. Fits 9 Dec: yes — do it with the README swap.
+**9. Correct the SIE model IDs everywhere (rides on the README swap)** — ✅ DONE 08/12/2026.
+The README was swapped to the FreeHand draft with final numbers; the
+correct IDs (gliclass-instruct-large-v1.0, fastino/gliner2-large-v1) are
+in README, `SIE_MODELS`, `docs/sie-api-notes.md`, and the goals-folder
+endpoints doc. The only remaining mentions of the old IDs are in
+correction notes that name them as 404. Acceptance met: all five IDs
+resolve live; no stale ID remains as live config in README, docs, or code.
 
 ### Post-deadline / do not start before 9 Dec
 
