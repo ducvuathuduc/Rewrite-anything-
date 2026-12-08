@@ -1,8 +1,12 @@
-// Example tests for the Trace_Codec (task 5.1; Requirements 3.5, 4.1-4.4, 4.7, 4.8, 32.7).
-// Property tests for the round trips are tasks 5.3 and 5.4; task 5.5 extends this file.
+// Example tests for the Trace_Codec (tasks 5.1 and 5.5; Requirements 3.5, 4.1-4.4, 4.7, 4.8, 32.7, 32.9).
+// Property tests for the round trips are tasks 5.3 and 5.4.
 
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { scanText } from "../../scripts/secret-scan.js";
 import {
   bool,
   bytes,
@@ -218,6 +222,15 @@ describe("distinct pairs (Requirement 4.7)", () => {
       expect(rb.t).toBe(b.t);
       expect(canonicalEquals(ra, rb)).toBe(false);
     });
+
+    it(`encodes ${name} to different text, each decoding to its own type`, () => {
+      const ta = encodeCanonical(a);
+      const tb = encodeCanonical(b);
+      expect(ta).not.toBe(tb);
+      expect(canonicalEquals(decodeCanonical(ta), a)).toBe(true);
+      expect(canonicalEquals(decodeCanonical(tb), b)).toBe(true);
+      expect(canonicalEquals(decodeCanonical(ta), b)).toBe(false);
+    });
   }
 });
 
@@ -312,7 +325,10 @@ describe("size limits (Requirement 4.8)", () => {
     }
     const text = print([ret([nest(64)], nul)]).replace('{"t":"null"}', '{"t":"list","v":[{"t":"null"}]}');
     const r = expectError(text, "size limit exceeded", 2);
-    if (!r.ok) expect(r.error.limit).toBe("depth");
+    if (!r.ok) {
+      expect(r.error.limit).toBe("depth");
+      expect(r.error.message).toContain("depth");
+    }
   });
 
   it("line bytes: an entry line over 1,048,576 bytes is refused", () => {
@@ -320,7 +336,10 @@ describe("size limits (Requirement 4.8)", () => {
     expect(() => print([ret([str(big)], nul)])).toThrow(/line bytes/);
     const small = print([ret([str("x")], nul)]);
     const r = expectError(small.replace('"v":"x"', `"v":"${big}"`), "size limit exceeded", 2);
-    if (!r.ok) expect(r.error.limit).toBe("line bytes");
+    if (!r.ok) {
+      expect(r.error.limit).toBe("line bytes");
+      expect(r.error.message).toContain("line bytes");
+    }
   });
 
   it("entry count: more than 100,000 entries is refused", () => {
@@ -330,12 +349,18 @@ describe("size limits (Requirement 4.8)", () => {
     const one = print([e]).split("\n");
     const text = `${one[0]}\n${`${one[1]}\n`.repeat(TRACE_LIMITS.entries + 1)}`;
     const r = expectError(text, "size limit exceeded", TRACE_LIMITS.entries + 2);
-    if (!r.ok) expect(r.error.limit).toBe("entry count");
+    if (!r.ok) {
+      expect(r.error.limit).toBe("entry count");
+      expect(r.error.message).toContain("entry count");
+    }
   });
 
   it("file bytes: a file over 67,108,864 bytes is refused", () => {
     const r = expectError("x".repeat(TRACE_LIMITS.fileBytes + 1), "size limit exceeded", 1);
-    if (!r.ok) expect(r.error.limit).toBe("file bytes");
+    if (!r.ok) {
+      expect(r.error.limit).toBe("file bytes");
+      expect(r.error.message).toContain("file bytes");
+    }
     const chunk = "y".repeat(TRACE_LIMITS.lineBytes - 200);
     const entries = Array.from({ length: 65 }, () => ret([], nul, { obs: { kind: "return", value: nul, stdout: chunk, mutated: [] } }));
     expect(() => print(entries)).toThrow(/file bytes/);
@@ -372,4 +397,27 @@ describe("redaction (Requirement 32.7)", () => {
       expect("unrecordable" in c && c.unrecordable.reason).toBe("crashed [redacted]");
     }
   });
+
+  it("a planted fake key in stdout is found by Secret_Scan when not redacted and gone when redacted", () => {
+    const entries = [ret([int(1)], nul), ret([int(2)], nul, { obs: { kind: "return", value: nul, stdout: `a ${FAKE} b ${FAKE}\n`, mutated: [] } })];
+    const keys = [{ name: "SIE_API_KEY" as const, value: FAKE }];
+    const leaked = printTrace(HEADER, entries, { keyValues: [] });
+    expect(scanText(leaked, keys)).toEqual([{ line: 3, check: "SIE_API_KEY value" }]);
+    const redacted = printTrace(HEADER, entries, { keyValues: [FAKE] });
+    expect(scanText(redacted, keys)).toEqual([]);
+    const r = parseTrace(redacted);
+    expect(r.ok).toBe(true);
+    if (r.ok) expect("obs" in r.entries[1] && r.entries[1].obs.stdout).toBe("a [redacted] b [redacted]\n");
+  });
+});
+
+describe("Secret_Scan Trace_File fixtures (Requirement 32.9)", () => {
+  const dir = resolve(dirname(fileURLToPath(import.meta.url)), "../fixtures/secret-scan");
+  for (const name of ["trace-planted.jsonl", "trace-clean.jsonl"]) {
+    it(`${name} is a valid Trace_File with three entries`, () => {
+      const r = parseTrace(readFileSync(resolve(dir, name)));
+      expect(r.ok).toBe(true);
+      if (r.ok) expect(r.entries).toHaveLength(3);
+    });
+  }
 });

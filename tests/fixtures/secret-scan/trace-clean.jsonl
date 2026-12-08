@@ -1,0 +1,4 @@
+{"v":1,"commit":"0123456789abcdef0123456789abcdef01234567","unit":"src/isValid/index.ts#isValid","env":{"instant":"2026-01-15T12:00:00.000Z","zones":["UTC"],"locales":["en-US"],"seed":1,"vars":{},"defaults":[]},"seed":7,"toolchain":{"name":"node","version":"v22.0.0"},"counts":{"real":0,"generated":3,"unrecordable":0},"digest":"d5c0ac7184b4fee2d71e64367660abe0168220190570574964a70a9c677c0887"}
+{"origin":"generated","seed":7,"zone":"UTC","locale":"en-US","args":[{"t":"int","v":"1"}],"obs":{"kind":"return","value":{"t":"str","v":"ok"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":7,"zone":"UTC","locale":"en-US","args":[{"t":"int","v":"2"}],"obs":{"kind":"return","value":{"t":"str","v":"ok"},"stdout":"key=[redacted]\n","mutated":[]}}
+{"origin":"generated","seed":7,"zone":"UTC","locale":"en-US","args":[{"t":"int","v":"3"}],"obs":{"kind":"return","value":{"t":"str","v":"ok"},"stdout":"","mutated":[]}}

@@ -5,6 +5,9 @@
 templates/** text eol=lf
 plugins/** text eol=lf
 
+# Trace_File fixtures are parsed; a CR byte makes them malformed (Requirement 4.3).
+tests/fixtures/secret-scan/*.jsonl text eol=lf
+
 docs/evidence/** -text
 docs/demo-recording/** -text
 *.gif binary
