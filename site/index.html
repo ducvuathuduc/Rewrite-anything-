@@ -74,8 +74,8 @@
       <p>The demo GIF and the video come from recorded runs of the CLI.</p>
     </div>
     <figure class="demo-slot" id="demo-media">
-      <img class="demo-gif" src="assets/demo.gif" width="1009" height="277" alt="Terminal recording: node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5 ports isValid to Go; the verifier reports migrate isValid: pass, build: pass, tests: 5/5, repairs: 0, stub gate: passed.">
-      <figcaption class="demo-links"><sub>Command: <code>node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5</code> | Model: step-5 (returned by the StepFun provider), live LLM, with-SIE arm | Result: build pass, 5<!--@gif-run-mxemseyy-81f949-tests-passed-->/5<!--@gif-run-mxemseyy-81f949-tests-total--> Go tests pass, 0<!--@gif-run-mxemseyy-81f949-repairs--> repairs | Playback: 1x, idle time limit 15 s (the longest pause, 12.4 s, is under the cap, so nothing is cut) | Run: <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/docs/evidence/run-mxemseyy-81f949/report.md">run-mxemseyy-81f949</a></sub><br>Demo video: the link is added here with the recording. The shot list is in <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/docs/demo-video-script.md">docs/demo-video-script.md</a>.</figcaption>
+      <img class="demo-gif" src="assets/demo.gif" width="1009" height="428" alt="Terminal recording: node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5 prints each step as it runs: plan, SIE context (3 calls), generate with stepfun/step-5, guard allowed G-ALLOW-WRITE, write isValid.go and isValid_test.go, verify go build pass and go test 5/5, stub gate passed, audit chain intact; it ends with migrate isValid: pass, build: pass, tests: 5/5, repairs: 0.">
+      <figcaption class="demo-links"><sub>Command: <code>node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5</code> | Model: step-5 (returned by the StepFun provider), live LLM, with-SIE arm | Result: build pass, 5<!--@gif-run-mxendsfx-d594f5-tests-passed-->/5<!--@gif-run-mxendsfx-d594f5-tests-total--> Go tests pass, 0<!--@gif-run-mxendsfx-d594f5-repairs--> repairs | Playback: 1x, pauses longer than 3 s cut to 3 s (the SIE context call took 4.0 s and the LLM call 6.0 s; the run took 11.6 s, the GIF lasts 12.7 s) | Run: <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/docs/evidence/run-mxendsfx-d594f5/report.md">run-mxendsfx-d594f5</a></sub><br>Demo video: the link is added here with the recording. The shot list is in <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/docs/demo-video-script.md">docs/demo-video-script.md</a>.</figcaption>
     </figure>
   </section>
 
@@ -100,7 +100,7 @@
         </li>
         <li>
           <h3>Generate the Go</h3>
-          <p>A Fireworks-routed LLM writes the Go function and its table tests from that context.</p>
+          <p>An LLM writes the Go function and its table tests from that context. The measured A/B runs pin StepFun step-5 in both arms.</p>
         </li>
         <li>
           <h3>Guard the write</h3>
@@ -184,9 +184,9 @@
           <li>Git</li>
           <li>Go 1.23 or later. The agent uses <code>GO_BIN</code> if set, then <code>~/.local/go/bin/go</code>, then <code>go</code> on <code>PATH</code>.</li>
           <li>date-fns at the pinned commit in <code>vendor/date-fns</code>, read-only</li>
-          <li>For live runs: <code>SIE_API_KEY</code> and <code>FIREWORKS_API_KEY</code> in <code>.env</code></li>
+          <li>For live runs: <code>SIE_API_KEY</code> and <code>STEPFUN_API_KEY</code> (or <code>FIREWORKS_API_KEY</code>) in <code>.env</code></li>
         </ul>
-        <p class="muted">The tests assume POSIX paths. On Windows, run them in WSL.</p>
+        <p class="muted">The test suite runs on Linux, macOS and native Windows.</p>
       </div>
       <ol class="install-steps">
         <li>
@@ -214,7 +214,7 @@
           <div class="code">
             <button class="copy" type="button" data-copy="cmd-env" hidden>Copy</button>
 <pre><code id="cmd-env"><span class="cl">SIE_API_KEY=</span>
-<span class="cl">FIREWORKS_API_KEY=</span></code></pre>
+<span class="cl">STEPFUN_API_KEY=</span></code></pre>
           </div>
         </li>
       </ol>
@@ -248,10 +248,10 @@
 <span class="cl">node dist/cli.js plan</span>
 <span class="cl">node dist/cli.js demo --mock-llm --approve --local-context</span></code></pre>
         </div>
-        <p>Live A/B run for one function, with <code>SIE_API_KEY</code> and <code>FIREWORKS_API_KEY</code> set.</p>
+        <p>Live A/B run for one function, with <code>SIE_API_KEY</code> and <code>STEPFUN_API_KEY</code> set.</p>
         <div class="code">
           <button class="copy" type="button" data-copy="cmd-live" hidden>Copy</button>
-<pre><code id="cmd-live"><span class="cl">node dist/cli.js ab isValid --fireworks-llm --approve --difficulty trivial</span></code></pre>
+<pre><code id="cmd-live"><span class="cl">node dist/cli.js ab isValid --stepfun-llm --model step-5 --approve --difficulty trivial</span></code></pre>
         </div>
       </div>
     </div>

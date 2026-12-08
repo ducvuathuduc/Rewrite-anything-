@@ -11,7 +11,7 @@
   <a href="https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked"><img alt="Infer-a-thon entry" src="https://img.shields.io/badge/Infer--a--thon-entry-D43DD0?style=for-the-badge&labelColor=0B0B0C"></a>
   <a href="https://nodejs.org/"><img alt="Node 20+" src="https://img.shields.io/badge/node-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=0B0B0C"></a>
   <a href="https://go.dev/"><img alt="Go 1.23+" src="https://img.shields.io/badge/go-1.23%2B-00ADD8?style=for-the-badge&logo=go&logoColor=white&labelColor=0B0B0C"></a>
-  <a href="#development"><img alt="Tests: 261 passing" src="https://img.shields.io/badge/tests-261%20passing-2E7D32?style=for-the-badge&labelColor=0B0B0C"></a>
+  <a href="#development"><img alt="Tests: 262 passing" src="https://img.shields.io/badge/tests-262%20passing-2E7D32?style=for-the-badge&labelColor=0B0B0C"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3A78FF?style=for-the-badge&labelColor=0B0B0C"></a>
 </p>
 
@@ -74,9 +74,9 @@ Each run writes `report.md`, `results.json` and `audit.jsonl` to `runs/<run-id>/
 
 ## Demo
 
-<img src="docs/assets/demo.gif" alt="Terminal recording: node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5 ports isValid to Go; the verifier reports migrate isValid: pass, build: pass, tests: 5/5, repairs: 0, stub gate: passed.">
+<img src="docs/assets/demo.gif" alt="Terminal recording: node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5 prints each step as it runs: plan, SIE context (3 calls), generate with stepfun/step-5, guard allowed G-ALLOW-WRITE, write isValid.go and isValid_test.go, verify go build pass and go test 5/5, stub gate passed, audit chain intact; it ends with migrate isValid: pass, build: pass, tests: 5/5, repairs: 0.">
 
-<sub>Command: <code>node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5</code> | Model: step-5 (returned by the StepFun provider), live LLM, with-SIE arm | Result: build pass, 5<!--@gif-run-mxemseyy-81f949-tests-passed-->/5<!--@gif-run-mxemseyy-81f949-tests-total--> Go tests pass, 0<!--@gif-run-mxemseyy-81f949-repairs--> repairs | Playback: 1x, idle time limit 15 s (the longest pause, 12.4 s, is under the cap, so nothing is cut) | Run: <a href="docs/evidence/run-mxemseyy-81f949/report.md">run-mxemseyy-81f949</a> | Recorded with <code>scripts/record-cast.ts</code>, rendered with agg 1.9.0</sub>
+<sub>Command: <code>node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5</code> | Model: step-5 (returned by the StepFun provider), live LLM, with-SIE arm | Result: build pass, 5<!--@gif-run-mxendsfx-d594f5-tests-passed-->/5<!--@gif-run-mxendsfx-d594f5-tests-total--> Go tests pass, 0<!--@gif-run-mxendsfx-d594f5-repairs--> repairs | Playback: 1x, pauses longer than 3 s cut to 3 s (the SIE context call took 4.0 s and the LLM call 6.0 s; the run took 11.6 s, the GIF lasts 12.7 s) | Run: <a href="docs/evidence/run-mxendsfx-d594f5/report.md">run-mxendsfx-d594f5</a> | Recorded with <code>scripts/record-cast.ts</code>, rendered with agg 1.9.0</sub>
 
 The demo video is being recorded. Until it is published, the shot list and the exact commands are in [docs/demo-video-script.md](docs/demo-video-script.md), and the GIF's cast file is [docs/demo-recording/isvalid.cast](docs/demo-recording/isvalid.cast).
 
@@ -239,6 +239,8 @@ The code is TypeScript under `src/`, one CLI with seven engines: planner, resear
 ## Infer-a-thon
 
 Solo entry by Ung Quan Hy (Huynh Dieu Thanh) for the [Infer-a-thon](https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked), Agentic Engineering track, built on Superlinked SIE. The submission deadline is 9 Dec 2026. The state of every submission asset is tracked in [docs/submission-checklist.md](docs/submission-checklist.md).
+
+The product homepage is at [verifiable-migration-agent.pages.dev](https://verifiable-migration-agent.pages.dev/). The pitch deck is [docs/pitch-deck.pdf](docs/pitch-deck.pdf), built from [docs/pitch-deck/slides.md](docs/pitch-deck/slides.md).
 
 ## Contributing
 

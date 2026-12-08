@@ -77,7 +77,7 @@ The Owner reads every README body paragraph in the staged README and rewrites ea
 
 Before the GIF is committed, the Owner watches `docs/assets/demo.gif` (and its copy `site/assets/demo.gif`) start to end at 1x and checks every frame for keys, tokens, `Authorization` or `Bearer` headers and `.env` content. On any hit, delete both copies and the cast, do not commit them, and record a new run.
 
-GIF facts: run `run-mxemseyy-81f949`, command `node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5`, provider model `step-5`, 1009 by 277 px, 16.44 s at 1x, idle time limit 15 s, 16,120 bytes. Cast: `docs/demo-recording/isvalid.cast`. Kiro checked both decoded frames and the cast text on 08/12/2026 and found no key, token or `.env` content. That check does not replace the Owner's 1x watch.
+GIF facts: run `run-mxendsfx-d594f5`, command `node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5`, provider model `step-5`, 1009 by 428 px, 5 frames, 12.65 s at 1x, pauses longer than 3 s cut to 3 s (idle time limit 3 s), 33,937 bytes. Cast: `docs/demo-recording/isvalid.cast`. Kiro checked the first, middle and last decoded frames and the cast text on 08/12/2026 and found no key, token or `.env` content. That check does not replace the Owner's 1x watch.
 
 | Watch date and time (UTC offset) | Reviewer | Result (clean, or discarded and why) |
 | --- | --- | --- |

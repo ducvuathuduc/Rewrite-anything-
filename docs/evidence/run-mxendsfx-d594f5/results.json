@@ -1,0 +1,36 @@
+{
+  "runId": "run-mxendsfx-d594f5",
+  "functionName": "isValid",
+  "arm": "with-sie",
+  "status": "pass",
+  "verdict": {
+    "functionName": "isValid",
+    "build": "pass",
+    "testsPassed": 5,
+    "testsTotal": 5,
+    "failingCases": [],
+    "durationMs": 1251,
+    "arm": "with-sie",
+    "repairsUsed": 0,
+    "buildLog": "",
+    "testLog": "=== RUN   TestIsValid\n=== RUN   TestIsValid/returns_true_if_the_given_date_is_valid\n=== RUN   TestIsValid/returns_false_if_the_given_date_is_invalid\n=== RUN   TestIsValid/accepts_a_timestamp\n=== RUN   TestIsValid/rejects_NaN_timestamp\n=== RUN   TestIsValid/treats_null_as_an_invalid_date\n--- PASS: TestIsValid (0.00s)\n    --- PASS: TestIsValid/returns_true_if_the_given_date_is_valid (0.00s)\n    --- PASS: TestIsValid/returns_false_if_the_given_date_is_invalid (0.00s)\n    --- PASS: TestIsValid/accepts_a_timestamp (0.00s)\n    --- PASS: TestIsValid/rejects_NaN_timestamp (0.00s)\n    --- PASS: TestIsValid/treats_null_as_an_invalid_date (0.00s)\nPASS\nok  \tdatefns-port\t0.535s\n",
+    "stubGate": {
+      "passed": true,
+      "markerHits": [],
+      "copiedAnswers": []
+    }
+  },
+  "goArtifact": {
+    "code": "package datefns\n\nimport (\n\t\"math\"\n\t\"time\"\n)\n\n// IsValid reports whether date is a valid date or a finite timestamp.\n// A zero time.Time represents an invalid date.\nfunc IsValid(date any) bool {\n\tswitch value := date.(type) {\n\tcase time.Time:\n\t\treturn !value.IsZero()\n\tcase float64:\n\t\treturn !math.IsNaN(value) && !math.IsInf(value, 0)\n\tcase float32:\n\t\treturn IsValid(float64(value))\n\tcase int:\n\t\treturn true\n\tcase int8:\n\t\treturn true\n\tcase int16:\n\t\treturn true\n\tcase int32:\n\t\treturn true\n\tcase int64:\n\t\treturn true\n\tcase uint:\n\t\treturn true\n\tcase uint8:\n\t\treturn true\n\tcase uint16:\n\t\treturn true\n\tcase uint32:\n\t\treturn true\n\tcase uint64:\n\t\treturn true\n\tdefault:\n\t\treturn false\n\t}\n}",
+    "tests": "package datefns\n\nimport (\n\t\"math\"\n\t\"testing\"\n\t\"time\"\n)\n\nfunc TestIsValid(t *testing.T) {\n\ttests := []struct {\n\t\tname string\n\t\tdate any\n\t\twant bool\n\t}{\n\t\t{\n\t\t\tname: \"returns true if the given date is valid\",\n\t\t\tdate: time.Now(),\n\t\t\twant: true,\n\t\t},\n\t\t{\n\t\t\tname: \"returns false if the given date is invalid\",\n\t\t\tdate: time.Time{},\n\t\t\twant: false,\n\t\t},\n\t\t{\n\t\t\tname: \"accepts a timestamp\",\n\t\t\tdate: time.Date(2014, time.February, 11, 0, 0, 0, 0, time.Local).UnixMilli(),\n\t\t\twant: true,\n\t\t},\n\t\t{\n\t\t\tname: \"rejects NaN timestamp\",\n\t\t\tdate: math.NaN(),\n\t\t\twant: false,\n\t\t},\n\t\t{\n\t\t\tname: \"treats null as an invalid date\",\n\t\t\tdate: nil,\n\t\t\twant: false,\n\t\t},\n\t}\n\n\tfor _, tt := range tests {\n\t\tt.Run(tt.name, func(t *testing.T) {\n\t\t\tif got := IsValid(tt.date); got != tt.want {\n\t\t\t\tt.Fatalf(\"IsValid(%v) = %v, want %v\", tt.date, got, tt.want)\n\t\t\t}\n\t\t})\n\t}\n}",
+    "inputTokens": 3888,
+    "outputTokens": 548,
+    "model": "step-5",
+    "requestedModel": "step-5",
+    "providerModel": "step-5"
+  },
+  "caseCoverage": {
+    "tsTotal": 4,
+    "unported": []
+  }
+}

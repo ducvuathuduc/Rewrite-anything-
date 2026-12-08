@@ -54,7 +54,13 @@ export interface RunDeps {
   sourceDir: string;
   sandboxDir: string;
   maxRepairs?: number;
+  /** One plain progress line per step. The CLI prints each line to stderr
+   *  after redaction; defaults to a no-op so tests stay quiet. */
+  onProgress?: (line: string) => void;
 }
+
+/** SIE calls per context assembly: retrieve, rerank, extract. */
+const SIE_CONTEXT_CALLS = 3;
 
 function writeGoModule(sandboxDir: string, functionName: string, artifact: GoArtifact): void {
   mkdirSync(sandboxDir, { recursive: true });
@@ -68,8 +74,10 @@ function writeGoModule(sandboxDir: string, functionName: string, artifact: GoArt
 
 export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promise<RunResult> {
   const { audit, guard } = deps;
+  const progress: (line: string) => void = deps.onProgress ?? (() => {});
   const runId = audit.runId;
   audit.append("cli", "run_start", { functionName: unit.name, runId });
+  progress(`plan: ${unit.name} (deps: ${unit.internalDeps.join(", ") || "none"})`);
 
   // Refuse path: ambiguous functions are not ported. Zero files written.
   const difficulty = deps.difficultyOverride ?? unit.difficulty;
@@ -84,6 +92,7 @@ export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promis
     const reason = `refused: ${unit.name} classified ambiguous — behaviour cannot be pinned down from source and tests alone`;
     audit.append("analyst", "refusal", { functionName: unit.name, reason });
     audit.append("cli", "run_done", { functionName: unit.name, status: "refused" });
+    progress(`refused: ${unit.name} (ambiguous)`);
     return { runId, functionName: unit.name, arm: deps.arm, status: "refused", refusalReason: reason };
   }
   if (difficulty === "pending") {
@@ -108,6 +117,7 @@ export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promis
       functionName: unit.name,
       note: "without-SIE arm: TS source and tests only, no SIE calls",
     });
+    progress("context: none (without-sie)");
   } else if (deps.localContext) {
     context = localScaffoldContext(unit, deps.sourceDir);
     audit.append("researcher", "tool_call", {
@@ -115,6 +125,7 @@ export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promis
       functionName: unit.name,
       note: "SIE unavailable; AST-only scaffold, labelled local-scaffold",
     });
+    progress("context: local-scaffold (not SIE)");
   } else {
     if (!deps.sie) throw new Error("SIE client not configured — set SIE_API_KEY or pass --local-context for the labelled scaffold");
     const netCheck = guard.check({ kind: "network", url: "https://api.superlinked.com/" });
@@ -126,6 +137,7 @@ export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promis
       capabilities: ["retrieve", "rerank", "extract"],
       chunks: context.rankedChunks.length,
     });
+    progress(`context: SIE retrieve/rerank/extract (${SIE_CONTEXT_CALLS} calls)`);
   }
 
   // 2. Generate. A rejected model id stops the run before any write
@@ -149,12 +161,15 @@ export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promis
   for (let attempt = 0; attempt <= maxRepairs; attempt++) {
     const writeCheck = guard.check({ kind: "write", path: join(deps.sandboxDir, `${unit.name}.go`) });
     audit.append("guard", "guard_decision", { action: `write ${unit.name}.go`, ...writeCheck });
+    progress(`guard: ${writeCheck.decision} ${writeCheck.ruleId}`);
     if (writeCheck.decision === "denied") throw new Error(`guard denied write: ${writeCheck.reason}`);
     if (writeCheck.decision === "needs-approval") {
       throw new Error(`write needs human approval: ${writeCheck.reason} — rerun with --approve`);
     }
     writeGoModule(deps.sandboxDir, unit.name, artifact);
     audit.append("analyst", "tool_call", { tool: "write", path: `${unit.name}.go + ${unit.name}_test.go`, attempt });
+    progress(`write: ${unit.name}.go`);
+    progress(`write: ${unit.name}_test.go`);
 
     const execCheck = guard.check({ kind: "exec", command: "go", args: ["build", "./..."] });
     audit.append("guard", "guard_decision", { action: "exec go build", ...execCheck });
@@ -181,6 +196,8 @@ export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promis
           }
         : {}),
     });
+    progress(`verify: go build ${verdict.build}, go test ${verdict.testsPassed}/${verdict.testsTotal}`);
+    if (verdict.stubGate) progress(verdict.stubGate.passed ? "stub gate: passed" : "stub gate: failed");
 
     const passed = verdictPassed(verdict);
     if (passed) break;
@@ -194,6 +211,7 @@ export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promis
       ...(verdict.stubGate && !verdict.stubGate.passed ? stubGateLines(unit.name, verdict.stubGate) : []),
     ].join("\n");
     const previous = artifact;
+    progress(`repair ${repairsUsed}/${maxRepairs}`);
     const next = await callLlm(deps, unit.name, repairsUsed, () =>
       generateRepair({ unit, context, sourceDir: deps.sourceDir }, deps.llm, deps.llmModel, previous, failureText),
     );
@@ -285,6 +303,7 @@ async function callLlm(
   if (deps.modelSource) base.modelSource = deps.modelSource;
   let artifact: GoArtifact;
   try {
+    deps.onProgress?.(`generate: ${deps.llmModel} ...`);
     artifact = await call();
   } catch (e) {
     if (e instanceof ModelRejectedError) {
@@ -312,6 +331,7 @@ async function callLlm(
         completionTokens: e.completionTokens,
         error: e.message,
       });
+      deps.onProgress?.(`generate: empty completion (finish reason ${e.finishReason})`);
       return e;
     }
     throw e;
@@ -323,6 +343,7 @@ async function callLlm(
     inputTokens: tokenCount(artifact.inputTokens),
     outputTokens: tokenCount(artifact.outputTokens),
   });
+  deps.onProgress?.(`generate: done (${tokenCount(artifact.inputTokens)}/${tokenCount(artifact.outputTokens)} tokens)`);
   return artifact;
 }
 

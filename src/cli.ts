@@ -368,6 +368,9 @@ async function runMigrate(name: string, opts: MigrateOpts): Promise<RunResult> {
     dryRun: false,
   });
 
+  const progress = (line: string): void => {
+    process.stderr.write(scrub(line) + "\n");
+  };
   const result = await migrateFunction(unit, {
     llm,
     llmModel: model,
@@ -381,12 +384,14 @@ async function runMigrate(name: string, opts: MigrateOpts): Promise<RunResult> {
     difficultyOverride: opts.difficulty,
     sourceDir: SOURCE_DIR,
     sandboxDir: outputDir,
+    onProgress: progress,
   });
 
   // results.json carries the verdict's build and test logs: redact every
   // string in it, keeping the file valid JSON.
   writeFileSync(join(dir, "results.json"), JSON.stringify(redactValue(result, currentKeyValues()), null, 2));
   const chain = AuditLog.verifyChain(join(dir, "audit.jsonl"));
+  progress(chain.ok ? `audit: ${chain.lines} lines, chain intact` : `audit: chain BROKEN at line ${chain.brokenLine}`);
   const requested = result.goArtifact?.requestedModel ?? result.failure?.requestedModel;
   const returned = result.goArtifact?.providerModel ?? result.failure?.providerModel;
   const called = result.goArtifact !== undefined || result.failure !== undefined;

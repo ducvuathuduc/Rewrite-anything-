@@ -1,3 +1,14 @@
-{"version":2,"width":100,"height":30,"timestamp":1796730230}
+{"version":2,"width":100,"height":16,"timestamp":1796731227}
 [0,"o","$ node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5\r\n"]
-[12.44305,"o","migrate isValid: pass (run run-mxemseyy-81f949)\r\n  build: pass, tests: 5/5, repairs: 0\r\n  stub gate: passed\r\n  report: C:\\Users\\dieut\\Desktop\\Money\\inferathon-migration-agent\\runs\\run-mxemseyy-81f949\\report.md\r\n"]
+[0.39777,"o","plan: isValid (deps: isDate, toDate)\r\n"]
+[4.355332,"o","context: SIE retrieve/rerank/extract (3 calls)\r\n"]
+[4.355574,"o","generate: stepfun/step-5 ...\r\n"]
+[10.331296,"o","generate: done (3888/548 tokens)\r\n"]
+[10.331988,"o","guard: allowed G-ALLOW-WRITE\r\n"]
+[10.333256,"o","write: isValid.go\r\n"]
+[10.333428,"o","write: isValid_test.go\r\n"]
+[11.586514,"o","verify: go build pass, go test 5/5\r\n"]
+[11.58701,"o","stub gate: passed\r\n"]
+[11.600213,"o","audit: 9 lines, chain intact\r\n"]
+[11.601937,"o","migrate isValid: pass (run run-mxendsfx-d594f5)\r\n  build: pass, tests: 5/5, repairs: 0\r\n"]
+[11.602174,"o","  stub gate: passed\r\n  report: C:\\Users\\dieut\\Desktop\\Money\\inferathon-migration-agent\\runs\\run-mxendsfx-d594f5\\report.md\r\n"]

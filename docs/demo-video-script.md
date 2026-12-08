@@ -283,11 +283,11 @@ Without WSL, record with the pipe recorder. It writes the `$ <command>` line as 
 
 ```powershell
 npm run build; npm run build:scripts
-node dist-scripts/scripts/record-cast.js --cols 100 --rows 30 --out docs/demo-recording/isvalid.cast -- node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5
-agg --cols 100 --rows 10 --font-size 18 --speed 1 --idle-time-limit 15 --last-frame-duration 4 docs/demo-recording/isvalid.cast docs/assets/demo.gif
+node dist-scripts/scripts/record-cast.js --cols 100 --rows 16 --out docs/demo-recording/isvalid.cast -- node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5
+agg --cols 100 --rows 16 --font-size 18 --speed 1 --idle-time-limit 3 --last-frame-duration 5 docs/demo-recording/isvalid.cast docs/assets/demo.gif
 ```
 
-The published GIF (run `run-mxemseyy-81f949`) used exactly these commands with agg 1.9.0. At font size 18 the GIF is 1009 px wide.
+The published GIF (run `run-mxendsfx-d594f5`) used exactly these commands with agg 1.9.0. At font size 18 the GIF is 1009 px wide. `migrate` prints one progress line to stderr per step, so the GIF shows each step as it happens. `--idle-time-limit 3` cuts every pause longer than 3 s to 3 s (here the 4.0 s SIE call and the 6.0 s LLM call), and the caption says so (Requirement 5.10).
 
 ### Fallback: `script` and the converter
 

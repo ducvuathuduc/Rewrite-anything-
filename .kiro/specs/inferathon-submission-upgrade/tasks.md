@@ -112,7 +112,7 @@ P1 work (Stub_Gate, Patch_Artifact, Cost_Ledger, batch run, pitch deck) starts o
     - Acceptance: `ACC`.
     - _Requirements: 1.1, 1.4, 1.5, 1.9_
 
-- [ ] 4. Checkpoint: evidence and secret gates
+- [x] 4. Checkpoint: evidence and secret gates
   - Run `npm run checks` and `npm run build`; ensure all tests pass, ask the user if questions arise.
 
 - [x] 5. With-SIE versus without-SIE measurement (Requirement 2)
@@ -206,7 +206,7 @@ P1 work (Stub_Gate, Patch_Artifact, Cost_Ledger, batch run, pitch deck) starts o
     - Acceptance: `ACC`.
     - _Requirements: 7.8_
 
-- [ ] 9. Checkpoint: product P0
+- [x] 9. Checkpoint: product P0
   - Run `npm run checks` and `npm run build`; ensure all tests pass, ask the user if questions arise.
 
 - [x] 10. README check tooling (Requirements 10, 12, 13, 18)
@@ -364,7 +364,7 @@ P1 work (Stub_Gate, Patch_Artifact, Cost_Ledger, batch run, pitch deck) starts o
     - Create `src/patch.ts`: `writePatchArtifact(runDir, {before, after, runId, functionName, model, testCommand, passed, total, unported, abRows})` writes `changes.patch` (unified diff of every written Go file) and `pr-body.md` (all fields, "none" / "no A/B run" for empty sections, numbers from the Audit_Log values passed in). AB rows come from `parseAbTable` on `docs/evidence/ab-table.md`.
     - May touch: `src/patch.ts`. Acceptance: `ACC`.
     - _Requirements: 7.1, 7.4, 7.5_
-  - [ ] 19.2 Wire the patch writer into the run loop `[CodeBuddy]`, Kiro reviews
+  - [-] 19.2 Wire the patch writer into the run loop `[CodeBuddy]`, Kiro reviews
     - `src/run.ts`: write the artifact only on an overall pass (build, tests, Stub_Gate); on fail or refusal write none and record the reason in the Audit_Log. No PR or push command anywhere.
     - May touch: `src/run.ts`. Acceptance: `ACC`.
     - _Requirements: 7.1, 7.3, 7.7_
@@ -407,7 +407,7 @@ P1 work (Stub_Gate, Patch_Artifact, Cost_Ledger, batch run, pitch deck) starts o
     - _Requirements: 9.1, 9.3, 1.1_
 
 - [ ] 22. Pitch deck (Requirement 17, P1; P0 if the Entry_Form requires it)
-  - [ ] 22.1 Write the deck source `[Kiro]`
+  - [-] 22.1 Write the deck source `[Kiro]`
     - Create `docs/pitch-deck/slides.md` (Marp markdown, ≤ 10 slides) covering the nine topics, with anchors on every number, "mock LLM" beside mock numbers, N on the AB slide, go-anything claims with URL and read date, next steps only from the README Roadmap labelled "planned".
     - Acceptance: `npm run readme-check -- --file docs/pitch-deck/slides.md` and `npm run evidence-check -- --file docs/pitch-deck/slides.md`.
     - _Requirements: 17.1, 17.2, 17.4, 17.5, 18.5_

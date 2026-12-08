@@ -18,7 +18,7 @@ Treat `vendor/date-fns` as read-only. The agent reads its sources and never writ
 
 Without Go and `vendor/date-fns`, `npm ci`, `npm run typecheck` and `npm run build` still work. `npm test` then reports failures in the tests that compile Go or read the date-fns sources. Install both before you report a test failure.
 
-The tests assume POSIX paths, as on Linux, macOS or WSL. On native Windows, several test files build fixture paths from `URL.pathname`, which produces an invalid drive path (`C:\C:\...`), so those tests fail even with every prerequisite installed. Use WSL on Windows until that is fixed.
+The suite runs on Linux, macOS and native Windows. On Windows, set `GO_BIN` in `.env` or install Go to `~/.local/go`, where the agent looks for `go.exe`.
 
 ## Set up and check your change
 

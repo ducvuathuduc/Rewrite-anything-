@@ -67,6 +67,42 @@ describe("run loop end-to-end (mock LLM, real go)", () => {
     expect(events.some((e) => e.type === "verdict")).toBe(true);
   });
 
+  it("emits one ordered progress line per step, including the repair", async () => {
+    const lines: string[] = [];
+    const fixture = mockFixtureFor("function isValid");
+    // Break one expected value: the build passes, one Go test fails, so the
+    // loop takes the repair path and the second fixture response is clean.
+    const brokenText = fixture.text.replace("int64(1393804800000), want: true", "int64(1393804800000), want: false");
+    expect(brokenText).not.toBe(fixture.text);
+    let calls = 0;
+    const llm = new MockLLMClient((_s, u) => {
+      calls += 1;
+      return calls === 1 ? { ...fixture, text: brokenText } : mockFixtureFor(u);
+    });
+    const { deps } = makeDeps({ llm, onProgress: (line) => lines.push(line) });
+    const result = await migrateFunction(isValidUnit(), deps);
+    expect(result.status).toBe("pass");
+    expect(lines).toEqual([
+      "plan: isValid (deps: isDate, toDate)",
+      "context: none (without-sie)",
+      "generate: mock-fixture ...",
+      "generate: done (0/0 tokens)",
+      "guard: allowed G-ALLOW-WRITE",
+      "write: isValid.go",
+      "write: isValid_test.go",
+      "verify: go build pass, go test 4/5",
+      "stub gate: passed",
+      "repair 1/3",
+      "generate: mock-fixture ...",
+      "generate: done (0/0 tokens)",
+      "guard: allowed G-ALLOW-WRITE",
+      "write: isValid.go",
+      "write: isValid_test.go",
+      "verify: go build pass, go test 5/5",
+      "stub gate: passed",
+    ]);
+  });
+
   it("without --approve the write is gated and nothing is written", async () => {
     const { deps, sandbox } = makeDeps();
     deps.guard = new Guard({
