@@ -96,7 +96,13 @@ export class AuditLog {
     const lines = raw.split("\n");
     let prev = GENESIS;
     for (let i = 0; i < lines.length; i++) {
-      const parsed = JSON.parse(lines[i]) as AuditEvent;
+      let parsed: AuditEvent;
+      try {
+        parsed = JSON.parse(lines[i]) as AuditEvent;
+      } catch {
+        // A changed byte that breaks the JSON is a broken link, not a crash.
+        return { ok: false, brokenLine: i + 1, lines: lines.length };
+      }
       const { hash, ...rest } = parsed;
       if (chainHash(prev, rest) !== hash) {
         return { ok: false, brokenLine: i + 1, lines: lines.length };
