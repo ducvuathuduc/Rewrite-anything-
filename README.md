@@ -60,6 +60,10 @@ wall time. Full table: `docs/ab-table-2026-12-08.md`.
 
 ## News
 
+- **[2026.12.08]** MCP server (`mcp`, stdio JSON-RPC, 7 tools; writes gated
+  by `--approve`) and SIE clustering (`cluster`, k-means over the cached
+  bge-m3 embeddings, k=12: parse family in one cluster, 248 functions
+  assigned). 85 tests.
 - **[2026.12.08]** Live A/B pair (split generation): isValid 5/5 both arms —
   with-SIE 0 repairs, without-SIE 1 repair. Batch-10 live: 10/10 pass,
   68 Go subtests.
@@ -310,6 +314,8 @@ actions, not the model:
 | `verify <fn>` | `go build` + `go test` on existing sandbox output |
 | `ab <fn>` | Both A/B arms, prints the comparison table |
 | `patch <fn>` | Review-ready patch + review sheet for a completed run → `patches/` |
+| `cluster [--k 12]` | k-means over cached SIE embeddings → `sie-jobs/cluster-2026-12-08.json` (no API call) |
+| `mcp [--approve]` | MCP server over stdio (7 tools; `migrate_function` writes only with `--approve`) |
 | `demo` | Scripted demo: isValid, format, refuse case, blocked `git push` |
 | `report <run-id>` | Print the run report |
 
@@ -326,7 +332,7 @@ SIE classification), `--plan <path>`.
 git clone https://github.com/ducvuathuduc/inferathon-migration-agent.git
 cd inferathon-migration-agent
 npm install
-npm test            # 73 tests (vitest)
+npm test            # 85 tests (vitest)
 npm run typecheck
 npm run build
 ```
@@ -340,13 +346,14 @@ src/
   audit.ts          append-only JSONL + SHA-256 chain
   guard.ts          policy engine (allow-list / block-list / approval gates)
   planner/          TS compiler API dep graph → plan.json
-  sie/              SIEClient (5 methods), disk cache, classification job, composite signal
+  sie/              SIEClient (5 methods), disk cache, classification job, composite signal, clustering (k-means over cached embeddings)
   researcher.ts     SIE context assembly (+ labelled local scaffold)
   analyst/          LLM clients (streaming), mock LLM, prompts, split generator, fixtures
   verifier/         go build + go test runner, output parser, behaviour diff, Potemkin gate
   ab.ts             with/without SIE measurement harness
   demo.ts           scripted demo steps (incl. blocked action)
   patch.ts          review-ready patch + review sheet
+  mcp/              MCP server (stdio JSON-RPC, 7 tools)
 scripts/
   cost-ledger.mjs   Fireworks/SIE cost ledger generator
 ```

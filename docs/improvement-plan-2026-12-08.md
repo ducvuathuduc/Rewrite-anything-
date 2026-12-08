@@ -316,8 +316,24 @@ resolve live; no stale ID remains as live config in README, docs, or code.
 **9. Differential fuzzing / record-replay oracle** (L). Strongest
 correctness proof (pain points #1, #4, #6), but needs a TS harness
 runner + input generator + clock pinning. Defer.
-**10. MCP server exposure** (M). Spec cut line #1. Defer.
-**11. SIE clustering as a 6th capability** (M). Spec stretch goal. Defer.
+**10. MCP server exposure** (M). Spec cut line #1. ✅ DONE 08/12/2026.
+`node dist/cli.js mcp [--approve] [--fireworks-llm | --mock-llm]` — stdio
+JSON-RPC 2.0 (MCP 2024-11-05), no new dependency. 7 tools:
+list_functions, get_function, refuse_candidates, ab_table, run_report,
+verify_audit, migrate_function. Read tools always open; migrate_function
+writes only when the server started with --approve (same guard + audit
+chain as the CLI). 6 tests drive a real stdio session
+(tests/mcp.test.ts). `src/mcp/server.ts`.
+**11. SIE clustering as a 6th capability** (M). Spec stretch goal. ✅ DONE 08/12/2026.
+No clustering endpoint exists on the SIE API — this runs k-means LOCALLY
+over the embeddings retrieve already produced (bge-m3 dense, 1024 dims,
+cached in sie-cache/), deterministic farthest-point init, no RNG.
+`node dist/cli.js cluster [--k 12]` → sie-jobs/cluster-2026-12-08.json.
+k=12 (default): 248 functions assigned, largest cluster 89; the parse
+family (format/isMatch/lightFormat/parse) lands in one cluster, the 8
+duration-unit conversions stay together, fp+locale form a 2-function
+cluster. Cohesion 0.859–0.961. 5 tests (tests/cluster.test.ts).
+`src/sie/cluster.ts`.
 **12. More target repos / languages** (L). Defer.
 **13. Web UI / dashboard** (L). Out of scope per spec §4.8. Defer.
 

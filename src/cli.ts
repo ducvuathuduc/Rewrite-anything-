@@ -41,9 +41,11 @@ import { migrateFunction, newRunId } from "./run.js";
 import type { RunDeps } from "./run.js";
 import { HttpSIEClient, SIECache, SIEError } from "./sie/client.js";
 import { buildClassifyJob, countByLabel, pickRefuseCandidate, runClassifyJob } from "./sie/classify-job.js";
+import { clusterCorpus, loadCorpus } from "./sie/cluster.js";
 import { buildCompositeRows, countComposite, rankRefuseCandidates } from "./sie/composite.js";
 import { buildPatch, buildReviewSheet, loadRunForPatch } from "./patch.js";
 import type { PatchInput } from "./patch.js";
+import { serveMcpStdio } from "./mcp/server.js";
 import type { Arm, Difficulty, FunctionUnit, MigrationPlan, RunResult } from "./types.js";
 import { verify } from "./verifier/index.js";
 
@@ -264,6 +266,29 @@ async function cmdComposite(): Promise<void> {
   console.log("Case 3 stays operator-selected: the classifier's single ambiguous pick (endOfToday, 0.48 vs 0.41) is a near-tie, not separation.");
 }
 
+/** SIE clustering (6th capability): k-means over the cached SIE embeddings
+ *  (bge-m3 dense, 1024 dims) — deterministic farthest-point init, no RNG.
+ *  Writes sie-jobs/cluster-2026-12-08.json. No API call is made; the
+ *  vectors come from the retrieve corpus cache. */
+async function cmdCluster(k: number): Promise<void> {
+  const docs = loadCorpus(join(PROJECT_ROOT, "sie-cache"));
+  const clusters = clusterCorpus(docs, k);
+  const outFile = join(SIE_JOBS_DIR, "cluster-2026-12-08.json");
+  const payload = {
+    generated: new Date().toISOString(),
+    method: "k-means (cosine, deterministic farthest-point init) over SIE bge-m3 dense embeddings from sie-cache/ — the vectors are SIE's, the grouping algorithm is local (see src/sie/cluster.ts)",
+    k,
+    functions: docs.length,
+    clusters,
+  };
+  writeFileSync(outFile, JSON.stringify(payload, null, 2));
+  console.log(`clustered ${docs.length} functions into ${k} clusters (SIE embeddings, local k-means)`);
+  for (const c of clusters) {
+    console.log(`  cluster ${c.id}: ${c.members.length} functions, rep ${c.representative}, cohesion ${c.cohesion.toFixed(3)} — ${c.members.slice(0, 6).join(", ")}${c.members.length > 6 ? ", …" : ""}`);
+  }
+  console.log(`results: ${outFile}`);
+}
+
 /** Review-ready patch artifact for a completed migrate run. Defaults to
  *  the latest run for the function; --run pins one. Writes
  *  patches/<fn>-<runId>.patch + .md. The patch is a mechanical rendering
@@ -424,6 +449,15 @@ async function main(): Promise<void> {
       case "composite":
         await cmdComposite();
         break;
+      case "cluster": {
+        // Default k=12: at k=8 one cluster holds 155/248 functions; at k=12
+        // the largest is 89 and the parse family (format/isMatch/lightFormat/
+        // parse) separates into its own cluster.
+        const k = Number(flags["k"] ?? 12);
+        if (!Number.isInteger(k) || k < 2 || k > 32) die("--k must be an integer 2..32");
+        await cmdCluster(k);
+        break;
+      }
       case "migrate": {
         const name = positional[0];
         if (!name) die("usage: migrate <function>");
@@ -586,6 +620,38 @@ async function main(): Promise<void> {
         steps.push(`- ${blocked.name}: ${blocked.status} — ${blocked.detail}`);
         writeReport(dir, steps);
         console.log(steps.join("\n"));
+        break;
+      }
+      case "mcp": {
+        // MCP server over stdio. Writes (migrate_function) need --approve,
+        // exactly like the CLI migrate command; read tools are always open.
+        const approved = flags["approve"] === true;
+        const arm = flags["arm"] === "without-sie" ? "without-sie" : "with-sie";
+        const diff = typeof flags["difficulty"] === "string" ? flags["difficulty"] : undefined;
+        await serveMcpStdio({
+          projectRoot: PROJECT_ROOT,
+          runsDir: RUNS_DIR,
+          approved,
+          migrate: async (name, opts) => {
+            const result = await runMigrate(name, {
+              arm: opts.arm === "without-sie" ? "without-sie" : "with-sie",
+              approved,
+              dryRun: false,
+              localContext: false,
+              mockLlm: flags["mock-llm"] === true,
+              fireworksLlm: flags["fireworks-llm"] === true,
+              planPath,
+              difficulty: (opts.difficulty ?? diff) as MigrateOpts["difficulty"],
+            });
+            return {
+              runId: result.runId,
+              status: result.status,
+              verdict: result.verdict
+                ? { build: result.verdict.build, testsPassed: result.verdict.testsPassed, testsTotal: result.verdict.testsTotal, testsSkipped: result.verdict.testsSkipped, repairsUsed: result.verdict.repairsUsed }
+                : undefined,
+            };
+          },
+        });
         break;
       }
       case "report": {
