@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { CRITERION, findNumbers, scanFile, type ScanContext } from "../scripts/lib/claims.js";
+import { CRITERION, HOMEPAGE, RESTRICTED_CLAIMS, findNumbers, scanFile, type ScanContext } from "../scripts/lib/claims.js";
 import { runClaimCheck } from "../scripts/claim-check.js";
 
 const ctx = (over: Partial<ScanContext> = {}): ScanContext => ({
@@ -173,5 +173,57 @@ describe("runClaimCheck", () => {
   it("rejects a malformed allowlist", () => {
     const root = repo({ "docs/banned-words.txt": "", "docs/claim-allowlist.json": '{"entries":[{"file":"README.md"}]}', "README.md": "" });
     expect(() => runClaimCheck({ root })).toThrow(/sentence must be a non-empty string/);
+  });
+});
+
+describe("Requirement 22 examples (task 28.3)", () => {
+  // The Restricted_Claim list from the requirements glossary, in glossary order.
+  const GLOSSARY = [
+    "SOTA",
+    "state of the art",
+    "state-of-the-art",
+    "best",
+    "#1",
+    "zero bugs",
+    "bug-free",
+    "no bugs",
+    "100%",
+    "guaranteed",
+    "guarantee",
+    "never fails",
+    "always correct",
+    "perfect",
+  ];
+
+  it("uses exactly the glossary Restricted_Claim list", () => {
+    expect([...RESTRICTED_CLAIMS]).toEqual(GLOSSARY);
+  });
+
+  it.each(GLOSSARY)("rejects the Restricted_Claim %j in the README, in any case", (claim) => {
+    const want = claim === "100%" ? CRITERION.fraction : CRITERION.claim;
+    for (const text of [claim, claim.toUpperCase()]) {
+      expect(criteria("README.md", `Our port is ${text} today.`)).toEqual([`1:${want}:${text}`]);
+    }
+  });
+
+  it('accepts "20/20 (100%)" in a sentence when the count has an evidence anchor', () => {
+    const r = scanFile("README.md", "Parity held on 20/20<!--@t-pass--> (100%) Cases.", ctx());
+    expect(r.problems).toEqual([]);
+    expect(r.accepted.map((a) => `${a.match}:${a.how}`)).toEqual(["100%:measured-fraction"]);
+  });
+
+  it('rejects a bare "100%"', () => {
+    expect(criteria("README.md", "We pass 100% of the Cases.")).toEqual([`1:${CRITERION.fraction}:100%`]);
+  });
+
+  it("accepts an allowlisted README sentence and rejects the same sentence on the Homepage", () => {
+    const sentence = "We make no best claim.";
+    const allow = ctx({ allowlist: [{ file: "README.md", sentence, reason: "negated honesty statement" }] });
+    const readme = scanFile("README.md", `## Honesty\n\n${sentence}\n`, allow);
+    expect(readme.problems).toEqual([]);
+    expect(readme.accepted.map((a) => `${a.match}:${a.how}`)).toEqual(["best:allowlist"]);
+    const home = scanFile(HOMEPAGE, `<p>${sentence}</p>`, allow);
+    expect(home.accepted).toEqual([]);
+    expect(home.problems.map((p) => `${p.criterion}:${p.match}`)).toEqual([`${CRITERION.claim}:best`]);
   });
 });
