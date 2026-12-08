@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "about": "Held_Out_Trace manifest (task 22.5; Requirements 19.4, 19.6, 38.8). Per Task_Set task: the SHA-256 of its private Held_Out_Trace file, or status missing when no acceptable trace was recorded. The traces, their Real_Inputs and the Test_Split artefacts live outside the repository; this file holds no inputs and no paths. Seed: the Fuzzer and Pinned_Environment seed of every trace, different from every Toolkit_Arm Fuzzer seed. Check with `node dist-scripts/scripts/held-out-record.js --verify`.",
+  "seed": 7,
+  "tasks": [
+    {
+      "id": "tsgo-datefns-isvalid",
+      "status": "missing"
+    },
+    {
+      "id": "tsgo-datefns-getdaysinmonth",
+      "status": "missing"
+    },
+    {
+      "id": "tsgo-datefns-differenceincalendardays",
+      "status": "missing"
+    },
+    {
+      "id": "tsgo-datefns-getquarter",
+      "status": "missing"
+    },
+    {
+      "id": "tsgo-datefns-getdecade",
+      "status": "missing"
+    },
+    {
+      "id": "tsgo-datefns-formatiso",
+      "status": "missing"
+    },
+    {
+      "id": "tsgo-datefns-roundtonearestminutes",
+      "status": "missing"
+    },
+    {
+      "id": "pygo-calendar-isleap",
+      "digest": "7b588f02db557b23613cc08468d15019738b0511b28e750fc7dce5b9c1859ab7"
+    },
+    {
+      "id": "pygo-calendar-leapdays",
+      "digest": "f2b1fbefa49b48cbb998b988bd680842c9bc99ff3d01475d22190202ea277b61"
+    },
+    {
+      "id": "pygo-calendar-monthrange",
+      "digest": "55e055dbfc33537c8723aa72507b599faa13c143efabde3f9592413a5ee2b8c5"
+    },
+    {
+      "id": "pygo-pydatetime-divide-and-round",
+      "digest": "c6cc2cb3fc6b8a6dec758af7a221f5d96367c7450ca962c5f500718d7e3e3cb4"
+    },
+    {
+      "id": "pygo-pydatetime-ord2ymd",
+      "digest": "bbb31eb57afd127bf89d5d58fa545d76bf249ef70fdb758d5593a5d084a3c427"
+    },
+    {
+      "id": "pygo-colorsys-rgb-to-hls",
+      "digest": "148a97bc18d57acaf3c43119b375da0dc623c0eefdfffa605d062108240e9f69"
+    },
+    {
+      "id": "pygo-fractions-round-to-exponent",
+      "digest": "531124d72e9af08c16666bb02e7b56ee3c53789a06f4c9dc3d8d1cbc11f83a24"
+    },
+    {
+      "id": "jsts-ms-parse",
+      "status": "missing"
+    },
+    {
+      "id": "jsts-ms-fmtshort",
+      "status": "missing"
+    },
+    {
+      "id": "jsts-parsems-parsemilliseconds",
+      "status": "missing"
+    },
+    {
+      "id": "jsts-prettyms-prettymilliseconds",
+      "status": "missing"
+    },
+    {
+      "id": "jsts-lodash-tointeger",
+      "status": "missing"
+    },
+    {
+      "id": "jsts-moment-absfloor",
+      "status": "missing"
+    },
+    {
+      "id": "jsts-moment-daysinmonth",
+      "status": "missing"
+    },
+    {
+      "id": "pyts-calendar-weekday",
+      "digest": "51752555c4b984941cb257a568cd02630be5ac46634183c712f78e3a748c004f"
+    },
+    {
+      "id": "pyts-colorsys-hsv-to-rgb",
+      "digest": "62e3abccef1583f430bb4fd0e9a05ef3c27a5ec3966c9e724e4ef0a452b159fb"
+    },
+    {
+      "id": "pyts-colorsys-rgb-to-hsv",
+      "digest": "c4f47a02a250b23b15f8b43344e283775ab5d383d0015d949c82d638b34adccd"
+    },
+    {
+      "id": "pyts-fractions-round-to-figures",
+      "digest": "f4a27206bd12cade37b4b6d1e123d03003069d705c1c78e1a54e61570dea90b4"
+    },
+    {
+      "id": "pyts-pydatetime-check-date-fields",
+      "digest": "e9f89c03f408579db43f52af78820f42b513d80d9da7708662c16e8d43235094"
+    },
+    {
+      "id": "pyts-pydatetime-days-before-year",
+      "digest": "e1a069b0c4595dd22e187931109822d2bc2da7315ec3d0de0d6cb8e19dbffe12"
+    }
+  ]
+}
