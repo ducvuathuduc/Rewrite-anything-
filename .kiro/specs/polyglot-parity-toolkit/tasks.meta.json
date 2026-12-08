@@ -1,0 +1,955 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 [Kiro] Create the Pivot_Branch `feat/twinport` and the worktree layout": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742047941
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742059086
+      }
+    ],
+    "1.2 [Coder] Add the product-name constant, MCP SDK dependency and the `twinport` bin entry": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742047960
+      }
+    ],
+    "1.3 [Kiro] Run the USPTO search for \"Twinport\" and record it": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742047970
+      }
+    ],
+    "1.4 [Coder] Add the Legacy_CLI regression check against commit `9860492`": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742047986
+      }
+    ],
+    "2. Checkpoint: Phase 0": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048003
+      }
+    ],
+    "3.1 [Kiro] Implement Canonical_Value and the engine data types": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048015
+      }
+    ],
+    "3.2 [Kiro] Implement adapter interfaces and the adapter registry mechanism": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048025
+      }
+    ],
+    "3.3 [Coder] Write fixture adapters, registry tests and the no-language-branch static check": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048037
+      }
+    ],
+    "4.1 [Kiro] Implement the child runner, harness protocol and run configuration": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048049
+      }
+    ],
+    "4.2 [Kiro] Extend the Guard and add the per-run sandbox output directory": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048060
+      }
+    ],
+    "4.3 [Kiro] Write the Pinned_Environment preambles for each harness": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048071
+      }
+    ],
+    "4.4 [Coder] Write the runner loops for Node, Python and Go": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048085
+      }
+    ],
+    "4.5 [Coder] Test the child runner, harness protocol, Pinned_Environment and Guard extension": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048095
+      }
+    ],
+    "5.1 [Kiro] Implement the Trace_Codec": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048107
+      }
+    ],
+    "5.2 [Coder] Write shared fast-check arbitraries": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048118
+      }
+    ],
+    "5.3 [Coder] Property test for trace entry round trip (mandatory)": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048128
+      }
+    ],
+    "5.4 [Coder] Property test for trace file canonical form and idempotence (mandatory)": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048138
+      }
+    ],
+    "5.5 [Coder] Example tests for the Trace_Codec": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048149
+      }
+    ],
+    "6.1 [Kiro] Implement the Recorder": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048160
+      }
+    ],
+    "6.2 [Coder] Example tests for the Recorder": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048172
+      }
+    ],
+    "6.3 [Coder] Property test for Recorder determinism": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048183
+      }
+    ],
+    "7.1 [Kiro] Implement the Replayer": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048197
+      }
+    ],
+    "7.2 [Coder] Example tests for the Replayer": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048211
+      }
+    ],
+    "8.1 [Kiro] Implement the Differ and the Numeric_Policy": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048222
+      }
+    ],
+    "8.2 [Coder] Example tests for the Differ": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048235
+      }
+    ],
+    "8.3 [Coder] Property test for self-parity": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048247
+      }
+    ],
+    "8.4 [Coder] Property test for numeric comparison": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048259
+      }
+    ],
+    "8.5 [Coder] Property test for decimal normalisation": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048271
+      }
+    ],
+    "8.6 [Coder] Property test for integer overflow detection": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048283
+      }
+    ],
+    "8.7 [Coder] Property test for Divergence precedence": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048293
+      }
+    ],
+    "9.1 [Kiro] Implement the Fuzzer": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048303
+      }
+    ],
+    "9.2 [Coder] Example tests for the Fuzzer": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048314
+      }
+    ],
+    "9.3 [Coder] Property test for Fuzzer determinism": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048326
+      }
+    ],
+    "9.4 [Coder] Property test for Edge_Set coverage": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048337
+      }
+    ],
+    "9.5 [Coder] Property test for shrinker monotonicity": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048353
+      }
+    ],
+    "10.1 [Kiro] Implement the Parity_Gate and the engine run": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048364
+      }
+    ],
+    "10.2 [Kiro] Extend the Stub_Gate markers to the P0 target languages": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048374
+      }
+    ],
+    "10.3 [Coder] Example and integration tests for the gate and the engine run": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048386
+      }
+    ],
+    "10.4 [Coder] Property test for the Parity_Gate verdict": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048399
+      }
+    ],
+    "10.5 [Coder] Property test for audit chain integrity": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048411
+      }
+    ],
+    "11. Checkpoint: engine core": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048422
+      }
+    ],
+    "12.1 [Coder] Implement the Node adapter for TypeScript and JavaScript": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048436
+      }
+    ],
+    "12.2 [Coder] Implement the Python adapter": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048448
+      }
+    ],
+    "12.3 [Coder] Implement the Go target adapter": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048460
+      }
+    ],
+    "12.4 [Kiro] Implement the Nondeterminism_Signal scanners for the source languages": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048471
+      }
+    ],
+    "12.5 [Coder] Tests for the scanners": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048482
+      }
+    ],
+    "13.1 [Kiro] Register the four P0 Adapter_Pairs with their Type_Map and Error_Map": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048493
+      }
+    ],
+    "13.2 [Coder] Test the pair tables": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048504
+      }
+    ],
+    "13.3 [Coder] Offline parity test for TypeScript to Go (mandatory)": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048516
+      }
+    ],
+    "13.4 [Coder] Offline parity test for Python to Go (mandatory)": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048528
+      }
+    ],
+    "13.5 [Coder] Offline parity test for JavaScript to TypeScript (mandatory)": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048541
+      }
+    ],
+    "13.6 [Coder] Offline parity test for Python to TypeScript (mandatory; first item in the Deadline cut order)": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048555
+      }
+    ],
+    "14. Checkpoint: four pairs": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048567
+      }
+    ],
+    "15.1 [Kiro] Implement the MCP_Server with nine tools, Guard gating and the session Audit_Log": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048579
+      }
+    ],
+    "15.2 [Coder] MCP client integration test (mandatory)": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048590
+      }
+    ],
+    "15.3 [Coder] MCP secret transcript test (mandatory)": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048605
+      }
+    ],
+    "15.4 [Coder] MCP error, approval and audit tests": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048615
+      }
+    ],
+    "16. Checkpoint: MCP": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048625
+      }
+    ],
+    "17.1 [Kiro] Implement the Catalog_Generator and the Skill_Templates": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048637
+      }
+    ],
+    "17.2 [Coder] Write the plugin shells and the catalog build, then render the plugins": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048647
+      }
+    ],
+    "17.3 [Coder] Write the Catalog check": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048657
+      }
+    ],
+    "17.4 [Coder] Property test for Catalog determinism, counts and naming": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048675
+      }
+    ],
+    "17.5 [Coder] Offline plugin checks (mandatory)": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048687
+      }
+    ],
+    "18.1 [Kiro] Run `claude plugin validate` and record it": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048699
+      }
+    ],
+    "18.2 [Kiro] Run the Claude Code, Codex and Cursor install steps once and record them": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048711
+      }
+    ],
+    "19. Checkpoint: plugins and Catalog": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048723
+      }
+    ],
+    "20.1 [Kiro] Implement the CLI core: dispatch, `gate` and `port`": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048736
+      }
+    ],
+    "20.2 [Coder] Implement the remaining commands and flag plumbing": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048748
+      }
+    ],
+    "20.3 [Coder] CLI tests (help test mandatory)": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048760
+      }
+    ],
+    "20.4 [Kiro] Record and gate the date-fns `isValid` Unit against the existing Go port": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048772
+      }
+    ],
+    "20.5 [Kiro] Run live ports for at least three public Units per P0 pair": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048784
+      }
+    ],
+    "20.6 [Kiro] Run the CLI and MCP install commands once and record them": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048798
+      }
+    ],
+    "21. Checkpoint: CLI": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048810
+      }
+    ],
+    "22.1 [Coder] Write the Task_Set schema and verifier": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048822
+      }
+    ],
+    "22.2 [Kiro] Source the real Task_Set": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048837
+      }
+    ],
+    "22.3 [Kiro] Implement and apply the seeded Dev/Test split": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048850
+      }
+    ],
+    "22.4 [Coder] Tests for the split": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048862
+      }
+    ],
+    "22.5 [Kiro] Record Held_Out_Traces into private storage": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048875
+      }
+    ],
+    "22.6 [Coder] Write the benchmark leak check (mandatory)": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048885
+      }
+    ],
+    "23.1 [Owner] Approve the benchmark setup in writing": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048897
+      }
+    ],
+    "23.2 [Coder] Write the Codex driver and transcript redaction": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048908
+      }
+    ],
+    "23.3 [Kiro] Implement the harness orchestration and the arm configuration check": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048921
+      }
+    ],
+    "23.4 [Kiro] Implement the scorer": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048931
+      }
+    ],
+    "23.5 [Kiro] Implement the Benchmark_Table generator": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048943
+      }
+    ],
+    "23.6 [Coder] Property test for Benchmark_Table generation": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048955
+      }
+    ],
+    "23.7 [Coder] Tests for the harness, scorer and transcript redaction": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048967
+      }
+    ],
+    "23.8 [Coder] Wire the `bench` command": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048979
+      }
+    ],
+    "23.9 [Kiro] Run one scored smoke task in both arms": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048990
+      }
+    ],
+    "24. Checkpoint: benchmark": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742048999
+      }
+    ],
+    "25.1 [Kiro] Implement the resumable loop and the Iteration_Log": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049008
+      }
+    ],
+    "25.2 [Kiro] Implement the change-step handoff and write the sub-agent brief": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049019
+      }
+    ],
+    "25.3 [Coder] Tests for the loop and the Iteration_Log": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049032
+      }
+    ],
+    "25.4 [Coder] Extend the evidence check for the loop": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049041
+      }
+    ],
+    "25.5 [Kiro] Launch the loop overnight and supervise it": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049053
+      }
+    ],
+    "25.6 [Kiro] Publish the last Completed Iteration's Test_Split results": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049063
+      }
+    ],
+    "26. Checkpoint: Improvement_Loop": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049073
+      }
+    ],
+    "27.1 [Kiro] Capture the Design_Reference and the Style_Reference": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049088
+      }
+    ],
+    "27.2 [Kiro] Write the Style_Guide": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049100
+      }
+    ],
+    "27.3 [Kiro] Build the Visual_System, logo and pixel wordmark": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049112
+      }
+    ],
+    "27.4 [Coder] Extend the site build into the docs generator": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049129
+      }
+    ],
+    "27.5 [Kiro] Write the Homepage": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049138
+      }
+    ],
+    "27.6 [Kiro] Write the Docs_Site pages": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049150
+      }
+    ],
+    "27.7 [Kiro] Put the published benchmark numbers on the Homepage and the Benchmark page": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049160
+      }
+    ],
+    "28.1 [Kiro] Implement the claim check": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049171
+      }
+    ],
+    "28.2 [Coder] Property test for the claim check": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049183
+      }
+    ],
+    "28.3 [Coder] Example tests for the claim check": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049193
+      }
+    ],
+    "28.4 [Coder] Implement the site check": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049203
+      }
+    ],
+    "28.5 [Kiro] Run the overlap check": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049214
+      }
+    ],
+    "28.6 [Kiro] Take the 12 site screenshots and the side-by-side layout record": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049222
+      }
+    ],
+    "28.7 [Kiro] Deploy a preview of the new site": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049234
+      }
+    ],
+    "29. Checkpoint: site and docs": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049243
+      }
+    ],
+    "30.1 [Kiro] Install the Demo_Tools and write their install records": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049254
+      }
+    ],
+    "30.2 [Kiro] Run one smoke render per Demo_Tool": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049266
+      }
+    ],
+    "30.3 [Kiro] Record and render the Demo_GIF": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049276
+      }
+    ],
+    "30.4 [Owner] Watch the Demo_GIF at 1x": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049289
+      }
+    ],
+    "30.5 [Kiro] Render the six-shot Demo_Video (third item in the Deadline cut order)": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049300
+      }
+    ],
+    "30.6 [Owner] Watch the Demo_Video at 1x": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049310
+      }
+    ],
+    "31. Checkpoint: demo media": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049322
+      }
+    ],
+    "32.1 [Coder] Extend Secret_Scan to the new surfaces with fixtures (mandatory)": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049332
+      }
+    ],
+    "32.2 [Coder] Extend the evidence check to the site, table and demo inputs": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049345
+      }
+    ],
+    "32.3 [Coder] Extend the README check for the Roadmap and install sections": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049353
+      }
+    ],
+    "32.4 [Kiro] Rewrite the README for Twinport": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049368
+      }
+    ],
+    "32.5 [Kiro] Apply the rename across the remaining surfaces": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049378
+      }
+    ],
+    "33. Checkpoint: evidence and README": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049390
+      }
+    ],
+    "34.1 [Coder] Write the Merge_Gate runner": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049403
+      }
+    ],
+    "34.2 [Kiro] Apply the Deadline cut order and finish the roadmap": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049413
+      }
+    ],
+    "34.3 [Kiro] Run the Merge_Gate and send the approval request": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049422
+      }
+    ],
+    "34.4 [Owner] Approve the merge, the look and the production deploy": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049434
+      }
+    ],
+    "34.5 [Kiro] Merge and deploy to production": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049445
+      }
+    ],
+    "35.1 [Kiro] Add the Python to C# Adapter_Pair": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049456
+      }
+    ],
+    "35.2 [Kiro] Add the Python to Rust Adapter_Pair after the Owner approves a rustup install": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049469
+      }
+    ],
+    "35.3 [Kiro] Capture argument mutation": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049481
+      }
+    ],
+    "35.4 [Kiro] Batch whole-module migration": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049491
+      }
+    ],
+    "35.5 [Kiro] Read-only local dashboard": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049503
+      }
+    ],
+    "35.6 [Kiro] Run a public-benchmark subset": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742049514
+      }
+    ]
+  }
+}
