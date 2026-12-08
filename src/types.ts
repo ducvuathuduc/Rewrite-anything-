@@ -100,7 +100,14 @@ export interface Verdict {
 
 export type GuardAction =
   | { kind: "write"; path: string }
-  | { kind: "exec"; command: string; args: string[] }
+  | {
+      kind: "exec";
+      command: string;
+      args: string[];
+      /** Working directory. Harness runs (`node`, `python`) need one inside
+       *  the sandbox; unset means the process working directory. */
+      cwd?: string;
+    }
   | { kind: "network"; url: string }
   | { kind: "git"; command: string; args?: string[] }
   | { kind: "read"; path: string }
