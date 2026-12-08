@@ -48,8 +48,30 @@
   ],
   "dateTime": "2026-12-08T22:24:41+07:00",
   "os": "Microsoft Windows 11 Home Single Language 10.0.26300 build 26300, 64-bit",
+  "smokeRender": {
+    "task": "30.2",
+    "requirements": ["29.3", "29.5", "29.6"],
+    "scenes": "media/smoke/dv/scenes.json (gitignored): one scene \"home\" on https://verifiable-migration-agent.pages.dev/, min 6 s, goto, wait for networkidle, pause, scroll_by 500, pause, scroll to 0; click and type zoom off; caption line \"Twinport checks that a port behaves like the original.\"",
+    "commands": [
+      { "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" ../../../tools/demo-video-skill/dv try scenes.json (in media/smoke/dv)", "exitCode": 0, "note": "estimated length 6.0 s" },
+      { "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" ../../../tools/demo-video-skill/dv build scenes.json --no-voice --no-music --no-sfx --name demo-video-skill-smoke, with \"music\": false in scenes.json", "exitCode": 1, "startedAt": "2026-12-08T22:39:29+07:00", "durationSeconds": 19, "note": "Recording worked; the audio step failed. With music and sound effects off the mix is pure silence, so loudnorm measured I=-inf and ffmpeg refused the option (\"Value -inf for parameter 'measured_I' out of range\"). This is a skill bug for an all-silent build, not a Windows problem." },
+      { "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" ../../../tools/demo-video-skill/dv build scenes.json --no-voice --name demo-video-skill-smoke (music key removed, default music bed and click sounds)", "exitCode": 0, "startedAt": "2026-12-08T22:40:00+07:00", "durationSeconds": 29, "note": "the build's own checks passed: duration 6.00 s, h264 1920x1080 yuv420p 30 fps, aac 48 kHz stereo, loudness -19.6 LUFS" }
+    ],
+    "environment": "The FFmpeg bin folder was prepended to PATH for these commands because this shell's PATH predates the winget install; without it dv stops with \"'ffmpeg' is not installed\". ELEVENLABS_API_KEY is not set, so the build rendered captions only and did not stop (Requirement 29.5).",
+    "file": "media/smoke/dv/out/demo-video-skill-smoke.mp4 (gitignored)",
+    "sizeBytes": 1019334,
+    "durationSeconds": 6.0,
+    "resolution": "1920x1080",
+    "codec": "h264",
+    "measuredWith": "ffprobe 9.1-full_build-www.gyan.dev (winget Gyan.FFmpeg)",
+    "otherOutputs": ["media/smoke/dv/out/demo-video-skill-smoke_scenes.png", "media/smoke/dv/out/demo-video-skill-smoke_sheet.png", "media/smoke/dv/out/demo-video-skill-smoke_check.txt", "media/smoke/dv/build/ (intermediate files)"],
+    "visualCheck": "The scenes sheet shows the live homepage hero with the progress rail."
+  },
   "outcome": "working",
-  "outcomeReason": "Every install step exited 0 and dv --help runs. The smoke render is task 30.2, which can still change this outcome to blocked. Voice-over stays off: ELEVENLABS_API_KEY is not set, and the skill then renders captions only.",
+  "outcomeReason": "Every install step exited 0, dv --help runs, and the task 30.2 smoke render exited 0 and wrote a non-empty MP4 of 6.0 s at 1920x1080. Voice-over stays off: ELEVENLABS_API_KEY is not set, and the skill then renders captions only.",
+  "limitations": [
+    "A build with both music and sound effects off fails at the loudnorm step (silent mix measures -inf LUFS). Keep the music bed or click sounds on, or patch the skill, when building with dv."
+  ],
   "paidPlan": "no paid plan used",
   "changedAgentConfigFiles": [],
   "repoFilesWritten": ["tools/demo-video-skill/ (clone, node_modules, .venv; gitignored)"]

@@ -31,8 +31,25 @@
   ],
   "dateTime": "2026-12-08T22:23:32+07:00",
   "os": "Microsoft Windows 11 Home Single Language 10.0.26300 build 26300, 64-bit",
+  "smokeRender": {
+    "task": "30.2",
+    "requirements": ["29.3", "29.6"],
+    "scenario": "media/smoke/screenplay-smoke.json (gitignored): web scenario on https://verifiable-migration-agent.pages.dev/ with wait 1, scroll down, wait 1, scroll top; no voice, no GIF",
+    "commands": [
+      { "command": "npx agent-screenplay check media/smoke/screenplay-smoke.json", "exitCode": 0, "note": "played all 4 steps without filming" },
+      { "command": "npx agent-screenplay record media/smoke/screenplay-smoke.json --no-voice --json", "exitCode": 0, "startedAt": "2026-12-08T22:36:27+07:00", "durationSeconds": 16 }
+    ],
+    "file": "media/smoke/screenplay-smoke.mp4 (gitignored)",
+    "sizeBytes": 1088276,
+    "durationSeconds": 7.766667,
+    "resolution": "1920x1080",
+    "codec": "h264",
+    "measuredWith": "ffprobe 9.1-full_build-www.gyan.dev (winget Gyan.FFmpeg, run from %LOCALAPPDATA%\\Microsoft\\WinGet\\Packages because it is not on this shell's PATH)",
+    "otherOutputs": ["media/smoke/screenplay-smoke.storyboard.png", "media/smoke/.screenplay/takes/screenplay-smoke/ (frames and take.json)"],
+    "visualCheck": "The storyboard shows the live homepage (hero, then the \"See a run\" section, then the hero again)."
+  },
   "outcome": "working",
-  "outcomeReason": "Install exited 0 and the CLI runs --version and --help. The smoke render is task 30.2, which can still change this outcome to blocked.",
+  "outcomeReason": "Install exited 0, the CLI runs --version and --help, and the task 30.2 smoke render exited 0 and wrote a non-empty MP4 of 7.77 s at 1920x1080.",
   "paidPlan": "no paid plan used",
   "changedAgentConfigFiles": [
     "%USERPROFILE%\\.codex\\config.toml (appended [mcp_servers.screenplay]: command \"npx\", args [\"-y\", \"agent-screenplay\", \"mcp\"], tool_timeout_sec = 900; earlier content unchanged)",

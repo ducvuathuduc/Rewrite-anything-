@@ -29,3 +29,5 @@ bin/
 *.exe
 *.zip
 demo-video/
+# Demo_Tool smoke renders (Requirement 29.6); results are recorded in docs/evidence/demo-tools/*.json
+media/smoke/

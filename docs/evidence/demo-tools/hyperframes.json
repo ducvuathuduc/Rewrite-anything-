@@ -34,8 +34,25 @@
   ],
   "dateTime": "2026-12-08T22:29:02+07:00",
   "os": "Microsoft Windows 11 Home Single Language 10.0.26300 build 26300, 64-bit",
+  "smokeRender": {
+    "task": "30.2",
+    "requirements": ["29.3", "29.6"],
+    "composition": "%TEMP%\\hf-smoke\\twinport-smoke\\index.html (outside the repo, folder without .env): blank example, root data-duration 5, one h1 \"Twinport\" fading in over 0.6 s on #0b0f14",
+    "commands": [
+      { "command": "npx hyperframes init twinport-smoke --example blank --non-interactive --skip-skills --resolution landscape", "exitCode": 0 },
+      { "command": "npx hyperframes check --json", "exitCode": 0, "note": "ok: true; one craft warning first_frame_empty (frame 0 is background only because the title fades in) and info audio_none; neither matters for a smoke render" },
+      { "command": "npx hyperframes render --output <repo>\\media\\smoke\\hyperframes-smoke.mp4", "exitCode": 0, "startedAt": "2026-12-08T22:38:17+07:00", "durationSeconds": 13, "note": "local render, 150 frames at 30 fps, 5 capture workers; no cloud render or share" }
+    ],
+    "environment": "HYPERFRAMES_NO_TELEMETRY=1 and HYPERFRAMES_SKIP_SKILLS=1 set for these commands only; the FFmpeg bin folder was prepended to PATH because this shell's PATH predates the winget install. The skill's usage note (`npx hyperframes events`) was declined and not run. The user telemetry config was not changed.",
+    "file": "media/smoke/hyperframes-smoke.mp4 (gitignored)",
+    "sizeBytes": 36896,
+    "durationSeconds": 5.0,
+    "resolution": "1920x1080",
+    "codec": "h264",
+    "measuredWith": "ffprobe 9.1-full_build-www.gyan.dev (winget Gyan.FFmpeg)"
+  },
   "outcome": "working",
-  "outcomeReason": "The skills install exited 0, the CLI runs --version, --help and doctor, and the render browser is downloaded. The smoke render is task 30.2, which can still change this outcome to blocked. Cloud render, share, HeyGen sign-in and Studio Pro templates are not used.",
+  "outcomeReason": "The skills install exited 0, the CLI runs --version, --help and doctor, and the task 30.2 smoke render exited 0 and wrote a non-empty MP4 of 5.0 s at 1920x1080. Cloud render, share, HeyGen sign-in, the usage note and Studio Pro templates are not used.",
   "paidPlan": "no paid plan used",
   "changedAgentConfigFiles": [
     ".kiro/skills/{hyperframes,hyperframes-cli,hyperframes-registry,media-use,reverse-any-video,style-sampling,figma,remotion-to-hyperframes,slideshow}/ (new, gitignored)",
