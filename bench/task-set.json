@@ -1,0 +1,362 @@
+{
+  "version": 1,
+  "pairs": ["typescript->go", "python->go", "javascript->typescript", "python->typescript"],
+  "about": "Benchmark Task_Set (task 22.2; Requirements 19.1, 19.2, 19.3). Defines tasks only: no results. Every repo is public and cloned at the pinned commit by the harness; nothing is vendored under bench/sources. Tag lines are 1-based lines of the tagged operation in `file` at `commit`, read from the upstream file at that commit. No task is meant to exercise refusal: none reaches a clock, random, network, fs-write or locale signal. Units marked zone-dependent read local-time Date fields; the engine runs them under each Pinned_Environment zone, which is pinned, not a signal.",
+  "sources": [
+    { "repo": "https://github.com/date-fns/date-fns", "ref": "v4.1.0", "commit": "313b902b9a72c64501074db9bc2b9897d2db5140", "spdx": "MIT", "licenceFile": "LICENSE.md" },
+    { "repo": "https://github.com/python/cpython", "ref": "v3.13.0", "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7", "spdx": "Python-2.0", "licenceFile": "LICENSE" },
+    { "repo": "https://github.com/vercel/ms", "ref": "2.1.3", "commit": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26", "spdx": "MIT", "licenceFile": "license.md" },
+    { "repo": "https://github.com/sindresorhus/parse-ms", "ref": "v4.0.0", "commit": "265f81cac937a9720a04bb754b6e739d8c6a5130", "spdx": "MIT", "licenceFile": "license" },
+    { "repo": "https://github.com/sindresorhus/pretty-ms", "ref": "v9.3.1", "commit": "e9e798bce63bbe4a4dd033e3ddca6f9243970375", "spdx": "MIT", "licenceFile": "license" },
+    { "repo": "https://github.com/lodash/lodash", "ref": "4.17.21-npm", "commit": "c6e281b878b315c7a10d90f9c2af4cdb112d9625", "spdx": "MIT", "licenceFile": "LICENSE" },
+    { "repo": "https://github.com/moment/moment", "ref": "2.30.1", "commit": "485d9a7d709bd5f3869a7ad24630cf0746d072dc", "spdx": "MIT", "licenceFile": "LICENSE" }
+  ],
+  "tasks": [
+    {
+      "id": "tsgo-datefns-isvalid",
+      "pair": "typescript->go",
+      "repo": "https://github.com/date-fns/date-fns",
+      "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
+      "file": "src/isValid/index.ts",
+      "symbol": "isValid",
+      "spdx": "MIT",
+      "tags": [{ "tag": "date-time-or-locale", "line": 36 }],
+      "note": "Line 36: Date or number check and NaN test of the converted time value. Same function as the proven Unit of Requirement 11.2, at the v4.1.0 tag."
+    },
+    {
+      "id": "tsgo-datefns-getdaysinmonth",
+      "pair": "typescript->go",
+      "repo": "https://github.com/date-fns/date-fns",
+      "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
+      "file": "src/getDaysInMonth/index.ts",
+      "symbol": "getDaysInMonth",
+      "spdx": "MIT",
+      "tags": [{ "tag": "date-time-or-locale", "line": 36 }],
+      "note": "Line 36: setFullYear(year, monthIndex + 1, 0) rolls to the last day of the month in local time. Zone-dependent."
+    },
+    {
+      "id": "tsgo-datefns-differenceincalendardays",
+      "pair": "typescript->go",
+      "repo": "https://github.com/date-fns/date-fns",
+      "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
+      "file": "src/differenceInCalendarDays/index.ts",
+      "symbol": "differenceInCalendarDays",
+      "spdx": "MIT",
+      "tags": [
+        { "tag": "date-time-or-locale", "line": 58 },
+        { "tag": "rounding", "line": 65 }
+      ],
+      "note": "Line 58: timezone offset removed from the start of day. Line 65: Math.round of the millisecond difference over a day (half rounds toward +Infinity). Zone-dependent."
+    },
+    {
+      "id": "tsgo-datefns-getquarter",
+      "pair": "typescript->go",
+      "repo": "https://github.com/date-fns/date-fns",
+      "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
+      "file": "src/getQuarter/index.ts",
+      "symbol": "getQuarter",
+      "spdx": "MIT",
+      "tags": [{ "tag": "integer-division-or-remainder", "line": 32 }],
+      "note": "Line 32: Math.trunc(month / 3) + 1."
+    },
+    {
+      "id": "tsgo-datefns-getdecade",
+      "pair": "typescript->go",
+      "repo": "https://github.com/date-fns/date-fns",
+      "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
+      "file": "src/getDecade/index.ts",
+      "symbol": "getDecade",
+      "spdx": "MIT",
+      "tags": [{ "tag": "integer-division-or-remainder", "line": 36 }],
+      "note": "Line 36: Math.floor(year / 10) * 10; floors toward -Infinity for negative years, unlike Go integer division."
+    },
+    {
+      "id": "tsgo-datefns-formatiso",
+      "pair": "typescript->go",
+      "repo": "https://github.com/date-fns/date-fns",
+      "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
+      "file": "src/formatISO/index.ts",
+      "symbol": "formatISO",
+      "spdx": "MIT",
+      "tags": [
+        { "tag": "error-path", "line": 54 },
+        { "tag": "date-time-or-locale", "line": 79 },
+        { "tag": "integer-division-or-remainder", "line": 83 }
+      ],
+      "note": "Line 54: throws RangeError(\"Invalid time value\") for an invalid date. Line 79: getTimezoneOffset. Line 83: Math.trunc(offset / 60); line 84 takes offset % 60. Zone-dependent."
+    },
+    {
+      "id": "tsgo-datefns-roundtonearestminutes",
+      "pair": "typescript->go",
+      "repo": "https://github.com/date-fns/date-fns",
+      "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
+      "file": "src/roundToNearestMinutes/index.ts",
+      "symbol": "roundToNearestMinutes",
+      "spdx": "MIT",
+      "tags": [{ "tag": "rounding", "line": 77 }],
+      "note": "Line 77: roundingMethod(minutes / nearestTo) * nearestTo, with round, ceil, floor or trunc from options. Line 66 returns an Invalid Date (no throw) when nearestTo is outside 1..30."
+    },
+    {
+      "id": "pygo-calendar-isleap",
+      "pair": "python->go",
+      "repo": "https://github.com/python/cpython",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "file": "Lib/calendar.py",
+      "symbol": "isleap",
+      "spdx": "Python-2.0",
+      "tags": [
+        { "tag": "integer-division-or-remainder", "line": 143 },
+        { "tag": "date-time-or-locale", "line": 143 }
+      ],
+      "note": "Line 143: Gregorian leap rule with % 4, % 100, % 400; Python % takes the divisor's sign, Go % takes the dividend's."
+    },
+    {
+      "id": "pygo-calendar-leapdays",
+      "pair": "python->go",
+      "repo": "https://github.com/python/cpython",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "file": "Lib/calendar.py",
+      "symbol": "leapdays",
+      "spdx": "Python-2.0",
+      "tags": [
+        { "tag": "integer-division-or-remainder", "line": 151 },
+        { "tag": "date-time-or-locale", "line": 151 }
+      ],
+      "note": "Line 151: floor division // by 4, 100 and 400; differs from Go / for negative years."
+    },
+    {
+      "id": "pygo-calendar-monthrange",
+      "pair": "python->go",
+      "repo": "https://github.com/python/cpython",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "file": "Lib/calendar.py",
+      "symbol": "monthrange",
+      "spdx": "Python-2.0",
+      "tags": [
+        { "tag": "error-path", "line": 165 },
+        { "tag": "date-time-or-locale", "line": 167 }
+      ],
+      "note": "Line 165: raises IllegalMonthError (a ValueError) for a month outside 1..12. Line 167: day count with the February leap adjustment. The first element is a calendar.Day IntEnum from weekday (line 158); weekday raises ValueError from datetime.date for a bad day or a year 0 that wraps."
+    },
+    {
+      "id": "pygo-pydatetime-divide-and-round",
+      "pair": "python->go",
+      "repo": "https://github.com/python/cpython",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "file": "Lib/_pydatetime.py",
+      "symbol": "_divide_and_round",
+      "spdx": "Python-2.0",
+      "tags": [
+        { "tag": "integer-division-or-remainder", "line": 567 },
+        { "tag": "rounding", "line": 573 },
+        { "tag": "error-path", "line": 567 }
+      ],
+      "note": "Line 567: divmod(a, b) (floor semantics); raises ZeroDivisionError when b == 0. Line 573: round half to even. Arbitrary-precision ints in Python."
+    },
+    {
+      "id": "pygo-pydatetime-ord2ymd",
+      "pair": "python->go",
+      "repo": "https://github.com/python/cpython",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "file": "Lib/_pydatetime.py",
+      "symbol": "_ord2ymd",
+      "spdx": "Python-2.0",
+      "tags": [
+        { "tag": "integer-division-or-remainder", "line": 119 },
+        { "tag": "date-time-or-locale", "line": 145 }
+      ],
+      "note": "Line 119: divmod by the 400-year day count (floor semantics, also for n <= 0). Line 145: month estimate (n + 50) >> 5."
+    },
+    {
+      "id": "pygo-colorsys-rgb-to-hls",
+      "pair": "python->go",
+      "repo": "https://github.com/python/cpython",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "file": "Lib/colorsys.py",
+      "symbol": "rgb_to_hls",
+      "spdx": "Python-2.0",
+      "tags": [{ "tag": "integer-division-or-remainder", "line": 96 }],
+      "note": "Line 96: float remainder (h/6.0) % 1.0, which is non-negative in Python but keeps the sign under Go math.Mod. Line 84 divides by sumc and can raise ZeroDivisionError for some out-of-range inputs."
+    },
+    {
+      "id": "pygo-fractions-round-to-exponent",
+      "pair": "python->go",
+      "repo": "https://github.com/python/cpython",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "file": "Lib/fractions.py",
+      "symbol": "_round_to_exponent",
+      "spdx": "Python-2.0",
+      "tags": [
+        { "tag": "integer-division-or-remainder", "line": 95 },
+        { "tag": "rounding", "line": 97 }
+      ],
+      "note": "Line 95: divmod(n + (d >> 1), d). Line 97: q &= -2 clears the low bit on a tie (round half to even). Arbitrary-precision ints."
+    },
+    {
+      "id": "jsts-ms-parse",
+      "pair": "javascript->typescript",
+      "repo": "https://github.com/vercel/ms",
+      "commit": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+      "file": "index.js",
+      "symbol": "parse",
+      "spdx": "MIT",
+      "tags": [{ "tag": "date-time-or-locale", "line": 67 }],
+      "note": "Module-private function. Line 67: years converted with y = 365.25 days (line 10). Returns undefined for strings over 100 characters or with no match (lines 51, 57)."
+    },
+    {
+      "id": "jsts-ms-fmtshort",
+      "pair": "javascript->typescript",
+      "repo": "https://github.com/vercel/ms",
+      "commit": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+      "file": "index.js",
+      "symbol": "fmtShort",
+      "spdx": "MIT",
+      "tags": [{ "tag": "rounding", "line": 116 }],
+      "note": "Module-private function. Line 116: Math.round(ms / d), which rounds -0.5 toward +Infinity."
+    },
+    {
+      "id": "jsts-parsems-parsemilliseconds",
+      "pair": "javascript->typescript",
+      "repo": "https://github.com/sindresorhus/parse-ms",
+      "commit": "265f81cac937a9720a04bb754b6e739d8c6a5130",
+      "file": "index.js",
+      "symbol": "parseMilliseconds",
+      "spdx": "MIT",
+      "tags": [
+        { "tag": "integer-division-or-remainder", "line": 6 },
+        { "tag": "error-path", "line": 44 }
+      ],
+      "note": "Default export. Line 6: Math.trunc(ms / 3_600_000 % 24) in callee parseNumber; lines 17-21 do BigInt / and %. Line 44: throws TypeError for a non-finite number or a non-number."
+    },
+    {
+      "id": "jsts-prettyms-prettymilliseconds",
+      "pair": "javascript->typescript",
+      "repo": "https://github.com/sindresorhus/pretty-ms",
+      "commit": "e9e798bce63bbe4a4dd033e3ddca6f9243970375",
+      "file": "index.js",
+      "symbol": "prettyMilliseconds",
+      "spdx": "MIT",
+      "tags": [
+        { "tag": "error-path", "line": 12 },
+        { "tag": "integer-division-or-remainder", "line": 70 },
+        { "tag": "rounding", "line": 108 }
+      ],
+      "note": "Default export; imports the parse-ms package (dependency installed from package.json). Line 12: throws TypeError for a non-finite number. Line 70: BigInt days / 365n. Line 108: Math.round of the millisecond remainder."
+    },
+    {
+      "id": "jsts-lodash-tointeger",
+      "pair": "javascript->typescript",
+      "repo": "https://github.com/lodash/lodash",
+      "commit": "c6e281b878b315c7a10d90f9c2af4cdb112d9625",
+      "file": "toInteger.js",
+      "symbol": "toInteger",
+      "spdx": "MIT",
+      "tags": [{ "tag": "integer-division-or-remainder", "line": 31 }],
+      "note": "CommonJS module. Line 31: remainder = result % 1, then result - remainder truncates toward zero; Infinity maps to MAX_VALUE through toFinite."
+    },
+    {
+      "id": "jsts-moment-absfloor",
+      "pair": "javascript->typescript",
+      "repo": "https://github.com/moment/moment",
+      "commit": "485d9a7d709bd5f3869a7ad24630cf0746d072dc",
+      "file": "src/lib/utils/abs-floor.js",
+      "symbol": "absFloor",
+      "spdx": "MIT",
+      "tags": [{ "tag": "rounding", "line": 4 }],
+      "note": "Default export. Line 4: Math.ceil(number) || 0 rounds negatives toward zero and maps -0 to 0."
+    },
+    {
+      "id": "jsts-moment-daysinmonth",
+      "pair": "javascript->typescript",
+      "repo": "https://github.com/moment/moment",
+      "commit": "485d9a7d709bd5f3869a7ad24630cf0746d072dc",
+      "file": "src/lib/units/month.js",
+      "symbol": "daysInMonth",
+      "spdx": "MIT",
+      "tags": [
+        { "tag": "date-time-or-locale", "line": 30 },
+        { "tag": "integer-division-or-remainder", "line": 34 }
+      ],
+      "note": "Named export (year, month with 0-based month). Line 28: mod(month, 12) from src/lib/utils/mod.js; line 29 carries whole years. Line 30: February leap check. Line 34: 31 - ((modMonth % 7) % 2). The module registers format tokens at import time; the Unit itself is pure."
+    },
+    {
+      "id": "pyts-calendar-weekday",
+      "pair": "python->typescript",
+      "repo": "https://github.com/python/cpython",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "file": "Lib/calendar.py",
+      "symbol": "weekday",
+      "spdx": "Python-2.0",
+      "tags": [
+        { "tag": "integer-division-or-remainder", "line": 157 },
+        { "tag": "date-time-or-locale", "line": 158 },
+        { "tag": "error-path", "line": 158 }
+      ],
+      "note": "Line 157: years outside 1..9999 wrap with 2000 + year % 400 (Python floor remainder). Line 158: datetime.date(...).weekday(), which raises ValueError for a bad month or day; the result is a calendar.Day IntEnum."
+    },
+    {
+      "id": "pyts-colorsys-hsv-to-rgb",
+      "pair": "python->typescript",
+      "repo": "https://github.com/python/cpython",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "file": "Lib/colorsys.py",
+      "symbol": "hsv_to_rgb",
+      "spdx": "Python-2.0",
+      "tags": [
+        { "tag": "rounding", "line": 148 },
+        { "tag": "integer-division-or-remainder", "line": 153 }
+      ],
+      "note": "Line 148: int(h*6.0) truncates toward zero. Line 153: i % 6 is non-negative in Python, negative for negative i under JavaScript %. The function would fall through and return None only if no branch matched; line 166 notes that this cannot happen."
+    },
+    {
+      "id": "pyts-colorsys-rgb-to-hsv",
+      "pair": "python->typescript",
+      "repo": "https://github.com/python/cpython",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "file": "Lib/colorsys.py",
+      "symbol": "rgb_to_hsv",
+      "spdx": "Python-2.0",
+      "tags": [{ "tag": "integer-division-or-remainder", "line": 142 }],
+      "note": "Line 142: float remainder (h/6.0) % 1.0, non-negative in Python and sign-keeping in JavaScript. Line 132 divides by maxc and can raise ZeroDivisionError when maxc is 0 and minc differs."
+    },
+    {
+      "id": "pyts-fractions-round-to-figures",
+      "pair": "python->typescript",
+      "repo": "https://github.com/python/cpython",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "file": "Lib/fractions.py",
+      "symbol": "_round_to_figures",
+      "spdx": "Python-2.0",
+      "tags": [{ "tag": "rounding", "line": 131 }],
+      "note": "Line 131: calls _round_to_exponent (lines 74-100 of the same file), which rounds half to even. Line 126 picks the exponent from decimal string lengths. Arbitrary-precision ints."
+    },
+    {
+      "id": "pyts-pydatetime-check-date-fields",
+      "pair": "python->typescript",
+      "repo": "https://github.com/python/cpython",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "file": "Lib/_pydatetime.py",
+      "symbol": "_check_date_fields",
+      "spdx": "Python-2.0",
+      "tags": [
+        { "tag": "error-path", "line": 532 },
+        { "tag": "date-time-or-locale", "line": 533 }
+      ],
+      "note": "Lines 526-528: operator.index raises TypeError for a non-integer. Lines 530, 532, 535: ValueError for year, month or day out of range. Line 533: days in month with the leap rule."
+    },
+    {
+      "id": "pyts-pydatetime-days-before-year",
+      "pair": "python->typescript",
+      "repo": "https://github.com/python/cpython",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "file": "Lib/_pydatetime.py",
+      "symbol": "_days_before_year",
+      "spdx": "Python-2.0",
+      "tags": [
+        { "tag": "integer-division-or-remainder", "line": 56 },
+        { "tag": "date-time-or-locale", "line": 56 }
+      ],
+      "note": "Line 56: y*365 + y//4 - y//100 + y//400 with floor division, which differs from Math.trunc for year <= 0."
+    }
+  ]
+}
