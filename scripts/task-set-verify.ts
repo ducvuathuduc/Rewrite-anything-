@@ -1,7 +1,11 @@
 /**
- * Task_Set verifier (task 22.1; Requirements 19.1, 19.2, 19.3, 19.7).
+ * Task_Set verifier (task 22.1; Requirements 19.1, 19.2, 19.3, 19.7; split
+ * check of task 22.3, Requirement 38.6).
  *
- * Runs the offline schema checks of src/bench/task-set.ts, then, unless
+ * Runs the offline schema checks of src/bench/task-set.ts; when the file has a
+ * seed, checks the Dev/Test split with src/bench/split.ts (recorded splits
+ * equal the seeded draw, Test_Split 40-50%, >= 2 tasks of each pair per
+ * split) and prints per-pair counts; then, unless
  * --offline is given, clones every task's repository without credentials and
  * checks at the pinned commit that:
  *   - the commit exists ("commit");
@@ -38,6 +42,7 @@ import {
   symbolInSource,
   validateTaskSet,
 } from "../src/bench/task-set.js";
+import { checkSplit, splitCounts } from "../src/bench/split.js";
 
 export const DEFAULT_TASK_SET = "bench/task-set.json";
 const GIT_TIMEOUT_MS = 600_000;
@@ -193,6 +198,14 @@ export function main(argv: string[]): number {
 
   const result = validateTaskSet(parsed);
   const errors = [...result.errors];
+  // Split constraints of Requirement 38.6, once the schema checks pass and the file carries a seed.
+  if (result.ok && result.taskSet?.seed !== undefined) {
+    errors.push(...checkSplit(result.taskSet.tasks, result.taskSet.seed));
+    const counts = splitCounts(result.taskSet.tasks)
+      .map((c) => `${c.pair} dev ${c.dev} test ${c.test}`)
+      .join("; ");
+    console.log(`task-set-verify: split seed ${result.taskSet.seed}: ${counts}`);
+  }
   if (!offline) errors.push(...verifyOnline(result.validTasks, (line) => console.log(`task-set-verify: ${line}`)));
 
   for (const e of errors) console.error(`FAIL ${formatError(e)}`);

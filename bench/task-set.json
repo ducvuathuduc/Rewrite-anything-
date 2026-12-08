@@ -1,6 +1,8 @@
 {
   "version": 1,
   "pairs": ["typescript->go", "python->go", "javascript->typescript", "python->typescript"],
+  "seed": 20261209,
+  "splitAbout": "Dev/Test split (task 22.3; Requirement 38.6). Seed 20261209 fixed once and never redrawn. Per Language_Pair, the task ids are sorted, shuffled by Fisher-Yates with the splitmix64 PRNG (src/engine/prng.ts, stream Prng(seed).derive(index of the pair in P0_PAIRS)), and the first floor(n/2) go to the Test_Split, the rest to the Dev_Split (src/bench/split.ts). Applied by scripts/task-set-split.ts; checked by scripts/task-set-verify.ts. This assignment was committed before any Iteration 1 run.",
   "about": "Benchmark Task_Set (task 22.2; Requirements 19.1, 19.2, 19.3). Defines tasks only: no results. Every repo is public and cloned at the pinned commit by the harness; nothing is vendored under bench/sources. Tag lines are 1-based lines of the tagged operation in `file` at `commit`, read from the upstream file at that commit. No task is meant to exercise refusal: none reaches a clock, random, network, fs-write or locale signal. Units marked zone-dependent read local-time Date fields; the engine runs them under each Pinned_Environment zone, which is pinned, not a signal.",
   "sources": [
     { "repo": "https://github.com/date-fns/date-fns", "ref": "v4.1.0", "commit": "313b902b9a72c64501074db9bc2b9897d2db5140", "spdx": "MIT", "licenceFile": "LICENSE.md" },
@@ -15,6 +17,7 @@
     {
       "id": "tsgo-datefns-isvalid",
       "pair": "typescript->go",
+      "split": "dev",
       "repo": "https://github.com/date-fns/date-fns",
       "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
       "file": "src/isValid/index.ts",
@@ -26,6 +29,7 @@
     {
       "id": "tsgo-datefns-getdaysinmonth",
       "pair": "typescript->go",
+      "split": "dev",
       "repo": "https://github.com/date-fns/date-fns",
       "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
       "file": "src/getDaysInMonth/index.ts",
@@ -37,6 +41,7 @@
     {
       "id": "tsgo-datefns-differenceincalendardays",
       "pair": "typescript->go",
+      "split": "test",
       "repo": "https://github.com/date-fns/date-fns",
       "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
       "file": "src/differenceInCalendarDays/index.ts",
@@ -51,6 +56,7 @@
     {
       "id": "tsgo-datefns-getquarter",
       "pair": "typescript->go",
+      "split": "dev",
       "repo": "https://github.com/date-fns/date-fns",
       "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
       "file": "src/getQuarter/index.ts",
@@ -62,6 +68,7 @@
     {
       "id": "tsgo-datefns-getdecade",
       "pair": "typescript->go",
+      "split": "test",
       "repo": "https://github.com/date-fns/date-fns",
       "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
       "file": "src/getDecade/index.ts",
@@ -73,6 +80,7 @@
     {
       "id": "tsgo-datefns-formatiso",
       "pair": "typescript->go",
+      "split": "dev",
       "repo": "https://github.com/date-fns/date-fns",
       "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
       "file": "src/formatISO/index.ts",
@@ -88,6 +96,7 @@
     {
       "id": "tsgo-datefns-roundtonearestminutes",
       "pair": "typescript->go",
+      "split": "test",
       "repo": "https://github.com/date-fns/date-fns",
       "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
       "file": "src/roundToNearestMinutes/index.ts",
@@ -99,6 +108,7 @@
     {
       "id": "pygo-calendar-isleap",
       "pair": "python->go",
+      "split": "dev",
       "repo": "https://github.com/python/cpython",
       "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
       "file": "Lib/calendar.py",
@@ -113,6 +123,7 @@
     {
       "id": "pygo-calendar-leapdays",
       "pair": "python->go",
+      "split": "test",
       "repo": "https://github.com/python/cpython",
       "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
       "file": "Lib/calendar.py",
@@ -127,6 +138,7 @@
     {
       "id": "pygo-calendar-monthrange",
       "pair": "python->go",
+      "split": "test",
       "repo": "https://github.com/python/cpython",
       "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
       "file": "Lib/calendar.py",
@@ -141,6 +153,7 @@
     {
       "id": "pygo-pydatetime-divide-and-round",
       "pair": "python->go",
+      "split": "dev",
       "repo": "https://github.com/python/cpython",
       "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
       "file": "Lib/_pydatetime.py",
@@ -156,6 +169,7 @@
     {
       "id": "pygo-pydatetime-ord2ymd",
       "pair": "python->go",
+      "split": "dev",
       "repo": "https://github.com/python/cpython",
       "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
       "file": "Lib/_pydatetime.py",
@@ -170,6 +184,7 @@
     {
       "id": "pygo-colorsys-rgb-to-hls",
       "pair": "python->go",
+      "split": "test",
       "repo": "https://github.com/python/cpython",
       "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
       "file": "Lib/colorsys.py",
@@ -181,6 +196,7 @@
     {
       "id": "pygo-fractions-round-to-exponent",
       "pair": "python->go",
+      "split": "dev",
       "repo": "https://github.com/python/cpython",
       "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
       "file": "Lib/fractions.py",
@@ -195,6 +211,7 @@
     {
       "id": "jsts-ms-parse",
       "pair": "javascript->typescript",
+      "split": "test",
       "repo": "https://github.com/vercel/ms",
       "commit": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
       "file": "index.js",
@@ -206,6 +223,7 @@
     {
       "id": "jsts-ms-fmtshort",
       "pair": "javascript->typescript",
+      "split": "dev",
       "repo": "https://github.com/vercel/ms",
       "commit": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
       "file": "index.js",
@@ -217,6 +235,7 @@
     {
       "id": "jsts-parsems-parsemilliseconds",
       "pair": "javascript->typescript",
+      "split": "dev",
       "repo": "https://github.com/sindresorhus/parse-ms",
       "commit": "265f81cac937a9720a04bb754b6e739d8c6a5130",
       "file": "index.js",
@@ -231,6 +250,7 @@
     {
       "id": "jsts-prettyms-prettymilliseconds",
       "pair": "javascript->typescript",
+      "split": "test",
       "repo": "https://github.com/sindresorhus/pretty-ms",
       "commit": "e9e798bce63bbe4a4dd033e3ddca6f9243970375",
       "file": "index.js",
@@ -246,6 +266,7 @@
     {
       "id": "jsts-lodash-tointeger",
       "pair": "javascript->typescript",
+      "split": "dev",
       "repo": "https://github.com/lodash/lodash",
       "commit": "c6e281b878b315c7a10d90f9c2af4cdb112d9625",
       "file": "toInteger.js",
@@ -257,6 +278,7 @@
     {
       "id": "jsts-moment-absfloor",
       "pair": "javascript->typescript",
+      "split": "test",
       "repo": "https://github.com/moment/moment",
       "commit": "485d9a7d709bd5f3869a7ad24630cf0746d072dc",
       "file": "src/lib/utils/abs-floor.js",
@@ -268,6 +290,7 @@
     {
       "id": "jsts-moment-daysinmonth",
       "pair": "javascript->typescript",
+      "split": "dev",
       "repo": "https://github.com/moment/moment",
       "commit": "485d9a7d709bd5f3869a7ad24630cf0746d072dc",
       "file": "src/lib/units/month.js",
@@ -282,6 +305,7 @@
     {
       "id": "pyts-calendar-weekday",
       "pair": "python->typescript",
+      "split": "dev",
       "repo": "https://github.com/python/cpython",
       "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
       "file": "Lib/calendar.py",
@@ -297,6 +321,7 @@
     {
       "id": "pyts-colorsys-hsv-to-rgb",
       "pair": "python->typescript",
+      "split": "test",
       "repo": "https://github.com/python/cpython",
       "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
       "file": "Lib/colorsys.py",
@@ -311,6 +336,7 @@
     {
       "id": "pyts-colorsys-rgb-to-hsv",
       "pair": "python->typescript",
+      "split": "dev",
       "repo": "https://github.com/python/cpython",
       "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
       "file": "Lib/colorsys.py",
@@ -322,6 +348,7 @@
     {
       "id": "pyts-fractions-round-to-figures",
       "pair": "python->typescript",
+      "split": "dev",
       "repo": "https://github.com/python/cpython",
       "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
       "file": "Lib/fractions.py",
@@ -333,6 +360,7 @@
     {
       "id": "pyts-pydatetime-check-date-fields",
       "pair": "python->typescript",
+      "split": "test",
       "repo": "https://github.com/python/cpython",
       "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
       "file": "Lib/_pydatetime.py",
@@ -347,6 +375,7 @@
     {
       "id": "pyts-pydatetime-days-before-year",
       "pair": "python->typescript",
+      "split": "test",
       "repo": "https://github.com/python/cpython",
       "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
       "file": "Lib/_pydatetime.py",
