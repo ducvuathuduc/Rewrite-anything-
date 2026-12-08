@@ -7,7 +7,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { FORMAT_GO, FORMAT_GO_TEST, ISVALID_GO, ISVALID_GO_TEST } from "../src/analyst/fixtures.js";
-import { runStubGate } from "../src/verifier/stub-gate.js";
+import { runStubGate, scanStubMarkers } from "../src/verifier/stub-gate.js";
 
 const STUBBED_GO = `package datefns
 
@@ -197,5 +197,90 @@ describe("Stub_Gate real fixtures", () => {
       tsTest,
     });
     expect(result).toEqual({ passed: true, markerHits: [], copiedAnswers: [] });
+  });
+});
+
+// Requirement 10.6 of the polyglot-parity-toolkit spec: P0 language markers.
+const STUBBED_PY = `def add_days(d, n):
+    pass
+
+async def fetch(
+    url: str,
+) -> dict[str, int]:
+    """Fetch a page.
+
+    pass
+    """
+    ...
+
+def one_liner(x): pass
+
+def parse(s):
+    raise NotImplementedError("later")
+
+def keep(x):
+    pass
+    return x
+
+def real(x):
+    if x:
+        pass
+    return x
+
+class Proto:
+    @abstractmethod
+    def area(self):
+        pass
+
+    @overload
+    def get(self, k: int) -> int: ...
+`;
+
+const STUBBED_TS = `export function addDays(d: Date, n: number): Date {
+  throw new Error("Not Implemented");
+}
+export const f = () => { throw Error('not implemented') };
+export function g(): never {
+  throw new Error("not implemented yet: " + name);
+}
+`;
+
+describe("Stub_Gate P0 language markers (scanStubMarkers)", () => {
+  it("flags pass/ellipsis-only Python bodies and raise NotImplementedError with 1-based lines", () => {
+    expect(scanStubMarkers([{ file: "port/datefns.py", text: STUBBED_PY }])).toEqual([
+      { marker: "pass-only body", file: "port/datefns.py", line: 2 },
+      { marker: "ellipsis-only body", file: "port/datefns.py", line: 11 },
+      { marker: "pass-only body", file: "port/datefns.py", line: 13 },
+      { marker: "raise NotImplementedError", file: "port/datefns.py", line: 16 },
+    ]);
+  });
+
+  it("flags JS/TS throw new Error(\"not implemented\") in any letter case", () => {
+    expect(scanStubMarkers([{ file: "src/addDays.ts", text: STUBBED_TS }])).toEqual([
+      { marker: 'throw new Error("not implemented")', file: "src/addDays.ts", line: 2 },
+      { marker: "not implemented", file: "src/addDays.ts", line: 2 },
+      { marker: 'throw new Error("not implemented")', file: "src/addDays.ts", line: 4 },
+      { marker: "not implemented", file: "src/addDays.ts", line: 4 },
+      { marker: "not implemented", file: "src/addDays.ts", line: 6 },
+    ]);
+  });
+
+  it("applies language markers by file extension and keeps the Go markers", () => {
+    const hits = scanStubMarkers([
+      { file: "a.go", text: "func F() {\n\tpanic(\"todo\")\n}\n" },
+      { file: "b.js", text: "def f():\n    pass\n" },
+      { file: "c.py", text: 'throw new Error("not implemented")\n' },
+    ]);
+    expect(hits).toEqual([
+      { marker: 'panic("todo")', file: "a.go", line: 2 },
+      { marker: "TODO", file: "a.go", line: 2 },
+      { marker: "not implemented", file: "c.py", line: 1 },
+    ]);
+  });
+
+  it("passes clean Python and TypeScript ports", () => {
+    const py = "def add_days(d, n):\n    \"\"\"Add n days.\"\"\"\n    return d + n\n";
+    const ts = "export function addDays(d: number, n: number): number {\n  return d + n;\n}\n";
+    expect(scanStubMarkers([{ file: "x.py", text: py }, { file: "x.ts", text: ts }])).toEqual([]);
   });
 });
