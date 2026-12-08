@@ -1,0 +1,25 @@
+{
+  "name": "{{plugin}}",
+  "displayName": "{{product}}",
+  "version": "{{version}}",
+  "description": "Parity skills, subagents and MCP server for porting code between languages; a port lands only at parity gate verdict parity.",
+  "author": {
+    "name": "{{product}} contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "porting",
+    "parity",
+    "migration",
+    "mcp"
+  ],
+  "mcpServers": {
+    "{{mcpServer}}": {
+      "command": "{{mcpCommand}}",
+      "args": [],
+      "env": {
+        "SIE_API_KEY": "${SIE_API_KEY:-}"
+      }
+    }
+  }
+}

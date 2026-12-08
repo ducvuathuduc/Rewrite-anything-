@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "twinport": {
+      "command": "twinport-mcp",
+      "args": [],
+      "env": {
+        "SIE_API_KEY": "${env:SIE_API_KEY}"
+      }
+    }
+  }
+}
