@@ -33,7 +33,7 @@ Conventions used in every task:
     - Files: `src/product.ts` (display name `Twinport`, CLI name `twinport`, single constant per Requirement 23.3), `src/toolkit-cli.ts` (entry that prints `--help` and `--version` from the constant; commands are added in task 20), `package.json`, `package-lock.json`, `tests/product.test.ts`
     - Add `@modelcontextprotocol/sdk@1.32.2`, bump `zod` to `^3.25`; `bin` maps `twinport` to `dist/toolkit-cli.js` and keeps `migration-agent` to `dist/cli.js`
     - Must not touch: `src/cli.ts` and every other existing `src/` file
-    - Accept: Base; `node dist/toolkit-cli.js --help` and `node dist/cli.js --help` exit 0
+    - Accept: Base; `node dist/toolkit-cli.js --help` exits 0; `node dist/cli.js --help` keeps its `9860492` exit code (1, Requirement 1.7 and 18.5)
     - _Requirements: 18.5, 23.3, 23.8_
 
   - [~] 1.3 [Kiro] Run the USPTO search for "Twinport" and record it

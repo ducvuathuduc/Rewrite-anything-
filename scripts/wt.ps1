@@ -55,4 +55,23 @@ git worktree add -b $Branch $WtPath $BaseSha
 if ($LASTEXITCODE -ne 0) { Fail "git worktree add failed for $WtPath" }
 
 Write-Output "wt.ps1: created $WtPath on $Branch from $BaseBranch ($($BaseSha.Substring(0, 7)))"
+
+# vendor/date-fns is gitignored, so a fresh worktree lacks it and its tests fail.
+# Point the worktree at the main checkout's copy with a directory junction.
+$VendorSrc = Join-Path $MainCheckout 'vendor\date-fns'
+$VendorDst = Join-Path $WtPath 'vendor\date-fns'
+if (-not (Test-Path -LiteralPath $VendorSrc)) {
+  [Console]::Error.WriteLine("wt.ps1: warning: $VendorSrc not found; no junction created")
+} elseif (Test-Path -LiteralPath $VendorDst) {
+  Write-Output "wt.ps1: $VendorDst already exists; junction not needed"
+} else {
+  $VendorParent = Split-Path -Parent $VendorDst
+  if (-not (Test-Path -LiteralPath $VendorParent)) {
+    New-Item -ItemType Directory -Path $VendorParent | Out-Null
+  }
+  cmd /c mklink /J "`"$VendorDst`"" "`"$VendorSrc`"" | Out-Null
+  if ($LASTEXITCODE -ne 0) { Fail "mklink /J failed for $VendorDst" }
+  Write-Output "wt.ps1: linked $VendorDst -> $VendorSrc (directory junction)"
+}
+
 git worktree list
