@@ -1,24 +1,50 @@
 #!/usr/bin/env node
 /**
- * Toolkit_CLI entry (`twinport`). Task 1.2 ships `--help` and `--version`
- * only; task 20 adds the 11 commands of Requirement 18.1.
+ * Toolkit_CLI entry (`twinport`; task 1.2, dispatch in task 20.1;
+ * Requirements 18.1, 18.2, 18.4, 18.6).
  *
- * Every name it prints comes from `PRODUCT` (Requirement 23.3). The
- * Legacy_CLI `migration-agent` stays in `src/cli.ts` (Requirement 23.8).
+ * `COMMANDS` is the dispatch table: one `CommandSpec` per line, in the order
+ * the top-level `--help` lists them. A new command is one import and one line
+ * in the table. The dispatcher answers `--help` / `--version`, picks the
+ * command by its leading words ("audit verify" is two words), answers the
+ * command's `--help` from its spec, parses its flags (usage error: exit 2 with
+ * the reason and the usage line on stderr, before the command runs), then runs
+ * it with one adapter registry whose adapters are disposed afterwards.
+ *
+ * `run` returns a number for help, version and usage errors and a promise for
+ * a command run. Every name it prints comes from `PRODUCT` (Requirement 23.3).
+ * The Legacy_CLI `migration-agent` stays in `src/cli.ts` (Requirement 23.8).
  */
 import { readFileSync, realpathSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createDefaultRegistry, type DefaultRegistry } from "./adapters/index.js";
+import { currentKeyValues } from "./config.js";
+import { GuardBlockedError } from "./engine/sandbox.js";
 import { PRODUCT, type Product } from "./product.js";
+import { redact } from "./redact.js";
+import { EXIT_USAGE, type CommandContext, type CommandSpec, type Io, commandHelp, commandUsage, findCommand, parseFlags } from "./toolkit-cli/command.js";
+import { gateCommand } from "./toolkit-cli/commands/gate.js";
+import { portCommand } from "./toolkit-cli/commands/port.js";
+import { CliStop, defaultRunsDir, newRunId } from "./toolkit-cli/shared.js";
 
-/** Exit code for a usage error (Requirement 18.6). */
-export const EXIT_USAGE = 2;
+export { EXIT_USAGE, type CommandContext, type CommandSpec, type Io };
+
+/**
+ * The dispatch table. Task 20.2 adds `init`, `pairs`, `plan`, `record`,
+ * `replay`, `fuzz`, `report` and `audit verify`; `bench` comes later.
+ */
+export const COMMANDS: readonly CommandSpec[] = [
+  gateCommand,
+  portCommand,
+];
 
 export function usageLine(product: Product = PRODUCT): string {
   return `Usage: ${product.cliName} [--help] [--version] <command> [flags]`;
 }
 
-export function helpText(product: Product = PRODUCT): string {
+export function helpText(product: Product = PRODUCT, commands: readonly CommandSpec[] = COMMANDS): string {
+  const width = Math.max(0, ...commands.map((c) => c.name.length));
   return [
     `${product.displayName}: check that a port behaves like the original.`,
     "",
@@ -29,11 +55,14 @@ export function helpText(product: Product = PRODUCT): string {
     "  -V, --version  Print the version and exit.",
     "",
     "Commands:",
-    "  None in this build yet.",
+    ...(commands.length === 0 ? ["  None in this build yet."] : commands.map((c) => `  ${c.name.padEnd(width)}  ${c.summary}`)),
+    "",
+    `Run \`${product.cliName} <command> --help\` for a command's flags and examples.`,
     "",
     "Examples:",
     `  ${product.cliName} --help`,
     `  ${product.cliName} --version`,
+    ...commands.slice(0, 1).map((c) => `  ${product.cliName} ${c.name} --help`),
     "",
   ].join("\n");
 }
@@ -52,35 +81,87 @@ export function packageVersion(): string {
   return pkg.version;
 }
 
-export interface Io {
-  out: (text: string) => void;
-  err: (text: string) => void;
+/** Replaceable parts of a command run (tests). */
+export interface RunDeps {
+  commands?: readonly CommandSpec[];
+  context?: Partial<Omit<CommandContext, "io" | "product">>;
 }
 
-/** Runs the CLI on `argv` (without node and script path); returns the exit code. */
+/** Runs the CLI on `argv` (without node and script path); returns the exit code, or a promise of it for a command run. */
 export function run(
   argv: readonly string[],
   io: Io,
   product: Product = PRODUCT,
   version: () => string = packageVersion,
-): number {
+  deps: RunDeps = {},
+): number | Promise<number> {
+  const commands = deps.commands ?? COMMANDS;
   const [first] = argv;
   if (first === "--help" || first === "-h") {
-    io.out(helpText(product));
+    io.out(helpText(product, commands));
     return 0;
   }
   if (first === "--version" || first === "-V") {
     io.out(versionText(version(), product));
     return 0;
   }
-  const reason =
-    first === undefined
-      ? "missing command"
-      : first.startsWith("-")
-        ? `unknown flag: ${first}`
-        : `unknown command: ${first}`;
-  io.err(`${product.cliName}: ${reason}\n${usageLine(product)}\n`);
-  return EXIT_USAGE;
+  const found = first === undefined || first.startsWith("-") ? undefined : findCommand(commands, argv);
+  if (found === undefined) {
+    const reason =
+      first === undefined ? "missing command" : first.startsWith("-") ? `unknown flag: ${first}` : `unknown command: ${first}`;
+    io.err(`${product.cliName}: ${reason}\n${usageLine(product)}\n`);
+    return EXIT_USAGE;
+  }
+  const { spec, rest } = found;
+  if (rest.includes("--help") || rest.includes("-h")) {
+    io.out(commandHelp(product, spec));
+    return 0;
+  }
+  const cwd = deps.context?.cwd ?? process.cwd();
+  const parsed = parseFlags(spec, rest, cwd);
+  if (!parsed.ok) {
+    io.err(`${product.cliName} ${spec.name}: ${parsed.reason}\n${commandUsage(product, spec)}\n`);
+    return EXIT_USAGE;
+  }
+  const runsFlag = parsed.flags["runs-dir"];
+  const ctx: CommandContext = {
+    io,
+    product,
+    cwd,
+    env: deps.context?.env ?? process.env,
+    registry: deps.context?.registry ?? (() => createDefaultRegistry()),
+    runsDir: typeof runsFlag === "string" ? runsFlag : (deps.context?.runsDir ?? defaultRunsDir(product)),
+    newRunId: deps.context?.newRunId ?? (() => newRunId()),
+    services: deps.context?.services ?? {},
+  };
+  return runCommand(spec, parsed.flags, ctx);
+}
+
+async function runCommand(spec: CommandSpec, flags: Record<string, string | number | boolean | undefined>, ctx: CommandContext): Promise<number> {
+  const { io, product } = ctx;
+  let registry: DefaultRegistry | undefined;
+  const once: CommandContext = { ...ctx, registry: () => (registry ??= ctx.registry()) };
+  const say = (text: string): string => redact(text, currentKeyValues());
+  try {
+    return await spec.run(flags, once);
+  } catch (e) {
+    if (e instanceof CliStop) {
+      io.err(`${product.cliName} ${spec.name}: ${say(e.message)}\n${e.usage ? `${commandUsage(product, spec)}\n` : ""}`);
+      return e.exitCode;
+    }
+    if (e instanceof GuardBlockedError) {
+      io.err(`${product.cliName} ${spec.name}: ${say(e.message)}\n`);
+      return 1;
+    }
+    io.err(`${product.cliName} ${spec.name}: error: ${say(e instanceof Error ? e.message : String(e))}\n`);
+    return 1;
+  } finally {
+    try {
+      registry?.disposeAll();
+    } catch (e) {
+      io.err(`${product.cliName} ${spec.name}: cleanup: ${say((e as Error).message)}\n`);
+    }
+  }
 }
 
 function isMain(): boolean {
@@ -94,8 +175,18 @@ function isMain(): boolean {
 }
 
 if (isMain()) {
-  process.exitCode = run(process.argv.slice(2), {
-    out: (text) => process.stdout.write(text),
-    err: (text) => process.stderr.write(text),
-  });
+  Promise.resolve(
+    run(process.argv.slice(2), {
+      out: (text) => process.stdout.write(text),
+      err: (text) => process.stderr.write(text),
+    }),
+  ).then(
+    (code) => {
+      process.exitCode = code;
+    },
+    (e: unknown) => {
+      process.stderr.write(`${PRODUCT.cliName}: ${(e as Error).message}\n`);
+      process.exitCode = 1;
+    },
+  );
 }
