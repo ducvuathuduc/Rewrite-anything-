@@ -5,6 +5,9 @@
 templates/** text eol=lf
 plugins/** text eol=lf
 
+# The Fuzzer golden Cases are compared byte for byte (Requirement 7.9).
+tests/fixtures/fuzzer/*.json text eol=lf
+
 # Trace_File fixtures are parsed; a CR byte makes them malformed (Requirement 4.3).
 tests/fixtures/secret-scan/*.jsonl text eol=lf
 
