@@ -1,0 +1,756 @@
+// Code generated from harness/go/runner/main.go.tmpl by Twinport. DO NOT EDIT.
+//
+// Twinport Go runner harness: runs one Case of a Unit (task 4.4; Requirements 2.1,
+// 3.2, 3.3). The Go adapter renders this template into a main package next to the
+// port, builds it, and runs the binary once per Case.
+//
+// Template fields (plain double-brace dot-field substitutions, valid for text/template too):
+//   UnitImport      import spec(s) of the port's package, e.g. `fixunit "example.com/m/fixunit"`
+//   Units           map entries from Unit symbol to function, e.g. `"Add": fixunit.Add,`
+//   ErrorSentinels  entries naming error values, e.g. `{"ErrRange", fixunit.ErrRange},`; may be empty
+//   PinHook         statements that hand the *twinport.Pinned named `pinned` to the port,
+//                   e.g. `fixunit.Now = pinned.Now`; may be empty
+//
+// The binary reads one Case line from stdin, applies the Pinned_Environment through
+// twinport.Apply, picks the function named by unit.symbol, decodes the arguments
+// into its parameter types by reflection, calls it once and writes exactly one
+// Observation line to stdout. Diagnostics go to stderr; a harness problem (bad Case
+// line, unknown symbol, a result with no Canonical form) exits non-zero.
+//
+// Outcomes: a trailing `error` result that is non-nil gives a throw Observation; a
+// panic gives a throw Observation of kind "panic <name>". The error name is the
+// first ErrorSentinels entry that errors.Is matches, else the value's Kind() string
+// method, else its Go type ("error" for errors.New and fmt.Errorf values).
+// Otherwise the result is a return Observation: no value -> null, one value ->
+// that value, several -> a list.
+//
+// The Unit's writes to os.Stdout are captured into the Observation's `stdout`
+// field, capped at 1,048,576 bytes with `stdoutOverflow` set past the cap.
+//
+// Values on the wire (Canonical_Value): int -> intN/uintN (out of range is
+// unbuildable); float -> float32/float64; str and decimal -> string; bytes ->
+// []byte; list -> slice or array; map -> map[K]V; set -> map[T]struct{};
+// datetime -> time.Time; null -> nil pointer, slice, map or interface. An `any`
+// parameter takes the natural Go value (int -> int64, list -> []any, map ->
+// map[any]any, set -> map[any]struct{}). Encoding: a nil slice or map is an empty
+// list, map or set; a time.Time carries its zone name unless it is UTC; *big.Int
+// is an int.
+package main
+
+import (
+	"bufio"
+	"encoding/base64"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"math"
+	"math/big"
+	"os"
+	"reflect"
+	"strconv"
+	"strings"
+	"time"
+
+	"twinport/harness/twinport"
+
+	{{.UnitImport}}
+)
+
+var units = map[string]any{
+	{{.Units}}
+}
+
+var sentinels = []struct {
+	name string
+	err  error
+}{
+	{{.ErrorSentinels}}
+}
+
+func installPin(pinned *twinport.Pinned) {
+	_ = pinned
+	{{.PinHook}}
+}
+
+const (
+	protocolVersion = 1
+	stdoutCapBytes  = 1_048_576
+	maxValueDepth   = 64
+)
+
+// ---------------------------------------------------------------------------
+// Wire shapes
+
+type wire struct {
+	T string          `json:"t"`
+	V json.RawMessage `json:"v,omitempty"`
+}
+
+type caseLine struct {
+	V    int `json:"v"`
+	Unit struct {
+		File   string `json:"file"`
+		Symbol string `json:"symbol"`
+	} `json:"unit"`
+	Args    []wire       `json:"args"`
+	Env     twinport.Env `json:"env"`
+	Mutable []struct {
+		Position int    `json:"position"`
+		Name     string `json:"name"`
+	} `json:"mutable"`
+}
+
+type tagOnly struct {
+	T string `json:"t"`
+}
+
+type tagged struct {
+	T string `json:"t"`
+	V any    `json:"v"`
+}
+
+type datetimeV struct {
+	Ms   string `json:"ms"`
+	Zone string `json:"zone,omitempty"`
+}
+
+type obsError struct {
+	Kind    string `json:"kind"`
+	Message string `json:"message"`
+}
+
+type mutated struct {
+	Position int `json:"position"`
+	Value    any `json:"value"`
+}
+
+type observation struct {
+	V              int       `json:"v"`
+	Kind           string    `json:"kind"`
+	Value          any       `json:"value,omitempty"`
+	Error          *obsError `json:"error,omitempty"`
+	Stdout         string    `json:"stdout"`
+	Mutated        []mutated `json:"mutated"`
+	StdoutOverflow bool      `json:"stdoutOverflow,omitempty"`
+}
+
+type unbuildableLine struct {
+	V      int    `json:"v"`
+	Kind   string `json:"kind"`
+	Reason string `json:"reason"`
+}
+
+type unbuildable struct{ msg string }
+
+func (u *unbuildable) Error() string { return u.msg }
+
+func cannot(format string, a ...any) error { return &unbuildable{fmt.Sprintf(format, a...)} }
+
+// ---------------------------------------------------------------------------
+// Decoding
+
+var (
+	timeType   = reflect.TypeOf(time.Time{})
+	bigIntType = reflect.TypeOf(big.Int{})
+	errorType  = reflect.TypeOf((*error)(nil)).Elem()
+)
+
+func payloadString(w wire) (string, error) {
+	var s string
+	if err := json.Unmarshal(w.V, &s); err != nil {
+		return "", cannot("%s payload is not a string", w.T)
+	}
+	return s, nil
+}
+
+func parseFloatText(s string) (float64, error) {
+	switch s {
+	case "nan":
+		return math.NaN(), nil
+	case "inf":
+		return math.Inf(1), nil
+	case "-inf":
+		return math.Inf(-1), nil
+	}
+	f, err := strconv.ParseFloat(s, 64)
+	if err != nil {
+		return 0, cannot("float payload %q", s)
+	}
+	return f, nil
+}
+
+func parseInt(w wire) (*big.Int, error) {
+	s, err := payloadString(w)
+	if err != nil {
+		return nil, err
+	}
+	n, ok := new(big.Int).SetString(s, 10)
+	if !ok {
+		return nil, cannot("int payload %q", s)
+	}
+	return n, nil
+}
+
+func members(w wire) ([]wire, error) {
+	var ms []wire
+	if err := json.Unmarshal(w.V, &ms); err != nil {
+		return nil, cannot("%s payload is not an array", w.T)
+	}
+	return ms, nil
+}
+
+func pairs(w wire) ([][2]wire, error) {
+	var ps [][2]wire
+	if err := json.Unmarshal(w.V, &ps); err != nil {
+		return nil, cannot("map payload is not an array of pairs")
+	}
+	return ps, nil
+}
+
+func decodeTime(w wire) (time.Time, error) {
+	var d datetimeV
+	if err := json.Unmarshal(w.V, &d); err != nil {
+		return time.Time{}, cannot("datetime payload")
+	}
+	ms, err := strconv.ParseInt(d.Ms, 10, 64)
+	if err != nil {
+		return time.Time{}, cannot("datetime ms %q outside int64", d.Ms)
+	}
+	t := time.UnixMilli(ms).UTC()
+	if d.Zone != "" {
+		loc, err := time.LoadLocation(d.Zone)
+		if err != nil {
+			return time.Time{}, cannot("unknown zone %q", d.Zone)
+		}
+		t = t.In(loc)
+	}
+	return t, nil
+}
+
+func isSetType(t reflect.Type) bool {
+	return t.Kind() == reflect.Map && t.Elem().Kind() == reflect.Struct && t.Elem().NumField() == 0
+}
+
+// decodeAny builds the natural Go value for an `any` parameter.
+func decodeAny(w wire, depth int) (any, error) {
+	switch w.T {
+	case "null":
+		return nil, nil
+	case "bool", "int", "float", "str", "decimal", "bytes", "datetime":
+		natural := map[string]reflect.Type{
+			"bool": reflect.TypeOf(false), "int": reflect.TypeOf(int64(0)), "float": reflect.TypeOf(float64(0)),
+			"str": reflect.TypeOf(""), "decimal": reflect.TypeOf(""), "bytes": reflect.TypeOf([]byte(nil)), "datetime": timeType,
+		}[w.T]
+		v, err := decode(w, natural, depth)
+		if err != nil {
+			return nil, err
+		}
+		return v.Interface(), nil
+	case "list":
+		v, err := decode(w, reflect.TypeOf([]any(nil)), depth)
+		if err != nil {
+			return nil, err
+		}
+		return v.Interface(), nil
+	case "set":
+		v, err := decode(w, reflect.TypeOf(map[any]struct{}(nil)), depth)
+		if err != nil {
+			return nil, err
+		}
+		return v.Interface(), nil
+	case "map":
+		v, err := decode(w, reflect.TypeOf(map[any]any(nil)), depth)
+		if err != nil {
+			return nil, err
+		}
+		return v.Interface(), nil
+	case "undefined":
+		return nil, cannot("Go has no undefined value")
+	}
+	return nil, cannot("unknown Canonical tag %q", w.T)
+}
+
+func decode(w wire, t reflect.Type, depth int) (reflect.Value, error) {
+	if depth > maxValueDepth+1 {
+		return reflect.Value{}, cannot("value nests deeper than %d levels", maxValueDepth)
+	}
+	if t.Kind() == reflect.Interface {
+		if t.NumMethod() != 0 {
+			return reflect.Value{}, cannot("cannot build interface type %s", t)
+		}
+		x, err := decodeAny(w, depth)
+		if err != nil {
+			return reflect.Value{}, err
+		}
+		out := reflect.New(t).Elem()
+		if x != nil {
+			out.Set(reflect.ValueOf(x))
+		}
+		return out, nil
+	}
+	if w.T == "null" {
+		switch t.Kind() {
+		case reflect.Pointer, reflect.Slice, reflect.Map:
+			return reflect.Zero(t), nil
+		}
+		return reflect.Value{}, cannot("null cannot be built as %s", t)
+	}
+	if t.Kind() == reflect.Pointer {
+		inner, err := decode(w, t.Elem(), depth)
+		if err != nil {
+			return reflect.Value{}, err
+		}
+		p := reflect.New(t.Elem())
+		p.Elem().Set(inner)
+		return p, nil
+	}
+	mismatch := func() (reflect.Value, error) {
+		return reflect.Value{}, cannot("%s cannot be built as %s", w.T, t)
+	}
+	out := reflect.New(t).Elem()
+	switch w.T {
+	case "bool":
+		if t.Kind() != reflect.Bool {
+			return mismatch()
+		}
+		var b bool
+		if err := json.Unmarshal(w.V, &b); err != nil {
+			return reflect.Value{}, cannot("bool payload")
+		}
+		out.SetBool(b)
+	case "int":
+		n, err := parseInt(w)
+		if err != nil {
+			return reflect.Value{}, err
+		}
+		switch t.Kind() {
+		case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+			if !n.IsInt64() || out.OverflowInt(n.Int64()) {
+				return reflect.Value{}, cannot("int %s is outside %s", n, t)
+			}
+			out.SetInt(n.Int64())
+		case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr:
+			if n.Sign() < 0 || !n.IsUint64() || out.OverflowUint(n.Uint64()) {
+				return reflect.Value{}, cannot("int %s is outside %s", n, t)
+			}
+			out.SetUint(n.Uint64())
+		case reflect.Struct:
+			if t != bigIntType {
+				return mismatch()
+			}
+			out.Set(reflect.ValueOf(*n))
+		default:
+			return mismatch()
+		}
+	case "float":
+		if t.Kind() != reflect.Float32 && t.Kind() != reflect.Float64 {
+			return mismatch()
+		}
+		s, err := payloadString(w)
+		if err != nil {
+			return reflect.Value{}, err
+		}
+		f, err := parseFloatText(s)
+		if err != nil {
+			return reflect.Value{}, err
+		}
+		if t.Kind() == reflect.Float32 && float64(float32(f)) != f && !math.IsNaN(f) {
+			return reflect.Value{}, cannot("float %s is not exact as float32", s)
+		}
+		out.SetFloat(f)
+	case "str", "decimal":
+		if t.Kind() != reflect.String {
+			return mismatch()
+		}
+		s, err := payloadString(w)
+		if err != nil {
+			return reflect.Value{}, err
+		}
+		out.SetString(s)
+	case "bytes":
+		if t.Kind() != reflect.Slice || t.Elem().Kind() != reflect.Uint8 {
+			return mismatch()
+		}
+		s, err := payloadString(w)
+		if err != nil {
+			return reflect.Value{}, err
+		}
+		b, err := base64.StdEncoding.DecodeString(s)
+		if err != nil {
+			return reflect.Value{}, cannot("bytes payload is not base64")
+		}
+		out.SetBytes(b)
+	case "list":
+		ms, err := members(w)
+		if err != nil {
+			return reflect.Value{}, err
+		}
+		switch t.Kind() {
+		case reflect.Slice:
+			out = reflect.MakeSlice(t, len(ms), len(ms))
+		case reflect.Array:
+			if t.Len() != len(ms) {
+				return reflect.Value{}, cannot("list of %d cannot be built as %s", len(ms), t)
+			}
+		default:
+			return mismatch()
+		}
+		for i, m := range ms {
+			v, err := decode(m, t.Elem(), depth+1)
+			if err != nil {
+				return reflect.Value{}, err
+			}
+			out.Index(i).Set(v)
+		}
+	case "set":
+		if !isSetType(t) {
+			return mismatch()
+		}
+		ms, err := members(w)
+		if err != nil {
+			return reflect.Value{}, err
+		}
+		out = reflect.MakeMapWithSize(t, len(ms))
+		for _, m := range ms {
+			k, err := decode(m, t.Key(), depth+1)
+			if err != nil {
+				return reflect.Value{}, err
+			}
+			if !k.Comparable() {
+				return reflect.Value{}, cannot("set member of type %s is not comparable in Go", k.Type())
+			}
+			out.SetMapIndex(k, reflect.Zero(t.Elem()))
+		}
+	case "map":
+		if t.Kind() != reflect.Map || isSetType(t) {
+			return mismatch()
+		}
+		ps, err := pairs(w)
+		if err != nil {
+			return reflect.Value{}, err
+		}
+		out = reflect.MakeMapWithSize(t, len(ps))
+		for _, p := range ps {
+			k, err := decode(p[0], t.Key(), depth+1)
+			if err != nil {
+				return reflect.Value{}, err
+			}
+			if !k.Comparable() {
+				return reflect.Value{}, cannot("map key of type %s is not comparable in Go", k.Type())
+			}
+			v, err := decode(p[1], t.Elem(), depth+1)
+			if err != nil {
+				return reflect.Value{}, err
+			}
+			out.SetMapIndex(k, v)
+		}
+	case "datetime":
+		if t != timeType {
+			return mismatch()
+		}
+		tm, err := decodeTime(w)
+		if err != nil {
+			return reflect.Value{}, err
+		}
+		out.Set(reflect.ValueOf(tm))
+	case "undefined":
+		return reflect.Value{}, cannot("Go has no undefined value")
+	default:
+		return reflect.Value{}, cannot("unknown Canonical tag %q", w.T)
+	}
+	return out, nil
+}
+
+// ---------------------------------------------------------------------------
+// Encoding
+
+func floatText(f float64) string {
+	switch {
+	case math.IsNaN(f):
+		return "nan"
+	case math.IsInf(f, 1):
+		return "inf"
+	case math.IsInf(f, -1):
+		return "-inf"
+	}
+	return strconv.FormatFloat(f, 'g', -1, 64)
+}
+
+func encode(v reflect.Value, depth int) (any, error) {
+	if depth > maxValueDepth {
+		return nil, fmt.Errorf("result nests deeper than %d levels (or is cyclic)", maxValueDepth)
+	}
+	if !v.IsValid() {
+		return tagOnly{"null"}, nil
+	}
+	switch v.Kind() {
+	case reflect.Interface, reflect.Pointer:
+		if v.IsNil() {
+			return tagOnly{"null"}, nil
+		}
+		return encode(v.Elem(), depth)
+	}
+	t := v.Type()
+	if t == timeType {
+		tm := v.Interface().(time.Time)
+		d := datetimeV{Ms: strconv.FormatInt(tm.UnixMilli(), 10)}
+		if name := tm.Location().String(); name != "UTC" {
+			d.Zone = name
+		}
+		return tagged{"datetime", d}, nil
+	}
+	if t == bigIntType {
+		n := v.Interface().(big.Int)
+		return tagged{"int", n.String()}, nil
+	}
+	switch v.Kind() {
+	case reflect.Bool:
+		return tagged{"bool", v.Bool()}, nil
+	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+		return tagged{"int", strconv.FormatInt(v.Int(), 10)}, nil
+	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr:
+		return tagged{"int", strconv.FormatUint(v.Uint(), 10)}, nil
+	case reflect.Float32, reflect.Float64:
+		return tagged{"float", floatText(v.Float())}, nil
+	case reflect.String:
+		return tagged{"str", v.String()}, nil
+	case reflect.Slice, reflect.Array:
+		if v.Kind() == reflect.Slice && t.Elem().Kind() == reflect.Uint8 {
+			return tagged{"bytes", base64.StdEncoding.EncodeToString(v.Bytes())}, nil
+		}
+		out := make([]any, 0, v.Len())
+		for i := 0; i < v.Len(); i++ {
+			m, err := encode(v.Index(i), depth+1)
+			if err != nil {
+				return nil, err
+			}
+			out = append(out, m)
+		}
+		return tagged{"list", out}, nil
+	case reflect.Map:
+		set := isSetType(t)
+		out := make([]any, 0, v.Len())
+		it := v.MapRange()
+		for it.Next() {
+			k, err := encode(it.Key(), depth+1)
+			if err != nil {
+				return nil, err
+			}
+			if set {
+				out = append(out, k)
+				continue
+			}
+			x, err := encode(it.Value(), depth+1)
+			if err != nil {
+				return nil, err
+			}
+			out = append(out, []any{k, x})
+		}
+		if set {
+			return tagged{"set", out}, nil
+		}
+		return tagged{"map", out}, nil
+	}
+	return nil, fmt.Errorf("a %s has no Canonical_Value form", t)
+}
+
+func errName(err error) string {
+	for _, s := range sentinels {
+		if s.err != nil && errors.Is(err, s.err) {
+			return s.name
+		}
+	}
+	if k, ok := err.(interface{ Kind() string }); ok && k.Kind() != "" {
+		return k.Kind()
+	}
+	t := reflect.TypeOf(err)
+	for t.Kind() == reflect.Pointer {
+		t = t.Elem()
+	}
+	if t.PkgPath() == "errors" || t.PkgPath() == "fmt" {
+		return "error"
+	}
+	if t.PkgPath() == "runtime" {
+		return "runtime.Error"
+	}
+	return strings.TrimPrefix(reflect.TypeOf(err).String(), "*")
+}
+
+// ---------------------------------------------------------------------------
+// Stdout capture
+
+type capture struct {
+	buf      []byte
+	overflow bool
+	done     chan struct{}
+}
+
+func startCapture() (*capture, *os.File, *os.File, error) {
+	r, w, err := os.Pipe()
+	if err != nil {
+		return nil, nil, nil, err
+	}
+	c := &capture{done: make(chan struct{})}
+	go func() {
+		defer close(c.done)
+		chunk := make([]byte, 32*1024)
+		for {
+			n, err := r.Read(chunk)
+			if n > 0 {
+				if c.overflow || len(c.buf)+n > stdoutCapBytes {
+					c.overflow = true
+				} else {
+					c.buf = append(c.buf, chunk[:n]...)
+				}
+			}
+			if err != nil {
+				return
+			}
+		}
+	}()
+	return c, r, w, nil
+}
+
+// ---------------------------------------------------------------------------
+// One Case
+
+func fail(format string, a ...any) {
+	fmt.Fprintf(os.Stderr, "twinport runner: "+format+"\n", a...)
+	os.Exit(2)
+}
+
+func writeLine(out *os.File, v any) {
+	b, err := json.Marshal(v)
+	if err != nil {
+		fail("cannot encode the Observation: %v", err)
+	}
+	if _, err := out.Write(append(b, '\n')); err != nil {
+		fail("cannot write the Observation: %v", err)
+	}
+}
+
+func apply(env twinport.Env) {
+	pinned, err := twinport.Apply(env)
+	if err != nil {
+		fail("%v", err)
+	}
+	installPin(pinned)
+}
+
+func main() {
+	protoOut := os.Stdout
+	line, err := bufio.NewReader(os.Stdin).ReadString('\n')
+	if err != nil && err != io.EOF {
+		fail("cannot read the Case line: %v", err)
+	}
+	var c caseLine
+	if err := json.Unmarshal([]byte(strings.TrimRight(line, "\r\n")), &c); err != nil {
+		fail("Case line is not valid JSON: %v", err)
+	}
+	if c.V != protocolVersion {
+		fail("Case line version %d is not %d", c.V, protocolVersion)
+	}
+	apply(c.Env)
+
+	fn, ok := units[c.Unit.Symbol]
+	if !ok {
+		fail("%s has no symbol %s in this runner", c.Unit.File, c.Unit.Symbol)
+	}
+	fv := reflect.ValueOf(fn)
+	ft := fv.Type()
+	if ft.Kind() != reflect.Func {
+		fail("%s is not a function", c.Unit.Symbol)
+	}
+	if ft.IsVariadic() {
+		writeLine(protoOut, unbuildableLine{protocolVersion, "unbuildable", "variadic Go functions are not supported"})
+		return
+	}
+	if ft.NumIn() != len(c.Args) {
+		writeLine(protoOut, unbuildableLine{protocolVersion, "unbuildable", fmt.Sprintf("%s takes %d arguments, the Case has %d", c.Unit.Symbol, ft.NumIn(), len(c.Args))})
+		return
+	}
+	in := make([]reflect.Value, len(c.Args))
+	for i, a := range c.Args {
+		v, err := decode(a, ft.In(i), 1)
+		if err != nil {
+			writeLine(protoOut, unbuildableLine{protocolVersion, "unbuildable", fmt.Sprintf("argument %d: %v", i, err)})
+			return
+		}
+		in[i] = v
+	}
+
+	// Reapply so the random source starts at the seed for the call itself.
+	apply(c.Env)
+	cp, r, w, err := startCapture()
+	if err != nil {
+		fail("cannot capture stdout: %v", err)
+	}
+	var outs []reflect.Value
+	var panicked bool
+	var panicValue any
+	func() {
+		os.Stdout = w
+		defer func() {
+			os.Stdout = protoOut
+			if p := recover(); p != nil {
+				panicked, panicValue = true, p
+			}
+		}()
+		outs = fv.Call(in)
+	}()
+	w.Close()
+	<-cp.done
+	r.Close()
+
+	obs := observation{V: protocolVersion, Stdout: string(cp.buf), Mutated: []mutated{}, StdoutOverflow: cp.overflow}
+	values := outs
+	switch {
+	case panicked:
+		obs.Kind = "throw"
+		if e, ok := panicValue.(error); ok {
+			obs.Error = &obsError{"panic " + errName(e), e.Error()}
+		} else {
+			obs.Error = &obsError{"panic", fmt.Sprint(panicValue)}
+		}
+	case len(outs) > 0 && ft.Out(len(outs)-1) == errorType && !outs[len(outs)-1].IsNil():
+		e := outs[len(outs)-1].Interface().(error)
+		obs.Kind = "throw"
+		obs.Error = &obsError{errName(e), e.Error()}
+	default:
+		if len(outs) > 0 && ft.Out(len(outs)-1) == errorType {
+			values = outs[:len(outs)-1]
+		}
+		obs.Kind = "return"
+		var value any
+		switch len(values) {
+		case 0:
+			value = tagOnly{"null"}
+		case 1:
+			value, err = encode(values[0], 1)
+		default:
+			list := make([]any, len(values))
+			for i, v := range values {
+				if list[i], err = encode(v, 2); err != nil {
+					break
+				}
+			}
+			value = tagged{"list", list}
+		}
+		if err != nil {
+			fail("%s: %v", c.Unit.Symbol, err)
+		}
+		obs.Value = value
+	}
+	for _, m := range c.Mutable {
+		if m.Position < 0 || m.Position >= len(in) {
+			fail("mutable position %d is outside the %d arguments", m.Position, len(in))
+		}
+		v, err := encode(in[m.Position], 1)
+		if err != nil {
+			fail("argument %d: %v", m.Position, err)
+		}
+		obs.Mutated = append(obs.Mutated, mutated{m.Position, v})
+	}
+	writeLine(protoOut, obs)
+}
