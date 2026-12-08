@@ -9,12 +9,12 @@
  *     "pairs": ["typescript->go", "python->go", "javascript->typescript", "python->typescript"],
  *     "seed": 1234,                       // written by the split step (task 22.3)
  *     "tasks": [{
- *       "id": "tsgo-isvalid",
+ *       "id": "tsgo-example-fn",
  *       "pair": "typescript->go",
- *       "repo": "https://github.com/date-fns/date-fns",
+ *       "repo": "https://github.com/example-org/example-lib",
  *       "commit": "<40 hex>",
- *       "file": "src/isValid/index.ts",
- *       "symbol": "isValid",
+ *       "file": "src/exampleFn/index.ts",
+ *       "symbol": "exampleFn",
  *       "spdx": "MIT",
  *       "tags": [{ "tag": "date-time-or-locale", "line": 37 }],
  *       "split": "dev"                    // written with the seed (task 22.3)
