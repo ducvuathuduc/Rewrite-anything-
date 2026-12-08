@@ -96,4 +96,91 @@ describe("Pinned_Environment", () => {
     expect(SECRET_PATTERNS.map((p) => p.source)).toEqual(PATTERN_CHECKS.map((p) => p.js.source));
     expect(SECRET_PATTERNS.map((p) => p.flags)).toEqual(PATTERN_CHECKS.map((p) => p.js.flags));
   });
+
+  // Task 4.5 additions (Requirements 6.1, 6.2, 6.4, 6.8).
+
+  it("accepts the bounds of every range in Requirement 6.1", () => {
+    for (const instant of ["1970-01-01T00:00:00.000Z", "9999-12-31T23:59:59.999Z", "2024-02-29T00:00:00.000Z"]) {
+      expect(resolvePinnedEnv({ instant }, opts).ok).toBe(true);
+    }
+    for (const seed of [0, 4_294_967_295]) expect(resolvePinnedEnv({ seed }, opts).ok).toBe(true);
+    expect(resolvePinnedEnv({ zones: ZONES.filter((z) => z !== "Asia/Tokyo") }, opts).ok).toBe(true);
+    expect(resolvePinnedEnv({ locales: LOCALES.slice(0, 5) }, opts).ok).toBe(true);
+    const fifty = Object.fromEntries(Array.from({ length: 50 }, (_, i) => [`V${i}`, "x"]));
+    expect(resolvePinnedEnv({ vars: fifty }, opts).ok).toBe(true);
+    expect(resolvePinnedEnv({ vars: { ONE: "x", MAX: "y".repeat(1024) } }, opts).ok).toBe(true);
+    // Characters, not UTF-16 units: 1,024 emoji are 1,024 characters.
+    expect(resolvePinnedEnv({ vars: { EMOJI: "😀".repeat(1024) } }, opts).ok).toBe(true);
+  });
+
+  it("rejects each out-of-range value with its field name (Requirement 6.8)", () => {
+    const one = (raw: unknown): string => {
+      const m = messages(raw);
+      expect(m).toHaveLength(1);
+      return m[0]!;
+    };
+    for (const instant of ["2026-02-30T00:00:00.000Z", "2026-01-15T12:00:00.000+01:00", "2026-01-15 12:00:00.000Z", 1_700_000_000_000]) {
+      expect(one({ instant })).toMatch(/^pinned\.instant: /);
+    }
+    for (const seed of [1.5, "1", Number.NaN]) expect(one({ seed })).toMatch(/^pinned\.seed: must be an integer from 0 to 4294967295/);
+    expect(one({ zones: [] })).toBe("pinned.zones: must list 1 to 5 IANA time zones, got 0");
+    // A name neither adapter declares is reported once per adapter.
+    expect(messages({ zones: ["Mars/Olympus"] })).toEqual([
+      'pinned.zones[0]: IANA time zone is not in the list the source adapter can apply; rejected value: "Mars/Olympus"',
+      'pinned.zones[0]: IANA time zone is not in the list the target adapter can apply; rejected value: "Mars/Olympus"',
+    ]);
+    expect(one({ locales: ["en-US", "en-US"] })).toBe('pinned.locales[1]: duplicate BCP 47 locale tag; rejected value: "en-US"');
+    expect(one({ vars: { EMPTY: "" } })).toMatch(/^pinned\.vars\.EMPTY: value must be 1 to 1024 characters, got 0/);
+    expect(one({ vars: { "1BAD": "x" } })).toMatch(/^pinned\.vars\.1BAD: variable name must match/);
+    expect(one({ clock: "fast" })).toMatch(/^pinned\.clock: unknown field/);
+  });
+
+  it("checks a zone or locale against every adapter of the pair", () => {
+    // Asia/Tokyo is declared by the source adapter only.
+    const out = messages({ zones: ["UTC", "Asia/Tokyo"], locales: ["xx-XX"] });
+    expect(out).toEqual([
+      'pinned.zones[1]: IANA time zone is not in the list the target adapter can apply; rejected value: "Asia/Tokyo"',
+      'pinned.locales[0]: BCP 47 locale tag is not in the list the source adapter can apply; rejected value: "xx-XX"',
+      'pinned.locales[0]: BCP 47 locale tag is not in the list the target adapter can apply; rejected value: "xx-XX"',
+    ]);
+  });
+
+  it("collects every invalid field at once", () => {
+    const fields = (resolvePinnedEnv({ instant: "x", seed: -1, zones: [], locales: LOCALES, vars: { A: "" } }, opts) as { issues: { field: string }[] }).issues.map(
+      (i) => i.field,
+    );
+    expect(fields).toEqual(["pinned.instant", "pinned.zones", "pinned.locales", "pinned.seed", "pinned.vars.A"]);
+  });
+
+  it("hides a secret-flagged value in every field, including a flagged name", () => {
+    const bearer = `Bearer ${"b".repeat(24)}`;
+    const raw = { instant: FAKE_KEY, seed: FAKE_KEY, locales: [bearer], vars: { [`token=${"t".repeat(24)}`]: "x" } };
+    const r = resolvePinnedEnv(raw, opts);
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    const text = new ConfigError(r.issues).message;
+    for (const secret of [FAKE_KEY, bearer, "t".repeat(24)]) expect(text).not.toContain(secret);
+    expect(r.issues.map((i) => i.field)).toContain("pinned.vars.(name hidden)");
+    expect(r.issues.every((i) => i.value === undefined || !i.value.includes(FAKE_KEY))).toBe(true);
+  });
+
+  it("gives zones x locales combinations for every size up to 5 x 5, each with its own zone and locale", () => {
+    const zones = ZONES.filter((z) => z !== "Asia/Tokyo");
+    for (let z = 1; z <= 5; z++) {
+      for (let l = 1; l <= 5; l++) {
+        const r = resolvePinnedEnv({ zones: zones.slice(0, z), locales: LOCALES.slice(0, l), seed: 7 }, opts);
+        if (!r.ok) throw new Error(JSON.stringify(r.issues));
+        const combos = combinations(r.env);
+        expect(combos).toHaveLength(z * l);
+        expect(new Set(combos.map((c) => `${c.zone}|${c.locale}`)).size).toBe(z * l);
+        expect(combos.every((c) => c.seed === 7 && c.instant === "2026-01-15T12:00:00.000Z")).toBe(true);
+      }
+    }
+  });
+
+  it("refuses a cross product outside 1 to 25 combinations", () => {
+    const base = { instant: "2026-01-15T12:00:00.000Z", seed: 1, vars: {}, defaults: [] };
+    expect(() => combinations({ ...base, zones: [], locales: ["en-US"] })).toThrow(RangeError);
+    expect(() => combinations({ ...base, zones: ZONES, locales: LOCALES })).toThrow(/36 zone x locale combinations; allowed 1 to 25/);
+  });
 });
