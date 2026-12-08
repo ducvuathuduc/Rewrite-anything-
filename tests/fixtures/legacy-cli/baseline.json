@@ -1,0 +1,441 @@
+{
+  "legacyCommit": "9860492bb70b12d32d4b103012f413ebbb7bc365",
+  "generatedBy": "scripts/legacy-baseline.ts",
+  "cases": [
+    {
+      "id": "no-args",
+      "group": "help",
+      "args": [],
+      "exitCode": 0,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "help-flag",
+      "group": "help",
+      "args": [
+        "--help"
+      ],
+      "exitCode": 1,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "help-word",
+      "group": "help",
+      "args": [
+        "help"
+      ],
+      "exitCode": 1,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "unknown-command",
+      "group": "help",
+      "args": [
+        "frobnicate"
+      ],
+      "exitCode": 1,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "model-without-id",
+      "group": "invalid-flag",
+      "args": [
+        "migrate",
+        "alpha",
+        "--model"
+      ],
+      "exitCode": 1,
+      "flagError": true,
+      "outputFiles": 0
+    },
+    {
+      "id": "migrate-no-function",
+      "group": "invalid-flag",
+      "args": [
+        "migrate"
+      ],
+      "exitCode": 1,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "migrate-bad-difficulty",
+      "group": "invalid-flag",
+      "args": [
+        "migrate",
+        "alpha",
+        "--difficulty",
+        "bogus",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 1,
+      "flagError": true,
+      "outputFiles": 0
+    },
+    {
+      "id": "migrate-unknown-function",
+      "group": "invalid-flag",
+      "args": [
+        "migrate",
+        "nosuchfn",
+        "--dry-run",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 1,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "migrate-missing-plan",
+      "group": "invalid-flag",
+      "args": [
+        "migrate",
+        "alpha",
+        "--dry-run",
+        "--plan",
+        "{root}/no-such-plan.json"
+      ],
+      "exitCode": 1,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "migrate-both-live-llms",
+      "group": "invalid-flag",
+      "args": [
+        "migrate",
+        "alpha",
+        "--difficulty",
+        "trivial",
+        "--arm",
+        "without-sie",
+        "--stepfun-llm",
+        "--fireworks-llm",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 1,
+      "flagError": true,
+      "outputFiles": 0
+    },
+    {
+      "id": "migrate-no-lebrel-key",
+      "group": "invalid-flag",
+      "args": [
+        "migrate",
+        "alpha",
+        "--difficulty",
+        "trivial",
+        "--arm",
+        "without-sie",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 1,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "migrate-no-fireworks-key",
+      "group": "invalid-flag",
+      "args": [
+        "migrate",
+        "alpha",
+        "--difficulty",
+        "trivial",
+        "--arm",
+        "without-sie",
+        "--fireworks-llm",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 1,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "migrate-no-stepfun-key",
+      "group": "invalid-flag",
+      "args": [
+        "migrate",
+        "alpha",
+        "--difficulty",
+        "trivial",
+        "--arm",
+        "without-sie",
+        "--stepfun-llm",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 1,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "migrate-no-sie-key",
+      "group": "invalid-flag",
+      "args": [
+        "migrate",
+        "alpha",
+        "--difficulty",
+        "trivial",
+        "--mock-llm",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 1,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "ab-no-function",
+      "group": "invalid-flag",
+      "args": [
+        "ab"
+      ],
+      "exitCode": 1,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "ab-bad-difficulty",
+      "group": "invalid-flag",
+      "args": [
+        "ab",
+        "alpha",
+        "--difficulty",
+        "bogus",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 1,
+      "flagError": true,
+      "outputFiles": 0
+    },
+    {
+      "id": "ab-unknown-function",
+      "group": "invalid-flag",
+      "args": [
+        "ab",
+        "nosuchfn",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 1,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "demo-bad-difficulty",
+      "group": "invalid-flag",
+      "args": [
+        "demo",
+        "--difficulty",
+        "bogus",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 1,
+      "flagError": true,
+      "outputFiles": 0
+    },
+    {
+      "id": "demo-difficulty-without-label",
+      "group": "invalid-flag",
+      "args": [
+        "demo",
+        "--difficulty",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 1,
+      "flagError": true,
+      "outputFiles": 0
+    },
+    {
+      "id": "demo-missing-plan",
+      "group": "invalid-flag",
+      "args": [
+        "demo",
+        "--plan",
+        "{root}/no-such-plan.json"
+      ],
+      "exitCode": 1,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "migrate-dry-run-all-flags",
+      "group": "flag-acceptance",
+      "args": [
+        "migrate",
+        "alpha",
+        "--dry-run",
+        "--approve",
+        "--arm",
+        "without-sie",
+        "--local-context",
+        "--mock-llm",
+        "--model",
+        "auto",
+        "--difficulty",
+        "trivial",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 0,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "migrate-dry-run-with-sie",
+      "group": "flag-acceptance",
+      "args": [
+        "migrate",
+        "alpha",
+        "--dry-run",
+        "--arm",
+        "with-sie",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 0,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "migrate-dry-run-fireworks",
+      "group": "flag-acceptance",
+      "args": [
+        "migrate",
+        "alpha",
+        "--dry-run",
+        "--fireworks-llm",
+        "--model",
+        "auto",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 0,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "migrate-dry-run-stepfun",
+      "group": "flag-acceptance",
+      "args": [
+        "migrate",
+        "alpha",
+        "--dry-run",
+        "--stepfun-llm",
+        "--model",
+        "step-5",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 0,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "plan",
+      "group": "plan",
+      "args": [
+        "plan"
+      ],
+      "exitCode": 0,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "report-no-id",
+      "group": "report",
+      "args": [
+        "report"
+      ],
+      "exitCode": 1,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "report-missing-run",
+      "group": "report",
+      "args": [
+        "report",
+        "no-such-run"
+      ],
+      "exitCode": 1,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "report-fixture-run",
+      "group": "report",
+      "args": [
+        "report",
+        "fixture-run"
+      ],
+      "exitCode": 0,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "refuse-override-without-sie",
+      "group": "refuse-path",
+      "args": [
+        "migrate",
+        "alpha",
+        "--difficulty",
+        "ambiguous",
+        "--mock-llm",
+        "--arm",
+        "without-sie",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 0,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "refuse-override-local-context",
+      "group": "refuse-path",
+      "args": [
+        "migrate",
+        "alpha",
+        "--difficulty",
+        "ambiguous",
+        "--mock-llm",
+        "--local-context",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 0,
+      "flagError": false,
+      "outputFiles": 0
+    },
+    {
+      "id": "refuse-plan-ambiguous",
+      "group": "refuse-path",
+      "args": [
+        "migrate",
+        "delta",
+        "--mock-llm",
+        "--arm",
+        "without-sie",
+        "--approve",
+        "--plan",
+        "{root}/fixture-plan.json"
+      ],
+      "exitCode": 0,
+      "flagError": false,
+      "outputFiles": 0
+    }
+  ]
+}
