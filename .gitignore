@@ -10,3 +10,5 @@ runs/
 vendor/
 *.log
 sie-cache/
+# Crush screenshots and Style_Reference passages for layout and style study (Requirement 24.1, 25.11)
+design-reference/
