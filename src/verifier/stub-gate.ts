@@ -268,3 +268,10 @@ export function runStubGate(args: {
     copiedAnswers,
   };
 }
+
+/** Placeholder markers in any set of ported files, whatever the target
+ *  language (Twinport Parity_Gate, Requirement 10.6). Each hit names the
+ *  file as given and the 1-based line; order is by file, then line. */
+export function scanStubMarkers(files: readonly { file: string; text: string }[]): StubGateResult["markerHits"] {
+  return files.flatMap((f) => scanMarkers(f.text, f.file));
+}

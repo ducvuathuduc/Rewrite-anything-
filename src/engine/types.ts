@@ -199,26 +199,86 @@ export interface FuzzSummary {
   unrepresentable: number;
 }
 
+/** The Parity_Gate verdicts (Requirements 5, 10.1). */
 export type Verdict = "parity" | "failed" | "trace tampered";
+/** A Parity_Report also lists a Unit sent to the Refuse_Path as "refused" (Requirement 10.4). */
+export type ReportVerdict = Verdict | "refused";
 export type FailingCheck = "build" | "stub" | "no cases" | "divergence";
+
+/** A Nondeterminism_Signal as the Parity_Report and the Audit_Log list it (Requirements 6.5-6.7, 10.4). */
+export interface NondeterminismRecord {
+  /** Source kind ("clock", "random", ...) or "nondeterministic observation" for two runs that differ. */
+  kind: string;
+  /** File relative to the checkout root (the Unit's file for a run-time signal). */
+  file: string;
+  /** 1-based line; 0 for a signal found at run time, which has no source line. */
+  line: number;
+  /** "source" for the source scan and the Recorder, "target" for the Replayer. */
+  side: "source" | "target";
+  /** For a run-time signal: the Case, zone, locale and differing fields. */
+  detail?: string;
+}
+
+/** A Case listed in the Parity_Report with the reason it was not observed or not replayed (Requirements 3.7, 5.1). */
+export interface ReportedCase {
+  origin: CaseOrigin;
+  args: Canonical[];
+  zone: string;
+  locale: string;
+  reason: string;
+}
+
+/** A Stub_Gate placeholder marker in a ported file (Requirement 10.6). */
+export interface StubHit {
+  marker: string;
+  file: string;
+  /** 1-based. */
+  line: number;
+}
 
 export interface ParityReport {
   unit: string;
-  verdict: Verdict;
+  /** Language_Pair name. */
+  pair: string;
+  verdict: ReportVerdict;
   failingCheck?: FailingCheck;
+  /** One line naming why the verdict was given. */
+  reason: string;
+  /** Recorded Case counts by origin over the final Trace_File; replayed and not replayed Case runs (Requirement 5.5). */
   counts: { real: number; generated: number; unrecordable: number; replayed: number; notReplayed: number };
-  byCombo: { zone: string; locale: string; real: number; generated: number }[];
+  /** Replayed Cases by origin (Requirement 5.5). */
+  replayedByOrigin: { real: number; generated: number };
+  /** Recorded and replayed Cases per (zone, locale) combination (Requirement 6.4). */
+  byCombo: { zone: string; locale: string; real: number; generated: number; replayed: number }[];
   numericPolicy: { kind: "exact" | "absolute" | "relative"; tolerance?: string; reason?: string };
+  /** Requirement 8.6: "exact", or the tolerance kind, value and reason, as one line. */
+  numericPolicyText: string;
   seed: number;
   /** Fuzzer counts, when the Fuzzer generated Cases for the Unit (Requirement 7.6). */
   fuzz?: FuzzSummary;
+  /** Digest of the final Trace_File; "" when none was written. */
   traceDigest: string;
   /** Non-literal test calls skipped while harvesting Real_Inputs. */
   skippedRealInputs: number;
-  nondeterminism?: { kind: string; file: string; line: number }[];
-  /** Every Divergence, no cap. */
+  /** Real_Inputs dropped as equal to an earlier one (Requirement 3.4). */
+  duplicateRealInputs: number;
+  /** Every unrecordable Case with the adapter's reason (Requirement 3.7). */
+  unrecordable: ReportedCase[];
+  /** Every recorded entry not replayed, with the reason (Requirement 5.1). */
+  notReplayed: ReportedCase[];
+  nondeterminism: NondeterminismRecord[];
+  stubHits: StubHit[];
+  /** Every Divergence, no cap; shrunk Cases carry `shrunkFrom` (Requirement 7.7). */
   divergences: Divergence[];
+  /** Divergences counted by the gate: `divergences.length`. */
+  divergenceCount: number;
   buildExitCode?: number;
   /** Last 50 lines of build output on build failure. */
   buildTail?: string;
+  /** Trace tampering: both digests (Requirement 5.7). */
+  tampered?: { expectedDigest: string; computedDigest: string };
+  /** "no SIE" when no SIE key is configured (Requirement 10.10), else "SIE". */
+  context: "SIE" | "no SIE";
+  /** Other facts the run met (a shrink that could not be recorded, a trace error). */
+  notes: string[];
 }
