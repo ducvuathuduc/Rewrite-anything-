@@ -1,7 +1,9 @@
 /**
- * site-build: puts Evidence_Index values into the homepage (Requirement 19.5, 19.11).
+ * site-build: puts Evidence_Index values into the homepage (Requirement 19.5, 19.11)
+ * and generates the Docs_Site (Requirements 26.1, 26.2, 26.3, 26.6).
  *
- * Edits `site/index.html` in place and writes no other file.
+ * Edits `site/index.html` in place, and, when `site/docs-src/` exists, writes
+ * `site/docs/<slug>/index.html` for each of the seven pages and `site/llms.txt`.
  *
  * 1. Results region. When `docs/evidence/ab-table.md` exists, the text between
  *    `<!--site:results:start-->` and `<!--site:results:end-->` is replaced with an
@@ -20,15 +22,30 @@
  * lacks the text "mock LLM", a `data-ev` span whose anchor names a different id,
  * or an AB table that does not parse.
  *
+ * Docs pages (see `buildDocs`): each `site/docs-src/<slug>.md` (front matter
+ * `title:` optional when the page has an H1, `summary:` required, at most 160
+ * characters) is rendered with `site/templates/docs.html`: a left navigation of
+ * all seven pages marking the current one, a right table of contents of every H2
+ * and H3, and a collapsed "On this page" `<details>` above the first H2 that the
+ * stylesheet hides at 1024 px and wider. `llms.txt` lists each built page once
+ * with its absolute URL and summary. Evidence_Index anchors in the sources are
+ * checked like the homepage's. A missing docs-src folder only prints a message;
+ * a missing page source prints a warning and that page is not built.
+ *
  * Options:
- *   --root <dir>   repository root (default: process.cwd())
- *   --site <path>  page to edit (default: <root>/site/index.html)
- *   --check        report only; exit 1 when the page would change
+ *   --root <dir>      repository root (default: process.cwd())
+ *   --site <path>     page to edit (default: <root>/site/index.html)
+ *   --check           report only; exit 1 when a page or docs file would change
+ *   --base-url <url>  absolute site URL for llms.txt and canonical links
+ *                     (default: https://twinport.pages.dev)
+ *   --docs-src <dir>  docs sources (default: <root>/site/docs-src)
+ *   --out <dir>       docs output root (default: <root>/site)
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { abCaption, parseAbTable } from "../src/ab.js";
+import { escHtml, type Heading, parseFrontMatter, renderMarkdown } from "./lib/markdown.js";
 import { type EvidenceEntry, extractAnchors, numbersEqual } from "./lib/numbers.js";
 
 export const RESULTS_START = "<!--site:results:start-->";
@@ -65,10 +82,6 @@ export interface BuildResult {
   updates: string[];
   /** True when the results region was rebuilt from ab-table.md. */
   resultsBuilt: boolean;
-}
-
-function escHtml(s: string): string {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 /** Cell text as HTML: anchors kept verbatim, backticks dropped, everything else escaped. */
@@ -229,14 +242,228 @@ export function buildSite(html: string, entries: EvidenceEntry[], abTableMd: str
   return { ok: problems.length === 0, html: out, problems, updates, resultsBuilt };
 }
 
+// ---------------------------------------------------------------------------
+// Docs generator (task 27.4, Requirements 26.1, 26.2, 26.3, 26.6)
+// ---------------------------------------------------------------------------
+
+export interface DocPage {
+  slug: string;
+  /** Label in the left navigation and the pager. */
+  nav: string;
+}
+
+/** The seven Docs_Site pages, in navigation order (Requirement 26.1). */
+export const DOC_PAGES: readonly DocPage[] = [
+  { slug: "getting-started", nav: "Getting started" },
+  { slug: "install", nav: "Install" },
+  { slug: "catalog", nav: "Skills and agents catalog" },
+  { slug: "language-pairs", nav: "Language pairs" },
+  { slug: "parity-engine", nav: "Parity engine" },
+  { slug: "benchmark", nav: "Benchmark" },
+  { slug: "safety", nav: "Safety" },
+];
+
+export const DEFAULT_BASE_URL = "https://twinport.pages.dev";
+export const SUMMARY_MAX = 160;
+const TEMPLATE_KEYS = ["title", "description", "canonical", "root", "nav", "content", "pager", "toc"] as const;
+
+export interface DocSource {
+  slug: string;
+  markdown: string;
+}
+
+export interface BuiltDoc {
+  slug: string;
+  /** Output path relative to the site root, with `/` separators. */
+  path: string;
+  url: string;
+  title: string;
+  summary: string;
+  html: string;
+  toc: Heading[];
+}
+
+export interface DocsResult {
+  ok: boolean;
+  problems: string[];
+  /** Pages of DOC_PAGES with no source; they are left out of the build and of llms.txt. */
+  missing: string[];
+  pages: BuiltDoc[];
+  llmsTxt: string;
+}
+
+export function normalizeBaseUrl(url: string): string {
+  const u = url.trim().replace(/\/+$/, "");
+  if (!/^https?:\/\/[^\s/?#]+(?:\/[^\s?#]*)?$/i.test(u)) throw new Error(`--base-url must be an http(s) URL, got ${JSON.stringify(url)}`);
+  return u;
+}
+
+export function pageUrl(baseUrl: string, slug: string): string {
+  return `${baseUrl}/docs/${slug}/`;
+}
+
+function navHtml(current: string): string {
+  const items = DOC_PAGES.map((p) => {
+    const cur = p.slug === current ? ' aria-current="page"' : "";
+    return `            <li><a href="../${p.slug}/"${cur}>${escHtml(p.nav)}</a></li>`;
+  });
+  return ["          <ul class=\"nav-list\">", ...items, "          </ul>"].join("\n");
+}
+
+function tocList(toc: Heading[]): string {
+  return [
+    '<ul class="toc-list">',
+    ...toc.map((h) => `<li class="toc-h${h.level}"><a href="#${h.id}">${h.text}</a></li>`),
+    "</ul>",
+  ].join("\n");
+}
+
+function pagerHtml(slug: string): string {
+  const at = DOC_PAGES.findIndex((p) => p.slug === slug);
+  const prev = DOC_PAGES[at - 1];
+  const next = DOC_PAGES[at + 1];
+  const links: string[] = [];
+  if (prev) links.push(`<a href="../${prev.slug}/"><span class="pager-label">Previous</span><span class="pager-title">${escHtml(prev.nav)}</span></a>`);
+  if (next) links.push(`<a class="pager-next" href="../${next.slug}/"><span class="pager-label">Next</span><span class="pager-title">${escHtml(next.nav)}</span></a>`);
+  return `    <nav class="pager" aria-label="Previous and next page">\n${links.join("\n")}\n    </nav>`;
+}
+
+/** Puts the collapsed "On this page" control right above the first H2 (or the first TOC heading). */
+export function insertMobileToc(html: string, toc: Heading[]): string {
+  if (toc.length === 0) return html;
+  const first = toc.find((h) => h.level === 2) ?? toc[0]!;
+  const tag = `<h${first.level} id="${first.id}">`;
+  const at = html.indexOf(tag);
+  const details = `<details class="toc-mobile">\n<summary>On this page</summary>\n${tocList(toc)}\n</details>\n`;
+  return at < 0 ? details + html : html.slice(0, at) + details + html.slice(at);
+}
+
+/** Replaces each `{{key}}`; throws on a key the template lacks or an unknown key it has. */
+export function fillTemplate(template: string, values: Record<(typeof TEMPLATE_KEYS)[number], string>): string {
+  for (const k of TEMPLATE_KEYS) {
+    if (!template.includes(`{{${k}}}`)) throw new Error(`docs template has no {{${k}}} placeholder`);
+  }
+  const unknown = [...template.matchAll(/\{\{([^{}]+)\}\}/g)].map((m) => m[1]!).filter((k) => !(TEMPLATE_KEYS as readonly string[]).includes(k));
+  if (unknown.length) throw new Error(`docs template has unknown placeholder(s): ${[...new Set(unknown)].map((k) => `{{${k}}}`).join(", ")}`);
+  return template.replace(/\{\{([^{}]+)\}\}/g, (_, k: string) => values[k as (typeof TEMPLATE_KEYS)[number]]);
+}
+
+export function renderLlmsTxt(pages: BuiltDoc[]): string {
+  const lines = [
+    "# Twinport",
+    "",
+    "> Twinport documentation. Each page is listed once with its absolute URL and a one-line summary.",
+    "",
+    "## Docs",
+    "",
+    ...pages.map((p) => `- [${p.title}](${p.url}): ${p.summary}`),
+  ];
+  return lines.join("\n") + "\n";
+}
+
+function anchorProblems(slug: string, markdown: string, entries: EvidenceEntry[]): string[] {
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  const out: string[] = [];
+  for (const a of extractAnchors(markdown)) {
+    const where = `docs-src/${slug}.md line ${a.line}`;
+    const e = byId.get(a.id);
+    if (!e) out.push(`anchor: @${a.id} at ${where} has no Evidence_Index entry`);
+    else {
+      if (e.unresolved === true) out.push(`anchor: @${a.id} at ${where} cites an entry marked unresolved`);
+      if (!numbersEqual(a.value, e.number)) {
+        out.push(`anchor: @${a.id} at ${where} prints ${JSON.stringify(a.value)} but the Evidence_Index number is ${JSON.stringify(e.number)}`);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Renders the Docs_Site pages and llms.txt. Pure: reads and writes nothing.
+ * Fails on an unknown page slug, a missing title or summary, a summary over
+ * 160 characters, more than one H1, a bad template or an Evidence_Index anchor
+ * problem. A page of DOC_PAGES with no source is reported in `missing`.
+ */
+export function buildDocs(
+  sources: DocSource[],
+  template: string,
+  opts: { baseUrl: string; entries: EvidenceEntry[] },
+): DocsResult {
+  const problems: string[] = [];
+  const known = new Set(DOC_PAGES.map((p) => p.slug));
+  const bySlug = new Map<string, DocSource>();
+  for (const s of sources) {
+    if (!known.has(s.slug)) problems.push(`docs: ${s.slug}.md is not one of the seven pages (${DOC_PAGES.map((p) => p.slug).join(", ")})`);
+    else bySlug.set(s.slug, s);
+  }
+  const missing = DOC_PAGES.filter((p) => !bySlug.has(p.slug)).map((p) => p.slug);
+  const pages: BuiltDoc[] = [];
+
+  for (const page of DOC_PAGES) {
+    const src = bySlug.get(page.slug);
+    if (!src) continue;
+    const file = `docs-src/${page.slug}.md`;
+    let fm: ReturnType<typeof parseFrontMatter>;
+    try {
+      fm = parseFrontMatter(src.markdown);
+    } catch (e) {
+      problems.push(`docs: ${file}: ${(e as Error).message}`);
+      continue;
+    }
+    const r = renderMarkdown(fm.body);
+    let body = r.html;
+    if (r.h1.length > 1) problems.push(`docs: ${file} has ${r.h1.length} H1 headings; a page has one`);
+    if (r.h1.length > 0) body = body.replace(/<h1>[\s\S]*?<\/h1>\n?/, "");
+    const fmTitle = fm.data["title"]?.trim();
+    if (fmTitle && r.h1[0] !== undefined && r.h1[0] !== fmTitle) {
+      problems.push(`docs: ${file} has front matter title ${JSON.stringify(fmTitle)} and H1 ${JSON.stringify(r.h1[0])}; keep one`);
+    }
+    const title = fmTitle || r.h1[0] || "";
+    if (!title) problems.push(`docs: ${file} has no title (front matter "title:" or an H1)`);
+    const summary = (fm.data["summary"] ?? "").trim();
+    if (!summary) problems.push(`docs: ${file} has no front matter "summary:"`);
+    else if ([...summary].length > SUMMARY_MAX) {
+      problems.push(`docs: ${file} summary has ${[...summary].length} characters; the maximum is ${SUMMARY_MAX}`);
+    }
+    problems.push(...anchorProblems(page.slug, src.markdown, opts.entries));
+
+    const url = pageUrl(opts.baseUrl, page.slug);
+    const toc = r.toc.length
+      ? `  <nav class="docs-toc" aria-label="On this page">\n<p class="toc-title">On this page</p>\n${tocList(r.toc)}\n  </nav>`
+      : '  <nav class="docs-toc" aria-label="On this page"></nav>';
+    let html: string;
+    try {
+      html = fillTemplate(template, {
+        title: escHtml(title),
+        description: escHtml(summary),
+        canonical: escHtml(url),
+        root: "../../",
+        nav: navHtml(page.slug),
+        content: insertMobileToc(body, r.toc),
+        pager: pagerHtml(page.slug),
+        toc,
+      });
+    } catch (e) {
+      problems.push(`docs: ${(e as Error).message}`);
+      break;
+    }
+    pages.push({ slug: page.slug, path: `docs/${page.slug}/index.html`, url, title, summary, html, toc: r.toc });
+  }
+
+  return { ok: problems.length === 0, problems, missing, pages, llmsTxt: renderLlmsTxt(pages) };
+}
+
 interface Args {
   root: string;
   site?: string;
   check: boolean;
+  baseUrl: string;
+  docsSrc?: string;
+  out?: string;
 }
 
 function parseArgs(argv: string[]): Args {
-  const a: Args = { root: ".", check: false };
+  const a: Args = { root: ".", check: false, baseUrl: DEFAULT_BASE_URL };
   for (let i = 0; i < argv.length; i++) {
     const t = argv[i]!;
     const next = (): string => {
@@ -248,9 +475,25 @@ function parseArgs(argv: string[]): Args {
     if (t === "--root") a.root = next();
     else if (t === "--site") a.site = next();
     else if (t === "--check") a.check = true;
+    else if (t === "--base-url") a.baseUrl = normalizeBaseUrl(next());
+    else if (t === "--docs-src") a.docsSrc = next();
+    else if (t === "--out") a.out = next();
     else throw new Error(`unknown argument: ${t}`);
   }
   return a;
+}
+
+/** Reads `<dir>/*.md` as docs sources, sorted by file name. */
+function readDocSources(dir: string): DocSource[] {
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((d) => d.isFile() && d.name.toLowerCase().endsWith(".md"))
+    .map((d) => d.name)
+    .sort()
+    .map((name) => ({ slug: name.slice(0, -3), markdown: readFileSync(join(dir, name), "utf-8") }));
+}
+
+function sameFile(path: string, content: string): boolean {
+  return existsSync(path) && readFileSync(path, "utf-8") === content;
 }
 
 export function main(
@@ -263,13 +506,16 @@ export function main(
     args = parseArgs(argv);
   } catch (e) {
     err(`site-build: ${(e as Error).message}`);
-    err("usage: site-build [--root <dir>] [--site <path>] [--check]");
+    err("usage: site-build [--root <dir>] [--site <path>] [--check] [--base-url <url>] [--docs-src <dir>] [--out <dir>]");
     return 1;
   }
   const root = resolve(args.root);
   const sitePath = resolve(root, args.site ?? join("site", "index.html"));
   const indexPath = join(root, "docs", "evidence", "evidence-index.json");
   const abPath = join(root, "docs", "evidence", "ab-table.md");
+  const docsSrc = resolve(root, args.docsSrc ?? join("site", "docs-src"));
+  const outDir = resolve(root, args.out ?? "site");
+  const templatePath = join(root, "site", "templates", "docs.html");
 
   if (!existsSync(sitePath)) {
     err(`site-build: ${sitePath} does not exist`);
@@ -293,20 +539,60 @@ export function main(
   const before = readFileSync(sitePath, "utf-8");
   const abMd = existsSync(abPath) ? readFileSync(abPath, "utf-8") : null;
   const r = buildSite(before, entries, abMd);
-  if (!r.ok) {
-    for (const p of r.problems) err(`site-build: ${p}`);
-    err(`site-build: FAILED with ${r.problems.length} problem(s); ${sitePath} not changed.`);
+
+  // Docs pages and llms.txt. A missing docs-src folder is not an error: the
+  // sources arrive with task 27.6.
+  let docs: DocsResult | null = null;
+  const docsProblems: string[] = [];
+  if (!existsSync(docsSrc) || !statSync(docsSrc).isDirectory()) {
+    out(`site-build: no docs sources at ${docsSrc}; docs pages and llms.txt not built.`);
+  } else if (!existsSync(templatePath)) {
+    docsProblems.push(`docs: template ${templatePath} does not exist`);
+  } else {
+    try {
+      docs = buildDocs(readDocSources(docsSrc), readFileSync(templatePath, "utf-8"), { baseUrl: args.baseUrl, entries });
+      docsProblems.push(...docs.problems);
+    } catch (e) {
+      docsProblems.push(`docs: ${(e as Error).message}`);
+    }
+  }
+
+  const problems = [...r.problems, ...docsProblems];
+  if (problems.length > 0) {
+    for (const p of problems) err(`site-build: ${p}`);
+    err(`site-build: FAILED with ${problems.length} problem(s); no file written.`);
     return 1;
   }
   for (const u of r.updates) out(`set ${u}`);
   const changed = r.html !== before;
   const results = r.resultsBuilt ? "results table rebuilt from docs/evidence/ab-table.md" : "no ab-table.md, results region left as is";
+
+  const docFiles: { path: string; content: string }[] = docs
+    ? [
+        ...docs.pages.map((p) => ({ path: join(outDir, ...p.path.split("/")), content: p.html })),
+        { path: join(outDir, "llms.txt"), content: docs.llmsTxt },
+      ]
+    : [];
+  const staleDocs = docFiles.filter((f) => !sameFile(f.path, f.content));
+  if (docs && docs.missing.length > 0) {
+    out(`site-build: warning: no source for ${docs.missing.map((s) => `${s}.md`).join(", ")} in ${docsSrc}; those pages are not built.`);
+  }
+  const docsLine = docs ? `${docs.pages.length} of ${DOC_PAGES.length} docs page(s) and llms.txt` : "no docs pages";
+
   if (args.check) {
-    out(`site-build --check: ${changed ? "page is out of date" : "page is up to date"}; ${results}.`);
-    return changed ? 1 : 0;
+    const outOfDate = changed || staleDocs.length > 0;
+    for (const f of staleDocs) out(`out of date: ${f.path}`);
+    out(`site-build --check: ${changed ? "page is out of date" : "page is up to date"}; ${results}; ${docsLine}${staleDocs.length ? `, ${staleDocs.length} file(s) out of date` : ""}.`);
+    return outOfDate ? 1 : 0;
   }
   if (changed) writeFileSync(sitePath, r.html);
-  out(`site-build: OK. ${r.updates.length} value(s) set, ${results}, ${changed ? "page written" : "page unchanged"}.`);
+  for (const f of staleDocs) {
+    mkdirSync(dirname(f.path), { recursive: true });
+    writeFileSync(f.path, f.content);
+  }
+  out(
+    `site-build: OK. ${r.updates.length} value(s) set, ${results}, ${changed ? "page written" : "page unchanged"}; ${docsLine} (${staleDocs.length} file(s) written, base URL ${args.baseUrl}).`,
+  );
   return 0;
 }
 

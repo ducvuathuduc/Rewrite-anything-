@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>{{title}} · Twinport docs</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<link rel="icon" href="{{root}}assets/logo-dark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{root}}styles.css">
+<script src="{{root}}theme.js"></script>
+<script src="{{root}}copy.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="{{root}}">
+      <img class="brand-logo only-dark" src="{{root}}assets/logo-dark.svg" width="32" height="32" alt="">
+      <img class="brand-logo only-light" src="{{root}}assets/logo-light.svg" width="32" height="32" alt="">
+      <img class="brand-wordmark only-dark" src="{{root}}assets/wordmark-dark.svg" alt="Twinport">
+      <img class="brand-wordmark only-light" src="{{root}}assets/wordmark-light.svg" alt="Twinport">
+      <span class="brand-tag">Docs</span>
+    </a>
+    <ul class="topnav">
+      <li><a href="{{root}}docs/getting-started/" aria-current="page">Docs</a></li>
+      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a></li>
+    </ul>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle hidden aria-label="Switch to light theme">
+      <svg class="icon-sun" aria-hidden="true" focusable="false"><use href="{{root}}assets/icons.svg#sun"></use></svg>
+      <svg class="icon-moon" aria-hidden="true" focusable="false"><use href="{{root}}assets/icons.svg#moon"></use></svg>
+    </button>
+    <details class="menu">
+      <summary class="icon-btn" aria-label="Docs menu">
+        <svg class="icon-menu" aria-hidden="true" focusable="false"><use href="{{root}}assets/icons.svg#menu"></use></svg>
+        <svg class="icon-close" aria-hidden="true" focusable="false"><use href="{{root}}assets/icons.svg#close"></use></svg>
+      </summary>
+      <div class="menu-panel">
+        <nav aria-label="Docs pages (menu)">
+          <p class="nav-heading">Docs</p>
+{{nav}}
+        </nav>
+      </div>
+    </details>
+  </div>
+</header>
+
+<div class="docs-shell">
+  <nav class="docs-nav" aria-label="Docs pages">
+    <p class="nav-heading">Docs</p>
+{{nav}}
+  </nav>
+
+  <main id="main" class="docs-main">
+    <h1>{{title}}</h1>
+    <div class="prose">
+{{content}}
+    </div>
+{{pager}}
+  </main>
+
+{{toc}}
+</div>
+
+<footer class="site-footer">
+  <div class="wrap site-footer-inner">
+    <p>Twinport docs. Open source under the MIT license.</p>
+    <ul class="footer-links">
+      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/LICENSE">MIT license</a></li>
+      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">Repository</a></li>
+      <li><a href="{{root}}llms.txt">llms.txt</a></li>
+    </ul>
+  </div>
+</footer>
+<p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+</body>
+</html>
