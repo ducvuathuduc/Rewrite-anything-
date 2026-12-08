@@ -12,3 +12,20 @@ vendor/
 sie-cache/
 # Crush screenshots and Style_Reference passages for layout and style study (Requirement 24.1, 25.11)
 design-reference/
+# Demo_Tools (Requirement 29.8): cloned tools, installed skill files, downloaded browsers and binaries
+tools/
+.kiro/skills/
+.claude/
+.codebuddy/
+.agents/
+.cursor/
+.codex/
+skills-lock.json
+.screenplay/
+ms-playwright/
+chrome-headless-shell/
+.cache/
+bin/
+*.exe
+*.zip
+demo-video/

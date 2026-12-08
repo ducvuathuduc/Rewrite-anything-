@@ -1,0 +1,49 @@
+{
+  "name": "hyperframes",
+  "version": "CLI 0.10.23 (npm hyperframes, release v0.10.23); skills from heygen-com/hyperframes commit ca7744fd14c3d2ac246f9ddfa6e3e2c6af0df9ef",
+  "source": "https://github.com/heygen-com/hyperframes",
+  "requirements": ["29.1", "29.2", "29.4", "29.8"],
+  "task": "30.1",
+  "commands": [
+    {
+      "command": "npx skills add heygen-com/hyperframes --agent kiro-cli claude-code codebuddy -y --copy",
+      "exitCode": 0,
+      "startedAt": "2026-12-08T22:29:02+07:00",
+      "durationSeconds": 46,
+      "note": "The README form `npx skills add heygen-com/hyperframes` opens an interactive picker. The flags pick the agents used on this project (Kiro, Claude Code, CodeBuddy) and skip the prompt. In a non-interactive run without --skill, it installs all 9 published skills: hyperframes, hyperframes-cli, hyperframes-registry, media-use, reverse-any-video, style-sampling, figma, remotion-to-hyperframes and slideshow. It installed them at project level and wrote skills-lock.json."
+    },
+    {
+      "command": "npx hyperframes browser ensure (in a temp folder outside the repo)",
+      "exitCode": 0,
+      "startedAt": "2026-12-08T22:31+07:00 (approximate; the start time was not captured)",
+      "durationSeconds": 29,
+      "note": "Downloaded chrome-headless-shell 158.0.8127.88 to %USERPROFILE%\\.cache\\hyperframes\\chrome, outside the repo."
+    }
+  ],
+  "cliCheck": {
+    "commands": ["npx hyperframes --version", "npx hyperframes --help", "npx hyperframes doctor"],
+    "exitCodes": [0, 0, 0],
+    "output": "0.10.23; doctor: required checks passed (Node 22.23.5, FFmpeg and FFprobe 9.1); optional whisper-cpp, Kokoro TTS, MusicGen and Docker are not installed and are not needed for a local render",
+    "note": "Run hyperframes commands from a folder without a .env. In the repo root the CLI reads .env and lists the variable names it ignores (names only, no values)."
+  },
+  "dependencies": [
+    { "name": "Node.js", "version": "22.23.5", "status": "already installed; meets >= 22.19" },
+    { "name": "FFmpeg", "version": "9.1-full_build-www.gyan.dev", "installedWith": "winget (Gyan.FFmpeg), see demo-video-skill.json" },
+    { "name": "FFprobe", "version": "9.1-full_build-www.gyan.dev", "installedWith": "winget (Gyan.FFmpeg)" },
+    { "name": "chrome-headless-shell", "version": "158.0.8127.88", "installedWith": "npx hyperframes browser ensure" }
+  ],
+  "dateTime": "2026-12-08T22:29:02+07:00",
+  "os": "Microsoft Windows 11 Home Single Language 10.0.26300 build 26300, 64-bit",
+  "outcome": "working",
+  "outcomeReason": "The skills install exited 0, the CLI runs --version, --help and doctor, and the render browser is downloaded. The smoke render is task 30.2, which can still change this outcome to blocked. Cloud render, share, HeyGen sign-in and Studio Pro templates are not used.",
+  "paidPlan": "no paid plan used",
+  "changedAgentConfigFiles": [
+    ".kiro/skills/{hyperframes,hyperframes-cli,hyperframes-registry,media-use,reverse-any-video,style-sampling,figma,remotion-to-hyperframes,slideshow}/ (new, gitignored)",
+    ".claude/skills/{same 9 skills}/ (new, gitignored)",
+    ".codebuddy/skills/{same 9 skills}/ (new, gitignored)",
+    "skills-lock.json (new, gitignored)"
+  ],
+  "limitations": [
+    "The hyperframes skill asks the agent to send HeyGen a usage note (`npx hyperframes events`) when the skill starts. The person can decline it, and task 30.2 should decline it."
+  ]
+}
