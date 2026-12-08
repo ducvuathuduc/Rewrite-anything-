@@ -14,6 +14,9 @@
 //     Cases (`record`), or take the given Trace_File. Two source runs that
 //     differ send the Unit to the Refuse_Path (Requirement 6.6); zero
 //     recordable Cases gives "no cases".
+//  3b. When the caller passes `beforeReplay` (the `port` pipeline,
+//     `./port.ts`), it runs here: after the Refuse_Path and "no cases"
+//     checks, before replay. The LLM call lives in that hook, not here.
 //  4. Replay every recorded Case against the port (`replay`, which checks the
 //     digest, builds the port and runs the Differ). A digest mismatch is
 //     "trace tampered"; a failed build stops with its exit code and tail.
@@ -106,7 +109,27 @@ export interface EngineRunOptions {
   shrink?: false | { maxCases?: number; maxSteps?: number; timeLimitMs?: number; now?: () => number };
   /** Key values to redact; default `currentKeyValues()`. */
   keyValues?: readonly string[];
+  /**
+   * The port step of `port` (src/engine/port.ts): runs once the Trace_File
+   * exists and before replay, so the Refuse_Path and "no cases" stop the run
+   * before it (no LLM call for a refused Unit, Requirement 10.4). It writes the
+   * ported files into `portDir` and may name them (`portFiles`, `before`
+   * replace the options of the same name). A failure stops the run with
+   * status "error".
+   */
+  beforeReplay?: (ctx: BeforeReplayContext) => Promise<BeforeReplayResult>;
 }
+
+export interface BeforeReplayContext {
+  signature: UnitSignature;
+  /** Absolute path of the Trace_File. */
+  tracePath: string;
+  traceText: string;
+}
+
+export type BeforeReplayResult =
+  | { ok: true; portFiles?: string[]; before?: Record<string, string> }
+  | { ok: false; message: string; ruleId?: string };
 
 export interface WrittenFiles {
   reportJson: string;
@@ -278,6 +301,9 @@ async function runEngineSteps(opts: EngineRunOptions): Promise<EngineRunResult> 
   const portDir = opts.portDir;
   const portAbs = isAbsolute(portDir) ? portDir : resolve(portDir);
   const notes: string[] = [];
+  // Set from the options, or by the port step (`beforeReplay`).
+  let portFiles = opts.portFiles;
+  let before = opts.before;
 
   const signature: UnitSignature = await opts.source.readSignature(opts.repoRoot, opts.unit);
 
@@ -374,10 +400,10 @@ async function runEngineSteps(opts: EngineRunOptions): Promise<EngineRunResult> 
       const files: WrittenFiles = { reportJson, reportMarkdown, costLedger };
 
       if (verdict === "parity") {
-        const names = opts.portFiles ?? listFiles(portAbs);
+        const names = portFiles ?? listFiles(portAbs);
         const after: Record<string, string> = {};
         for (const f of names) after[f.replace(/\\/g, "/")] = readPortFile(f);
-        const artifact = renderParityPatchArtifact(opts.before ?? {}, after, {
+        const artifact = renderParityPatchArtifact(before ?? {}, after, {
           unit: id,
           pair: opts.pair.pair,
           runId: sandbox.runId,
@@ -414,7 +440,7 @@ async function runEngineSteps(opts: EngineRunOptions): Promise<EngineRunResult> 
   };
 
   const stubHits = (): StubHit[] => {
-    const names = opts.portFiles ?? listFiles(portAbs);
+    const names = portFiles ?? listFiles(portAbs);
     return stubCheck(names.map((f) => ({ file: f.replace(/\\/g, "/"), text: readPortFile(f) })));
   };
 
@@ -487,6 +513,16 @@ async function runEngineSteps(opts: EngineRunOptions): Promise<EngineRunResult> 
     if (!existsSync(abs)) return { status: "error", unit: id, exitCode: 1, message: `${id}: Trace_File not found: ${abs}` };
     traceText = readFileSync(abs, "utf8");
     tracePath = abs;
+  }
+
+  // ---- 3b. port step (LLM), after record and before replay ----------------
+  if (opts.beforeReplay !== undefined && tracePath !== undefined) {
+    const step = await opts.beforeReplay({ signature, tracePath, traceText });
+    if (!step.ok) {
+      return { status: "error", unit: id, exitCode: 1, ...(step.ruleId === undefined ? {} : { ruleId: step.ruleId }), message: `${id}: ${step.message}` };
+    }
+    if (step.portFiles !== undefined) portFiles = step.portFiles;
+    if (step.before !== undefined) before = step.before;
   }
 
   // ---- 4. replay + diff ----------------------------------------------------
