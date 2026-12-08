@@ -31,3 +31,6 @@ bin/
 demo-video/
 # Demo_Tool smoke renders (Requirement 29.6); results are recorded in docs/evidence/demo-tools/*.json
 media/smoke/
+
+# Python bytecode (harness self-tests and py_compile checks)
+__pycache__/
