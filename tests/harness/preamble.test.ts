@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { findPython, requireToolchain } from "../helpers/toolchains.js";
 
 // Task 4.3 (Req 6.3): the Node and Python harness preambles pin the clock, zone,
 // locale and seed, and reapply them per Case. Each check runs the preamble's
@@ -30,16 +31,6 @@ function runJson(cmd: string, args: string[]): Record<string, any> {
   return JSON.parse(lines[0]!);
 }
 
-/** The first Python 3 launcher that starts, or a reason why none did. */
-function findPython(): { cmd: string; pre: string[] } | { reason: string } {
-  const tried: string[] = [];
-  for (const [cmd, pre] of [["python", []], ["py", ["-3"]], ["python3", []]] as const) {
-    const res = spawnSync(cmd, [...pre, "-c", "import sys; print(sys.version_info[0])"], { encoding: "utf8" });
-    if (res.status === 0 && res.stdout.trim() === "3") return { cmd, pre: [...pre] };
-    tried.push(cmd);
-  }
-  return { reason: `no Python 3 found (tried ${tried.join(", ")})` };
-}
 
 describe("Node preamble (harness/node/preamble.mjs)", () => {
   const env = { instant: INSTANT, zone: "Asia/Ho_Chi_Minh", locale: "vi-VN", seed: 42 };
@@ -75,18 +66,17 @@ describe("Node preamble (harness/node/preamble.mjs)", () => {
 });
 
 describe("Python preamble (harness/python/twinport_preamble.py)", () => {
-  const py = findPython();
-  if ("reason" in py) {
-    // Reported in the run output; the Python checks need an interpreter.
-    console.warn(`skipping Python preamble checks: ${py.reason}`);
-    it.skip(`Python preamble checks (${py.reason})`, () => {});
-    return;
-  }
   // Etc/GMT-7 is UTC+07:00 and needs no IANA zone data, which Windows Python lacks
   // unless the tzdata package is installed.
   const env = { instant: INSTANT, zone: "Etc/GMT-7", locale: "vi-VN", seed: 42 };
-  const run = (e: object) => runJson(py.cmd, [...py.pre, pySelftest, JSON.stringify(e)]);
-  const out = run(env);
+  let pyCmd = "";
+  const run = (e: object) => runJson(pyCmd, [pySelftest, JSON.stringify(e)]);
+  let out: Record<string, any> = {};
+  requireToolchain(() => {
+    // A missing Python fails every check here with the toolchain name (Requirement 11.7).
+    pyCmd = findPython();
+    out = run(env);
+  });
 
   it("pins time.time, datetime.now/utcnow/today and the monotonic clocks", () => {
     expect(out.applied).toMatchObject(env);
@@ -116,7 +106,7 @@ describe("Python preamble (harness/python/twinport_preamble.py)", () => {
   });
 
   it("applies a named IANA zone or rejects it by field name", () => {
-    const res = spawnSync(py.cmd, [...py.pre, pySelftest, JSON.stringify({ ...env, zone: "Asia/Ho_Chi_Minh" })], {
+    const res = spawnSync(pyCmd, [pySelftest, JSON.stringify({ ...env, zone: "Asia/Ho_Chi_Minh" })], {
       env: childEnv(),
       encoding: "utf8",
       timeout: 30_000,

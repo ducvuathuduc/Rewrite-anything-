@@ -4,14 +4,15 @@
 // runCaseInChild with a fixture Unit under tests/fixtures/runner/.
 
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { homedir, tmpdir } from "node:os";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import type { CaseEnv } from "../../src/adapters/types.js";
 import type { Canonical } from "../../src/engine/canonical.js";
 import { type ChildCommand, runCaseInChild } from "../../src/engine/child-runner.js";
 import type { CanonicalType, MutatedArg, ObservationView, ParamSignature } from "../../src/engine/types.js";
+import { findGo, findPython, requireToolchain } from "../helpers/toolchains.js";
 
 const root = join(__dirname, "..", "..");
 const fixtures = join(root, "tests", "fixtures", "runner");
@@ -115,29 +116,16 @@ describe("Node runner (harness/node/runner.mjs)", () => {
 
 // ---------------------------------------------------------------------------
 
-function findPython(): string | { reason: string } {
-  const tried: string[] = [];
-  for (const [cmd, pre] of [["python", []], ["py", ["-3"]], ["python3", []]] as const) {
-    const res = spawnSync(cmd, [...pre, "-c", "import sys; print(sys.version_info[0], sys.executable)"], { encoding: "utf8" });
-    const m = /^3 (.+)$/.exec(res.stdout?.trim() ?? "");
-    if (res.status === 0 && m) return m[1]!;
-    tried.push(cmd);
-  }
-  return { reason: `no Python 3 found (tried ${tried.join(", ")})` };
-}
-
 describe("Python runner (harness/python/twinport_runner.py)", () => {
-  const exe = findPython();
-  if (typeof exe !== "string") {
-    console.warn(`skipping Python runner checks: ${exe.reason}`);
-    it.skip(`Python runner checks (${exe.reason})`, () => {});
-    return;
-  }
+  // A missing Python fails every check here with the toolchain name (Requirement 11.7).
   const py: Runner = {
-    cmd: { command: exe, args: [join(root, "harness", "python", "twinport_runner.py"), join(fixtures, "python")], cwd: fixtures },
+    cmd: { command: "", args: [join(root, "harness", "python", "twinport_runner.py"), join(fixtures, "python")], cwd: fixtures },
     toolchainVars: ["SYSTEMROOT", "PATH"],
     vars: { PYTHONHASHSEED: "0", PYTHONIOENCODING: "utf-8" },
   };
+  requireToolchain(() => {
+    py.cmd.command = findPython();
+  });
   const F = "units.py";
 
   it("returns a value, including integers beyond 64 bits", async () => {
@@ -189,17 +177,6 @@ describe("Python runner (harness/python/twinport_runner.py)", () => {
 
 // ---------------------------------------------------------------------------
 
-function findGo(): string | { reason: string } {
-  const configured = (process.env.GO_BIN ?? "").trim();
-  const local = join(homedir(), ".local", "go", "bin", process.platform === "win32" ? "go.exe" : "go");
-  const candidates = configured !== "" ? [configured] : existsSync(local) ? [local] : ["go"];
-  for (const go of candidates) {
-    const res = spawnSync(go, ["version"], { encoding: "utf8" });
-    if (res.status === 0) return go;
-  }
-  return { reason: `GO_BIN is not set and no Go toolchain was found (tried ${candidates.join(", ")})` };
-}
-
 /** Renders main.go.tmpl; every {{.Field}} must be given. */
 function renderTemplate(fields: Record<string, string>): string {
   const tmpl = readFileSync(join(root, "harness", "go", "runner", "main.go.tmpl"), "utf8");
@@ -210,18 +187,14 @@ function renderTemplate(fields: Record<string, string>): string {
 }
 
 describe("Go runner (harness/go/runner/main.go.tmpl)", () => {
-  const go = findGo();
-  if (typeof go !== "string") {
-    console.warn(`skipping Go runner checks: ${go.reason}`);
-    it.skip(`Go runner checks (${go.reason})`, () => {});
-    return;
-  }
   const dir = mkdtempSync(join(tmpdir(), "twinport-go-runner-"));
   const exe = join(dir, process.platform === "win32" ? "runner.exe" : "runner");
   const gor: Runner = { cmd: { command: exe, args: [], cwd: dir }, toolchainVars: ["SYSTEMROOT"] };
   const F = "fixunit/fixunit.go";
 
-  beforeAll(() => {
+  requireToolchain(() => {
+    // A missing Go fails every check here with the toolchain name (Requirement 11.7).
+    const go = findGo();
     cpSync(join(fixtures, "go", "fixunit"), join(dir, "fixunit"), { recursive: true });
     const harness = join(root, "harness", "go").replace(/\\/g, "/");
     writeFileSync(join(dir, "go.mod"), `module twinport/runnertest\n\ngo 1.23\n\nrequire twinport/harness v0.0.0\n\nreplace twinport/harness => ${harness}\n`);

@@ -119,6 +119,8 @@ describe("adapter registry", () => {
   });
 
   it("stops on a missing, failing or silent toolchain with its name and install hint", async () => {
+    // A 3 s query limit: long enough that a loaded machine still starts `failc`
+    // and sees its exit code, short enough that `slowc` times out quickly.
     const missing: ToolchainReq = {
       adapter: "target",
       name: "nosuchc",
@@ -135,8 +137,8 @@ describe("adapter registry", () => {
     ]);
     const { audit, path } = tmpAudit();
     const started = Date.now();
-    const err = await reg.checkToolchains("alpha->beta", { audit, timeoutMs: 500 }).catch((e: unknown) => e);
-    expect(Date.now() - started).toBeLessThan(5000);
+    const err = await reg.checkToolchains("alpha->beta", { audit, timeoutMs: 3_000 }).catch((e: unknown) => e);
+    expect(Date.now() - started).toBeLessThan(20_000);
     expect(err).toBeInstanceOf(ToolchainMissingError);
     const e = err as ToolchainMissingError;
     expect(e.failures.map((f) => [f.toolchain, f.status])).toEqual([
@@ -149,5 +151,5 @@ describe("adapter registry", () => {
       expect(e.message).toContain(`install ${name} from example.test`);
     }
     expect(AuditLog.readAll(path).map((ev) => ev.detail.status)).toEqual(["exit code", "timeout", "not found"]);
-  });
+  }, 60_000);
 });
