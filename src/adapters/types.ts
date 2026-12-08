@@ -7,6 +7,7 @@
 // the adapter registry (`./registry.ts`) inspects (Requirement 2.2).
 
 import type { CanonicalTag } from "../engine/canonical.js";
+import type { Scanner } from "../engine/refuse.js";
 import type { Case, ObservationView, UnitRef, UnitSignature } from "../engine/types.js";
 
 /**
@@ -61,6 +62,8 @@ export interface SourceAdapter {
    * limit (Requirement 2.7). Stdout capture and error mapping happen here.
    */
   runCase(repoRoot: string, signature: UnitSignature, cs: Case, env: CaseEnv): Promise<CaseResult>;
+  /** Releases temporary files and caches; the adapter is not used afterwards. */
+  dispose?(): void;
 }
 
 /** Builds and runs the ported Unit in the target language. */
@@ -68,6 +71,8 @@ export interface TargetAdapter {
   build(portDir: string): Promise<BuildResult>;
   /** Same contract as `SourceAdapter.runCase`, run against the built port in `portDir`. */
   runCase(portDir: string, signature: UnitSignature, cs: Case, env: CaseEnv): Promise<CaseResult>;
+  /** Releases temporary build directories and caches; the adapter is not used afterwards. */
+  dispose?(): void;
 }
 
 /** Marks a Canonical_Value type the language cannot hold. */
@@ -130,4 +135,6 @@ export interface AdapterPair {
   /** Includes "timeout" -> "timeout". */
   errorMap: ErrorMapRow[];
   toolchains: ToolchainReq[];
+  /** Nondeterminism_Signal scan of a source Unit and its callees (Requirement 6.5), when the source language has one. */
+  scanner?: Scanner;
 }
