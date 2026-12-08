@@ -16,6 +16,8 @@
  *   write nothing), --arm with-sie|without-sie (default with-sie),
  *   --local-context (labelled AST-only scaffold instead of SIE),
  *   --mock-llm (offline fixture generator; isValid and format only),
+ *   --fireworks-llm (live LLM via Nexus Fireworks, model "auto" —
+ *   the demo LLM since Lebrel credits ran out 08/12/2026),
  *   --plan <path> (plan.json to use; default ./plan.json).
  *
  * No key on the machine, no live call: migrate without LEBREL_API_KEY
@@ -34,8 +36,10 @@ import { blockedActionStep } from "./demo.js";
 import { Guard } from "./guard.js";
 import { plan as buildPlan } from "./planner/index.js";
 import { migrateFunction, newRunId } from "./run.js";
+import type { RunDeps } from "./run.js";
 import { HttpSIEClient, SIECache, SIEError } from "./sie/client.js";
 import { buildClassifyJob, countByLabel, pickRefuseCandidate, runClassifyJob } from "./sie/classify-job.js";
+import { buildCompositeRows, countComposite, rankRefuseCandidates } from "./sie/composite.js";
 import type { Arm, Difficulty, FunctionUnit, MigrationPlan, RunResult } from "./types.js";
 import { verify } from "./verifier/index.js";
 
@@ -44,7 +48,7 @@ function usage(): string {
     "migration-agent — Verifiable Migration Agent (Infer-a-Thon Track 2)",
     "",
     "  plan | classify | migrate <fn> | verify <fn> | ab <fn> | demo | report <run-id>",
-    "  flags: --approve --dry-run --arm with-sie|without-sie --local-context --mock-llm --plan <path>",
+    "  flags: --approve --dry-run --arm with-sie|without-sie --local-context --mock-llm --fireworks-llm --plan <path>",
   ].join("\n");
 }
 
@@ -109,6 +113,24 @@ function buildLlm(flags: Record<string, string | boolean>, env: ReturnType<typeo
   if (flags["mock-llm"]) {
     return { llm: new MockLLMClient((_s, u) => mockFixtureFor(u)), model: "mock-fixture" };
   }
+  if (flags["fireworks-llm"]) {
+    // Nexus Fireworks — the demo LLM since Lebrel credits ran out (08/12).
+    // Same OpenAI-compatible client, model "auto" (Nexus Auto router).
+    if (!env.fireworksApiKey) {
+      die("FIREWORKS_API_KEY is not set — no Fireworks key on this machine. Set it in .env (see .env.example) or use --mock-llm for the offline fixture path.");
+    }
+    return {
+      // maxTokens 65536 + streaming: the Nexus-routed model
+      // (deepseek-v4p1-flash) is a reasoning model — with the 8192 default
+      // it spends the whole budget on reasoning tokens and emits zero
+      // content (verified live 08/12: finish "length", content 0 chars,
+      // reasoning 8192). 32768 fits isValid but not format (56,673-char
+      // prompt burns all 32,768 on reasoning); 65536 needs streaming or
+      // the connection is killed before the response returns.
+      llm: new LebrelClient({ apiKey: env.fireworksApiKey, baseUrl: env.fireworksBaseUrl, model: env.fireworksModel, keyName: "FIREWORKS_API_KEY", maxTokens: 65536, streaming: true, reasoningEffort: "low" }),
+      model: "fireworks/nexus-auto",
+    };
+  }
   if (!env.lebrelApiKey) {
     die("LEBREL_API_KEY is not set — no LLM key on this machine. Set it in .env (see .env.example) or use --mock-llm for the offline fixture path.");
   }
@@ -123,7 +145,7 @@ function buildSie(env: ReturnType<typeof readEnv>) {
     die("SIE_API_KEY is not set — the Default key is held by the user, never in this repo. Use --local-context for the labelled scaffold, or --arm without-sie for the no-context arm.");
   }
   return new HttpSIEClient(
-    { baseUrl: env.sieBaseUrl, apiKey: env.sieApiKey },
+    { baseUrl: env.sieBaseUrl, apiKey: env.sieApiKey, corpusDir: SOURCE_DIR },
     new SIECache(join(PROJECT_ROOT, "sie-cache")),
   );
 }
@@ -216,12 +238,35 @@ async function cmdClassify(): Promise<void> {
   console.log(refuse ? `refuse candidate (Case 3): ${refuse.functionName} — ${refuse.result.reason}` : "no ambiguous function found — Case 3 has no candidate yet");
 }
 
+/** Composite difficulty signal — deterministic fallback for migration
+ *  ordering and refuse-candidate ranking, used because the SIE
+ *  classifier does not separate difficulties (full 248-function job:
+ *  247 medium, 1 ambiguous on a near-tie). Needs NO key. Writes
+ *  sie-jobs/classify-253/difficulties-composite.json. Does NOT touch
+ *  plan.json: the classifier's labels stay the honest record. */
+async function cmdComposite(): Promise<void> {
+  const planData = loadPlan(join(PROJECT_ROOT, "plan.json"));
+  const jobDir = join(SIE_JOBS_DIR, "classify-253");
+  const rows = buildCompositeRows(planData, SOURCE_DIR);
+  const outFile = join(jobDir, "difficulties-composite.json");
+  writeFileSync(outFile, JSON.stringify({ generated: new Date().toISOString(), method: "composite: plan metrics + source-text ambiguity signals (see src/sie/composite.ts)", counts: countComposite(rows), rows }, null, 2));
+  const ranked = rankRefuseCandidates(rows);
+  console.log(`composite difficulties for ${rows.length} functions: ${JSON.stringify(countComposite(rows))}`);
+  console.log(`results: ${outFile}`);
+  console.log("refuse candidates (composite ranking — heuristic, not a classifier verdict):");
+  for (const r of ranked.slice(0, 5)) {
+    console.log(`  ${r.functionName} — signals: ${r.ambiguitySignals.join("+") || "(none)"} (score ${r.ambiguityScore}), ${r.sourceLines} source lines`);
+  }
+  console.log("Case 3 stays operator-selected: the classifier's single ambiguous pick (endOfToday, 0.48 vs 0.41) is a near-tie, not separation.");
+}
+
 interface MigrateOpts {
   arm: Arm;
   approved: boolean;
   dryRun: boolean;
   localContext: boolean;
   mockLlm: boolean;
+  fireworksLlm: boolean;
   planPath: string;
   difficulty?: Difficulty;
 }
@@ -240,7 +285,7 @@ async function runMigrate(name: string, opts: MigrateOpts): Promise<RunResult> {
     return { runId: "dry-run", functionName: name, arm: opts.arm, status: "fail" };
   }
 
-  const { llm, model } = buildLlm({ "mock-llm": opts.mockLlm }, env);
+  const { llm, model } = buildLlm({ "mock-llm": opts.mockLlm, "fireworks-llm": opts.fireworksLlm }, env);
   const sie = opts.arm === "with-sie" && !opts.localContext ? buildSie(env) : null;
 
   const { runId, dir, outputDir } = makeRunDir();
@@ -310,6 +355,9 @@ async function main(): Promise<void> {
       case "classify":
         await cmdClassify();
         break;
+      case "composite":
+        await cmdComposite();
+        break;
       case "migrate": {
         const name = positional[0];
         if (!name) die("usage: migrate <function>");
@@ -324,6 +372,7 @@ async function main(): Promise<void> {
           dryRun: flags["dry-run"] === true,
           localContext: flags["local-context"] === true,
           mockLlm: flags["mock-llm"] === true,
+          fireworksLlm: flags["fireworks-llm"] === true,
           planPath,
           difficulty: diff as MigrateOpts["difficulty"],
         });
@@ -344,6 +393,10 @@ async function main(): Promise<void> {
         const env = readEnv();
         const planData = loadPlan(planPath);
         const unit = findUnit(planData, name);
+        const diff = typeof flags["difficulty"] === "string" ? flags["difficulty"] : undefined;
+        if (diff && !["trivial", "medium", "hard", "ambiguous"].includes(diff)) {
+          die("--difficulty must be one of trivial|medium|hard|ambiguous");
+        }
         const { llm, model } = buildLlm(flags, env);
         const { withSie, withoutSie } = await runAB(unit, (arm) => {
           const { runId, outputDir } = makeRunDir();
@@ -363,6 +416,7 @@ async function main(): Promise<void> {
             goBin: goBin(),
             arm,
             localContext: false,
+            difficultyOverride: diff as RunDeps["difficultyOverride"],
             sourceDir: SOURCE_DIR,
             sandboxDir: outputDir,
           };

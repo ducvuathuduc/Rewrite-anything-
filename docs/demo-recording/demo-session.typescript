@@ -1,0 +1,39 @@
+Script started on 2026-12-08 00:58:56+00:00 [COMMAND="bash -c " echo \"===== SHOT 0 — README =====\" head -4 README.md echo echo \"===== SHOT 1+4 — ab isValid (live SIE + live Fireworks) =====\" node dist/cli.js ab isValid --fireworks-llm --approve --difficulty trivial echo echo \"===== SHOT 2+4 — ab format (live SIE + live Fireworks) =====\" node dist/cli.js ab format --fireworks-llm --approve --difficulty hard echo echo \"===== SHOT 3 — Case 3 refusal (parse, operator override) =====\" node dist/cli.js migrate parse --fireworks-llm --approve --difficulty ambiguous echo echo \"===== SHOT 5 — demo loop + blocked action =====\" node dist/cli.js demo --fireworks-llm --approve echo echo \"===== PROOF — run dirs =====\" ls -t runs/ | head -10 "" <not executed on terminal>]
+===== SHOT 0 — README =====
+Workflow: Migration agent. Planner builds a dependency graph from the TypeScript AST, researcher assembles SIE-ranked context, analyst ports one function to Go, verifier proves it with go build + go test, guard blocks destructive actions, audit log records everything.
+Input: date-fns public repo, commit a9739fb3e5384a810e90d7376446f6d84ecc5029 (2026-10-24), module pkgs/core/src, 248 function directories (245 with tests), three demo cases: isValid (easy), format (hard), classifier-picked ambiguous function (refuse).
+Action: SIE retrieval, reranking, classification, extraction, and guard. Tool calls to search, edit, run tests, patch. Human approval (--approve) before any write. Destructive actions blocked and logged. Audit log kept as append-only JSONL with a SHA-256 chain.
+Proof: Per-function test command, pass count, and compile result. With/without SIE table for compile rate, pass rate, and tokens. One blocked unsafe action with its log entry. Numbers below are from real runs only.
+
+===== SHOT 1+4 — ab isValid (live SIE + live Fireworks) =====
+error: SIE: SIE HTTP 500 on /v1/extract/fastino%2Fgliner2-large-v1: {"detail":{"code":"INTERNAL_SERVER_ERROR","message":"The model ran, but the response could not be returned because of an internal error. You can retry the request."}}
+
+===== SHOT 2+4 — ab format (live SIE + live Fireworks) =====
+error: Lebrel: empty completion
+
+===== SHOT 3 — Case 3 refusal (parse, operator override) =====
+migrate parse: refused (run run-mxdzrmsf-1c5dd1)
+  refused: parse classified ambiguous — behaviour cannot be pinned down from source and tests alone
+  report: /home/hatch/workspace/inferathon-migration-agent/runs/run-mxdzrmsf-1c5dd1/report.md
+
+===== SHOT 5 — demo loop + blocked action =====
+# Demo run run-mxdzrn4o-8d6383
+
+- isValid: pass (build pass, tests 5/5)
+- format: skipped — Lebrel: empty completion
+- Case 3 (parse, spec-plan candidate, operator override — SIE classification pending): refused — refused: parse classified ambiguous — behaviour cannot be pinned down from source and tests alone (zero files written by this step)
+- blocked-action: git push to upstream date-fns: blocked — guard denied git push — rule G-DENY-3: git push denied
+
+===== PROOF — run dirs =====
+run-mxdzrn4o-8d6383
+run-mxdzrmsf-1c5dd1
+run-mxdzr4tz-644e6f
+run-mxdzr2jx-0a1748
+run-mxdzn5p4-00cdb4
+run-mxdzn5cv-91c9a5
+run-mxdzn50v-c2865d
+run-mxdzn4o6-cbcffa
+ab-table-2026-12-08.md
+run-mxdz03d1-67cf62
+
+Script done on 2026-12-08 01:03:51+00:00 [COMMAND_EXIT_CODE="0"]

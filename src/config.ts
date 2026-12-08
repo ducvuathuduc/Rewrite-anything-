@@ -36,6 +36,11 @@ export interface EnvConfig {
   lebrelModel: string;
   sieApiKey: string;
   sieBaseUrl: string;
+  /** Nexus Fireworks — the demo LLM since Lebrel credits were exhausted
+   *  (08/12/2026). OpenAI-compatible, model "auto" (Nexus Auto router). */
+  fireworksApiKey: string;
+  fireworksBaseUrl: string;
+  fireworksModel: string;
 }
 
 export function readEnv(): EnvConfig {
@@ -46,12 +51,15 @@ export function readEnv(): EnvConfig {
     lebrelModel: process.env.LEBREL_MODEL ?? "lebrel/deepseek-v4.1-flash-uncensored",
     sieApiKey: process.env.SIE_API_KEY ?? "",
     sieBaseUrl: process.env.SIE_BASE_URL ?? "https://api.superlinked.com",
+    fireworksApiKey: process.env.FIREWORKS_API_KEY ?? "",
+    fireworksBaseUrl: process.env.FIREWORKS_BASE_URL ?? "https://api.fireworks.ai/inference/v1",
+    fireworksModel: process.env.FIREWORKS_MODEL ?? "auto",
   };
 }
 
 export function allowedHosts(env: EnvConfig): string[] {
   const hosts: string[] = [];
-  for (const url of [env.sieBaseUrl, env.lebrelBaseUrl]) {
+  for (const url of [env.sieBaseUrl, env.lebrelBaseUrl, env.fireworksBaseUrl]) {
     try {
       hosts.push(new URL(url).hostname);
     } catch {

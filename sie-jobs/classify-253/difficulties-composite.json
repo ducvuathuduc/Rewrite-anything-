@@ -1,0 +1,2306 @@
+{
+  "generated": "2026-12-08T01:29:51.335Z",
+  "method": "composite: plan metrics + source-text ambiguity signals (see src/sie/composite.ts)",
+  "counts": {
+    "trivial": 2,
+    "medium": 172,
+    "hard": 74,
+    "ambiguous": 0
+  },
+  "rows": [
+    {
+      "functionName": "add",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 136,
+      "internalDeps": 7,
+      "testLines": 143
+    },
+    {
+      "functionName": "addBusinessDays",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 145,
+      "internalDeps": 11,
+      "testLines": 151
+    },
+    {
+      "functionName": "addDays",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 94,
+      "internalDeps": 5,
+      "testLines": 136
+    },
+    {
+      "functionName": "addHours",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 85,
+      "internalDeps": 5,
+      "testLines": 72
+    },
+    {
+      "functionName": "addISOWeekYears",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 78,
+      "internalDeps": 6,
+      "testLines": 78
+    },
+    {
+      "functionName": "addMilliseconds",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 88,
+      "internalDeps": 5,
+      "testLines": 73
+    },
+    {
+      "functionName": "addMinutes",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 89,
+      "internalDeps": 5,
+      "testLines": 72
+    },
+    {
+      "functionName": "addMonths",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 126,
+      "internalDeps": 5,
+      "testLines": 183
+    },
+    {
+      "functionName": "addQuarters",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 82,
+      "internalDeps": 4,
+      "testLines": 81
+    },
+    {
+      "functionName": "addSeconds",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 84,
+      "internalDeps": 4,
+      "testLines": 66
+    },
+    {
+      "functionName": "addWeeks",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 81,
+      "internalDeps": 4,
+      "testLines": 55
+    },
+    {
+      "functionName": "addYears",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 82,
+      "internalDeps": 4,
+      "testLines": 79
+    },
+    {
+      "functionName": "areIntervalsOverlapping",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 114,
+      "internalDeps": 5,
+      "testLines": 227
+    },
+    {
+      "functionName": "clamp",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 130,
+      "internalDeps": 7,
+      "testLines": 111
+    },
+    {
+      "functionName": "closestIndexTo",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 91,
+      "internalDeps": 5,
+      "testLines": 57
+    },
+    {
+      "functionName": "closestTo",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 129,
+      "internalDeps": 6,
+      "testLines": 108
+    },
+    {
+      "functionName": "compareAsc",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 79,
+      "internalDeps": 4,
+      "testLines": 70
+    },
+    {
+      "functionName": "compareDesc",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 79,
+      "internalDeps": 4,
+      "testLines": 70
+    },
+    {
+      "functionName": "constants",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 216,
+      "internalDeps": 0,
+      "testLines": 0
+    },
+    {
+      "functionName": "constructFrom",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 60,
+      "internalDeps": 2,
+      "testLines": 107
+    },
+    {
+      "functionName": "constructNow",
+      "difficulty": "medium",
+      "ambiguitySignals": [
+        "clock"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 37,
+      "internalDeps": 2,
+      "testLines": 63
+    },
+    {
+      "functionName": "daysToWeeks",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 48,
+      "internalDeps": 2,
+      "testLines": 36
+    },
+    {
+      "functionName": "differenceInBusinessDays",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 129,
+      "internalDeps": 10,
+      "testLines": 176
+    },
+    {
+      "functionName": "differenceInCalendarDays",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 110,
+      "internalDeps": 7,
+      "testLines": 278
+    },
+    {
+      "functionName": "differenceInCalendarISOWeeks",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 95,
+      "internalDeps": 8,
+      "testLines": 151
+    },
+    {
+      "functionName": "differenceInCalendarISOWeekYears",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 92,
+      "internalDeps": 5,
+      "testLines": 158
+    },
+    {
+      "functionName": "differenceInCalendarMonths",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 93,
+      "internalDeps": 4,
+      "testLines": 144
+    },
+    {
+      "functionName": "differenceInCalendarQuarters",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 85,
+      "internalDeps": 5,
+      "testLines": 144
+    },
+    {
+      "functionName": "differenceInCalendarWeeks",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 114,
+      "internalDeps": 9,
+      "testLines": 198
+    },
+    {
+      "functionName": "differenceInCalendarYears",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 84,
+      "internalDeps": 4,
+      "testLines": 144
+    },
+    {
+      "functionName": "differenceInDays",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 147,
+      "internalDeps": 6,
+      "testLines": 250
+    },
+    {
+      "functionName": "differenceInHours",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 96,
+      "internalDeps": 6,
+      "testLines": 192
+    },
+    {
+      "functionName": "differenceInISOWeekYears",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 97,
+      "internalDeps": 8,
+      "testLines": 155
+    },
+    {
+      "functionName": "differenceInMilliseconds",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 65,
+      "internalDeps": 4,
+      "testLines": 62
+    },
+    {
+      "functionName": "differenceInMinutes",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 89,
+      "internalDeps": 6,
+      "testLines": 141
+    },
+    {
+      "functionName": "differenceInMonths",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 100,
+      "internalDeps": 8,
+      "testLines": 188
+    },
+    {
+      "functionName": "differenceInQuarters",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 64,
+      "internalDeps": 5,
+      "testLines": 189
+    },
+    {
+      "functionName": "differenceInSeconds",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 78,
+      "internalDeps": 5,
+      "testLines": 156
+    },
+    {
+      "functionName": "differenceInWeeks",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 85,
+      "internalDeps": 5,
+      "testLines": 187
+    },
+    {
+      "functionName": "differenceInYears",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 102,
+      "internalDeps": 7,
+      "testLines": 182
+    },
+    {
+      "functionName": "eachDayOfInterval",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 129,
+      "internalDeps": 6,
+      "testLines": 260
+    },
+    {
+      "functionName": "eachHourOfInterval",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 125,
+      "internalDeps": 6,
+      "testLines": 262
+    },
+    {
+      "functionName": "eachMinuteOfInterval",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 129,
+      "internalDeps": 7,
+      "testLines": 270
+    },
+    {
+      "functionName": "eachMonthOfInterval",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 128,
+      "internalDeps": 6,
+      "testLines": 276
+    },
+    {
+      "functionName": "eachQuarterOfInterval",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 127,
+      "internalDeps": 8,
+      "testLines": 249
+    },
+    {
+      "functionName": "eachWeekendOfInterval",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 113,
+      "internalDeps": 8,
+      "testLines": 184
+    },
+    {
+      "functionName": "eachWeekendOfMonth",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 85,
+      "internalDeps": 7,
+      "testLines": 79
+    },
+    {
+      "functionName": "eachWeekendOfYear",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 82,
+      "internalDeps": 7,
+      "testLines": 76
+    },
+    {
+      "functionName": "eachWeekOfInterval",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 164,
+      "internalDeps": 9,
+      "testLines": 285
+    },
+    {
+      "functionName": "eachYearOfInterval",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 127,
+      "internalDeps": 6,
+      "testLines": 254
+    },
+    {
+      "functionName": "endOfDay",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 78,
+      "internalDeps": 4,
+      "testLines": 66
+    },
+    {
+      "functionName": "endOfDecade",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 77,
+      "internalDeps": 5,
+      "testLines": 75
+    },
+    {
+      "functionName": "endOfHour",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 78,
+      "internalDeps": 4,
+      "testLines": 65
+    },
+    {
+      "functionName": "endOfISOWeek",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 72,
+      "internalDeps": 5,
+      "testLines": 66
+    },
+    {
+      "functionName": "endOfISOWeekYear",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 83,
+      "internalDeps": 7,
+      "testLines": 77
+    },
+    {
+      "functionName": "endOfMinute",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 75,
+      "internalDeps": 4,
+      "testLines": 65
+    },
+    {
+      "functionName": "endOfMonth",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 86,
+      "internalDeps": 4,
+      "testLines": 80
+    },
+    {
+      "functionName": "endOfQuarter",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 75,
+      "internalDeps": 5,
+      "testLines": 66
+    },
+    {
+      "functionName": "endOfSecond",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 75,
+      "internalDeps": 4,
+      "testLines": 65
+    },
+    {
+      "functionName": "endOfToday",
+      "difficulty": "medium",
+      "ambiguitySignals": [
+        "clock"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 57,
+      "internalDeps": 4,
+      "testLines": 45
+    },
+    {
+      "functionName": "endOfTomorrow",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 70,
+      "internalDeps": 5,
+      "testLines": 58
+    },
+    {
+      "functionName": "endOfWeek",
+      "difficulty": "hard",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 97,
+      "internalDeps": 6,
+      "testLines": 129
+    },
+    {
+      "functionName": "endOfYear",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 81,
+      "internalDeps": 4,
+      "testLines": 65
+    },
+    {
+      "functionName": "endOfYesterday",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 66,
+      "internalDeps": 6,
+      "testLines": 61
+    },
+    {
+      "functionName": "format",
+      "difficulty": "hard",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 452,
+      "internalDeps": 8,
+      "testLines": 1022
+    },
+    {
+      "functionName": "formatDistance",
+      "difficulty": "hard",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 208,
+      "internalDeps": 9,
+      "testLines": 291
+    },
+    {
+      "functionName": "formatDistanceStrict",
+      "difficulty": "hard",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 213,
+      "internalDeps": 8,
+      "testLines": 475
+    },
+    {
+      "functionName": "formatDistanceToNow",
+      "difficulty": "medium",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 98,
+      "internalDeps": 3,
+      "testLines": 193
+    },
+    {
+      "functionName": "formatDistanceToNowStrict",
+      "difficulty": "medium",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 88,
+      "internalDeps": 3,
+      "testLines": 374
+    },
+    {
+      "functionName": "formatDuration",
+      "difficulty": "medium",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 114,
+      "internalDeps": 4,
+      "testLines": 76
+    },
+    {
+      "functionName": "formatISO",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 107,
+      "internalDeps": 3,
+      "testLines": 83
+    },
+    {
+      "functionName": "formatISO9075",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 89,
+      "internalDeps": 4,
+      "testLines": 60
+    },
+    {
+      "functionName": "formatISODuration",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 38,
+      "internalDeps": 1,
+      "testLines": 75
+    },
+    {
+      "functionName": "formatRelative",
+      "difficulty": "hard",
+      "ambiguitySignals": [
+        "clock",
+        "locale"
+      ],
+      "ambiguityScore": 2,
+      "sourceLines": 101,
+      "internalDeps": 7,
+      "testLines": 168
+    },
+    {
+      "functionName": "formatRFC3339",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 86,
+      "internalDeps": 4,
+      "testLines": 65
+    },
+    {
+      "functionName": "formatRFC7231",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 61,
+      "internalDeps": 4,
+      "testLines": 18
+    },
+    {
+      "functionName": "fp",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 529,
+      "internalDeps": 0,
+      "testLines": 0
+    },
+    {
+      "functionName": "fromUnixTime",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 36,
+      "internalDeps": 2,
+      "testLines": 40
+    },
+    {
+      "functionName": "getDate",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 32,
+      "internalDeps": 2,
+      "testLines": 41
+    },
+    {
+      "functionName": "getDay",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 32,
+      "internalDeps": 2,
+      "testLines": 41
+    },
+    {
+      "functionName": "getDayOfYear",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 37,
+      "internalDeps": 4,
+      "testLines": 53
+    },
+    {
+      "functionName": "getDaysInMonth",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 39,
+      "internalDeps": 3,
+      "testLines": 59
+    },
+    {
+      "functionName": "getDaysInYear",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 35,
+      "internalDeps": 3,
+      "testLines": 61
+    },
+    {
+      "functionName": "getDecade",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 38,
+      "internalDeps": 2,
+      "testLines": 44
+    },
+    {
+      "functionName": "getDefaultOptions",
+      "difficulty": "medium",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 30,
+      "internalDeps": 1,
+      "testLines": 52
+    },
+    {
+      "functionName": "getHours",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 32,
+      "internalDeps": 2,
+      "testLines": 41
+    },
+    {
+      "functionName": "getISODay",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 36,
+      "internalDeps": 2,
+      "testLines": 50
+    },
+    {
+      "functionName": "getISOWeek",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 43,
+      "internalDeps": 5,
+      "testLines": 76
+    },
+    {
+      "functionName": "getISOWeeksInYear",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 43,
+      "internalDeps": 4,
+      "testLines": 58
+    },
+    {
+      "functionName": "getISOWeekYear",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 55,
+      "internalDeps": 4,
+      "testLines": 63
+    },
+    {
+      "functionName": "getMilliseconds",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 23,
+      "internalDeps": 2,
+      "testLines": 23
+    },
+    {
+      "functionName": "getMinutes",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 32,
+      "internalDeps": 2,
+      "testLines": 45
+    },
+    {
+      "functionName": "getMonth",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 32,
+      "internalDeps": 2,
+      "testLines": 47
+    },
+    {
+      "functionName": "getOverlappingDaysInIntervals",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 67,
+      "internalDeps": 4,
+      "testLines": 247
+    },
+    {
+      "functionName": "getQuarter",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 34,
+      "internalDeps": 2,
+      "testLines": 47
+    },
+    {
+      "functionName": "getSeconds",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 23,
+      "internalDeps": 2,
+      "testLines": 21
+    },
+    {
+      "functionName": "getTime",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 23,
+      "internalDeps": 2,
+      "testLines": 21
+    },
+    {
+      "functionName": "getUnixTime",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 23,
+      "internalDeps": 2,
+      "testLines": 26
+    },
+    {
+      "functionName": "getWeek",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 68,
+      "internalDeps": 5,
+      "testLines": 84
+    },
+    {
+      "functionName": "getWeekOfMonth",
+      "difficulty": "hard",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 59,
+      "internalDeps": 6,
+      "testLines": 103
+    },
+    {
+      "functionName": "getWeeksInMonth",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 54,
+      "internalDeps": 5,
+      "testLines": 89
+    },
+    {
+      "functionName": "getWeekYear",
+      "difficulty": "hard",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 89,
+      "internalDeps": 5,
+      "testLines": 89
+    },
+    {
+      "functionName": "getYear",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 32,
+      "internalDeps": 2,
+      "testLines": 55
+    },
+    {
+      "functionName": "hoursToMilliseconds",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 22,
+      "internalDeps": 1,
+      "testLines": 23
+    },
+    {
+      "functionName": "hoursToMinutes",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 22,
+      "internalDeps": 1,
+      "testLines": 25
+    },
+    {
+      "functionName": "hoursToSeconds",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 22,
+      "internalDeps": 1,
+      "testLines": 25
+    },
+    {
+      "functionName": "interval",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 78,
+      "internalDeps": 2,
+      "testLines": 84
+    },
+    {
+      "functionName": "intervalToDuration",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 68,
+      "internalDeps": 9,
+      "testLines": 301
+    },
+    {
+      "functionName": "intlFormat",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 145,
+      "internalDeps": 2,
+      "testLines": 94
+    },
+    {
+      "functionName": "intlFormatDistance",
+      "difficulty": "hard",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 225,
+      "internalDeps": 11,
+      "testLines": 852
+    },
+    {
+      "functionName": "isAfter",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 27,
+      "internalDeps": 2,
+      "testLines": 51
+    },
+    {
+      "functionName": "isBefore",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 27,
+      "internalDeps": 2,
+      "testLines": 51
+    },
+    {
+      "functionName": "isDate",
+      "difficulty": "trivial",
+      "ambiguitySignals": [
+        "clock"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 39,
+      "internalDeps": 0,
+      "testLines": 75
+    },
+    {
+      "functionName": "isEqual",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 30,
+      "internalDeps": 2,
+      "testLines": 43
+    },
+    {
+      "functionName": "isExists",
+      "difficulty": "trivial",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 32,
+      "internalDeps": 0,
+      "testLines": 14
+    },
+    {
+      "functionName": "isFirstDayOfMonth",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 32,
+      "internalDeps": 2,
+      "testLines": 61
+    },
+    {
+      "functionName": "isFriday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 32,
+      "internalDeps": 2,
+      "testLines": 60
+    },
+    {
+      "functionName": "isFuture",
+      "difficulty": "medium",
+      "ambiguitySignals": [
+        "clock"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 24,
+      "internalDeps": 2,
+      "testLines": 27
+    },
+    {
+      "functionName": "isLastDayOfMonth",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 32,
+      "internalDeps": 4,
+      "testLines": 61
+    },
+    {
+      "functionName": "isLeapYear",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 31,
+      "internalDeps": 2,
+      "testLines": 61
+    },
+    {
+      "functionName": "isMatch",
+      "difficulty": "hard",
+      "ambiguitySignals": [
+        "clock",
+        "lenient-parse",
+        "locale"
+      ],
+      "ambiguityScore": 3,
+      "sourceLines": 310,
+      "internalDeps": 3,
+      "testLines": 21
+    },
+    {
+      "functionName": "isMonday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 32,
+      "internalDeps": 2,
+      "testLines": 60
+    },
+    {
+      "functionName": "isPast",
+      "difficulty": "medium",
+      "ambiguitySignals": [
+        "clock"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 24,
+      "internalDeps": 2,
+      "testLines": 27
+    },
+    {
+      "functionName": "isSameDay",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 50,
+      "internalDeps": 3,
+      "testLines": 86
+    },
+    {
+      "functionName": "isSameHour",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 45,
+      "internalDeps": 3,
+      "testLines": 86
+    },
+    {
+      "functionName": "isSameISOWeek",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 41,
+      "internalDeps": 2,
+      "testLines": 92
+    },
+    {
+      "functionName": "isSameISOWeekYear",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 42,
+      "internalDeps": 3,
+      "testLines": 113
+    },
+    {
+      "functionName": "isSameMinute",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 38,
+      "internalDeps": 2,
+      "testLines": 43
+    },
+    {
+      "functionName": "isSameMonth",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 47,
+      "internalDeps": 2,
+      "testLines": 86
+    },
+    {
+      "functionName": "isSameQuarter",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 45,
+      "internalDeps": 3,
+      "testLines": 108
+    },
+    {
+      "functionName": "isSameSecond",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 46,
+      "internalDeps": 2,
+      "testLines": 43
+    },
+    {
+      "functionName": "isSameWeek",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 57,
+      "internalDeps": 3,
+      "testLines": 125
+    },
+    {
+      "functionName": "isSameYear",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 39,
+      "internalDeps": 2,
+      "testLines": 70
+    },
+    {
+      "functionName": "isSaturday",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 62,
+      "internalDeps": 5,
+      "testLines": 60
+    },
+    {
+      "functionName": "isSunday",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 62,
+      "internalDeps": 5,
+      "testLines": 60
+    },
+    {
+      "functionName": "isThisHour",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 39,
+      "internalDeps": 4,
+      "testLines": 53
+    },
+    {
+      "functionName": "isThisISOWeek",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 40,
+      "internalDeps": 4,
+      "testLines": 55
+    },
+    {
+      "functionName": "isThisMinute",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 27,
+      "internalDeps": 3,
+      "testLines": 31
+    },
+    {
+      "functionName": "isThisMonth",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 38,
+      "internalDeps": 4,
+      "testLines": 56
+    },
+    {
+      "functionName": "isThisQuarter",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 38,
+      "internalDeps": 4,
+      "testLines": 56
+    },
+    {
+      "functionName": "isThisSecond",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 26,
+      "internalDeps": 3,
+      "testLines": 31
+    },
+    {
+      "functionName": "isThisWeek",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 51,
+      "internalDeps": 4,
+      "testLines": 61
+    },
+    {
+      "functionName": "isThisYear",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 38,
+      "internalDeps": 4,
+      "testLines": 54
+    },
+    {
+      "functionName": "isThursday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 32,
+      "internalDeps": 2,
+      "testLines": 46
+    },
+    {
+      "functionName": "isToday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 38,
+      "internalDeps": 4,
+      "testLines": 45
+    },
+    {
+      "functionName": "isTomorrow",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 39,
+      "internalDeps": 4,
+      "testLines": 52
+    },
+    {
+      "functionName": "isTuesday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 32,
+      "internalDeps": 2,
+      "testLines": 60
+    },
+    {
+      "functionName": "isValid",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 37,
+      "internalDeps": 2,
+      "testLines": 24
+    },
+    {
+      "functionName": "isWednesday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 32,
+      "internalDeps": 2,
+      "testLines": 50
+    },
+    {
+      "functionName": "isWeekend",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 63,
+      "internalDeps": 5,
+      "testLines": 60
+    },
+    {
+      "functionName": "isWithinInterval",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 61,
+      "internalDeps": 2,
+      "testLines": 123
+    },
+    {
+      "functionName": "isYesterday",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 39,
+      "internalDeps": 5,
+      "testLines": 52
+    },
+    {
+      "functionName": "lastDayOfDecade",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 45,
+      "internalDeps": 2,
+      "testLines": 85
+    },
+    {
+      "functionName": "lastDayOfISOWeek",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 43,
+      "internalDeps": 2,
+      "testLines": 75
+    },
+    {
+      "functionName": "lastDayOfISOWeekYear",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 53,
+      "internalDeps": 4,
+      "testLines": 76
+    },
+    {
+      "functionName": "lastDayOfMonth",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 45,
+      "internalDeps": 2,
+      "testLines": 70
+    },
+    {
+      "functionName": "lastDayOfQuarter",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 46,
+      "internalDeps": 2,
+      "testLines": 65
+    },
+    {
+      "functionName": "lastDayOfWeek",
+      "difficulty": "medium",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 56,
+      "internalDeps": 3,
+      "testLines": 138
+    },
+    {
+      "functionName": "lastDayOfYear",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 45,
+      "internalDeps": 2,
+      "testLines": 65
+    },
+    {
+      "functionName": "lightFormat",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 138,
+      "internalDeps": 4,
+      "testLines": 142
+    },
+    {
+      "functionName": "locale",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 500,
+      "internalDeps": 1,
+      "testLines": 0
+    },
+    {
+      "functionName": "max",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 54,
+      "internalDeps": 3,
+      "testLines": 79
+    },
+    {
+      "functionName": "milliseconds",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 56,
+      "internalDeps": 2,
+      "testLines": 62
+    },
+    {
+      "functionName": "millisecondsToHours",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 28,
+      "internalDeps": 1,
+      "testLines": 24
+    },
+    {
+      "functionName": "millisecondsToMinutes",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 28,
+      "internalDeps": 1,
+      "testLines": 24
+    },
+    {
+      "functionName": "millisecondsToSeconds",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 28,
+      "internalDeps": 1,
+      "testLines": 24
+    },
+    {
+      "functionName": "min",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 54,
+      "internalDeps": 3,
+      "testLines": 79
+    },
+    {
+      "functionName": "minutesToHours",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 28,
+      "internalDeps": 1,
+      "testLines": 24
+    },
+    {
+      "functionName": "minutesToMilliseconds",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 22,
+      "internalDeps": 1,
+      "testLines": 23
+    },
+    {
+      "functionName": "minutesToSeconds",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 22,
+      "internalDeps": 1,
+      "testLines": 23
+    },
+    {
+      "functionName": "monthsToQuarters",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 28,
+      "internalDeps": 1,
+      "testLines": 24
+    },
+    {
+      "functionName": "monthsToYears",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 27,
+      "internalDeps": 1,
+      "testLines": 24
+    },
+    {
+      "functionName": "nextDay",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 48,
+      "internalDeps": 3,
+      "testLines": 108
+    },
+    {
+      "functionName": "nextFriday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 40,
+      "internalDeps": 2,
+      "testLines": 76
+    },
+    {
+      "functionName": "nextMonday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 40,
+      "internalDeps": 2,
+      "testLines": 76
+    },
+    {
+      "functionName": "nextSaturday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 40,
+      "internalDeps": 2,
+      "testLines": 76
+    },
+    {
+      "functionName": "nextSunday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 40,
+      "internalDeps": 2,
+      "testLines": 70
+    },
+    {
+      "functionName": "nextThursday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 40,
+      "internalDeps": 2,
+      "testLines": 76
+    },
+    {
+      "functionName": "nextTuesday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 40,
+      "internalDeps": 2,
+      "testLines": 76
+    },
+    {
+      "functionName": "nextWednesday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 40,
+      "internalDeps": 2,
+      "testLines": 76
+    },
+    {
+      "functionName": "parse",
+      "difficulty": "hard",
+      "ambiguitySignals": [
+        "clock",
+        "lenient-parse",
+        "locale"
+      ],
+      "ambiguityScore": 3,
+      "sourceLines": 536,
+      "internalDeps": 10,
+      "testLines": 2554
+    },
+    {
+      "functionName": "parseISO",
+      "difficulty": "hard",
+      "ambiguitySignals": [
+        "lenient-parse"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 320,
+      "internalDeps": 4,
+      "testLines": 439
+    },
+    {
+      "functionName": "parseJSON",
+      "difficulty": "medium",
+      "ambiguitySignals": [
+        "clock",
+        "lenient-parse"
+      ],
+      "ambiguityScore": 2,
+      "sourceLines": 65,
+      "internalDeps": 2,
+      "testLines": 160
+    },
+    {
+      "functionName": "previousDay",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 51,
+      "internalDeps": 3,
+      "testLines": 99
+    },
+    {
+      "functionName": "previousFriday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 40,
+      "internalDeps": 2,
+      "testLines": 72
+    },
+    {
+      "functionName": "previousMonday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 40,
+      "internalDeps": 2,
+      "testLines": 72
+    },
+    {
+      "functionName": "previousSaturday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 40,
+      "internalDeps": 2,
+      "testLines": 73
+    },
+    {
+      "functionName": "previousSunday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 40,
+      "internalDeps": 2,
+      "testLines": 72
+    },
+    {
+      "functionName": "previousThursday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 40,
+      "internalDeps": 2,
+      "testLines": 72
+    },
+    {
+      "functionName": "previousTuesday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 40,
+      "internalDeps": 2,
+      "testLines": 72
+    },
+    {
+      "functionName": "previousWednesday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 40,
+      "internalDeps": 2,
+      "testLines": 74
+    },
+    {
+      "functionName": "quartersToMonths",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 22,
+      "internalDeps": 1,
+      "testLines": 24
+    },
+    {
+      "functionName": "quartersToYears",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 28,
+      "internalDeps": 1,
+      "testLines": 24
+    },
+    {
+      "functionName": "roundToNearestHours",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 92,
+      "internalDeps": 4,
+      "testLines": 294
+    },
+    {
+      "functionName": "roundToNearestMinutes",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 82,
+      "internalDeps": 4,
+      "testLines": 307
+    },
+    {
+      "functionName": "secondsToHours",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 28,
+      "internalDeps": 1,
+      "testLines": 24
+    },
+    {
+      "functionName": "secondsToMilliseconds",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 22,
+      "internalDeps": 1,
+      "testLines": 14
+    },
+    {
+      "functionName": "secondsToMinutes",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 28,
+      "internalDeps": 1,
+      "testLines": 24
+    },
+    {
+      "functionName": "set",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 66,
+      "internalDeps": 4,
+      "testLines": 164
+    },
+    {
+      "functionName": "setDate",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 73,
+      "internalDeps": 5,
+      "testLines": 69
+    },
+    {
+      "functionName": "setDay",
+      "difficulty": "medium",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 72,
+      "internalDeps": 4,
+      "testLines": 150
+    },
+    {
+      "functionName": "setDayOfYear",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 45,
+      "internalDeps": 2,
+      "testLines": 68
+    },
+    {
+      "functionName": "setDefaultOptions",
+      "difficulty": "hard",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 77,
+      "internalDeps": 1,
+      "testLines": 571
+    },
+    {
+      "functionName": "setHours",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 44,
+      "internalDeps": 2,
+      "testLines": 68
+    },
+    {
+      "functionName": "setISODay",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 49,
+      "internalDeps": 4,
+      "testLines": 90
+    },
+    {
+      "functionName": "setISOWeek",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 48,
+      "internalDeps": 3,
+      "testLines": 79
+    },
+    {
+      "functionName": "setISOWeekYear",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 58,
+      "internalDeps": 5,
+      "testLines": 92
+    },
+    {
+      "functionName": "setMilliseconds",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 44,
+      "internalDeps": 2,
+      "testLines": 77
+    },
+    {
+      "functionName": "setMinutes",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 44,
+      "internalDeps": 2,
+      "testLines": 71
+    },
+    {
+      "functionName": "setMonth",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 84,
+      "internalDeps": 7,
+      "testLines": 84
+    },
+    {
+      "functionName": "setQuarter",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 46,
+      "internalDeps": 3,
+      "testLines": 84
+    },
+    {
+      "functionName": "setSeconds",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 44,
+      "internalDeps": 2,
+      "testLines": 77
+    },
+    {
+      "functionName": "setWeek",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 71,
+      "internalDeps": 3,
+      "testLines": 101
+    },
+    {
+      "functionName": "setWeekYear",
+      "difficulty": "hard",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 92,
+      "internalDeps": 6,
+      "testLines": 113
+    },
+    {
+      "functionName": "setYear",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 49,
+      "internalDeps": 3,
+      "testLines": 68
+    },
+    {
+      "functionName": "startOfDay",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 43,
+      "internalDeps": 2,
+      "testLines": 66
+    },
+    {
+      "functionName": "startOfDecade",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 48,
+      "internalDeps": 2,
+      "testLines": 71
+    },
+    {
+      "functionName": "startOfHour",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 43,
+      "internalDeps": 2,
+      "testLines": 66
+    },
+    {
+      "functionName": "startOfISOWeek",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 43,
+      "internalDeps": 2,
+      "testLines": 76
+    },
+    {
+      "functionName": "startOfISOWeekYear",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 83,
+      "internalDeps": 7,
+      "testLines": 92
+    },
+    {
+      "functionName": "startOfMinute",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 43,
+      "internalDeps": 2,
+      "testLines": 66
+    },
+    {
+      "functionName": "startOfMonth",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 45,
+      "internalDeps": 2,
+      "testLines": 67
+    },
+    {
+      "functionName": "startOfQuarter",
+      "difficulty": "hard",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 74,
+      "internalDeps": 5,
+      "testLines": 59
+    },
+    {
+      "functionName": "startOfSecond",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 43,
+      "internalDeps": 2,
+      "testLines": 65
+    },
+    {
+      "functionName": "startOfToday",
+      "difficulty": "medium",
+      "ambiguitySignals": [
+        "clock"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 35,
+      "internalDeps": 2,
+      "testLines": 48
+    },
+    {
+      "functionName": "startOfTomorrow",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 44,
+      "internalDeps": 3,
+      "testLines": 61
+    },
+    {
+      "functionName": "startOfWeek",
+      "difficulty": "hard",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 105,
+      "internalDeps": 6,
+      "testLines": 135
+    },
+    {
+      "functionName": "startOfWeekYear",
+      "difficulty": "hard",
+      "ambiguitySignals": [
+        "locale"
+      ],
+      "ambiguityScore": 1,
+      "sourceLines": 81,
+      "internalDeps": 5,
+      "testLines": 125
+    },
+    {
+      "functionName": "startOfYear",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 44,
+      "internalDeps": 2,
+      "testLines": 87
+    },
+    {
+      "functionName": "startOfYesterday",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 43,
+      "internalDeps": 2,
+      "testLines": 61
+    },
+    {
+      "functionName": "sub",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 78,
+      "internalDeps": 4,
+      "testLines": 124
+    },
+    {
+      "functionName": "subBusinessDays",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 42,
+      "internalDeps": 2,
+      "testLines": 92
+    },
+    {
+      "functionName": "subDays",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 39,
+      "internalDeps": 2,
+      "testLines": 67
+    },
+    {
+      "functionName": "subHours",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 42,
+      "internalDeps": 2,
+      "testLines": 69
+    },
+    {
+      "functionName": "subISOWeekYears",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 44,
+      "internalDeps": 2,
+      "testLines": 83
+    },
+    {
+      "functionName": "subMilliseconds",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 32,
+      "internalDeps": 2,
+      "testLines": 72
+    },
+    {
+      "functionName": "subMinutes",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 42,
+      "internalDeps": 2,
+      "testLines": 66
+    },
+    {
+      "functionName": "subMonths",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 42,
+      "internalDeps": 2,
+      "testLines": 80
+    },
+    {
+      "functionName": "subQuarters",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 42,
+      "internalDeps": 2,
+      "testLines": 80
+    },
+    {
+      "functionName": "subSeconds",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 37,
+      "internalDeps": 2,
+      "testLines": 66
+    },
+    {
+      "functionName": "subWeeks",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 42,
+      "internalDeps": 2,
+      "testLines": 68
+    },
+    {
+      "functionName": "subYears",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 42,
+      "internalDeps": 2,
+      "testLines": 79
+    },
+    {
+      "functionName": "toDate",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 51,
+      "internalDeps": 2,
+      "testLines": 65
+    },
+    {
+      "functionName": "transpose",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 59,
+      "internalDeps": 2,
+      "testLines": 18
+    },
+    {
+      "functionName": "weeksToDays",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 22,
+      "internalDeps": 1,
+      "testLines": 24
+    },
+    {
+      "functionName": "yearsToDays",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 22,
+      "internalDeps": 1,
+      "testLines": 24
+    },
+    {
+      "functionName": "yearsToMonths",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 22,
+      "internalDeps": 1,
+      "testLines": 24
+    },
+    {
+      "functionName": "yearsToQuarters",
+      "difficulty": "medium",
+      "ambiguitySignals": [],
+      "ambiguityScore": 0,
+      "sourceLines": 22,
+      "internalDeps": 1,
+      "testLines": 24
+    }
+  ]
+}

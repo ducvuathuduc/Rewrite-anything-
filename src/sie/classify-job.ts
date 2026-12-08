@@ -16,18 +16,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import type { ClassifyRequest, ClassifyResponse, SIEClient } from "./client.js";
+import { CLASSIFY_LABELS } from "../types.js";
 import type { Difficulty, FunctionUnit, MigrationPlan } from "../types.js";
-
-export const CLASSIFY_LABELS: Record<Exclude<Difficulty, "pending">, string> = {
-  trivial:
-    "Pure logic, no internal dependencies, small surface. A direct port with no judgement calls.",
-  medium:
-    "Some internal dependencies or moderate size. Port is mechanical once the dependencies are ported or stubbed.",
-  hard:
-    "Many internal dependencies, large surface, or tricky semantics (locale data, format tokens, calendar math). Port is doable but needs care and may partially pass.",
-  ambiguous:
-    "Behaviour cannot be pinned down from the source and tests alone (lenient parsing, locale-dependent rules, underspecified edge cases). A port would be a guess. The agent should refuse, not guess.",
-};
 
 export const ClassifyResultSchema = z.object({
   label: z.enum(["trivial", "medium", "hard", "ambiguous"]),

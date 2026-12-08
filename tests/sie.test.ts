@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { HttpSIEClient, RecordedSIEClient, SIECache, SIEError } from "../src/sie/client.js";
+import { HttpSIEClient, RecordedSIEClient, SIECache, SIEError, SIE_MODELS } from "../src/sie/client.js";
 import { buildClassifyJob, countByLabel, pickRefuseCandidate, runClassifyJob } from "../src/sie/classify-job.js";
 import { plan } from "../src/planner/index.js";
 
@@ -18,11 +18,21 @@ describe("SIE client", () => {
     }
   });
 
-  it("HttpSIEClient refuses to guess an endpoint shape", async () => {
-    const c = new HttpSIEClient({ baseUrl: "https://api.superlinked.com", apiKey: "sk-test" });
+  it("HttpSIEClient surfaces HTTP errors as typed SIEError (stubbed fetch — no network)", async () => {
+    const stubFetch = (async () =>
+      new Response(JSON.stringify({ detail: { code: "UNAUTHORIZED", message: "bad key" } }), { status: 401 })) as unknown as typeof fetch;
+    const c = new HttpSIEClient({ baseUrl: "https://api.superlinked.com", apiKey: "sk-test", fetchImpl: stubFetch });
     await expect(c.classify({ functionName: "alpha", source: "", testSummary: "", sourceLines: 1, internalDeps: [] })).rejects.toMatchObject({
-      code: "endpoint-unconfirmed",
+      code: "http",
     });
+  });
+
+  it("SIE_MODELS lists the five live models (corrected Dec 8 — gliclass-large-v3.0 and gliner_medium-v2.5 404 on the API)", () => {
+    expect(SIE_MODELS.retrieve).toBe("BAAI/bge-m3");
+    expect(SIE_MODELS.rerank).toBe("Qwen/Qwen3-Reranker-4B");
+    expect(SIE_MODELS.classify).toBe("knowledgator/gliclass-instruct-large-v1.0");
+    expect(SIE_MODELS.extract).toBe("fastino/gliner2-large-v1");
+    expect(SIE_MODELS.guard).toBe("Qwen/Qwen3Guard-Gen-4B");
   });
 
   it("RecordedSIEClient plays back recorded responses", async () => {

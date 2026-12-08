@@ -1,0 +1,16 @@
+Script started on 2026-12-08 01:16:50+00:00 [COMMAND="bash -c " echo \"===== SHOT 1+4 — ab isValid (live SIE + live Fireworks, extract cap fix) =====\" node dist/cli.js ab isValid --fireworks-llm --approve --difficulty trivial echo echo \"===== RUN DIRS =====\" ls -t runs/ | head -6 "" <not executed on terminal>]
+===== SHOT 1+4 — ab isValid (live SIE + live Fireworks, extract cap fix) =====
+| Function | Arm | Compile | Tests | Input tokens | Output tokens | Time | Repairs |
+|---|---|---|---|---|---|---|---|
+| isValid | with-sie | pass | 5/5 | 3248 | 4058 | 7571ms | 0 |
+| isValid | without-sie | pass | 5/5 | 694 | 8969 | 9237ms | 0 |
+
+===== RUN DIRS =====
+run-mxe0e96u-e2f2d1
+run-mxe0e3cj-60aaac
+run-mxe0cafa-a2cca5
+run-mxe0ca1x-6f88a8
+run-mxe0bbcs-1cc2ca
+run-mxdzrn4o-8d6383
+
+Script done on 2026-12-08 01:17:08+00:00 [COMMAND_EXIT_CODE="0"]

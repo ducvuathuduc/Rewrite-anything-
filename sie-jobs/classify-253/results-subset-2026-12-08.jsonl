@@ -1,0 +1,12 @@
+{"functionName":"differenceInCalendarDays","label":"medium","reason":"SIE classifier (knowledgator/gliclass-instruct-large-v1.0): medium 0.88; next: trivial 0.07","confidence":0.884765625}
+{"functionName":"format","label":"medium","reason":"SIE classifier (knowledgator/gliclass-instruct-large-v1.0): medium 0.96; next: ambiguous 0.03","confidence":0.96337890625}
+{"functionName":"formatDistance","label":"medium","reason":"SIE classifier (knowledgator/gliclass-instruct-large-v1.0): medium 0.92; next: ambiguous 0.06","confidence":0.9208984375}
+{"functionName":"formatDuration","label":"medium","reason":"SIE classifier (knowledgator/gliclass-instruct-large-v1.0): medium 0.92; next: ambiguous 0.06","confidence":0.91650390625}
+{"functionName":"formatRelative","label":"medium","reason":"SIE classifier (knowledgator/gliclass-instruct-large-v1.0): medium 0.96; next: ambiguous 0.03","confidence":0.958984375}
+{"functionName":"getISOWeek","label":"medium","reason":"SIE classifier (knowledgator/gliclass-instruct-large-v1.0): medium 0.96; next: ambiguous 0.02","confidence":0.95654296875}
+{"functionName":"isMatch","label":"medium","reason":"SIE classifier (knowledgator/gliclass-instruct-large-v1.0): medium 0.98; next: ambiguous 0.01","confidence":0.978515625}
+{"functionName":"parse","label":"medium","reason":"SIE classifier (knowledgator/gliclass-instruct-large-v1.0): medium 0.98; next: ambiguous 0.02","confidence":0.97998046875}
+{"functionName":"parseISO","label":"medium","reason":"SIE classifier (knowledgator/gliclass-instruct-large-v1.0): medium 0.94; next: trivial 0.04","confidence":0.935546875}
+{"functionName":"parseJSON","label":"medium","reason":"SIE classifier (knowledgator/gliclass-instruct-large-v1.0): medium 0.97; next: trivial 0.01","confidence":0.97216796875}
+{"functionName":"startOfWeek","label":"medium","reason":"SIE classifier (knowledgator/gliclass-instruct-large-v1.0): medium 0.90; next: ambiguous 0.05","confidence":0.89990234375}
+{"functionName":"toDate","label":"medium","reason":"SIE classifier (knowledgator/gliclass-instruct-large-v1.0): medium 0.98; next: ambiguous 0.01","confidence":0.9814453125}

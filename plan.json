@@ -24,7 +24,7 @@
       "callers": [
         "intervalToDuration"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "addBusinessDays",
@@ -50,7 +50,7 @@
       "callers": [
         "subBusinessDays"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "addDays",
@@ -77,7 +77,7 @@
         "setISODay",
         "subDays"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "addHours",
@@ -97,7 +97,7 @@
       "callers": [
         "subHours"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "addISOWeekYears",
@@ -118,7 +118,7 @@
       "callers": [
         "subISOWeekYears"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "addMilliseconds",
@@ -140,7 +140,7 @@
         "addSeconds",
         "subMilliseconds"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "addMinutes",
@@ -161,7 +161,7 @@
         "eachMinuteOfInterval",
         "subMinutes"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "addMonths",
@@ -184,7 +184,7 @@
         "addYears",
         "subMonths"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "addQuarters",
@@ -204,7 +204,7 @@
         "eachQuarterOfInterval",
         "subQuarters"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "addSeconds",
@@ -223,7 +223,7 @@
       "callers": [
         "subSeconds"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "addWeeks",
@@ -244,7 +244,7 @@
         "getISOWeeksInYear",
         "subWeeks"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "addYears",
@@ -263,7 +263,7 @@
       "callers": [
         "subYears"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "areIntervalsOverlapping",
@@ -281,7 +281,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "clamp",
@@ -301,7 +301,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "closestIndexTo",
@@ -321,7 +321,7 @@
       "callers": [
         "closestTo"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "closestTo",
@@ -340,7 +340,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "compareAsc",
@@ -363,7 +363,7 @@
         "formatDistance",
         "formatDistanceStrict"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "compareDesc",
@@ -380,7 +380,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "constants",
@@ -429,7 +429,7 @@
         "yearsToMonths",
         "yearsToQuarters"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "constructFrom",
@@ -488,7 +488,7 @@
         "toDate",
         "transpose"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "constructNow",
@@ -519,7 +519,7 @@
         "startOfTomorrow",
         "startOfYesterday"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "daysToWeeks",
@@ -534,7 +534,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInBusinessDays",
@@ -557,7 +557,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInCalendarDays",
@@ -585,7 +585,7 @@
         "setISOWeekYear",
         "setWeekYear"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInCalendarISOWeeks",
@@ -606,7 +606,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInCalendarISOWeekYears",
@@ -626,7 +626,7 @@
       "callers": [
         "differenceInISOWeekYears"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInCalendarMonths",
@@ -646,7 +646,7 @@
         "differenceInMonths",
         "intlFormatDistance"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInCalendarQuarters",
@@ -666,7 +666,7 @@
       "callers": [
         "intlFormatDistance"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInCalendarWeeks",
@@ -691,7 +691,7 @@
         "getWeeksInMonth",
         "intlFormatDistance"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInCalendarYears",
@@ -711,7 +711,7 @@
         "differenceInYears",
         "intlFormatDistance"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInDays",
@@ -733,7 +733,7 @@
         "differenceInWeeks",
         "intervalToDuration"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInHours",
@@ -755,7 +755,7 @@
         "intervalToDuration",
         "intlFormatDistance"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInISOWeekYears",
@@ -776,7 +776,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInMilliseconds",
@@ -796,7 +796,7 @@
         "differenceInMinutes",
         "differenceInSeconds"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInMinutes",
@@ -818,7 +818,7 @@
         "intervalToDuration",
         "intlFormatDistance"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInMonths",
@@ -843,7 +843,7 @@
         "formatDistance",
         "intervalToDuration"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInQuarters",
@@ -861,7 +861,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInSeconds",
@@ -883,7 +883,7 @@
         "intervalToDuration",
         "intlFormatDistance"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInWeeks",
@@ -901,7 +901,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "differenceInYears",
@@ -923,7 +923,7 @@
       "callers": [
         "intervalToDuration"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "eachDayOfInterval",
@@ -944,7 +944,7 @@
       "callers": [
         "eachWeekendOfInterval"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "eachHourOfInterval",
@@ -963,7 +963,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "eachMinuteOfInterval",
@@ -983,7 +983,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "eachMonthOfInterval",
@@ -1002,7 +1002,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "eachQuarterOfInterval",
@@ -1023,7 +1023,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "eachWeekendOfInterval",
@@ -1047,7 +1047,7 @@
         "eachWeekendOfMonth",
         "eachWeekendOfYear"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "eachWeekendOfMonth",
@@ -1067,7 +1067,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "eachWeekendOfYear",
@@ -1087,7 +1087,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "eachWeekOfInterval",
@@ -1109,7 +1109,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "eachYearOfInterval",
@@ -1128,7 +1128,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "endOfDay",
@@ -1148,7 +1148,7 @@
         "endOfToday",
         "isLastDayOfMonth"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "endOfDecade",
@@ -1166,7 +1166,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "endOfHour",
@@ -1183,7 +1183,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "endOfISOWeek",
@@ -1201,7 +1201,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "endOfISOWeekYear",
@@ -1221,7 +1221,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "endOfMinute",
@@ -1238,7 +1238,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "endOfMonth",
@@ -1258,7 +1258,7 @@
         "eachWeekendOfMonth",
         "isLastDayOfMonth"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "endOfQuarter",
@@ -1276,7 +1276,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "endOfSecond",
@@ -1293,7 +1293,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "endOfToday",
@@ -1310,7 +1310,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "ambiguous"
     },
     {
       "name": "endOfTomorrow",
@@ -1328,7 +1328,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "endOfWeek",
@@ -1349,7 +1349,7 @@
       "callers": [
         "endOfISOWeek"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "endOfYear",
@@ -1368,7 +1368,7 @@
       "callers": [
         "eachWeekendOfYear"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "endOfYesterday",
@@ -1387,7 +1387,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "format",
@@ -1408,7 +1408,7 @@
       "callers": [
         "formatRelative"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "formatDistance",
@@ -1430,7 +1430,7 @@
       "callers": [
         "formatDistanceToNow"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "formatDistanceStrict",
@@ -1451,7 +1451,7 @@
       "callers": [
         "formatDistanceToNowStrict"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "formatDistanceToNow",
@@ -1465,7 +1465,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "formatDistanceToNowStrict",
@@ -1479,7 +1479,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "formatDuration",
@@ -1494,7 +1494,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "formatISO",
@@ -1508,7 +1508,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "formatISO9075",
@@ -1523,7 +1523,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "formatISODuration",
@@ -1535,7 +1535,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "formatRelative",
@@ -1553,7 +1553,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "formatRFC3339",
@@ -1568,7 +1568,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "formatRFC7231",
@@ -1583,7 +1583,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "fp",
@@ -1593,7 +1593,7 @@
       "internalDeps": [],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "fromUnixTime",
@@ -1606,7 +1606,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getDate",
@@ -1621,7 +1621,7 @@
       "callers": [
         "getWeekOfMonth"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getDay",
@@ -1638,7 +1638,7 @@
         "nextDay",
         "previousDay"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getDayOfYear",
@@ -1653,7 +1653,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getDaysInMonth",
@@ -1669,7 +1669,7 @@
       "callers": [
         "setMonth"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getDaysInYear",
@@ -1683,7 +1683,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getDecade",
@@ -1696,7 +1696,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getDefaultOptions",
@@ -1710,7 +1710,7 @@
       "callers": [
         "parse"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getHours",
@@ -1723,7 +1723,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getISODay",
@@ -1738,7 +1738,7 @@
       "callers": [
         "setISODay"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getISOWeek",
@@ -1756,7 +1756,7 @@
       "callers": [
         "setISOWeek"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getISOWeeksInYear",
@@ -1771,7 +1771,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getISOWeekYear",
@@ -1792,7 +1792,7 @@
         "lastDayOfISOWeekYear",
         "startOfISOWeekYear"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getMilliseconds",
@@ -1805,7 +1805,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getMinutes",
@@ -1818,7 +1818,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getMonth",
@@ -1831,7 +1831,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getOverlappingDaysInIntervals",
@@ -1846,7 +1846,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getQuarter",
@@ -1861,7 +1861,7 @@
       "callers": [
         "differenceInCalendarQuarters"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getSeconds",
@@ -1874,7 +1874,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getTime",
@@ -1887,7 +1887,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getUnixTime",
@@ -1900,7 +1900,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getWeek",
@@ -1918,7 +1918,7 @@
       "callers": [
         "setWeek"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getWeekOfMonth",
@@ -1935,7 +1935,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getWeeksInMonth",
@@ -1951,7 +1951,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getWeekYear",
@@ -1969,7 +1969,7 @@
       "callers": [
         "startOfWeekYear"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "getYear",
@@ -1982,7 +1982,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "hoursToMilliseconds",
@@ -1994,7 +1994,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "hoursToMinutes",
@@ -2006,7 +2006,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "hoursToSeconds",
@@ -2018,7 +2018,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "interval",
@@ -2031,7 +2031,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "intervalToDuration",
@@ -2051,7 +2051,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "intlFormat",
@@ -2064,7 +2064,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "intlFormatDistance",
@@ -2086,7 +2086,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isAfter",
@@ -2099,7 +2099,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isBefore",
@@ -2112,7 +2112,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isDate",
@@ -2124,7 +2124,7 @@
       "callers": [
         "isValid"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isEqual",
@@ -2137,7 +2137,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isExists",
@@ -2147,7 +2147,7 @@
       "internalDeps": [],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isFirstDayOfMonth",
@@ -2160,7 +2160,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isFriday",
@@ -2173,7 +2173,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isFuture",
@@ -2186,7 +2186,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isLastDayOfMonth",
@@ -2203,7 +2203,7 @@
       "callers": [
         "differenceInMonths"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isLeapYear",
@@ -2218,7 +2218,7 @@
       "callers": [
         "getDaysInYear"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isMatch",
@@ -2232,7 +2232,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isMonday",
@@ -2245,7 +2245,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isPast",
@@ -2258,7 +2258,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isSameDay",
@@ -2277,7 +2277,7 @@
         "isTomorrow",
         "isYesterday"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isSameHour",
@@ -2293,7 +2293,7 @@
       "callers": [
         "isThisHour"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isSameISOWeek",
@@ -2308,7 +2308,7 @@
       "callers": [
         "isThisISOWeek"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isSameISOWeekYear",
@@ -2322,7 +2322,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isSameMinute",
@@ -2337,7 +2337,7 @@
       "callers": [
         "isThisMinute"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isSameMonth",
@@ -2352,7 +2352,7 @@
       "callers": [
         "isThisMonth"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isSameQuarter",
@@ -2368,7 +2368,7 @@
       "callers": [
         "isThisQuarter"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isSameSecond",
@@ -2383,7 +2383,7 @@
       "callers": [
         "isThisSecond"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isSameWeek",
@@ -2400,7 +2400,7 @@
         "isSameISOWeek",
         "isThisWeek"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isSameYear",
@@ -2415,7 +2415,7 @@
       "callers": [
         "isThisYear"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isSaturday",
@@ -2435,7 +2435,7 @@
       "callers": [
         "addBusinessDays"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isSunday",
@@ -2455,7 +2455,7 @@
       "callers": [
         "addBusinessDays"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isThisHour",
@@ -2470,7 +2470,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isThisISOWeek",
@@ -2485,7 +2485,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isThisMinute",
@@ -2499,7 +2499,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isThisMonth",
@@ -2514,7 +2514,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isThisQuarter",
@@ -2529,7 +2529,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isThisSecond",
@@ -2543,7 +2543,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isThisWeek",
@@ -2558,7 +2558,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isThisYear",
@@ -2573,7 +2573,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isThursday",
@@ -2586,7 +2586,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isToday",
@@ -2601,7 +2601,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isTomorrow",
@@ -2616,7 +2616,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isTuesday",
@@ -2629,7 +2629,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isValid",
@@ -2650,7 +2650,7 @@
         "isMatch",
         "lightFormat"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isWednesday",
@@ -2663,7 +2663,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isWeekend",
@@ -2685,7 +2685,7 @@
         "differenceInBusinessDays",
         "eachWeekendOfInterval"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isWithinInterval",
@@ -2698,7 +2698,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "isYesterday",
@@ -2714,7 +2714,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "lastDayOfDecade",
@@ -2727,7 +2727,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "lastDayOfISOWeek",
@@ -2740,7 +2740,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "lastDayOfISOWeekYear",
@@ -2755,7 +2755,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "lastDayOfMonth",
@@ -2770,7 +2770,7 @@
       "callers": [
         "getWeeksInMonth"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "lastDayOfQuarter",
@@ -2783,7 +2783,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "lastDayOfWeek",
@@ -2799,7 +2799,7 @@
       "callers": [
         "lastDayOfISOWeek"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "lastDayOfYear",
@@ -2812,7 +2812,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "lightFormat",
@@ -2827,7 +2827,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "locale",
@@ -2839,7 +2839,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "max",
@@ -2855,7 +2855,7 @@
       "callers": [
         "clamp"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "milliseconds",
@@ -2868,7 +2868,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "millisecondsToHours",
@@ -2880,7 +2880,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "millisecondsToMinutes",
@@ -2892,7 +2892,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "millisecondsToSeconds",
@@ -2904,7 +2904,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "min",
@@ -2920,7 +2920,7 @@
       "callers": [
         "clamp"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "minutesToHours",
@@ -2932,7 +2932,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "minutesToMilliseconds",
@@ -2944,7 +2944,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "minutesToSeconds",
@@ -2956,7 +2956,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "monthsToQuarters",
@@ -2968,7 +2968,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "monthsToYears",
@@ -2980,7 +2980,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "nextDay",
@@ -3002,7 +3002,7 @@
         "nextTuesday",
         "nextWednesday"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "nextFriday",
@@ -3015,7 +3015,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "nextMonday",
@@ -3028,7 +3028,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "nextSaturday",
@@ -3041,7 +3041,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "nextSunday",
@@ -3054,7 +3054,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "nextThursday",
@@ -3067,7 +3067,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "nextTuesday",
@@ -3080,7 +3080,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "nextWednesday",
@@ -3093,7 +3093,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "parse",
@@ -3116,7 +3116,7 @@
       "callers": [
         "isMatch"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "parseISO",
@@ -3131,7 +3131,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "parseJSON",
@@ -3144,7 +3144,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "previousDay",
@@ -3166,7 +3166,7 @@
         "previousTuesday",
         "previousWednesday"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "previousFriday",
@@ -3179,7 +3179,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "previousMonday",
@@ -3192,7 +3192,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "previousSaturday",
@@ -3205,7 +3205,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "previousSunday",
@@ -3218,7 +3218,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "previousThursday",
@@ -3231,7 +3231,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "previousTuesday",
@@ -3244,7 +3244,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "previousWednesday",
@@ -3257,7 +3257,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "quartersToMonths",
@@ -3269,7 +3269,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "quartersToYears",
@@ -3281,7 +3281,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "roundToNearestHours",
@@ -3296,7 +3296,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "roundToNearestMinutes",
@@ -3311,7 +3311,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "secondsToHours",
@@ -3323,7 +3323,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "secondsToMilliseconds",
@@ -3335,7 +3335,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "secondsToMinutes",
@@ -3347,7 +3347,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "set",
@@ -3362,7 +3362,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "setDate",
@@ -3380,7 +3380,7 @@
         "vitest"
       ],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "setDay",
@@ -3395,7 +3395,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "setDayOfYear",
@@ -3408,7 +3408,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "setDefaultOptions",
@@ -3420,7 +3420,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "setHours",
@@ -3433,7 +3433,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "setISODay",
@@ -3448,7 +3448,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "setISOWeek",
@@ -3462,7 +3462,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "setISOWeekYear",
@@ -3480,7 +3480,7 @@
       "callers": [
         "addISOWeekYears"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "setMilliseconds",
@@ -3493,7 +3493,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "setMinutes",
@@ -3506,7 +3506,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "setMonth",
@@ -3529,7 +3529,7 @@
         "set",
         "setQuarter"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "setQuarter",
@@ -3543,7 +3543,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "setSeconds",
@@ -3556,7 +3556,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "setWeek",
@@ -3570,7 +3570,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "setWeekYear",
@@ -3587,7 +3587,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "setYear",
@@ -3601,7 +3601,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "startOfDay",
@@ -3618,7 +3618,7 @@
         "isSameDay",
         "startOfToday"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "startOfDecade",
@@ -3631,7 +3631,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "startOfHour",
@@ -3646,7 +3646,7 @@
       "callers": [
         "isSameHour"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "startOfISOWeek",
@@ -3666,7 +3666,7 @@
         "lastDayOfISOWeekYear",
         "startOfISOWeekYear"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "startOfISOWeekYear",
@@ -3691,7 +3691,7 @@
         "isSameISOWeekYear",
         "setISOWeekYear"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "startOfMinute",
@@ -3706,7 +3706,7 @@
       "callers": [
         "isSameMinute"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "startOfMonth",
@@ -3723,7 +3723,7 @@
         "getWeekOfMonth",
         "getWeeksInMonth"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "startOfQuarter",
@@ -3744,7 +3744,7 @@
         "eachQuarterOfInterval",
         "isSameQuarter"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "startOfSecond",
@@ -3759,7 +3759,7 @@
       "callers": [
         "isSameSecond"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "startOfToday",
@@ -3772,7 +3772,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "startOfTomorrow",
@@ -3786,7 +3786,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "startOfWeek",
@@ -3813,7 +3813,7 @@
         "startOfISOWeek",
         "startOfWeekYear"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "startOfWeekYear",
@@ -3832,7 +3832,7 @@
         "getWeek",
         "setWeekYear"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "startOfYear",
@@ -3848,7 +3848,7 @@
         "eachWeekendOfYear",
         "getDayOfYear"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "startOfYesterday",
@@ -3861,7 +3861,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "sub",
@@ -3876,7 +3876,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "subBusinessDays",
@@ -3889,7 +3889,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "subDays",
@@ -3906,7 +3906,7 @@
         "previousDay",
         "sub"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "subHours",
@@ -3919,7 +3919,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "subISOWeekYears",
@@ -3934,7 +3934,7 @@
       "callers": [
         "differenceInISOWeekYears"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "subMilliseconds",
@@ -3947,7 +3947,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "subMinutes",
@@ -3960,7 +3960,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "subMonths",
@@ -3975,7 +3975,7 @@
       "callers": [
         "sub"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "subQuarters",
@@ -3988,7 +3988,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "subSeconds",
@@ -4001,7 +4001,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "subWeeks",
@@ -4014,7 +4014,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "subYears",
@@ -4027,7 +4027,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "toDate",
@@ -4148,7 +4148,7 @@
         "startOfWeek",
         "startOfYear"
       ],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "transpose",
@@ -4161,7 +4161,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "weeksToDays",
@@ -4173,7 +4173,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "yearsToDays",
@@ -4185,7 +4185,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "yearsToMonths",
@@ -4197,7 +4197,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     },
     {
       "name": "yearsToQuarters",
@@ -4209,7 +4209,7 @@
       ],
       "externalDeps": [],
       "callers": [],
-      "difficulty": "pending"
+      "difficulty": "medium"
     }
   ],
   "order": [
@@ -4462,5 +4462,7 @@
     "addBusinessDays",
     "intlFormatDistance"
   ],
-  "ambiguous": []
+  "ambiguous": [
+    "endOfToday"
+  ]
 }

@@ -6,6 +6,21 @@
 
 export type Difficulty = "trivial" | "medium" | "hard" | "ambiguous" | "pending";
 
+/** What each difficulty label means, in the project's own words. Shared
+ *  by the classification job (human-readable prompt) and the SIE client
+ *  (sent to the classifier as label definitions — a zero-shot classifier
+ *  cannot apply labels it has never seen defined). */
+export const CLASSIFY_LABELS: Record<Exclude<Difficulty, "pending">, string> = {
+  trivial:
+    "Pure logic, no internal dependencies, small surface. A direct port with no judgement calls.",
+  medium:
+    "Some internal dependencies or moderate size. Port is mechanical once the dependencies are ported or stubbed.",
+  hard:
+    "Many internal dependencies, large surface, or tricky semantics (locale data, format tokens, calendar math). Port is doable but needs care and may partially pass.",
+  ambiguous:
+    "Behaviour cannot be pinned down from the source and tests alone (lenient parsing, locale-dependent rules, underspecified edge cases). A port would be a guess. The agent should refuse, not guess.",
+};
+
 export interface FunctionUnit {
   /** e.g. "isValid" */
   name: string;
