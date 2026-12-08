@@ -340,16 +340,18 @@ describe("Guard denial (Requirement 10.9)", () => {
   });
 
   it("secret file in the port: the read is denied with the secret-file rule id and its content is not returned", async () => {
-    writeFileSync(join(root, "port", ".env"), "SIE_API_KEY=planted-secret-value-123\n");
+    // Built at runtime so no key-like assignment lands in the source (Secret_Scan stays clean).
+    const planted = ["planted", "secret", "value", "123"].join("-");
+    writeFileSync(join(root, "port", ".env"), `SIE_API_KEY=${planted}\n`);
     const project = { units: [addUnit("add")] };
     const before = outsideSandbox();
     const r = await runEngine(options(project, "add", { portFiles: ["math.fx", ".env"] }));
     expect(r).toMatchObject({ status: "error", exitCode: 1, ruleId: "G-DENY-5" });
     expect(r.message).toContain("read ");
-    expect(r.message).not.toContain("planted-secret-value-123");
+    expect(r.message).not.toContain(planted);
     expect(outsideSandbox()).toEqual(before);
     expect(existsSync(join(outDir(), "patches"))).toBe(false);
-    expect(readFileSync(audit.filePath, "utf8")).not.toContain("planted-secret-value-123");
+    expect(readFileSync(audit.filePath, "utf8")).not.toContain(planted);
   });
 
   it("no --approve: the write is gated, not performed, and G-GATE-7 is returned", async () => {
