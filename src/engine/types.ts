@@ -118,6 +118,52 @@ export interface Divergence {
   target: ObservationView;
   /** The original Case when this one is a shrunk Case. */
   shrunkFrom?: Canonical[];
+  /** What the Differ found, for the Parity_Report (Requirements 8.3, 8.8, 8.9, 9.7, 36.3). */
+  detail?: DivergenceDetail;
+}
+
+/**
+ * Report fields the Differ attaches to a Divergence. Numbers are printed in
+ * Trace_Codec text form (`encodeCanonical`), so -0 prints as -0 and two floats
+ * that differ in the last binary digit print differently (Requirement 8.9).
+ */
+export interface DivergenceDetail {
+  /** Requirement 9.7; present when either side threw or the outcome kinds differ. */
+  error?: {
+    /** Source error kind, or "none" when the source returned. */
+    sourceKind: string;
+    /** Target kind the Error_Map gives for the source kind, or "none" (unmapped, or the source returned). */
+    expectedTargetKind: string;
+    /** Observed target outcome kind. */
+    targetOutcome: "return" | "throw" | "missing";
+    /** Observed target error kind, or "none" when the target did not throw. */
+    targetKind: string;
+    sourceMessage?: string;
+    targetMessage?: string;
+  };
+  /** The returned-value difference the Divergence kind was chosen from ("value", "type" or "overflow"). */
+  value?: {
+    /** Position inside the returned value, for example `value[2]`, `value{0}` (sorted set member) or `value{1}[1]` (map entry value). */
+    path: string;
+    /** Canonical_Value type at that position on each side ("none" when the target has no value there). */
+    sourceType: string;
+    targetType: string;
+    /** Trace_Codec text of the value at that position on each side ("none" when absent). */
+    sourceText: string;
+    targetText: string;
+    /** Type_Map target integer type, on an "overflow" (Requirement 8.8). */
+    targetIntType?: string;
+  };
+  /** One row per mutable argument whose post-call values differ (Requirement 36.2, 36.3). */
+  mutated?: {
+    position: number;
+    name: string;
+    /** Pre-call value from the Case. */
+    pre?: Canonical;
+    /** Post-call values; absent on the side that recorded none. */
+    source?: Canonical;
+    target?: Canonical;
+  }[];
 }
 
 export type Verdict = "parity" | "failed" | "trace tampered";
