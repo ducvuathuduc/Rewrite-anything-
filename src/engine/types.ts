@@ -164,6 +164,39 @@ export interface DivergenceDetail {
     source?: Canonical;
     target?: Canonical;
   }[];
+  /** An input the Type_Map cannot carry to the target; the Case was not sent (Requirement 7.8). */
+  unrepresentable?: UnrepresentableInput;
+}
+
+/** The first argument value of a Case that has no target representation (Requirement 7.8). */
+export interface UnrepresentableInput {
+  /** 0-based argument position. */
+  position: number;
+  /** Parameter name from the Unit_Signature. */
+  name: string;
+  /** Position inside the argument, for example `args[0]` or `args[1][2]`. */
+  path: string;
+  /** Canonical_Value type of the value. */
+  canonicalType: string;
+  /** Trace_Codec text of the value. */
+  valueText: string;
+  /** Type_Map target type ("unsupported", or the integer type whose range excludes the value). */
+  targetType: string;
+  /** Why the value does not fit, in words. */
+  rule: string;
+}
+
+/** What the Fuzzer generated for a Unit (Requirement 7.6). */
+export interface FuzzSummary {
+  seed: number;
+  /** Cases from the Edge_Set: one per value per parameter, plus the integer tuples. */
+  edgeCases: number;
+  /** Of `edgeCases`, the integer tuples of Requirement 7.2. */
+  tupleCases: number;
+  /** Random Cases; equals the case budget. */
+  randomCases: number;
+  /** Cases not sent because an input is unrepresentable in the target (Requirement 7.8). */
+  unrepresentable: number;
 }
 
 export type Verdict = "parity" | "failed" | "trace tampered";
@@ -177,6 +210,8 @@ export interface ParityReport {
   byCombo: { zone: string; locale: string; real: number; generated: number }[];
   numericPolicy: { kind: "exact" | "absolute" | "relative"; tolerance?: string; reason?: string };
   seed: number;
+  /** Fuzzer counts, when the Fuzzer generated Cases for the Unit (Requirement 7.6). */
+  fuzz?: FuzzSummary;
   traceDigest: string;
   /** Non-literal test calls skipped while harvesting Real_Inputs. */
   skippedRealInputs: number;

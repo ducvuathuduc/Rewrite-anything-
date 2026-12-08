@@ -33,6 +33,7 @@
 // Language-neutral by rule (Requirement 2.2): nothing here names a language.
 
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import type { CaseEnv, SourceAdapter } from "../adapters/types.js";
 import { currentKeyValues } from "../config.js";
 import { type Canonical, canonicalEquals } from "./canonical.js";
@@ -40,7 +41,7 @@ import { type FixtureFileError, parseFixtureFile } from "./fixture-file.js";
 import { combinations } from "./pinned-env.js";
 import { unitId } from "./run-config.js";
 import { GuardBlockedError, type Sandbox } from "./sandbox.js";
-import { type Toolchain, type TraceCounts, TraceCodecError, printTrace, traceDigest } from "./trace-codec.js";
+import { type Toolchain, type TraceCounts, TraceCodecError, countEntries, parseTrace, printTrace, traceDigest } from "./trace-codec.js";
 import type { Case, CaseOrigin, MutatedArg, ObservationView, PinnedEnv, TraceEntry, UnitRef, UnitSignature } from "./types.js";
 
 /** Audit_Log `engine` field of every Recorder event. */
@@ -205,6 +206,42 @@ function caseText(args: readonly Canonical[]): string {
   return s.length > 200 ? `${s.slice(0, 200)}...` : s;
 }
 
+/**
+ * Runs one Case under one (zone, locale) twice (Requirement 6.6) and returns
+ * its Trace entry, or the Nondeterminism_Signal when the two runs differ.
+ */
+async function observeTwice(
+  adapter: SourceAdapter,
+  repoRoot: string,
+  signature: UnitSignature,
+  cs: Case,
+  env: CaseEnv,
+  id: string,
+): Promise<{ entry: TraceEntry } | { signal: NondeterminismSignal; message: string }> {
+  const first = await adapter.runCase(repoRoot, signature, cs, env);
+  const second = await adapter.runCase(repoRoot, signature, cs, env);
+  const fields = observationDiff(first, second);
+  if (fields.length > 0) {
+    const signal: NondeterminismSignal = {
+      kind: "nondeterministic observation",
+      unit: id,
+      origin: cs.origin,
+      args: cs.args,
+      zone: env.zone,
+      locale: env.locale,
+      fields,
+      first,
+      second,
+    };
+    const message =
+      `Nondeterminism_Signal: ${id}: two runs of ${cs.origin} Case ${caseText(cs.args)} under ${env.zone} / ${env.locale} ` +
+      `differ in ${fields.join(", ")}; no Trace_File written, Unit refused`;
+    return { signal, message };
+  }
+  const head = { origin: cs.origin, ...(cs.seed !== undefined ? { seed: cs.seed } : {}), zone: env.zone, locale: env.locale, args: cs.args };
+  return { entry: first.kind === "missing" ? { ...head, unrecordable: { reason: first.reason } } : { ...head, obs: first } };
+}
+
 // ---------------------------------------------------------------------------
 // Recorder
 
@@ -254,33 +291,15 @@ export async function record(opts: RecordOptions): Promise<RecordResult> {
   for (const cs of [...real.cases, ...generated]) {
     for (let ci = 0; ci < combos.length; ci++) {
       const env = combos[ci];
-      const first = await opts.adapter.runCase(opts.repoRoot, signature, cs, env);
-      const second = await opts.adapter.runCase(opts.repoRoot, signature, cs, env);
-      const fields = observationDiff(first, second);
-      if (fields.length > 0) {
-        const signal: NondeterminismSignal = {
-          kind: "nondeterministic observation",
-          unit: id,
-          origin: cs.origin,
-          args: cs.args,
-          zone: env.zone,
-          locale: env.locale,
-          fields,
-          first,
-          second,
-        };
-        const message =
-          `Nondeterminism_Signal: ${id}: two runs of ${cs.origin} Case ${caseText(cs.args)} under ${env.zone} / ${env.locale} ` +
-          `differ in ${fields.join(", ")}; no Trace_File written, Unit refused`;
-        audit("refusal", { reason: "nondeterminism", origin: cs.origin, args: cs.args, zone: env.zone, locale: env.locale, fields });
-        return { ...summary, status: "nondeterminism", exitCode: 1, signal, message };
+      const run = await observeTwice(opts.adapter, opts.repoRoot, signature, cs, env, id);
+      if ("signal" in run) {
+        audit("refusal", { reason: "nondeterminism", origin: cs.origin, args: cs.args, zone: env.zone, locale: env.locale, fields: run.signal.fields });
+        return { ...summary, status: "nondeterminism", exitCode: 1, signal: run.signal, message: run.message };
       }
-      const head = { origin: cs.origin, ...(cs.seed !== undefined ? { seed: cs.seed } : {}), zone: env.zone, locale: env.locale, args: cs.args };
-      if (first.kind === "missing") {
-        entries.push({ ...head, unrecordable: { reason: first.reason } });
-        unrecordable.push({ origin: cs.origin, args: cs.args, zone: env.zone, locale: env.locale, reason: first.reason });
+      entries.push(run.entry);
+      if ("unrecordable" in run.entry) {
+        unrecordable.push({ origin: cs.origin, args: cs.args, zone: env.zone, locale: env.locale, reason: run.entry.unrecordable.reason });
       } else {
-        entries.push({ ...head, obs: first });
         byCombo[ci][cs.origin]++;
       }
     }
@@ -324,4 +343,116 @@ export async function record(opts: RecordOptions): Promise<RecordResult> {
   for (const e of entries) if ("obs" in e) counts[e.origin]++;
   audit("verdict", { stage: "record", status: "recorded", digest, counts, skippedRealInputs: summary.skippedRealInputs });
   return { ...summary, status: "recorded", exitCode: 0, tracePath, text, digest, entries, counts, byCombo, unrecordable };
+}
+
+// ---------------------------------------------------------------------------
+// Appending Generated_Inputs to an existing Trace_File (Requirement 7.7)
+
+export interface AppendOptions {
+  /** Source checkout root, passed to the adapter; never written. */
+  repoRoot: string;
+  adapter: SourceAdapter;
+  signature: UnitSignature;
+  /** The run's sandbox; the Trace_File is read from and written back through it. */
+  sandbox: Sandbox;
+  /** Trace_File path, relative to the sandbox output directory or absolute. */
+  tracePath: string;
+  /** Cases to record, as Generated_Inputs; a Case without a seed gets the Trace_File's seed. */
+  cases: readonly Case[];
+  /** Key values to redact; default `currentKeyValues()`. */
+  keyValues?: readonly string[];
+}
+
+export type AppendResult =
+  | {
+      status: "recorded";
+      exitCode: 0;
+      unit: string;
+      /** Absolute path of the rewritten Trace_File. */
+      tracePath: string;
+      text: string;
+      /** Digest before and after the append. */
+      previousDigest: string;
+      digest: string;
+      /** The new entries, one per Case per (zone, locale), in order. */
+      appended: TraceEntry[];
+      entries: TraceEntry[];
+      counts: TraceCounts;
+    }
+  | { status: "trace error"; exitCode: 1; unit: string; message: string }
+  | { status: "nondeterminism"; exitCode: 1; unit: string; signal: NondeterminismSignal; message: string }
+  | { status: "guard blocked"; exitCode: 1; unit: string; ruleId: string; message: string };
+
+/**
+ * Records more Generated_Inputs (the Fuzzer's shrunk Cases) into a Unit's
+ * existing Trace_File: parses and verifies it, runs each Case under every
+ * (zone, locale) of the recorded Pinned_Environment twice, appends the entries
+ * after the existing ones, recomputes counts and digest, and rewrites the file
+ * through the Sandbox. On a Nondeterminism_Signal, a Trace_File that fails to
+ * parse, or a Guard block, the file is left unchanged.
+ */
+export async function appendCases(opts: AppendOptions): Promise<AppendResult> {
+  const id = unitId(opts.signature.unit);
+  const audit = (type: "refusal" | "verdict", detail: Record<string, unknown>): void => {
+    opts.sandbox.audit.append(RECORDER_ENGINE, type, { unit: id, ...detail });
+  };
+  const abs = opts.sandbox.resolvePath(opts.tracePath);
+  let raw: Buffer;
+  try {
+    raw = readFileSync(abs);
+  } catch (e) {
+    const message = `${id}: Trace_File not readable: ${(e as Error).message}`;
+    audit("refusal", { reason: "trace error", stage: "append" });
+    return { status: "trace error", exitCode: 1, unit: id, message };
+  }
+  const parsed = parseTrace(raw);
+  if (!parsed.ok) {
+    audit("refusal", { reason: "trace error", stage: "append", error: parsed.error.reason, line: parsed.error.line });
+    return { status: "trace error", exitCode: 1, unit: id, message: `${id}: Trace_File not appended: ${parsed.error.message}` };
+  }
+  const { meta } = parsed;
+  if (meta.unit !== id) {
+    const message = `${id}: Trace_File belongs to Unit ${meta.unit}; not appended`;
+    audit("refusal", { reason: "trace error", stage: "append", traceUnit: meta.unit });
+    return { status: "trace error", exitCode: 1, unit: id, message };
+  }
+
+  const appended: TraceEntry[] = [];
+  for (const c of opts.cases) {
+    const cs: Case = { origin: "generated", seed: c.seed ?? meta.seed, args: c.args };
+    for (const env of combinations(meta.env)) {
+      const run = await observeTwice(opts.adapter, opts.repoRoot, opts.signature, cs, env, id);
+      if ("signal" in run) {
+        audit("refusal", { reason: "nondeterminism", stage: "append", origin: cs.origin, args: cs.args, zone: env.zone, locale: env.locale, fields: run.signal.fields });
+        return { status: "nondeterminism", exitCode: 1, unit: id, signal: run.signal, message: run.message };
+      }
+      appended.push(run.entry);
+    }
+  }
+
+  const entries = [...parsed.entries, ...appended];
+  let text: string;
+  try {
+    text = printTrace(
+      { commit: meta.commit, unit: meta.unit, env: meta.env, seed: meta.seed, toolchain: meta.toolchain },
+      entries,
+      { keyValues: opts.keyValues ?? currentKeyValues() },
+    );
+  } catch (e) {
+    if (!(e instanceof TraceCodecError)) throw e;
+    audit("refusal", { reason: "trace error", stage: "append", error: e.reason, limit: e.limit });
+    return { status: "trace error", exitCode: 1, unit: id, message: `${id}: Trace_File not appended: ${e.message}` };
+  }
+  const lf = text.indexOf("\n");
+  const digest = traceDigest(text.slice(lf + 1).split("\n").slice(0, -1));
+  let tracePath: string;
+  try {
+    tracePath = opts.sandbox.writeFile(abs, text, RECORDER_ENGINE);
+  } catch (e) {
+    if (!(e instanceof GuardBlockedError)) throw e;
+    return { status: "guard blocked", exitCode: 1, unit: id, ruleId: e.ruleId, message: `${id}: Trace_File not appended: ${e.message}` };
+  }
+  const counts = countEntries(entries);
+  audit("verdict", { stage: "append", status: "recorded", previousDigest: meta.digest, digest, appended: appended.length, counts });
+  return { status: "recorded", exitCode: 0, unit: id, tracePath, text, previousDigest: meta.digest, digest, appended, entries, counts };
 }
