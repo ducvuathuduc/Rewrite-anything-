@@ -652,12 +652,17 @@ The shortlist below was checked on 08/12/2026. "npm" and "PyPI" mean the package
 
 Owner's choice: **Twinport**, CLI `twinport`. The name says what the product does (the port is a twin of the original), it is two syllables, it suits a pixel wordmark, and npm, PyPI and `twinport.pages.dev` were free. Portproof matched the current tagline ("Port the code. Prove the port.") but `portproof.pages.dev` already serves a site.
 
-Confirmation status (08/12/2026): name confirmed, trademark search pending. The Owner confirmed Twinport in writing on 08/12/2026 under criterion 1. The USPTO search under criterion 6 is not recorded yet; Kiro runs it next. Until its result is recorded here, criterion 9 applies at the Merge_Gate, and criterion 7 applies if the search finds a matching live mark.
+Confirmation status (08/12/2026): name confirmed, trademark search recorded, no matching mark. The Owner confirmed Twinport in writing on 08/12/2026 under criterion 1. Kiro ran the USPTO search under criterion 6 on 08/12/2026 and found no live or dead mark whose wording is "twinport", so criterion 7 does not hold the rename and criterion 9 does not apply.
 
 - Confirmed display name: Twinport
 - Confirmed CLI command name: `twinport`
 - Confirmation date: 08/12/2026
-- USPTO search (date, query, live marks in Classes 9 and 42, serial numbers): pending
+- USPTO search date: 08/12/2026 (22:05, UTC+07:00)
+- Source: the USPTO Trademark Search system ([tmsearch.uspto.gov](https://tmsearch.uspto.gov/search/search-information)). Its web page renders only with JavaScript, so Kiro sent the queries by POST to the JSON endpoint that page calls, `https://tmsearch.uspto.gov/prod-stage-v1-0-0/tmsearch`, index `tmsearch-index-v2`. This is USPTO's own data, live and dead marks in every class, with no class or status filter in the query. The endpoint is not documented as a public API. A control query for `teleport` on the same fields returned 110 marks (for example serial 88877501, TELEPORT, live, IC 009), which shows the query reached the index. The public mirrors Trademarkia and Justia Trademarks returned HTTP 403 to automated fetches, so they were not used as a cross-check.
+- Query text: `twinport` as an Elasticsearch `query_string` over the fields `wordmark` and `wordmarkPseudoText`. The search is case-insensitive. The variants `twin AND port`, `twin-port`, `twinport*` and `twinports` on the same fields were also run, to cover spacing and plural forms. `twinport` was also run over all text fields (wordmark, goods and services, mark description, owner name, translation).
+- Results: 0 hits for every query above. The all-fields query also returned 0 hits.
+- Live marks in International Class 9: 0. Live marks in International Class 42: 0. Serial numbers: none.
+- Outside the USPTO register: web search shows "Twinport" in use as an Opel engine-technology name in Germany and as a company name on Crunchbase. Neither is a USPTO mark, and this search does not cover EU, German or unregistered (common-law) rights.
 
 #### Acceptance Criteria
 
