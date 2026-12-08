@@ -1,0 +1,28 @@
+---
+name: {{name}}
+description: Map errors for a {{source}} to {{target}} port with {{product}}. Makes the {{target}} port fail on the same inputs as the {{source}} unit, with the error kind and message the pair's Error_Map expects. Use when replay shows error-kind or message divergences.
+---
+
+# Map {{source}} errors to {{target}} errors
+
+Invoke with {{invocation}}. This Skill edits the port, so it ends at the parity gate.
+
+## Steps
+
+1. Call the `list_pairs` tool. Check that the result lists `{{pair}}`. If it does not, stop and report the pairs it lists.
+2. Run `{{cli}} pairs {{pair}}` and read its Error_Map table. Each row maps a source error kind to a target error kind.
+3. Call the `replay` tool with `{"pair": "{{pair}}", "unit": "<unit>", "tracePath": "<trace>", "portDir": "<port dir>"}`.
+   `<unit>` is the unit name, `<trace>` the trace file path and `<port dir>` the port directory.
+4. Call the `parity_report` tool with `{"reportPath": "<report>"}`. `<report>` is the parity report path from step 3.
+5. List the divergences where one side returns and the other fails, or where the error kind or message differs.
+6. Fix each one in the port. The source signals failure with {{sourceErrors}}. The port uses {{targetErrors}}.
+7. Run `{{targetBuild}}` in `<port dir>`, then repeat step 3 until no error divergence is left.
+8. Call the `gate` tool with `{"pair": "{{pair}}", "unit": "<unit>", "tracePath": "<trace>", "portDir": "<port dir>"}`.
+
+## Rules
+
+- Keep the error message text of the source. The parity gate compares it.
+- If a source error kind has no Error_Map row, stop and report it. Do not invent a mapping.
+- Never catch an error and return a default value to hide a divergence.
+
+{{gateRule}}

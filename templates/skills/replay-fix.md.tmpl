@@ -1,0 +1,33 @@
+---
+name: {{name}}
+description: Replay and fix divergences in a {{source}} to {{target}} port with {{product}}. Replays the recorded trace against the {{target}} port and fixes each case whose answer differs. Use when a {{target}} port of a {{source}} unit has divergences.
+---
+
+# Replay a {{target}} port and fix its divergences
+
+Invoke with {{invocation}}. This Skill edits the port, so it ends at the parity gate.
+
+## Steps
+
+1. Call the `list_pairs` tool. Check that the result lists `{{pair}}`. If it does not, stop and report the pairs it lists.
+2. Call the `replay` tool with `{"pair": "{{pair}}", "unit": "<unit>", "tracePath": "<trace>", "portDir": "<port dir>"}`.
+   `<unit>` is the unit name, `<trace>` the trace file path and `<port dir>` the port directory.
+3. If the divergence count is 0, skip to step 7.
+4. Call the `parity_report` tool with `{"reportPath": "<report>"}`. `<report>` is the parity report path from step 2.
+5. Group the divergences by field: return value, error kind, error message or printed output. Fix the group with the most cases first.
+6. Run `{{targetBuild}}` in `<port dir>`, then repeat step 2.
+7. Call the `gate` tool with `{"pair": "{{pair}}", "unit": "<unit>", "tracePath": "<trace>", "portDir": "<port dir>"}`.
+
+## Where divergences come from
+
+- Numbers: {{numericHazards}}
+- Clock and locale: {{clockHazards}}
+- Errors: the source signals failure with {{sourceErrors}}. The port must use {{targetErrors}}.
+
+## Rules
+
+- Never edit the trace file to make a case pass.
+- Never add a branch that checks for one case input.
+- Stop after 5 replay rounds with the same divergence count. Report the remaining divergences.
+
+{{gateRule}}

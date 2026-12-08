@@ -1,6 +1,10 @@
 # Git hooks run under sh; CRLF would break them on checkout with core.autocrlf=true.
 .githooks/* text eol=lf
 
+# Catalog sources and output are byte-compared (Requirement 17.4, 17.5).
+templates/** text eol=lf
+plugins/** text eol=lf
+
 docs/evidence/** -text
 docs/demo-recording/** -text
 *.gif binary

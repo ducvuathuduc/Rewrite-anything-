@@ -1,0 +1,31 @@
+---
+name: {{name}}
+description: Port one unit from {{source}} to {{target}} with {{product}}. Writes the {{target}} code for one recorded {{source}} unit, replays the trace and finishes at the parity gate. Use when a {{source}} unit has a trace file and needs its {{target}} port.
+---
+
+# Port one {{source}} unit to {{target}}
+
+Invoke with {{invocation}}. This Skill edits files, so it ends at the parity gate.
+
+## Steps
+
+1. Call the `list_pairs` tool. Check that the result lists `{{pair}}`. If it does not, stop and report the pairs it lists.
+2. Find the trace file for `<unit>`. If there is none, run `{{pairSlug}}-record-behavior` first.
+   `<unit>` is the unit name from the `plan` tool.
+3. Read the source unit and every case in the trace file. The trace is the specification of the port.
+4. Write the port as one {{targetFile}} in `<port dir>`. Keep the unit name and parameter order.
+   `<port dir>` is the directory that holds the {{target}} port.
+5. Write the full body. The parity gate fails on stub markers: {{stubMarkers}}.
+6. Run `{{targetBuild}}` in `<port dir>`. Fix every build error before you go on.
+7. Call the `replay` tool with `{"pair": "{{pair}}", "unit": "<unit>", "tracePath": "<trace>", "portDir": "<port dir>"}`.
+8. For each divergence, read the case input, the expected answer and the actual answer. Fix the port, then repeat step 6 and step 7.
+9. Call the `gate` tool with `{"pair": "{{pair}}", "unit": "<unit>", "tracePath": "<trace>", "portDir": "<port dir>"}`.
+
+## Rules
+
+- Never edit the trace file or the source unit to make a case pass.
+- Never add a branch that checks for one case input.
+- Numbers: {{numericHazards}}
+- Errors: follow the pair's Error_Map. Map {{sourceErrors}} to {{targetErrors}}.
+
+{{gateRule}}
