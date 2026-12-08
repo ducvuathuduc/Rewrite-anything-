@@ -1,0 +1,77 @@
+# Evidence: claude plugin validate (Requirement 14.4, task 18.1)
+command: claude plugin validate .
+cwd: plugins/claude
+claude-version: 2.1.326 (Claude Code)
+ran-at: 2026-12-08T19:17:04Z
+platform: win32
+commit: ce6b75049cb9cc01ff861f920a7f7553d8237a65
+exit-code: 0
+redaction: the absolute repository path is replaced with <repo>; no other edits.
+note: one plugin-directory warning (ICON_MISSING); the validator states it does not change the result. Zero errors.
+
+--- output ---
+Validating plugin manifest: <repo>\plugins\claude\.claude-plugin\plugin.json
+
+Provides:
+
+  > mcpServers: twinport stdio twinport-mcp []
+  > skills: twinport:javascript-to-typescript-fuzz-numeric
+  > skills: twinport:javascript-to-typescript-map-errors
+  > skills: twinport:javascript-to-typescript-pin-clock-locale
+  > skills: twinport:javascript-to-typescript-plan-module
+  > skills: twinport:javascript-to-typescript-port-unit
+  > skills: twinport:javascript-to-typescript-record-behavior
+  > skills: twinport:javascript-to-typescript-replay-fix
+  > skills: twinport:javascript-to-typescript-review-port
+  > skills: twinport:javascript-to-typescript-write-patch
+  > skills: twinport:port
+  > skills: twinport:python-to-go-fuzz-numeric
+  > skills: twinport:python-to-go-map-errors
+  > skills: twinport:python-to-go-pin-clock-locale
+  > skills: twinport:python-to-go-plan-module
+  > skills: twinport:python-to-go-port-unit
+  > skills: twinport:python-to-go-record-behavior
+  > skills: twinport:python-to-go-replay-fix
+  > skills: twinport:python-to-go-review-port
+  > skills: twinport:python-to-go-write-patch
+  > skills: twinport:python-to-typescript-fuzz-numeric
+  > skills: twinport:python-to-typescript-map-errors
+  > skills: twinport:python-to-typescript-pin-clock-locale
+  > skills: twinport:python-to-typescript-plan-module
+  > skills: twinport:python-to-typescript-port-unit
+  > skills: twinport:python-to-typescript-record-behavior
+  > skills: twinport:python-to-typescript-replay-fix
+  > skills: twinport:python-to-typescript-review-port
+  > skills: twinport:python-to-typescript-write-patch
+  > skills: twinport:typescript-to-go-fuzz-numeric
+  > skills: twinport:typescript-to-go-map-errors
+  > skills: twinport:typescript-to-go-pin-clock-locale
+  > skills: twinport:typescript-to-go-plan-module
+  > skills: twinport:typescript-to-go-port-unit
+  > skills: twinport:typescript-to-go-record-behavior
+  > skills: twinport:typescript-to-go-replay-fix
+  > skills: twinport:typescript-to-go-review-port
+  > skills: twinport:typescript-to-go-write-patch
+  > agents: twinport:numeric-auditor
+  > agents: twinport:parity-reviewer
+  > agents: twinport:planner
+  > agents: twinport:porter
+  > agents: twinport:recorder
+  > agents: twinport:safety-reviewer
+
+Plugin directory checks for <repo>\plugins\claude. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+â€¼ Found 1 plugin directory warning:
+
+  > .claude-plugin/plugin.json icon: No icon (ICON_MISSING). No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.
+    Fix: Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.
+
+About these checks:
+
+  > The repository root was taken to be <repo>, the nearest parent folder with a .git folder or file. README.md was taken from it, because this plugin folder has none of its own. For a plugin submitted from a git repository, the repository root is the top folder of that repository, with only what is committed there, so check that the folder named above is that top folder.
+
+These plugin directory checks do not change the result below.
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+âˆ Validation passed
