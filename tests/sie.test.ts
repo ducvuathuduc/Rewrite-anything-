@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { fileURLToPath } from "node:url";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -6,7 +7,7 @@ import { HttpSIEClient, RecordedSIEClient, SIECache, SIEError, SIE_MODELS } from
 import { buildClassifyJob, countByLabel, pickRefuseCandidate, runClassifyJob } from "../src/sie/classify-job.js";
 import { plan } from "../src/planner/index.js";
 
-const MINI_SRC = new URL("./fixtures/mini-src", import.meta.url).pathname;
+const MINI_SRC = fileURLToPath(new URL("./fixtures/mini-src", import.meta.url));
 
 describe("SIE client", () => {
   it("HttpSIEClient refuses to construct without a key", () => {

@@ -1,0 +1,3 @@
+{"version":2,"width":100,"height":30,"timestamp":1796730230}
+[0,"o","$ node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5\r\n"]
+[12.44305,"o","migrate isValid: pass (run run-mxemseyy-81f949)\r\n  build: pass, tests: 5/5, repairs: 0\r\n  stub gate: passed\r\n  report: C:\\Users\\dieut\\Desktop\\Money\\inferathon-migration-agent\\runs\\run-mxemseyy-81f949\\report.md\r\n"]

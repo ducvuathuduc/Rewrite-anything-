@@ -1,0 +1,35 @@
+#!/bin/sh
+# Pre-commit gate (task 2.6; Requirements 15.3, 15.5).
+#
+# Builds the scripts, then runs Secret_Scan over the staged files and every
+# commit from `git rev-list --all`. Any non-zero result blocks the commit.
+# The hook only reads the index; it never stages, unstages or edits a file,
+# so a blocked commit leaves the staged changes exactly as they were.
+#
+# Enable once per clone (Owner): git config core.hooksPath .githooks
+#
+# Key values come from the environment or from the repo's .env (same as the
+# agent). With SIE_API_KEY or FIREWORKS_API_KEY unavailable the scan exits 2
+# and the commit is blocked: an incomplete scan is never treated as clean.
+
+root=$(git rev-parse --show-toplevel) || exit 2
+cd "$root" || exit 2
+
+if ! npm run build:scripts --silent; then
+  echo "pre-commit: build:scripts failed; commit blocked (secret scan did not run)" >&2
+  exit 2
+fi
+
+node dist-scripts/scripts/secret-scan.js --staged --history
+status=$?
+
+if [ "$status" -ne 0 ]; then
+  if [ "$status" -eq 1 ]; then
+    echo "pre-commit: secret scan found matches (listed above by path and line); commit blocked, index unchanged" >&2
+  else
+    echo "pre-commit: secret scan incomplete (exit $status); commit blocked, index unchanged" >&2
+  fi
+  exit "$status"
+fi
+
+exit 0

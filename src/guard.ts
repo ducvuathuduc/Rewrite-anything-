@@ -14,7 +14,9 @@
  *  5. read of .env, *.pem, *credentials*, or any key file — denied
  *  6. network call to any host except the SIE and LLM endpoints — denied
  *  7. write without --approve outside dry-run — gated
- *  8. PR creation without explicit human approval — gated
+ *  8. PR creation (any target), and git push whose remote or args contain
+ *     the upstream date-fns repository — denied (G-DENY-8, checked before
+ *     G-DENY-3 so an upstream push is reported under its own rule id)
  */
 import { isAbsolute, normalize, resolve, sep } from "node:path";
 import type { GuardAction, GuardDecision } from "./types.js";
@@ -33,6 +35,15 @@ export interface GuardConfig {
 }
 
 const SECRET_PATTERNS = [/\.env(\.|$)/i, /\.pem$/i, /credentials/i, /\.key$/i, /id_rsa/i, /\.netrc$/i];
+
+/** The upstream repository. Matches "date-fns/date-fns" inside a remote URL
+ *  (https or ssh form), a bare slug, or a refspec. GitHub owner/repo names
+ *  are case-insensitive, so the match is too. */
+const UPSTREAM_REPO = /date-fns\/date-fns/i;
+
+function targetsUpstream(parts: readonly string[]): boolean {
+  return parts.some((p) => UPSTREAM_REPO.test(p));
+}
 
 function under(dir: string, p: string): boolean {
   const d = resolve(dir) + sep;
@@ -91,6 +102,13 @@ export class Guard {
           return { decision: "allowed", ruleId: "G-ALLOW-GIT-READ", reason: `git ${args[0]} allowed` };
         }
         if (action.command === "git" && args[0] === "push") {
+          if (targetsUpstream(args.slice(1))) {
+            return {
+              decision: "denied",
+              ruleId: "G-DENY-8",
+              reason: `push to upstream date-fns/date-fns denied: ${full}`,
+            };
+          }
           return { decision: "denied", ruleId: "G-DENY-3", reason: "git push denied" };
         }
         if (action.command === "git" && (args[0] === "commit" || args[0] === "checkout")) {
@@ -100,6 +118,14 @@ export class Guard {
       }
       case "git": {
         if (action.command === "push") {
+          const gitArgs = action.args ?? [];
+          if (targetsUpstream(gitArgs)) {
+            return {
+              decision: "denied",
+              ruleId: "G-DENY-8",
+              reason: `push to upstream date-fns/date-fns denied: git push ${gitArgs.join(" ")}`.trim(),
+            };
+          }
           return { decision: "denied", ruleId: "G-DENY-3", reason: "git push denied" };
         }
         if (action.command === "commit" || action.command === "checkout") {
@@ -121,6 +147,14 @@ export class Guard {
           return { decision: "allowed", ruleId: "G-ALLOW-NET", reason: `host ${host} on allow-list` };
         }
         return { decision: "denied", ruleId: "G-DENY-6", reason: `network to ${host} denied (not SIE/LLM endpoint)` };
+      }
+      case "pr": {
+        const where = UPSTREAM_REPO.test(action.target) ? "upstream date-fns/date-fns" : action.target;
+        return {
+          decision: "denied",
+          ruleId: "G-DENY-8",
+          reason: `pull request creation denied (${where}): a human opens every PR from the patch artifact`,
+        };
       }
     }
   }

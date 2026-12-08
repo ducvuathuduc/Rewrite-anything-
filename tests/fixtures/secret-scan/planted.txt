@@ -1,0 +1,4 @@
+Secret_Scan fixture: a planted fake key value on line 3 (tests/secret-scan.test.ts).
+The value below is fake and matches no provider key pattern.
+FAKE_SIE_VALUE_FOR_TEST_ONLY_7f3a
+End of fixture.

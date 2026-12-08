@@ -1,0 +1,30 @@
+%% Verifiable Migration Agent: run loop for one function (TypeScript to Go).
+%% Editable source for docs/assets/architecture.svg (the SVG is hand-authored
+%% from this graph; keep the two in step when the loop changes).
+%% Step names match src/run.ts, src/planner, src/sie, src/researcher.ts,
+%% src/analyst, src/guard.ts, src/verifier and src/audit.ts.
+%% Colours: SIE = blue, LLM = amber, local = neutral grey.
+flowchart LR
+  plan["1 plan<br/>TS AST dependency order"]:::local
+  classify["2 classify · SIE<br/>difficulty labels"]:::sie
+  context["3 context · SIE<br/>retrieve · rerank · extract"]:::sie
+  generate["4 generate · LLM<br/>Go code + table tests"]:::llm
+  guard["5 guard<br/>policy check, no LLM"]:::local
+  write["6 write<br/>sandbox only, --approve"]:::local
+  verify["7 verify<br/>go build + go test"]:::local
+  repair["8 repair · LLM<br/>on fail, max 3 retries"]:::llm
+  audit["9 audit log<br/>SHA-256 hash chain"]:::local
+
+  plan --> classify --> context --> generate --> guard --> write --> verify --> repair --> audit
+  repair -. "retry, max 3" .-> guard
+
+  subgraph legend["Legend"]
+    direction LR
+    lsie["SIE"]:::sie
+    lllm["LLM"]:::llm
+    llocal["local (no model call)"]:::local
+  end
+
+  classDef sie fill:#dbeafe,stroke:#1d4ed8,color:#1f2328,stroke-width:2px
+  classDef llm fill:#fef3c7,stroke:#b45309,color:#1f2328,stroke-width:2px
+  classDef local fill:#f6f8fa,stroke:#8c959f,color:#1f2328,stroke-width:1.5px

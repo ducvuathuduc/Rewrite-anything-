@@ -61,4 +61,26 @@ describe("audit log", () => {
     const all = AuditLog.readAll(path);
     expect(all.map((e) => e.engine)).toEqual(["a", "b"]);
   });
+
+  it("redacts key values and auth headers before hashing, so the chain still verifies", () => {
+    const fake = "FAKE_SIE_VALUE_FOR_TEST_ONLY_7f3a";
+    const dir = mkdtempSync(join(tmpdir(), "audit-"));
+    const path = join(dir, "audit.jsonl");
+    const log = new AuditLog(path, "run-test", [fake]);
+    log.append("researcher", "sie_call", {
+      error: `HTTP 401: key ${fake} rejected`,
+      request: { headers: { authorization: `Bearer ${fake}` } },
+      chunks: 3,
+    });
+    log.append("cli", "run_done", { status: "fail" });
+    const raw = readFileSync(path, "utf-8");
+    expect(raw).not.toContain(fake);
+    const [first] = AuditLog.readAll(path);
+    expect(first.detail).toEqual({
+      error: "HTTP 401: key [redacted] rejected",
+      request: { headers: { authorization: "Bearer [redacted]" } },
+      chunks: 3,
+    });
+    expect(AuditLog.verifyChain(path)).toEqual({ ok: true, brokenLine: null, lines: 2 });
+  });
 });

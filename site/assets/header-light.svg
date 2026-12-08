@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 200" role="img" aria-labelledby="title desc">
+  <!--
+    Verifiable Migration Agent: README header, light variant.
+    Original artwork for this project. Contains no third-party logo or trademark artwork.
+    Background is transparent; it is drawn on the GitHub light theme page background.
+    No fixed pixel width: the image scales to its container (viewBox only).
+
+    WCAG 2.x contrast ratios (relative luminance formula, computed 2026-12-08):
+      wordmark #1F2328 on #FFFFFF (GitHub light page)      = 15.80:1
+      wordmark #1F2328 on #F6F8FA (GitHub light subtle bg) = 14.84:1
+      tagline  #0F766E on #FFFFFF (GitHub light page)      =  5.47:1
+      tagline  #0F766E on #F6F8FA (GitHub light subtle bg) =  5.14:1
+    All text is at or above 4.5:1.
+  -->
+  <title id="title">Verifiable Migration Agent</title>
+  <desc id="desc">Logo mark of a forward chevron and a check mark on a blue-to-teal rounded square, next to the wordmark "Verifiable Migration Agent" and the italic tagline "Port the code. Prove the port."</desc>
+  <defs>
+    <linearGradient id="mark-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(40 34)">
+    <rect width="132" height="132" rx="30" fill="url(#mark-fill)"/>
+    <rect x="1.5" y="1.5" width="129" height="129" rx="28.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="3"/>
+    <path d="M26 38 L46 60 L26 82" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M58 80 L76 98 L108 56" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="204" y="98" fill="#1F2328" font-family="Georgia, 'Times New Roman', Times, serif" font-size="52" font-weight="700" textLength="716" lengthAdjust="spacingAndGlyphs">Verifiable Migration Agent</text>
+  <text x="206" y="146" fill="#0F766E" font-family="Georgia, 'Times New Roman', Times, serif" font-size="28" font-style="italic" textLength="365" lengthAdjust="spacingAndGlyphs">Port the code. Prove the port.</text>
+</svg>

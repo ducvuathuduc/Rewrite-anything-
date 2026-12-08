@@ -11,7 +11,7 @@
  * Ambiguous functions are flagged, never ordered for migration.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import * as ts from "typescript";
 import type { FunctionUnit, MigrationPlan } from "../types.js";
 
@@ -43,7 +43,8 @@ function resolveRelativeImport(fromFile: string, spec: string, srcRoot: string):
   for (const c of candidates) {
     try {
       if (statSync(c).isFile()) {
-        const rel = relative(srcRoot, c);
+        // Labels use '/' on every platform, so normalise the separator.
+        const rel = relative(srcRoot, c).split(sep).join("/");
         return rel.startsWith("..") ? null : rel;
       }
     } catch {

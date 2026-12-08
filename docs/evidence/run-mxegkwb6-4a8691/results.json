@@ -1,0 +1,75 @@
+{
+  "runId": "run-mxegkwb6-4a8691",
+  "functionName": "isValid",
+  "arm": "without-sie",
+  "status": "pass",
+  "verdict": {
+    "functionName": "isValid",
+    "build": "pass",
+    "testsPassed": 5,
+    "testsTotal": 5,
+    "failingCases": [
+      "missing-case: returns true if the given date is valid",
+      "missing-case: returns false if the given date is invalid",
+      "missing-case: accepts a timestamp",
+      "missing-case: treats null as an invalid date"
+    ],
+    "durationMs": 1145,
+    "arm": "without-sie",
+    "repairsUsed": 0,
+    "buildLog": "",
+    "testLog": "=== RUN   TestIsValid\n=== RUN   TestIsValid/valid_current_date\n=== RUN   TestIsValid/invalid_date\n=== RUN   TestIsValid/timestamp\n=== RUN   TestIsValid/NaN_timestamp\n=== RUN   TestIsValid/null\n--- PASS: TestIsValid (0.00s)\n    --- PASS: TestIsValid/valid_current_date (0.00s)\n    --- PASS: TestIsValid/invalid_date (0.00s)\n    --- PASS: TestIsValid/timestamp (0.00s)\n    --- PASS: TestIsValid/NaN_timestamp (0.00s)\n    --- PASS: TestIsValid/null (0.00s)\nPASS\nok  \tdatefns-port\t0.508s\n"
+  },
+  "goArtifact": {
+    "code": "package datefns\n\nimport (\n\t\"math\"\n\t\"time\"\n)\n\n// IsValid reports whether date can be converted to a valid Date.\n// Dates are represented by time.Time; an invalid date is the zero time.Time.\nfunc IsValid(date any) bool {\n\tswitch d := date.(type) {\n\tcase time.Time:\n\t\treturn !d.IsZero()\n\tcase *time.Time:\n\t\treturn d != nil && !d.IsZero()\n\tcase int:\n\t\treturn time.UnixMilli(int64(d)).Year() >= 1\n\tcase int64:\n\t\treturn time.UnixMilli(d).Year() >= 1\n\tcase float64:\n\t\treturn !math.IsNaN(d) && !math.IsInf(d, 0) && time.UnixMilli(int64(d)).Year() >= 1\n\tdefault:\n\t\treturn false\n\t}\n}",
+    "tests": "package datefns\n\nimport (\n\t\"math\"\n\t\"testing\"\n\t\"time\"\n)\n\nfunc TestIsValid(t *testing.T) {\n\ttests := []struct {\n\t\tname string\n\t\tdate any\n\t\twant bool\n\t}{\n\t\t{\"valid current date\", time.Now(), true},\n\t\t{\"invalid date\", time.Time{}, false},\n\t\t{\"timestamp\", time.Date(2014, time.February, 11, 0, 0, 0, 0, time.Local).UnixMilli(), true},\n\t\t{\"NaN timestamp\", math.NaN(), false},\n\t\t{\"null\", nil, false},\n\t}\n\n\tfor _, tt := range tests {\n\t\tt.Run(tt.name, func(t *testing.T) {\n\t\t\tif got := IsValid(tt.date); got != tt.want {\n\t\t\t\tt.Fatalf(\"IsValid(%v) = %v, want %v\", tt.date, got, tt.want)\n\t\t\t}\n\t\t})\n\t}\n}",
+    "inputTokens": 801,
+    "outputTokens": 433,
+    "model": "step-5",
+    "requestedModel": "step-5",
+    "providerModel": "step-5"
+  },
+  "caseCoverage": {
+    "tsTotal": 4,
+    "unported": [
+      "returns true if the given date is valid",
+      "returns false if the given date is invalid",
+      "accepts a timestamp",
+      "treats null as an invalid date"
+    ]
+  },
+  "settings": {
+    "model": "stepfun/step-5",
+    "templateId": "tpl-c2d1c97f4344",
+    "temperature": 0,
+    "outputTokenLimit": 131072,
+    "contextBlock": "none"
+  },
+  "sieCalls": {
+    "retrieve": 0,
+    "rerank": 0,
+    "classify": 0,
+    "extract": 0,
+    "guard check": 0
+  },
+  "abRow": {
+    "functionName": "isValid",
+    "arm": "without-sie",
+    "runId": "run-mxegkwb6-4a8691",
+    "n": 1,
+    "sieCredit": "0",
+    "templateId": "tpl-c2d1c97f4344",
+    "temperature": 0,
+    "outputTokenLimit": 131072,
+    "contextSource": "none",
+    "requestedModel": "stepfun/step-5",
+    "model": "step-5",
+    "compile": "pass",
+    "testsPassed": 5,
+    "testsTotal": 5,
+    "inputTokens": 801,
+    "outputTokens": 433,
+    "timeMs": 1145,
+    "repairs": 0
+  }
+}

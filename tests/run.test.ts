@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { fileURLToPath } from "node:url";
 import { existsSync, mkdtempSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -12,8 +13,8 @@ import { plan } from "../src/planner/index.js";
 import { migrateFunction, type RunDeps } from "../src/run.js";
 import type { FunctionUnit } from "../src/types.js";
 
-const REAL_SRC = new URL("../vendor/date-fns/pkgs/core/src", import.meta.url).pathname;
-const REPO_ROOT = new URL("../vendor/date-fns", import.meta.url).pathname;
+const REAL_SRC = fileURLToPath(new URL("../vendor/date-fns/pkgs/core/src", import.meta.url));
+const REPO_ROOT = fileURLToPath(new URL("../vendor/date-fns", import.meta.url));
 
 function isValidUnit(): FunctionUnit {
   const p = plan(REAL_SRC, "date-fns/date-fns", "testsha");

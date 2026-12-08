@@ -1,0 +1,64 @@
+{
+  "runId": "run-mxe8uy2h-f86710",
+  "functionName": "isValid",
+  "arm": "with-sie",
+  "status": "pass",
+  "verdict": {
+    "functionName": "isValid",
+    "build": "pass",
+    "testsPassed": 5,
+    "testsTotal": 5,
+    "failingCases": [],
+    "durationMs": 1335,
+    "arm": "with-sie",
+    "repairsUsed": 0,
+    "buildLog": "",
+    "testLog": "=== RUN   TestIsValid\n=== RUN   TestIsValid/returns_true_if_the_given_date_is_valid\n=== RUN   TestIsValid/returns_false_if_the_given_date_is_invalid\n=== RUN   TestIsValid/accepts_a_timestamp\n=== RUN   TestIsValid/accepts_NaN_timestamp\n=== RUN   TestIsValid/treats_null_as_an_invalid_date\n--- PASS: TestIsValid (0.00s)\n    --- PASS: TestIsValid/returns_true_if_the_given_date_is_valid (0.00s)\n    --- PASS: TestIsValid/returns_false_if_the_given_date_is_invalid (0.00s)\n    --- PASS: TestIsValid/accepts_a_timestamp (0.00s)\n    --- PASS: TestIsValid/accepts_NaN_timestamp (0.00s)\n    --- PASS: TestIsValid/treats_null_as_an_invalid_date (0.00s)\nPASS\nok  \tdatefns-port\t0.548s\n"
+  },
+  "goArtifact": {
+    "code": "package datefns\n\nimport (\n\t\"math\"\n\t\"time\"\n)\n\n// maxTimeValue is the maximum absolute millisecond value representable by a\n// JavaScript Date (8.64e15 ms, i.e. ±100,000,000 days from the epoch).\nconst maxTimeValue = 8.64e15\n\n// IsValid reports whether the given value represents a valid date.\n//\n// It mirrors date-fns' isValid: a value is valid when it is a date (or a\n// number convertible to a date) whose time value is not NaN. In Go, an\n// invalid date is represented by the zero time.Time, so a zero time.Time\n// yields false. Non-date, non-numeric values (including nil) yield false.\nfunc IsValid(date interface{}) bool {\n\tswitch v := date.(type) {\n\tcase time.Time:\n\t\treturn !v.IsZero()\n\tcase *time.Time:\n\t\tif v == nil {\n\t\t\treturn false\n\t\t}\n\t\treturn !v.IsZero()\n\tcase float64:\n\t\treturn isValidTimestamp(v)\n\tcase float32:\n\t\treturn isValidTimestamp(float64(v))\n\tcase int:\n\t\treturn isValidTimestamp(float64(v))\n\tcase int8:\n\t\treturn isValidTimestamp(float64(v))\n\tcase int16:\n\t\treturn isValidTimestamp(float64(v))\n\tcase int32:\n\t\treturn isValidTimestamp(float64(v))\n\tcase int64:\n\t\treturn isValidTimestamp(float64(v))\n\tcase uint:\n\t\treturn isValidTimestamp(float64(v))\n\tcase uint8:\n\t\treturn isValidTimestamp(float64(v))\n\tcase uint16:\n\t\treturn isValidTimestamp(float64(v))\n\tcase uint32:\n\t\treturn isValidTimestamp(float64(v))\n\tcase uint64:\n\t\treturn isValidTimestamp(float64(v))\n\t}\n\treturn false\n}\n\n// isValidTimestamp reports whether ms is a finite number within the range\n// representable by a JavaScript Date.\nfunc isValidTimestamp(ms float64) bool {\n\tif math.IsNaN(ms) || math.IsInf(ms, 0) {\n\t\treturn false\n\t}\n\treturn math.Abs(ms) <= maxTimeValue\n}",
+    "tests": "package datefns\n\nimport (\n\t\"math\"\n\t\"testing\"\n\t\"time\"\n)\n\nfunc TestIsValid(t *testing.T) {\n\tvalidDate := time.Now()\n\tinvalidDate := time.Time{}\n\ttimestamp := time.Date(2014, time.February, 11, 0, 0, 0, 0, time.UTC).UnixMilli()\n\n\ttests := []struct {\n\t\tname string\n\t\tdate interface{}\n\t\twant bool\n\t}{\n\t\t{\n\t\t\tname: \"returns true if the given date is valid\",\n\t\t\tdate: validDate,\n\t\t\twant: true,\n\t\t},\n\t\t{\n\t\t\tname: \"returns false if the given date is invalid\",\n\t\t\tdate: invalidDate,\n\t\t\twant: false,\n\t\t},\n\t\t{\n\t\t\tname: \"accepts a timestamp\",\n\t\t\tdate: timestamp,\n\t\t\twant: true,\n\t\t},\n\t\t{\n\t\t\tname: \"accepts NaN timestamp\",\n\t\t\tdate: math.NaN(),\n\t\t\twant: false,\n\t\t},\n\t\t{\n\t\t\tname: \"treats null as an invalid date\",\n\t\t\tdate: nil,\n\t\t\twant: false,\n\t\t},\n\t}\n\n\tfor _, tt := range tests {\n\t\tt.Run(tt.name, func(t *testing.T) {\n\t\t\tif got := IsValid(tt.date); got != tt.want {\n\t\t\t\tt.Errorf(\"IsValid(%v) = %v, want %v\", tt.date, got, tt.want)\n\t\t\t}\n\t\t})\n\t}\n}",
+    "inputTokens": 3897,
+    "outputTokens": 2051,
+    "model": "deepseek-v4p1-flash-1017-ultrafast",
+    "requestedModel": "auto",
+    "providerModel": "deepseek-v4p1-flash-1017-ultrafast"
+  },
+  "caseCoverage": {
+    "tsTotal": 4,
+    "unported": []
+  },
+  "settings": {
+    "model": "fireworks/nexus-auto",
+    "templateId": "tpl-c2d1c97f4344",
+    "temperature": 0,
+    "outputTokenLimit": 65536,
+    "contextBlock": "sie"
+  },
+  "sieCalls": {
+    "retrieve": 1,
+    "rerank": 1,
+    "classify": 0,
+    "extract": 1,
+    "guard check": 0
+  },
+  "abRow": {
+    "functionName": "isValid",
+    "arm": "with-sie",
+    "runId": "run-mxe8uy2h-f86710",
+    "n": 1,
+    "sieCredit": "credit not reported; retrieve 1, rerank 1, classify 0, extract 1, guard check 0",
+    "templateId": "tpl-c2d1c97f4344",
+    "temperature": 0,
+    "outputTokenLimit": 65536,
+    "contextSource": "sie",
+    "model": "deepseek-v4p1-flash-1017-ultrafast",
+    "compile": "pass",
+    "testsPassed": 5,
+    "testsTotal": 5,
+    "inputTokens": 3897,
+    "outputTokens": 2051,
+    "timeMs": 1335,
+    "repairs": 0
+  }
+}

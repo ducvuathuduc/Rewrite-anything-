@@ -1,0 +1,49 @@
+{
+  "runId": "run-mxe8vvpp-7fa80d",
+  "functionName": "format",
+  "arm": "without-sie",
+  "status": "failed",
+  "failure": {
+    "finishReason": "length",
+    "reasoningTokens": 65536,
+    "completionTokens": 65536,
+    "inputTokens": 19015,
+    "requestedModel": "auto",
+    "providerModel": "deepseek-v4p1-flash-1017-ultrafast",
+    "error": "Lebrel: empty completion: finish reason length, reasoning tokens 65536, completion tokens 65536 (streamed 224448 reasoning chars, no content)"
+  },
+  "settings": {
+    "model": "fireworks/nexus-auto",
+    "templateId": "tpl-c2d1c97f4344",
+    "temperature": 0,
+    "outputTokenLimit": 65536,
+    "contextBlock": "none"
+  },
+  "sieCalls": {
+    "retrieve": 0,
+    "rerank": 0,
+    "classify": 0,
+    "extract": 0,
+    "guard check": 0
+  },
+  "abRow": {
+    "functionName": "format",
+    "arm": "without-sie",
+    "runId": "run-mxe8vvpp-7fa80d",
+    "n": 1,
+    "sieCredit": "0",
+    "templateId": "tpl-c2d1c97f4344",
+    "temperature": 0,
+    "outputTokenLimit": 65536,
+    "contextSource": "none",
+    "model": "deepseek-v4p1-flash-1017-ultrafast",
+    "compile": "failed",
+    "finishReason": "length",
+    "testsPassed": null,
+    "testsTotal": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "timeMs": null,
+    "repairs": 0
+  }
+}

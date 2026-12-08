@@ -1,0 +1,965 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add the script toolchain and feature branch `[CodeBuddy]` (Kiro runs `git switch -c feat/submission-upgrade` and `npm install` first)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019764
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698033851
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698143316
+      }
+    ],
+    "2.1 Implement key redaction and wire it into every log writer `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019800
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698162165
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698445645
+      }
+    ],
+    "2.3 Implement Secret_Scan `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019811
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698456121
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698815023
+      }
+    ],
+    "2.4 Write the required Secret_Scan fixture tests `[CodeBuddy]` (worktree `..\\inferathon-wt\\2.4`)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019823
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699325762
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699876481
+      }
+    ],
+    "2.6 Add the pre-commit gate `[Kiro]`, then enable it `[Owner]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019835
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699325797
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699877484
+      }
+    ],
+    "3.1 Implement evidence types, number comparison and anchor extraction `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019844
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698162150
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698445670
+      }
+    ],
+    "3.3 Implement `evidence-check` `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019855
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699326311
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699878477
+      }
+    ],
+    "3.5 Implement `evidence-add` and seed the Evidence_Directory `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019867
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796702602432
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796703750940
+      }
+    ],
+    "4. Checkpoint: evidence and secret gates": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019878
+      }
+    ],
+    "5.1 Extend `ABRow`, `abTable` and add `parseAbTable` `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019890
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699326895
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699879451
+      }
+    ],
+    "5.2 Write the AB table generator `[CodeBuddy]` (worktree `..\\inferathon-wt\\5.2`)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019902
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796702603413
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796703751934
+      }
+    ],
+    "5.4 Run live A/B for `isValid` and `format` and commit the evidence `[Owner]` keys in local `.env`, `[Kiro]` runs and records": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019915
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796706520205
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796707257332
+      }
+    ],
+    "6.1 Configured model, requested-model audit and rejected-model stop `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019928
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796702604345
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796703753389
+      }
+    ],
+    "6.2 Empty \"length\" completion, \"not reported\" tokens and unported cases `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019938
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796703761678
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796704275704
+      }
+    ],
+    "6.3 Demo labels \"live LLM\" and never substitutes a fixture `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019950
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796704283564
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796704574924
+      }
+    ],
+    "6.5 Try live `format` with configured models and record every attempt `[Owner]` keys, `[Kiro]` runs": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019962
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796707260803
+      },
+      {
+        "executionId": "cda5583b-d0ea-4f73-bcd0-808948182fab",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796719260410
+      },
+      {
+        "executionId": "cda5583b-d0ea-4f73-bcd0-808948182fab",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796719265198
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796721064460
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796721217863
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796721223691
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796722614969
+      }
+    ],
+    "7.1 Implement the Case_3_Selector `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019976
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698456502
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698815307
+      }
+    ],
+    "7.2 Wire the selector into the demo `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698019988
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796704585656
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796705151303
+      }
+    ],
+    "7.6 Record the Case 1, Case 3 and blocked-push demo runs as evidence `[Kiro]` (`[Owner]` keys for the live run)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020000
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796722624526
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796724325071
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796724943045
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796728816988
+      }
+    ],
+    "8.1 Add the upstream push / pull-request deny `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020012
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698162191
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698446261
+      }
+    ],
+    "9. Checkpoint: product P0": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020024
+      }
+    ],
+    "10.1 Banned_Word_List and matcher `[CodeBuddy]` (worktree `..\\inferathon-wt\\10.1`)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020037
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698457498
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698816353
+      }
+    ],
+    "10.2 Style rules `[CodeBuddy]` (worktree `..\\inferathon-wt\\10.2`)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020048
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699888543
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796702593940
+      }
+    ],
+    "10.3 Link check `[CodeBuddy]` (worktree `..\\inferathon-wt\\10.3`)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020060
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699889220
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796701451439
+      }
+    ],
+    "10.4 README structure rules `[CodeBuddy]` (worktree `..\\inferathon-wt\\10.4`)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020069
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699890201
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796702319420
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796702319594
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796702594833
+      }
+    ],
+    "10.5 Wire `readme-check` `[CodeBuddy]` (worktree `..\\inferathon-wt\\10.5`)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020078
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796702605941
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796703755021
+      }
+    ],
+    "11.1 Header SVGs `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020087
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698163663
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698447731
+      }
+    ],
+    "11.2 Results chart generator `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020098
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796703761704
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796704276486
+      }
+    ],
+    "11.5 Architecture diagram `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020107
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698164034
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698447922
+      }
+    ],
+    "12.1 CODE_OF_CONDUCT.md and CONTRIBUTING.md `[Kiro]` (ask the Owner for the enforcement contact method first)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020116
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699046357
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699316619
+      }
+    ],
+    "12.2 SECURITY.md and LICENSE `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020128
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699327814
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699880236
+      }
+    ],
+    "12.3 Update `.env.example` `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020138
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698458961
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698817815
+      }
+    ],
+    "13.1 Write README.md to the FreeHand structure `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020151
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796728827568
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796729505398
+      }
+    ],
+    "13.2 Write \"Compared with other tools\" from live sources `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020161
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796729505427
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796729966257
+      }
+    ],
+    "13.3 Fill the Evidence_Index for every README anchor `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020171
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796729966948
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796729985342
+      }
+    ],
+    "13.4 Read every README body paragraph and fix fragments and passives `[Owner]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020180
+      }
+    ],
+    "14. Checkpoint: presentation P0": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020189
+      }
+    ],
+    "15.1 Update the shot list and recording script `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020198
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699891019
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796701451486
+      }
+    ],
+    "15.2 Write the recording converter fallback `[CodeBuddy]` (worktree `..\\inferathon-wt\\15.2`)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020209
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699046926
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699317098
+      }
+    ],
+    "15.3 Record the GIF, review it, commit it `[Owner]` record and watch at 1x, `[Kiro]` caption and index": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020219
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796729997701
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796730575214
+      }
+    ],
+    "15.4 Record and publish the Demo_Video `[Owner]`, link it `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020228
+      }
+    ],
+    "16.1 Create the checklist `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020238
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698459306
+      },
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698818101
+      }
+    ],
+    "16.2 Read the live Entry_Form while logged in `[Owner]` (do this early, on 8 Dec)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020246
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796702320919
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796702595917
+      }
+    ],
+    "16.3 Verify every asset and run the final secret scan `[Owner]` logged-out checks, `[Kiro]` records": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020258
+      }
+    ],
+    "17. Checkpoint: P0 ready to submit": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020267
+      }
+    ],
+    "18.1 Implement `runStubGate` `[CodeBuddy]` (worktree `..\\inferathon-wt\\18.1`)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020279
+      },
+      {
+        "executionId": "cda5583b-d0ea-4f73-bcd0-808948182fab",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796719260488
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796721051146
+      }
+    ],
+    "18.2 Wire the gate into the verdict `[CodeBuddy]`, Kiro reviews (changes the verdict)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020288
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796722625703
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796723777307
+      }
+    ],
+    "18.3 Write the required Stub_Gate tests `[CodeBuddy]` (worktree `..\\inferathon-wt\\18.3`)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020297
+      }
+    ],
+    "19.1 Implement the patch writer `[CodeBuddy]` (worktree `..\\inferathon-wt\\19.1`)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020306
+      },
+      {
+        "executionId": "cda5583b-d0ea-4f73-bcd0-808948182fab",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796719260469
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796721051378
+      }
+    ],
+    "19.2 Wire the patch writer into the run loop `[CodeBuddy]`, Kiro reviews": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020317
+      }
+    ],
+    "20.1 Implement the ledger and totals `[Kiro]` (money math)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020326
+      },
+      {
+        "executionId": "cda5583b-d0ea-4f73-bcd0-808948182fab",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796719260451
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796721052567
+      }
+    ],
+    "20.2 Wire the ledger at SIE and LLM call sites `[CodeBuddy]` (worktree `..\\inferathon-wt\\20.2`)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020335
+      }
+    ],
+    "20.3 Feed SIE credit into the AB table from the ledger `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020344
+      }
+    ],
+    "21.1 Implement the Batch_Runner `[CodeBuddy]` (worktree `..\\inferathon-wt\\21.1`), Kiro reviews": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020356
+      }
+    ],
+    "21.3 Run the live batch and publish the table `[Owner]` keys, `[Kiro]` runs and records": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020365
+      }
+    ],
+    "22.1 Write the deck source `[Kiro]`": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020375
+      }
+    ],
+    "22.2 Export, scan and link the PDF `[Owner]` export and review, `[Kiro]` link": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020387
+      }
+    ],
+    "23. Checkpoint: final": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020398
+      }
+    ],
+    "24.1 Submit the Entry_Form and record it `[Owner]`, `[Kiro]` records": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698020410
+      }
+    ],
+    "1. Tooling base": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698143327
+      }
+    ],
+    "8. Guard rule `G-DENY-8` (needed by SECURITY.md)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796698446274
+      }
+    ],
+    "2. Secret redaction and Secret_Scan (gates every commit)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699877497
+      }
+    ],
+    "12. Community files (Requirement 14)": [
+      {
+        "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796699880248
+      }
+    ],
+    "16.4 Build the product homepage `[Kiro]`": [
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796702605989
+      },
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796703755061
+      }
+    ],
+    "3. Evidence layer (gates every published number)": [
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796703750951
+      }
+    ],
+    "10. README check tooling (Requirements 10, 12, 13, 18)": [
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796703755034
+      }
+    ],
+    "11. Visual assets (Requirement 11)": [
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796704276498
+      }
+    ],
+    "5. With-SIE versus without-SIE measurement (Requirement 2)": [
+      {
+        "executionId": "4ee51a0b-c1c8-44dd-ae12-599b2ba7cdad",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796707257355
+      }
+    ],
+    "6. Live-LLM generation for Case 2 `format` (Requirement 3)": [
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796722614991
+      }
+    ],
+    "7. Honest Case 3 selection (Requirement 4)": [
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796728816998
+      }
+    ]
+  }
+}

@@ -9,7 +9,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { FunctionUnit, GoArtifact, SIEContext } from "../types.js";
-import type { LlmClient } from "./llm.js";
+import { tokenCount } from "../types.js";
+import type { LlmClient, LlmResponse } from "./llm.js";
 import { GENERATE_SYSTEM, buildGeneratePrompt, buildRepairPrompt, parseGoArtifact } from "./prompts.js";
 
 export interface GenerateInput {
@@ -33,13 +34,24 @@ export async function generate(input: GenerateInput, llm: LlmClient, model: stri
   const { source, tests } = readSource(input.sourceDir, input.unit.name);
   const prompt = buildGeneratePrompt(input.unit, input.context, source, tests);
   const res = await llm.complete(GENERATE_SYSTEM, prompt);
+  return toArtifact(res, model);
+}
+
+/** `model` is the runner's label; the artifact records the provider-returned
+ *  name when there is one, and keeps the requested id separately. A count
+ *  the provider omitted is "not reported", never 0 (Requirement 3.5).
+ *  ModelRejectedError and EmptyCompletionError from the client propagate
+ *  unchanged. */
+function toArtifact(res: LlmResponse, model: string): GoArtifact {
   const { code, tests: goTests } = parseGoArtifact(res.text);
   return {
     code,
     tests: goTests,
-    inputTokens: res.usage.inputTokens ?? 0,
-    outputTokens: res.usage.outputTokens ?? 0,
-    model,
+    inputTokens: tokenCount(res.usage.inputTokens),
+    outputTokens: tokenCount(res.usage.outputTokens),
+    model: res.providerModel ?? model,
+    requestedModel: res.requestedModel ?? model,
+    ...(res.providerModel !== undefined ? { providerModel: res.providerModel } : {}),
   };
 }
 
@@ -53,12 +65,5 @@ export async function generateRepair(
   const { source, tests } = readSource(input.sourceDir, input.unit.name);
   const prompt = buildRepairPrompt(input.unit, input.context, source, tests, previous.code, previous.tests, failureText);
   const res = await llm.complete(GENERATE_SYSTEM, prompt);
-  const { code, tests: goTests } = parseGoArtifact(res.text);
-  return {
-    code,
-    tests: goTests,
-    inputTokens: res.usage.inputTokens ?? 0,
-    outputTokens: res.usage.outputTokens ?? 0,
-    model,
-  };
+  return toArtifact(res, model);
 }

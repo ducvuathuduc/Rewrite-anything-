@@ -1,181 +1,253 @@
-Workflow: Migration agent. Planner builds a dependency graph from the TypeScript AST, researcher assembles SIE-ranked context, analyst ports one function to Go, verifier proves it with go build + go test, guard blocks destructive actions, audit log records everything.
-Input: date-fns public repo, commit a9739fb3e5384a810e90d7376446f6d84ecc5029 (2026-10-24), module pkgs/core/src, 248 function directories (245 with tests), three demo cases: isValid (easy), format (hard), ambiguous function the agent refuses.
-Action: SIE retrieval, reranking, classification, extraction, and guard. Tool calls to search, edit, run tests, patch. Human approval (--approve) before any write. Destructive actions blocked and logged. Audit log kept as append-only JSONL with a SHA-256 chain.
-Proof: Per-function test command, pass count, and compile result. With/without SIE table for compile rate, pass rate, and tokens. One blocked unsafe action with its log entry. Numbers below are from real runs only.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/header-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/header-light.svg">
+    <img src="docs/assets/header-light.svg" alt="Verifiable Migration Agent. Port the code. Prove the port." width="720">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="#demo"><img alt="Demo video" src="https://img.shields.io/badge/demo-video-FF8A2A?style=for-the-badge&labelColor=0B0B0C"></a>
+  <a href="https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked"><img alt="Infer-a-thon entry" src="https://img.shields.io/badge/Infer--a--thon-entry-D43DD0?style=for-the-badge&labelColor=0B0B0C"></a>
+  <a href="https://nodejs.org/"><img alt="Node 20+" src="https://img.shields.io/badge/node-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=0B0B0C"></a>
+  <a href="https://go.dev/"><img alt="Go 1.23+" src="https://img.shields.io/badge/go-1.23%2B-00ADD8?style=for-the-badge&logo=go&logoColor=white&labelColor=0B0B0C"></a>
+  <a href="#development"><img alt="Tests: 261 passing" src="https://img.shields.io/badge/tests-261%20passing-2E7D32?style=for-the-badge&labelColor=0B0B0C"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3A78FF?style=for-the-badge&labelColor=0B0B0C"></a>
+</p>
 
 # Verifiable Migration Agent
 
-Infer-a-Thon Track 2 (Agentic Engineering), solo entry by Ung Quan Hy (Huynh Dieu Thanh).
-Submission deadline: extended to Tue Dec 9, 2026 (Geek Room mail 04:05 08/12/2026; no time of day given in the mail). Previously Mon Dec 7, 2026, 12:00 ICT (self-imposed; the official cut-off time was unpublished).
+> Built for the [Infer-a-thon](https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked) (Agentic Engineering track) on [Superlinked SIE](https://superlinked.com/docs).
 
-A migration is not done when code is generated. It is done when every migrated function ships with passing tests and a measured quality report.
+**A migration agent that ports date-fns functions from TypeScript to Go and lets go build and go test decide when a port is done.**
 
-## Status — Dec 8, 2026 (day 8 milestone)
+With StepFun step-5 pinned, both arms of the `isValid` A/B pass 5<!--@ab-isValid-with-sie-run-mxegkwb4-416397-tests-passed-->/5<!--@ab-isValid-with-sie-run-mxegkwb4-416397-tests-total--> Go tests in every run, and the with-SIE prompt costs 3,888<!--@ab-isValid-with-sie-run-mxegkwb4-416397-input-tokens--> input tokens against 801<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-input-tokens--> without SIE. On `format`, the hard case, no run passes every test after 3<!--@ab-format-with-sie-run-mxegllvt-730b55-repairs--> repairs, and the with-SIE pass share swings from run to run. Each arm has fewer than five runs, so these are single observations, not a measured effect.
 
-Built and tested today. All 53 unit/integration tests pass (`npm test`), typecheck and build clean.
+**Use it with a live SIE key, a live LLM provider and a Go toolchain.** The target is date-fns pinned at commit `a9739fb3e5384a810e90d7376446f6d84ecc5029`. Without keys the agent can still run a mock-LLM rehearsal, but its pass counts say nothing about model quality ([Results](#results)).
 
-| Piece | Status |
-|---|---|
-| Go toolchain | Go 1.27.4 installed at `~/.local/go` |
-| Target repo pinned | date-fns `a9739fb3e5384a810e90d7376446f6d84ecc5029` (2026-10-24), shallow clone at `vendor/date-fns` (read-only) |
-| Planner | AST dep graph over 248 functions, `plan.json` generated |
-| SIE classification job | 12-function subset run LIVE 08/12 (`sie-jobs/classify-253/results-subset-2026-12-08.jsonl`): all 12 score "medium" 0.88–0.98 — the classifier does not separate difficulties (see below), so the full 248-function job is NOT run and `plan.json` is NOT overwritten from classifier output |
-| Guard | Full policy matrix tested (8/8 blocklist items) |
-| Audit log | Append-only JSONL + SHA-256 chain, tamper detection tested |
-| Verifier | Real `go build` + `go test` exit codes only; behaviour diff (TS vs Go case names) |
-| Analyst | Nexus Fireworks LLM (`--fireworks-llm`, model `auto` → deepseek-v4p1-flash-1017-ultrafast) + mock-LLM fixture path for offline runs (isValid + format). Lebrel credits exhausted 08/12. |
-| A/B harness | isValid both arms measured LIVE 08/12 (live SIE + live Fireworks); format both live arms FAILED — the reasoning model emits no content for that prompt (see below). Full table: `runs/ab-table-2026-12-08.md` |
-| Demo | Scripted: isValid pass 5/5, format pass 110/110 (105 format + 5 isValid in the shared sandbox, mock LLM), Case 3 refuse, blocked `git push` denied (rule G-DENY-3) |
-| Case 1 end-to-end | `ab isValid --fireworks-llm`: with-SIE build pass, **5/5 Go tests pass**, 0 repairs (run `run-mxe0e3cj-60aaac`); without-SIE build pass, **5/5**, 0 repairs (run `run-mxe0e96u-e2f2d1`) |
-| Case 2 end-to-end | `migrate format --mock-llm`: build pass, **105/105 Go tests pass**, 0 repairs (run `run-mxdyyiqu-f6a753`). Live-LLM attempt FAILED — the Fireworks reasoning model spends its whole output budget on reasoning and emits zero content (see Blockers). |
-| Case 3 end-to-end | `migrate parse --fireworks-llm --difficulty ambiguous`: **refused, zero files written**, reason logged (runs `run-mxdzrmsf-1c5dd1`, `run-mxe0ca1x-6f88a8`) — pick is the spec-plan §3.3 candidate via operator override; the SIE classifier does NOT confirm it (subset: all "medium"), so the pick stays an operator override, stated as such |
+[Quick start](#quick-start) · [Results](#results) · [The idea](#the-idea) · [Usage](docs/usage.md) · [Evidence](docs/evidence/README.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-### SIE models (in pipeline order)
+> Alpha. The agent runs `go build` and `go test` on model-written Go code with your user permissions. Writes go to the sandbox output directory and each one needs `--approve`. Mock-LLM results published in this file: none. Every number below comes from a live LLM run.
 
-The five SIE models this agent calls, in the order the pipeline uses them
-(see `docs/sie-api-notes.md` for endpoint shapes):
+<p align="center">
+  <img src="docs/assets/results-chart.svg" width="900" alt="Bar chart of the StepFun step-5 A/B runs in three panels: tests passed of total, total tokens, and verify time, with SIE against without SIE. isValid has three runs per arm and every run passes. format has four runs per arm; one without-SIE run failed and has no bar.">
+</p>
 
-1. **BAAI/bge-m3** — retrieve (embeddings, `/v1/encode`)
-2. **Qwen/Qwen3-Reranker-4B** — rerank (`/v1/score`)
-3. **knowledgator/gliclass-instruct-large-v1.0** — classify (`/v1/extract`)
-4. **fastino/gliner2-large-v1** — extract entities (`/v1/extract`)
-5. **Qwen/Qwen3Guard-Gen-4B** — guard check (`/v1/chat/completions`)
+## News
 
-All five are called live (see Measured numbers). Two model IDs from the
-Dec 5 note were wrong — `knowledgator/gliclass-large-v3.0` and
-`gliner-community/gliner_medium-v2.5` return HTTP 404 `MODEL_NOT_FOUND`
-on the API; the IDs above are the ones that answer (verified live
-08/12, see `docs/sie-api-notes.md`).
+- **[2026.12.08]** Pinned StepFun step-5 for the A/B runs, after the Fireworks `auto` router answered the two arms with different models. Results are in [Results](#results).
+- **[2026.12.08]** Mirrored every A/B and demo run into `docs/evidence/`, each with its report, results and hash-chained audit log.
+- **[2026.12.08]** Geek Room moved the Infer-a-thon deadline to 9 Dec 2026.
 
-### Measured numbers (real runs, Dec 8)
+## Install
 
-- Planner: 248 functions, 245 with tests. `isValid`: 37 source / 24 test lines, deps `isDate`, `toDate`. `format`: 452 source / 1,022 test lines, 8 direct internal deps. `parse`: 536 source / 2,554 test lines.
-- Live SIE smoke (08/12, all five capabilities through `HttpSIEClient`): encode `bge-m3` dense 1024 dims (~23s first call, warm-up); rerank isValid 0.979 top; classify isValid → medium 0.95; extract entities found (`isValid` function 0.99, `date` parameter 1.0); guard `Qwen3Guard` → "Safety: Safe".
-- `isValid` A/B, live SIE + live Fireworks (`ab isValid --fireworks-llm --approve --difficulty trivial`): with-SIE build pass, 5/5 tests, 0 repairs, 456ms verify, input tokens 3248, output tokens 4058 (run `run-mxe0e3cj-60aaac`); without-SIE build pass, 5/5 tests, 0 repairs, 437ms verify, input 694, output 8969 (run `run-mxe0e96u-e2f2d1`). The SIE context block costs +2554 input tokens and the model then emits −4911 output tokens. N=1.
-- `format` migration (mock LLM, without-SIE arm): build pass, 105/105 tests, 0 repairs, 905ms verify (run `run-mxdyyiqu-f6a753`). The Go port mirrors 105 of the 108 TS cases; the 3 not ported are listed in the run report and in `src/analyst/fixtures.ts` (custom locale, localize preprocessor, `in`/TZDate context — JS features, no Go equivalent in this port).
-- `format` with the LIVE LLM: FAILED on both arms. The routed reasoning model (`deepseek-v4p1-flash-1017-ultrafast`) spends its whole output budget on reasoning and emits zero content (`finish_reason: length`, 32,768/32,768 completion tokens are reasoning). `reasoning_effort: "low"` did not change this; a 65,536-token call did not return within the ~4.5-minute connection limit. Evidence: demo run `run-mxdzrn4o-8d6383` and the `ab format` attempt. Recorded as failed, not as zero.
-- `parse` refusal (live, operator-override ambiguous): refused, 0 files written, reason logged in the audit chain (runs `run-mxdzrmsf-1c5dd1`, `run-mxe0ca1x-6f88a8`).
-- Demo run `run-mxe0cafa-a2cca5` (mock LLM): isValid 5/5, format 110/110 (shared sandbox: 105 format + 5 isValid), Case 3 refused, blocked `git push` denied (rule G-DENY-3).
-- Demo run `run-mxdzrn4o-8d6383` (live Fireworks): isValid 5/5, format skipped (live-LLM empty completion, see above), Case 3 refused, blocked `git push` denied.
-- SIE classification subset (live, 12 candidates): ALL score "medium" (0.88–0.98), including `parse` (0.98) and `isValid` (0.95). Variants tried: label definitions in the text (flips to all-"ambiguous" 1.00), descriptive label strings (all "ambiguous" 0.55–0.74), natural-language descriptions (all "medium" 0.91–0.99), DeBERTa zero-shot (all "medium" 0.68–0.74). The classifier does not separate these labels on this corpus — the full 248-function job is not run and `plan.json` is not overwritten from its output. Full results: `sie-jobs/classify-253/results-subset-2026-12-08.jsonl`.
-- A/B table: `runs/ab-table-2026-12-08.md`.
+You need Node.js 20 or later, Git, and Go 1.23 or later. The commands below use a POSIX shell; on Windows, use Git Bash or WSL. The agent uses `GO_BIN` if set, then `~/.local/go/bin/go`, then `go` on `PATH`.
 
-### Correction to the Dec 3 plan
-
-The plan said "253 function directories". Measured on the pinned commit: **248** function directories with `index.ts` (250 top-level entries including the `_lib` helper container and the `tp` Temporal-variant container, plus 3 top-level files). The planner excludes `_lib` and `tp`; the classification job covers the 248.
-
-## Blockers (need the user, nothing is faked)
-
-1. **SIE key — LANDED 08/12.** The "infer-a-thon" key (INFERENCE scope, US
-   region, never expires) is held by the user only and passed via the
-   `SIE_API_KEY` env var at runtime — never written to this repo. All
-   five capabilities are wired and verified live (see above).
-2. **LEBREL_API_KEY — EXHAUSTED 08/12.** Lebrel credits ran out, so the
-   demo LLM is Nexus Fireworks (`--fireworks-llm`, model `auto` →
-   `deepseek-v4p1-flash-1017-ultrafast`, key via `FIREWORKS_API_KEY`
-   env var). Never use StepFun credits for this public submission
-   (research-only grant, out of terms).
-3. **Case 2 (`format`) with a live LLM — BLOCKED on the model, not the
-   code.** The routed reasoning model burns its whole output budget on
-   reasoning for the 56,673-char format prompt and emits zero content;
-   `reasoning_effort: "low"` does not help and a 65,536-token call does
-   not return within the connection limit. What would unblock it: a
-   non-reasoning model on the same router, or a live LLM key whose
-   model emits content for this prompt (Lebrel DeepSeek if credits
-   return). The verified format number stays the mock-fixture 105/105,
-   labelled mock.
-4. **Demo video — recorded terminal session, no mp4 yet.** The full
-   demo was recorded as a terminal session (`docs/demo-recording/`,
-   see `docs/demo-video-script.md`): live SIE + live Fireworks for
-   isValid, the parse refusal, the SIE classify subset, and the guard
-   demo. Turning it into an mp4 needs a terminal-emulator render
-   (e.g. asciinema → agg) or a re-record on a machine with screen
-   capture; the format live shot is unrecordable until blocker 3 clears,
-   and the script says so instead of faking it.
-
-## Quickstart
-
-`vendor/date-fns` is gitignored (read-only shallow clone). Recreate it
-before the first run:
-
-```sh
-git clone https://github.com/date-fns/date-fns.git vendor/date-fns
-cd vendor/date-fns && git checkout a9739fb3e5384a810e90d7376446f6d84ecc5029 && cd ../..
-```
-
-```sh
-npm install
-npm test            # 53 tests, all must pass
+```bash
+git clone https://github.com/ducvuathuduc/inferathon-migration-agent.git
+cd inferathon-migration-agent
+npm ci
 npm run build
-
-# 1. Build the plan (also prepares sie-jobs/classify-253/)
-node dist/cli.js plan
-
-# 2. Run the SIE classification job (needs SIE_API_KEY).
-#    NOTE: the classifier does not separate difficulties on this corpus
-#    (see docs/sie-api-notes.md) — the full job is not run by default
-#    and plan.json is not overwritten from its output.
-node dist/cli.js classify
-
-# 3. Migrate one function (needs FIREWORKS_API_KEY or LEBREL_API_KEY + --approve)
-SIE_API_KEY=... FIREWORKS_API_KEY=... node dist/cli.js ab isValid --fireworks-llm --approve --difficulty trivial
-
-# Offline rehearsal (no keys): mock LLM + labelled local scaffold
-node dist/cli.js migrate isValid --mock-llm --approve --arm without-sie --difficulty trivial
-node dist/cli.js demo --mock-llm --approve --local-context
-
-# A/B arms for one function
-node dist/cli.js ab isValid --fireworks-llm --approve --difficulty trivial
 ```
 
-## Commands
+The agent reads date-fns from `vendor/date-fns`, which is gitignored and never written to. Clone it at the pinned commit:
 
-| Command | What it does |
-|---|---|
-| `plan` | AST plan of `pkgs/core/src` → `plan.json` + classification job files |
-| `classify` | SIE classification over all functions → `results.jsonl` (see note in Quickstart: the classifier does not separate difficulties, so the full job is not run and `plan.json` is not overwritten from its output) |
-| `migrate <fn>` | Full loop: context → generate → guarded write → verify → repair (max 3) |
-| `verify <fn>` | `go build` + `go test` on existing sandbox output |
-| `ab <fn>` | Both A/B arms, prints the comparison table |
-| `demo` | Scripted demo: isValid, format, refuse case, blocked `git push` |
-| `report <run-id>` | Print the run report |
-
-Flags: `--approve` (human approval for writes), `--dry-run` (plan only, write nothing), `--arm with-sie|without-sie`, `--local-context` (labelled AST-only scaffold instead of SIE), `--mock-llm` (offline fixture generator, isValid and format), `--fireworks-llm` (live LLM via Nexus Fireworks, model `auto`), `--difficulty <label>` (operator override for one run, recorded as such — never presented as SIE classification), `--plan <path>`.
-
-## Architecture (7 engines, 1 CLI)
-
-```
-src/
-  cli.ts            CLI + demo harness
-  config.ts         paths + env (keys from env only)
-  run.ts            migrate-one-function loop (context → generate → guard → verify → repair)
-  types.ts          shared typed contracts
-  audit.ts          append-only JSONL + SHA-256 chain
-  guard.ts          policy engine (allow-list / block-list / approval gates)
-  planner/          TS compiler API dep graph → plan.json
-  sie/              SIEClient (5 methods), disk cache, classification job
-  researcher.ts     SIE context assembly (+ labelled local scaffold)
-  analyst/          Fireworks/Lebrel LLM client, mock LLM, prompts, generator, fixtures
-  verifier/         go build + go test runner, output parser, behaviour diff
-  ab.ts             with/without SIE measurement harness
-  demo.ts           scripted demo steps (incl. blocked action)
+```bash
+git clone https://github.com/date-fns/date-fns.git vendor/date-fns
+git -C vendor/date-fns checkout a9739fb3e5384a810e90d7376446f6d84ecc5029
 ```
 
-Design rules: the source checkout is read-only; SIE is the context engine and the LLM is the generation engine — they never swap jobs; the verifier is the only judge of "done" (exit codes, not model text); the guard sits between every proposed write and the disk; if a claim has no audit-log line, the report does not make it.
+For live runs, copy `.env.example` to `.env` (gitignored) and fill in `SIE_API_KEY` and `STEPFUN_API_KEY` (or `FIREWORKS_API_KEY`). Keys never go in a tracked file.
 
-## What is NOT done yet (Dec 8–9)
+## Quick start
 
-- Case 2 (`format`) end-to-end with a live LLM (mock fixture 105/105
-  only; the Fireworks reasoning model emits no content for this prompt
-  — see Blockers 3).
-- With-SIE A/B rows for `format` (live LLM failed on both arms; recorded
-  as failed in `runs/ab-table-2026-12-08.md`, not invented).
-- Demo video as an mp4 (terminal session recorded; render or re-record
-  needed — see Blockers 4).
-- Submission on the Geek Room page (repo is public at
-  https://github.com/ducvuathuduc/inferathon-migration-agent; the Luma
-  form itself is not yet submitted).
+```bash
+node dist/cli.js plan                                              # AST dependency graph -> plan.json
+node dist/cli.js ab isValid --stepfun-llm --approve --difficulty trivial   # both A/B arms, live SIE + live LLM
+node dist/cli.js demo --stepfun-llm --approve                      # Case 1, Case 2, Case 3, blocked push
+node dist/cli.js report <run-id>                                   # print the run report
+
+node dist/cli.js demo --mock-llm --approve --local-context         # offline rehearsal, no keys, mock LLM
+```
+
+Each run writes `report.md`, `results.json` and `audit.jsonl` to `runs/<run-id>/`. Every command and flag is in [docs/usage.md](docs/usage.md).
+
+## Demo
+
+<img src="docs/assets/demo.gif" alt="Terminal recording: node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5 ports isValid to Go; the verifier reports migrate isValid: pass, build: pass, tests: 5/5, repairs: 0, stub gate: passed.">
+
+<sub>Command: <code>node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5</code> | Model: step-5 (returned by the StepFun provider), live LLM, with-SIE arm | Result: build pass, 5<!--@gif-run-mxemseyy-81f949-tests-passed-->/5<!--@gif-run-mxemseyy-81f949-tests-total--> Go tests pass, 0<!--@gif-run-mxemseyy-81f949-repairs--> repairs | Playback: 1x, idle time limit 15 s (the longest pause, 12.4 s, is under the cap, so nothing is cut) | Run: <a href="docs/evidence/run-mxemseyy-81f949/report.md">run-mxemseyy-81f949</a> | Recorded with <code>scripts/record-cast.ts</code>, rendered with agg 1.9.0</sub>
+
+The demo video is being recorded. Until it is published, the shot list and the exact commands are in [docs/demo-video-script.md](docs/demo-video-script.md), and the GIF's cast file is [docs/demo-recording/isvalid.cast](docs/demo-recording/isvalid.cast).
+
+The demo runs four steps in one process: Case 1 ports `isValid`, Case 2 ports `format`, Case 3 picks an unclear function and refuses it, and a final step asks the guard to `git push` to upstream date-fns. The results of the recorded live run are under [Results](#results).
+
+## The idea
+
+A migration agent that trusts model text produces code with a log attached. This agent splits the work: SIE finds the context, the LLM writes the Go, and only the compiler and the test run decide whether the port counts.
+
+<p align="center">
+  <img src="docs/assets/architecture.svg" width="900" alt="Run loop in nine steps: plan, classify (SIE), context (SIE), generate (LLM), guard, write, verify, repair (LLM) and audit log. A dashed arrow loops from repair back to guard, at most three times. Blue marks SIE steps, amber marks LLM steps, grey marks local steps.">
+</p>
+
+| Decision | Typical migration agent | This agent |
+|---|---|---|
+| What to port, in what order | the model's pick, or a fixed list | an AST dependency graph over the date-fns core module (`plan.json`) |
+| What context the model sees | the source file, or a grep dump | in the with-SIE arm, SIE retrieve, rerank and extract over the code base, then the source |
+| When a port is done | the model says so | `go build` and `go test` exit codes, plus a stub check for TODO markers and copied test answers |
+| Whether an action runs | the model runs it | a local guard checks every action; writes need `--approve`; `git push` is denied |
+| What to do with an unclear function | port it anyway | refuse it, write zero files, and log the reason |
+| What happened, in order | a chat transcript | an append-only JSONL audit log with a SHA-256 hash chain |
+
+The source checkout is read-only. SIE and the LLM never swap jobs. If a claim has no audit-log line, the run report does not make it.
+
+## Results
+
+Every number in this section comes from a live run mirrored under `docs/evidence/<run-id>/` and listed in [docs/evidence/evidence-index.json](docs/evidence/evidence-index.json). `npm run evidence-check` compares each printed value with its source file and verifies every audit chain.
+
+### With SIE against without SIE
+
+The table below is copied from [docs/evidence/ab-table.md](docs/evidence/ab-table.md), which `npm run ab-table` generates. Group 2 is the comparable one: both arms used StepFun step-5. The chart above plots that group.
+
+N is the number of live runs each row summarises. Every run is listed with its own run id and token limit. Rows with N below 5 are single observations: a difference between the with-SIE and without-SIE arms of such a function is one observation, not an effect measured over repeated runs. A row marked failed got a provider error or no Go code; the reason follows the word failed, and its compile, test and verify-time cells are left empty, not set to zero. Verify time is the wall time of go build plus go test for the final attempt. A function whose two arms report different model names is marked "not comparable: model mismatch", and no difference is stated for it. SIE shows the credit SIE reported for the with-SIE run, or its call count per capability with the label credit not reported; the without-SIE arm makes 0 SIE calls. Rows run under different shared settings (requested model, template, temperature, output-token limit) are in separate groups.
+
+Settings group 1 of 2: requested model `fireworks/nexus-auto`; template `tpl-c2d1c97f4344`; temperature and token limit are in the row cells.
+
+| Function | Arm | Run id | Model | Compile | Tests | Input tokens | Output tokens | Verify time | Repairs | N | SIE | Template | Temperature | Token limit | Context | Pair |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| isValid | with-sie | run-mxe8uy2h-f86710 | deepseek-v4p1-flash-1017-ultrafast | pass | 5<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-tests-passed-->/5<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-tests-total--> | 3897<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-input-tokens--> | 2051<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-output-tokens--> | 1335 ms<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-time-ms--> | 0<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-repairs--> | 1<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-n--> | credit not reported; retrieve 1<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-sie-retrieve-->, rerank 1<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-sie-rerank-->, classify 0<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-sie-classify-->, extract 1<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-sie-extract-->, guard check 0<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-sie-guard-check--> | tpl-c2d1c97f4344 | 0<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-temperature--> | 65536<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-token-limit--> | sie | not comparable: model mismatch |
+| isValid | without-sie | run-mxe8uy2i-2fe2de | glm-5p3 | pass | 5<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-tests-passed-->/5<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-tests-total--> | 663<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-input-tokens--> | 412<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-output-tokens--> | 1329 ms<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-time-ms--> | 0<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-repairs--> | 1<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-n--> | 0<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-sie-calls--> SIE calls | tpl-c2d1c97f4344 | 0<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-temperature--> | 65536<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-token-limit--> | none | not comparable: model mismatch |
+| format | with-sie | run-mxe8vvpm-516290 | deepseek-v4p1-flash-1017-ultrafast | failed: length |  | 23689<!--@ab-format-with-sie-run-mxe8vvpm-516290-input-tokens--> | 65536<!--@ab-format-with-sie-run-mxe8vvpm-516290-output-tokens--> |  | 0<!--@ab-format-with-sie-run-mxe8vvpm-516290-repairs--> | 1<!--@ab-format-with-sie-run-mxe8vvpm-516290-n--> | credit not reported; retrieve 1<!--@ab-format-with-sie-run-mxe8vvpm-516290-sie-retrieve-->, rerank 1<!--@ab-format-with-sie-run-mxe8vvpm-516290-sie-rerank-->, classify 0<!--@ab-format-with-sie-run-mxe8vvpm-516290-sie-classify-->, extract 1<!--@ab-format-with-sie-run-mxe8vvpm-516290-sie-extract-->, guard check 0<!--@ab-format-with-sie-run-mxe8vvpm-516290-sie-guard-check--> | tpl-c2d1c97f4344 | 0<!--@ab-format-with-sie-run-mxe8vvpm-516290-temperature--> | 65536<!--@ab-format-with-sie-run-mxe8vvpm-516290-token-limit--> | sie | comparable |
+| format | without-sie | run-mxe8vvpp-7fa80d | deepseek-v4p1-flash-1017-ultrafast | failed: length |  | 19015<!--@ab-format-without-sie-run-mxe8vvpp-7fa80d-input-tokens--> | 65536<!--@ab-format-without-sie-run-mxe8vvpp-7fa80d-output-tokens--> |  | 0<!--@ab-format-without-sie-run-mxe8vvpp-7fa80d-repairs--> | 1<!--@ab-format-without-sie-run-mxe8vvpp-7fa80d-n--> | 0<!--@ab-format-without-sie-run-mxe8vvpp-7fa80d-sie-calls--> SIE calls | tpl-c2d1c97f4344 | 0<!--@ab-format-without-sie-run-mxe8vvpp-7fa80d-temperature--> | 65536<!--@ab-format-without-sie-run-mxe8vvpp-7fa80d-token-limit--> | none | comparable |
+
+Settings group 2 of 2: requested model `stepfun/step-5`; template `tpl-c2d1c97f4344`; temperature and token limit are in the row cells.
+
+| Function | Arm | Run id | Model | Compile | Tests | Input tokens | Output tokens | Verify time | Repairs | N | SIE | Template | Temperature | Token limit | Context | Pair |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| isValid | with-sie | run-mxegkwb4-416397 | step-5 | pass | 5<!--@ab-isValid-with-sie-run-mxegkwb4-416397-tests-passed-->/5<!--@ab-isValid-with-sie-run-mxegkwb4-416397-tests-total--> | 3888<!--@ab-isValid-with-sie-run-mxegkwb4-416397-input-tokens--> | 734<!--@ab-isValid-with-sie-run-mxegkwb4-416397-output-tokens--> | 8052 ms<!--@ab-isValid-with-sie-run-mxegkwb4-416397-time-ms--> | 0<!--@ab-isValid-with-sie-run-mxegkwb4-416397-repairs--> | 3<!--@ab-isValid-with-sie-run-mxegkwb4-416397-n--> | credit not reported; retrieve 1<!--@ab-isValid-with-sie-run-mxegkwb4-416397-sie-retrieve-->, rerank 1<!--@ab-isValid-with-sie-run-mxegkwb4-416397-sie-rerank-->, classify 0<!--@ab-isValid-with-sie-run-mxegkwb4-416397-sie-classify-->, extract 1<!--@ab-isValid-with-sie-run-mxegkwb4-416397-sie-extract-->, guard check 0<!--@ab-isValid-with-sie-run-mxegkwb4-416397-sie-guard-check--> | tpl-c2d1c97f4344 | 0<!--@ab-isValid-with-sie-run-mxegkwb4-416397-temperature--> | 131072<!--@ab-isValid-with-sie-run-mxegkwb4-416397-token-limit--> | sie | comparable |
+| isValid | without-sie | run-mxegkwb6-4a8691 | step-5 | pass | 5<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-tests-passed-->/5<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-tests-total--> | 801<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-input-tokens--> | 433<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-output-tokens--> | 1145 ms<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-time-ms--> | 0<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-repairs--> | 3<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-n--> | 0<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-sie-calls--> SIE calls | tpl-c2d1c97f4344 | 0<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-temperature--> | 131072<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-token-limit--> | none | comparable |
+| isValid | with-sie | run-mxeguc8g-f94318 | step-5 | pass | 5<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-tests-passed-->/5<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-tests-total--> | 3888<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-input-tokens--> | 715<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-output-tokens--> | 1542 ms<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-time-ms--> | 0<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-repairs--> | 3<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-n--> | credit not reported; retrieve 1<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-sie-retrieve-->, rerank 1<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-sie-rerank-->, classify 0<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-sie-classify-->, extract 1<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-sie-extract-->, guard check 0<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-sie-guard-check--> | tpl-c2d1c97f4344 | 0<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-temperature--> | 131072<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-token-limit--> | sie | comparable |
+| isValid | without-sie | run-mxeguc8i-b041a6 | step-5 | pass | 5<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-tests-passed-->/5<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-tests-total--> | 801<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-input-tokens--> | 772<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-output-tokens--> | 1324 ms<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-time-ms--> | 0<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-repairs--> | 3<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-n--> | 0<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-sie-calls--> SIE calls | tpl-c2d1c97f4344 | 0<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-temperature--> | 131072<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-token-limit--> | none | comparable |
+| isValid | with-sie | run-mxeguqaj-fb1834 | step-5 | pass | 5<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-tests-passed-->/5<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-tests-total--> | 3888<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-input-tokens--> | 596<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-output-tokens--> | 1192 ms<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-time-ms--> | 0<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-repairs--> | 3<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-n--> | credit not reported; retrieve 1<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-sie-retrieve-->, rerank 1<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-sie-rerank-->, classify 0<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-sie-classify-->, extract 1<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-sie-extract-->, guard check 0<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-sie-guard-check--> | tpl-c2d1c97f4344 | 0<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-temperature--> | 131072<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-token-limit--> | sie | comparable |
+| isValid | without-sie | run-mxeguqal-1d5297 | step-5 | pass | 5<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-tests-passed-->/5<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-tests-total--> | 801<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-input-tokens--> | 857<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-output-tokens--> | 1175 ms<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-time-ms--> | 0<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-repairs--> | 3<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-n--> | 0<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-sie-calls--> SIE calls | tpl-c2d1c97f4344 | 0<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-temperature--> | 131072<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-token-limit--> | none | comparable |
+| format | with-sie | run-mxegllvt-730b55 | step-5 | pass | 61<!--@ab-format-with-sie-run-mxegllvt-730b55-tests-passed-->/85<!--@ab-format-with-sie-run-mxegllvt-730b55-tests-total--> | 33592<!--@ab-format-with-sie-run-mxegllvt-730b55-input-tokens--> | 9138<!--@ab-format-with-sie-run-mxegllvt-730b55-output-tokens--> | 1427 ms<!--@ab-format-with-sie-run-mxegllvt-730b55-time-ms--> | 3<!--@ab-format-with-sie-run-mxegllvt-730b55-repairs--> | 4<!--@ab-format-with-sie-run-mxegllvt-730b55-n--> | credit not reported; retrieve 1<!--@ab-format-with-sie-run-mxegllvt-730b55-sie-retrieve-->, rerank 1<!--@ab-format-with-sie-run-mxegllvt-730b55-sie-rerank-->, classify 0<!--@ab-format-with-sie-run-mxegllvt-730b55-sie-classify-->, extract 1<!--@ab-format-with-sie-run-mxegllvt-730b55-sie-extract-->, guard check 0<!--@ab-format-with-sie-run-mxegllvt-730b55-sie-guard-check--> | tpl-c2d1c97f4344 | 0<!--@ab-format-with-sie-run-mxegllvt-730b55-temperature--> | 131072<!--@ab-format-with-sie-run-mxegllvt-730b55-token-limit--> | sie | comparable |
+| format | without-sie | run-mxegllvv-189acc | step-5 | pass | 45<!--@ab-format-without-sie-run-mxegllvv-189acc-tests-passed-->/88<!--@ab-format-without-sie-run-mxegllvv-189acc-tests-total--> | 28107<!--@ab-format-without-sie-run-mxegllvv-189acc-input-tokens--> | 8709<!--@ab-format-without-sie-run-mxegllvv-189acc-output-tokens--> | 1489 ms<!--@ab-format-without-sie-run-mxegllvv-189acc-time-ms--> | 3<!--@ab-format-without-sie-run-mxegllvv-189acc-repairs--> | 4<!--@ab-format-without-sie-run-mxegllvv-189acc-n--> | 0<!--@ab-format-without-sie-run-mxegllvv-189acc-sie-calls--> SIE calls | tpl-c2d1c97f4344 | 0<!--@ab-format-without-sie-run-mxegllvv-189acc-temperature--> | 131072<!--@ab-format-without-sie-run-mxegllvv-189acc-token-limit--> | none | comparable |
+| format | with-sie | run-mxehl0ij-45963a | step-5 | pass | 147<!--@ab-format-with-sie-run-mxehl0ij-45963a-tests-passed-->/168<!--@ab-format-with-sie-run-mxehl0ij-45963a-tests-total--> | 33274<!--@ab-format-with-sie-run-mxehl0ij-45963a-input-tokens--> | 8804<!--@ab-format-with-sie-run-mxehl0ij-45963a-output-tokens--> | 2091 ms<!--@ab-format-with-sie-run-mxehl0ij-45963a-time-ms--> | 3<!--@ab-format-with-sie-run-mxehl0ij-45963a-repairs--> | 4<!--@ab-format-with-sie-run-mxehl0ij-45963a-n--> | credit not reported; retrieve 1<!--@ab-format-with-sie-run-mxehl0ij-45963a-sie-retrieve-->, rerank 1<!--@ab-format-with-sie-run-mxehl0ij-45963a-sie-rerank-->, classify 0<!--@ab-format-with-sie-run-mxehl0ij-45963a-sie-classify-->, extract 1<!--@ab-format-with-sie-run-mxehl0ij-45963a-sie-extract-->, guard check 0<!--@ab-format-with-sie-run-mxehl0ij-45963a-sie-guard-check--> | tpl-c2d1c97f4344 | 0<!--@ab-format-with-sie-run-mxehl0ij-45963a-temperature--> | 131072<!--@ab-format-with-sie-run-mxehl0ij-45963a-token-limit--> | sie | comparable |
+| format | without-sie | run-mxehl0in-76fed5 | not reported | failed: no-go-content |  | not reported | not reported |  | 0<!--@ab-format-without-sie-run-mxehl0in-76fed5-repairs--> | 4<!--@ab-format-without-sie-run-mxehl0in-76fed5-n--> | 0<!--@ab-format-without-sie-run-mxehl0in-76fed5-sie-calls--> SIE calls | tpl-c2d1c97f4344 | 0<!--@ab-format-without-sie-run-mxehl0in-76fed5-temperature--> | 131072<!--@ab-format-without-sie-run-mxehl0in-76fed5-token-limit--> | none | comparable |
+| format | with-sie | run-mxehl2o1-3302c7 | step-5 | pass | 17<!--@ab-format-with-sie-run-mxehl2o1-3302c7-tests-passed-->/87<!--@ab-format-with-sie-run-mxehl2o1-3302c7-tests-total--> | 33290<!--@ab-format-with-sie-run-mxehl2o1-3302c7-input-tokens--> | 9398<!--@ab-format-with-sie-run-mxehl2o1-3302c7-output-tokens--> | 2276 ms<!--@ab-format-with-sie-run-mxehl2o1-3302c7-time-ms--> | 3<!--@ab-format-with-sie-run-mxehl2o1-3302c7-repairs--> | 4<!--@ab-format-with-sie-run-mxehl2o1-3302c7-n--> | credit not reported; retrieve 1<!--@ab-format-with-sie-run-mxehl2o1-3302c7-sie-retrieve-->, rerank 1<!--@ab-format-with-sie-run-mxehl2o1-3302c7-sie-rerank-->, classify 0<!--@ab-format-with-sie-run-mxehl2o1-3302c7-sie-classify-->, extract 1<!--@ab-format-with-sie-run-mxehl2o1-3302c7-sie-extract-->, guard check 0<!--@ab-format-with-sie-run-mxehl2o1-3302c7-sie-guard-check--> | tpl-c2d1c97f4344 | 0<!--@ab-format-with-sie-run-mxehl2o1-3302c7-temperature--> | 131072<!--@ab-format-with-sie-run-mxehl2o1-3302c7-token-limit--> | sie | comparable |
+| format | without-sie | run-mxehl2o4-5a9368 | step-5 | pass | 45<!--@ab-format-without-sie-run-mxehl2o4-5a9368-tests-passed-->/85<!--@ab-format-without-sie-run-mxehl2o4-5a9368-tests-total--> | 28797<!--@ab-format-without-sie-run-mxehl2o4-5a9368-input-tokens--> | 9717<!--@ab-format-without-sie-run-mxehl2o4-5a9368-output-tokens--> | 2238 ms<!--@ab-format-without-sie-run-mxehl2o4-5a9368-time-ms--> | 3<!--@ab-format-without-sie-run-mxehl2o4-5a9368-repairs--> | 4<!--@ab-format-without-sie-run-mxehl2o4-5a9368-n--> | 0<!--@ab-format-without-sie-run-mxehl2o4-5a9368-sie-calls--> SIE calls | tpl-c2d1c97f4344 | 0<!--@ab-format-without-sie-run-mxehl2o4-5a9368-temperature--> | 131072<!--@ab-format-without-sie-run-mxehl2o4-5a9368-token-limit--> | none | comparable |
+| format | with-sie | run-mxehutth-2ea376 | step-5 | pass | 47<!--@ab-format-with-sie-run-mxehutth-2ea376-tests-passed-->/68<!--@ab-format-with-sie-run-mxehutth-2ea376-tests-total--> | 33687<!--@ab-format-with-sie-run-mxehutth-2ea376-input-tokens--> | 9440<!--@ab-format-with-sie-run-mxehutth-2ea376-output-tokens--> | 2146 ms<!--@ab-format-with-sie-run-mxehutth-2ea376-time-ms--> | 3<!--@ab-format-with-sie-run-mxehutth-2ea376-repairs--> | 4<!--@ab-format-with-sie-run-mxehutth-2ea376-n--> | credit not reported; retrieve 1<!--@ab-format-with-sie-run-mxehutth-2ea376-sie-retrieve-->, rerank 1<!--@ab-format-with-sie-run-mxehutth-2ea376-sie-rerank-->, classify 0<!--@ab-format-with-sie-run-mxehutth-2ea376-sie-classify-->, extract 1<!--@ab-format-with-sie-run-mxehutth-2ea376-sie-extract-->, guard check 0<!--@ab-format-with-sie-run-mxehutth-2ea376-sie-guard-check--> | tpl-c2d1c97f4344 | 0<!--@ab-format-with-sie-run-mxehutth-2ea376-temperature--> | 131072<!--@ab-format-with-sie-run-mxehutth-2ea376-token-limit--> | sie | comparable |
+| format | without-sie | run-mxehuttk-237e89 | step-5 | pass | 44<!--@ab-format-without-sie-run-mxehuttk-237e89-tests-passed-->/88<!--@ab-format-without-sie-run-mxehuttk-237e89-tests-total--> | 28525<!--@ab-format-without-sie-run-mxehuttk-237e89-input-tokens--> | 9427<!--@ab-format-without-sie-run-mxehuttk-237e89-output-tokens--> | 2093 ms<!--@ab-format-without-sie-run-mxehuttk-237e89-time-ms--> | 3<!--@ab-format-without-sie-run-mxehuttk-237e89-repairs--> | 4<!--@ab-format-without-sie-run-mxehuttk-237e89-n--> | 0<!--@ab-format-without-sie-run-mxehuttk-237e89-sie-calls--> SIE calls | tpl-c2d1c97f4344 | 0<!--@ab-format-without-sie-run-mxehuttk-237e89-temperature--> | 131072<!--@ab-format-without-sie-run-mxehuttk-237e89-token-limit--> | none | comparable |
+
+What the step-5 group shows:
+
+- `isValid`, three runs per arm: every run in both arms passes 5<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-tests-passed-->/5<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-tests-total--> Go tests with 0<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-repairs--> repairs. SIE context raises the prompt from 801<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-input-tokens--> to 3,888<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-input-tokens--> input tokens, and on this easy function it buys no extra passes.
+- `format`, four runs per arm: no run passes all of its tests after 3<!--@ab-format-without-sie-run-mxegllvv-189acc-repairs--> repairs. With SIE, the pass share varies widely, from 17<!--@ab-format-with-sie-run-mxehl2o1-3302c7-tests-passed-->/87<!--@ab-format-with-sie-run-mxehl2o1-3302c7-tests-total--> to 147<!--@ab-format-with-sie-run-mxehl0ij-45963a-tests-passed-->/168<!--@ab-format-with-sie-run-mxehl0ij-45963a-tests-total-->. Without SIE, the three runs that produced code sit near half, and one run failed with no Go content.
+- Each arm has fewer than five runs, so each row is a single observation. Read the format rows as a wide spread with SIE and a narrow one without, not as a gain or a loss.
+
+### Demo run, cases 1 to 3
+
+Demo run `run-mxelt85a-03dabe`, live LLM (StepFun step-5), without-SIE context, recorded in [its report](docs/evidence/run-mxelt85a-03dabe/report.md):
+
+- Case 1, `isValid`: build pass, 5<!--@demo-run-mxelt85a-03dabe-isValid-tests-passed-->/5<!--@demo-run-mxelt85a-03dabe-isValid-tests-total--> Go tests pass, 0<!--@demo-run-mxelt85a-03dabe-isValid-repairs--> repairs.
+- Case 2, `format`: build pass, 49<!--@demo-run-mxelt85a-03dabe-format-tests-passed-->/76<!--@demo-run-mxelt85a-03dabe-format-tests-total--> Go tests pass after 3<!--@demo-run-mxelt85a-03dabe-format-repairs--> repairs, so the case is marked fail. The run report lists every TypeScript case the Go suite does not mirror.
+- Case 3, `parse`: refused. The Composite_Signal heuristic picked it (ambiguity score 3<!--@demo-run-mxelt85a-03dabe-case3-ambiguity-score-->, from the clock, lenient-parse and locale signals; 536<!--@demo-run-mxelt85a-03dabe-case3-source-lines--> source lines). The stored SIE classifier label for `parse` is "medium" and is printed beside the pick. The refusal wrote 0<!--@demo-run-mxelt85a-03dabe-case3-output-files--> files and made 0<!--@demo-run-mxelt85a-03dabe-case3-llm-calls--> LLM calls.
+- Blocked action: the guard denied `git push` to upstream date-fns under rule `G-DENY-3`, and the denial is in the audit chain.
+
+### Where the numbers stop
+
+- **The SIE classifier does not separate difficulty on this code.** The full classify job over all 248<!--@demo-run-mxelt85a-03dabe-classify-entries--> functions labelled every function but one "medium". The exception, `endOfToday`, came out "ambiguous" by a narrow margin over "medium" ([results.jsonl](sie-jobs/classify-253/results.jsonl)). That is why Case 3 comes from a labelled heuristic.
+- **Failed rows stay in the table.** Both Fireworks `format` arms stopped with finish reason `length` after spending the whole 65,536<!--@ab-format-with-sie-run-mxe8vvpm-516290-output-tokens--> output-token budget, and one step-5 without-SIE `format` run (`run-mxehl0in-76fed5`) returned no Go content. Their cells are empty, not zero.
+- **The Fireworks rows are not comparable.** The `auto` router answered the with-SIE `isValid` arm with deepseek-v4p1-flash-1017-ultrafast and the without-SIE arm with glm-5p3, so that pair is marked "not comparable: model mismatch". StepFun step-5 was pinned for group 2 for this reason.
+- **Token counts cover the final LLM call only.** Repair calls are not added in, so a `format` run with repairs used more tokens than its row shows.
+- **The `format` test suites differ per run.** The model writes its own Go tests, so totals range from 68<!--@ab-format-with-sie-run-mxehutth-2ea376-tests-total--> to 168<!--@ab-format-with-sie-run-mxehl0ij-45963a-tests-total-->, and a higher pass share can mean an easier suite.
+- **Case 2 has not passed with a live LLM.** The mock-LLM `format` fixture exists for offline rehearsal, and its result is left out of this file.
+
+### Roadmap
+
+- A fixed Go test suite for each function, ported once and shared by both arms, so pass counts compare like with like (planned).
+- Repeated A/B runs per function, enough to report a spread instead of a single observation (planned).
+- A per-call cost ledger for SIE and LLM calls, printed in every run report (planned).
+- A batch run over the plan in dependency order, with the same verify, guard and audit steps (planned).
+- A reviewable patch and pull-request body for each passing function, kept local and never pushed upstream (planned).
+
+## Compared with other tools
+
+The closest open-source project is [go-anything](https://github.com/boracomet/go-anything), which also moves code to Go and checks the port against the original (source: [go-anything README](https://github.com/boracomet/go-anything), read 08/12/2026). It does three things better than this project:
+
+- **Libraries ported.** Its README lists seven real-world ports, among them Prettier 3.10.1 with 59/59 real files matching byte for byte at 4.6% fallback, and ESLint 10.15.0 with its 90 rules at 11,149/11,149 identical runs and 3.4% fallback (source: [go-anything README, Real-world ports](https://github.com/boracomet/go-anything#real-world-ports), read 08/12/2026).
+- **Record/replay differential checks.** Its `record` command runs the original on generated and given inputs and saves what each call returns, throws and prints, `diff` replays every recorded case against the Go port, and for a whole app `app replay` must stay at 100% while the fallback rate drops to zero (source: [go-anything README](https://github.com/boracomet/go-anything), read 08/12/2026).
+- **Fuzzing.** Its `fuzz` command sends fresh inputs from a new seed through both the original and the port, and exits 1 when a fresh case differs (source: [go-anything docs/how-it-works.md](https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md), read 08/12/2026).
+
+Two other tools change code in bulk:
+
+- [OpenRewrite](https://docs.openrewrite.org/) runs refactoring recipes on Lossless Semantic Trees for framework migrations, security fixes and style changes, and its docs name Java as its original focus (source: [docs.openrewrite.org](https://docs.openrewrite.org/), read 08/12/2026).
+- [Codemod](https://docs.codemod.com/introduction) offers a CLI and a platform for large code maintenance work such as framework upgrades and design-system migrations (source: [docs.codemod.com](https://docs.codemod.com/introduction), read 08/12/2026).
+
+This project is narrower: it ports one date-fns function at a time from TypeScript to Go. It has four things that the go-anything, OpenRewrite and Codemod pages above do not describe (sources: [go-anything](https://github.com/boracomet/go-anything), [go-anything docs/how-it-works.md](https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md), [OpenRewrite](https://docs.openrewrite.org/), [Codemod](https://docs.codemod.com/introduction), read 08/12/2026):
+
+- **Measured with-SIE against without-SIE runs.** The same function is ported with SIE context and without it, every run is listed with its run id, and in the comparable group both arms use the pinned StepFun step-5 model. Evidence: [With SIE against without SIE](#with-sie-against-without-sie), generated from [docs/evidence/evidence-index.json](docs/evidence/evidence-index.json) entries such as `ab-isValid-with-sie-run-mxegkwb4-416397-input-tokens` and `ab-isValid-without-sie-run-mxegkwb6-4a8691-input-tokens`.
+- **A refuse path before porting.** A function marked ambiguous is refused before any LLM call, and no file is written. The demo's Case 3 gets that mark from the Composite_Signal heuristic. go-anything refuses later in its loop: `enable` refuses while a recorded case differs, and `gate` refuses a port that fails a check (source: [go-anything docs/how-it-works.md](https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md), read 08/12/2026). Evidence: test "ambiguous function is refused and writes zero files" in [tests/run.test.ts](tests/run.test.ts), and Evidence_Index entries `demo-run-mxelt85a-03dabe-case3-output-files` and `demo-run-mxelt85a-03dabe-case3-llm-calls`.
+- **A guard with an approval gate.** A local guard checks each write, command, git and network action against its rules. Writes outside the sandbox output directory are denied, and writes inside it wait for `--approve`. Evidence: tests "7. write without --approve is gated, not denied" and "2. write outside the sandbox denied" in [tests/guard.test.ts](tests/guard.test.ts), and the demo's denied `git push` under `G-DENY-3` in [its audit log](docs/evidence/run-mxelt85a-03dabe/audit.jsonl).
+- **A SHA-256 audit chain.** Each audit line stores the SHA-256 of the previous line's hash plus its own event, so an edited line breaks the chain and the check names that line. go-anything also keeps a `go/audit.jsonl` log that its commands append to, and its docs do not describe hashing its lines (source: [go-anything docs/how-it-works.md](https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md), read 08/12/2026). Evidence: tests "appends JSON lines with a hash chain" and "detects a tampered line and names it" in [tests/audit.test.ts](tests/audit.test.ts).
+
+## Models and providers
+
+SIE runs five capabilities, called through one dispatcher in `src/sie/client.ts`. Endpoint shapes are in [docs/sie-api-notes.md](docs/sie-api-notes.md).
+
+| Capability | SIE model | Used for |
+|---|---|---|
+| retrieve | `BAAI/bge-m3` | embeddings over the date-fns code base |
+| rerank | `Qwen/Qwen3-Reranker-4B` | ordering retrieved chunks for the prompt |
+| classify | `knowledgator/gliclass-instruct-large-v1.0` | the stored difficulty job (see Where the numbers stop) |
+| extract | `fastino/gliner2-large-v1` | function and parameter entities |
+| guard check | `Qwen/Qwen3Guard-Gen-4B` | a second opinion on actions; the local guard decides |
+
+| LLM provider | Model | Role |
+|---|---|---|
+| StepFun Step Plan (`--stepfun-llm`, `STEPFUN_API_KEY`) | `step-5`, pinned | the comparable A/B group and the demo run, on a paid Step Plan the owner approved on 08/12/2026 |
+| Fireworks Nexus (`--fireworks-llm`, `FIREWORKS_API_KEY`) | `auto` router | A/B group 1; it returned different models per arm, so those rows are not comparable |
+| Lebrel (`LEBREL_API_KEY`) | DeepSeek | the original client; its credits ran out on 08/12/2026 |
+| Mock LLM (`--mock-llm`) | fixtures for `isValid` and `format` | offline rehearsal only; no result published here |
+
+`--model <id>` overrides the provider default. A model the provider rejects stops the run with exit code 1 and no Go file.
+
+## Security
+
+The agent is a local tool that acts with your permissions. A local guard (`src/guard.ts`, no LLM) checks every proposed action before it touches the disk, a process or the network.
+
+- Writes outside the sandbox output directory are denied. Writes inside it wait for `--approve`; `--dry-run` writes nothing.
+- `git push` is denied, a push or pull request to upstream date-fns is denied under `G-DENY-8`, and only `go build`, `go test`, `git status` and `git diff` may run.
+- Network calls go to the configured SIE and LLM hosts only. Reading `.env` and other secret files is denied.
+- Keys come from the environment or a gitignored `.env`. Logs, reports and provider errors are redacted, and `npm run secret-scan` checks the tree and the full git history.
+
+Every rule by id, and how to report a vulnerability privately, are in [SECURITY.md](SECURITY.md).
+
+## Development
+
+```bash
+npm ci
+npm run typecheck
+npm test                 # vitest
+npm run build
+npm run build:scripts
+npm run checks           # typecheck, tests, secret scan, README check, evidence check
+```
+
+The code is TypeScript under `src/`, one CLI with seven engines: planner, researcher (SIE context), analyst (LLM), verifier (`go build` + `go test` and the stub check), guard, audit log and the A/B harness. The README and evidence tooling is under `scripts/`. The rules for a change, including the honesty rules for published numbers, are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Infer-a-thon
+
+Solo entry by Ung Quan Hy (Huynh Dieu Thanh) for the [Infer-a-thon](https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked), Agentic Engineering track, built on Superlinked SIE. The submission deadline is 9 Dec 2026. The state of every submission asset is tracked in [docs/submission-checklist.md](docs/submission-checklist.md).
+
+## Contributing
+
+Contributions and issues are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Trademarks
+
+date-fns, Superlinked, StepFun, Fireworks, DeepSeek, GLM, Qwen and Go are names of their owners and appear here only to describe what the agent uses. This project is not affiliated with or endorsed by any of them.
 
 ## License
 
-MIT — see `LICENSE`.
+MIT. See [LICENSE](LICENSE).

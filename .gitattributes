@@ -1,0 +1,7 @@
+# Git hooks run under sh; CRLF would break them on checkout with core.autocrlf=true.
+.githooks/* text eol=lf
+
+docs/evidence/** -text
+docs/demo-recording/** -text
+*.gif binary
+

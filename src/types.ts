@@ -4,6 +4,8 @@
  * No engine imports another engine's internals — only these types.
  */
 
+import type { StubGateResult } from "./verifier/stub-gate.js";
+
 export type Difficulty = "trivial" | "medium" | "hard" | "ambiguous" | "pending";
 
 /** What each difficulty label means, in the project's own words. Shared
@@ -50,14 +52,32 @@ export interface SIEContext {
   contextSource: "sie" | "local-scaffold" | "none";
 }
 
+/** A token count as the provider reported it. "not reported" when the
+ *  provider omitted it; never 0 in its place (Requirement 3.5). */
+export type TokenCount = number | "not reported";
+
+export const NOT_REPORTED = "not reported" as const;
+
+/** The provider's count when it is a finite non-negative number, else
+ *  "not reported". */
+export function tokenCount(v: unknown): TokenCount {
+  return typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : NOT_REPORTED;
+}
+
 export interface GoArtifact {
   /** One .go file. */
   code: string;
   /** One _test.go file, table tests built from the TS test cases. */
   tests: string;
-  inputTokens: number;
-  outputTokens: number;
+  inputTokens: TokenCount;
+  outputTokens: TokenCount;
+  /** Model name the provider returned when it sent one, else the runner's
+   *  model label. A/B rows read this field (Requirement 2.2). */
   model: string;
+  /** Model id the client requested (Requirement 3.2). */
+  requestedModel?: string;
+  /** Model name from the provider response `model` field, when sent. */
+  providerModel?: string;
 }
 
 export type Arm = "with-sie" | "without-sie";
@@ -71,6 +91,8 @@ export interface Verdict {
   durationMs: number;
   arm: Arm;
   repairsUsed: number;
+  /** Stub_Gate result when the gate ran (Requirement 6). A failed gate fails the overall verdict; build and test numbers stay as measured. */
+  stubGate?: StubGateResult;
   /** Raw command logs, saved to disk alongside the verdict. */
   buildLog: string;
   testLog: string;
@@ -80,8 +102,12 @@ export type GuardAction =
   | { kind: "write"; path: string }
   | { kind: "exec"; command: string; args: string[] }
   | { kind: "network"; url: string }
-  | { kind: "git"; command: string }
-  | { kind: "read"; path: string };
+  | { kind: "git"; command: string; args?: string[] }
+  | { kind: "read"; path: string }
+  /** Opening a pull request. Always denied (G-DENY-8): a human opens every
+   *  pull request from the Patch_Artifact. `target` is the repository,
+   *  e.g. "date-fns/date-fns" or a GitHub URL. */
+  | { kind: "pr"; target: string };
 
 export interface GuardDecision {
   decision: "allowed" | "denied" | "needs-approval";
@@ -102,12 +128,38 @@ export interface MigrationPlan {
   ambiguous: string[];
 }
 
+/** Why a run is "failed": the provider returned no content because it hit
+ *  the output-token limit (finish reason "length"), Requirement 3.4. */
+export interface RunFailure {
+  finishReason: string;
+  reasoningTokens: TokenCount;
+  completionTokens: TokenCount;
+  inputTokens: TokenCount;
+  requestedModel?: string;
+  providerModel?: string;
+  /** Repair number when a repair call failed; absent for the first call. */
+  repair?: number;
+  error: string;
+}
+
+/** TS test cases against the Go port (Requirement 3.6), from
+ *  `compareCaseLists`. `unported` lists TS cases with no Go counterpart. */
+export interface CaseCoverage {
+  tsTotal: number;
+  unported: string[];
+}
+
 export interface RunResult {
   runId: string;
   functionName: string;
   arm: Arm;
-  status: "pass" | "fail" | "refused";
+  /** "fail": built and tested, not passing. "failed": the LLM call
+   *  produced no Go code, so the Verifier never ran. */
+  status: "pass" | "fail" | "refused" | "failed";
   verdict?: Verdict;
   refusalReason?: string;
   goArtifact?: GoArtifact;
+  failure?: RunFailure;
+  /** Present when the Verifier ran on the final attempt. */
+  caseCoverage?: CaseCoverage;
 }

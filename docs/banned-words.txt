@@ -1,0 +1,64 @@
+# Banned_Word_List (Requirement 12.1, 12.2).
+# One entry per line. Each inflected form is its own entry.
+# Matching is case-insensitive and whole-word; hyphenated entries match as whole phrases.
+# Lines starting with # and blank lines are ignored.
+# This file is excluded from the banned-word scan.
+
+revolutionary
+revolutionize
+revolutionizes
+revolutionized
+revolutionizing
+revolutionise
+revolutionises
+revolutionised
+revolutionising
+
+cutting-edge
+
+seamless
+seamlessly
+
+robust
+robustly
+robustness
+
+leverage
+leverages
+leveraged
+leveraging
+
+delve
+delves
+delved
+delving
+
+game-changer
+game-changers
+game-changing
+
+groundbreaking
+ground-breaking
+
+state-of-the-art
+
+blazing
+blazingly
+
+effortless
+effortlessly
+
+powerful
+powerfully
+
+unleash
+unleashes
+unleashed
+unleashing
+
+supercharge
+supercharges
+supercharged
+supercharging
+
+world-class

@@ -1,0 +1,139 @@
+{
+  "unit": "USD per 1M tokens",
+  "readDate": "08/12/2026",
+  "notes": [
+    "Every price below was read live on 08/12/2026 (DD/MM/YYYY) from the sourceUrl on that price. Costs computed from these prices are labelled \"estimated\".",
+    "Prices are decimal strings in USD per 1M tokens. input = uncached input, cachedInput = input served from the prompt cache, output = generated tokens.",
+    "Superlinked has no /pricing page (https://superlinked.com/pricing returned HTTP 404 on 08/12/2026). Its FAQ (https://superlinked.com/docs/cloud/faq) says each model's Serverless price is in the model catalog, and that one credit is $0.00001. The catalog pages say \"Serverless list prices, effective 3 Dec 2026\".",
+    "Fireworks rates are the Standard serverless tier. Priority, Spot, Flex and US-only rates are not listed here. Usage through a Nexus plan (model \"auto\") counts against the plan cap, so the per-token rate is an estimate of the pay-as-you-go cost, not the plan charge.",
+    "StepFun rates are pay-as-you-go list prices. Calls through the Step Plan subscription (https://platform.stepfun.ai/docs/en/step-plan/overview) consume plan Credits instead (about $1 = 7M Credits; Step 5 uses 2x Credits at peak hours), so the per-token rate is an estimate, not the plan charge.",
+    "Output tokens include reasoning tokens on Fireworks and StepFun (StepFun states this on its pricing page), so reasoning tokens are not billed a second time."
+  ],
+  "sie": {
+    "encode": {
+      "provider": "superlinked-sie",
+      "model": "BAAI/bge-m3",
+      "status": "priced",
+      "input": "0.0377",
+      "sourceUrl": "https://superlinked.com/models/compare",
+      "readDate": "08/12/2026",
+      "note": "Search (dense) row for bge m3. The same model costs $0.0499 per 1M tokens for multi-vector and $0.0408 for sparse output; the client requests dense only."
+    },
+    "rerank": {
+      "provider": "superlinked-sie",
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "status": "priced",
+      "input": "0.0425",
+      "sourceUrl": "https://superlinked.com/models/qwen-qwen3-reranker-4b",
+      "readDate": "08/12/2026"
+    },
+    "classify": {
+      "provider": "superlinked-sie",
+      "model": "knowledgator/gliclass-instruct-large-v1.0",
+      "status": "priced",
+      "input": "0.19",
+      "sourceUrl": "https://superlinked.com/models/knowledgator-gliclass-instruct-large-v1-0",
+      "readDate": "08/12/2026"
+    },
+    "extract": {
+      "provider": "superlinked-sie",
+      "model": "fastino/gliner2-large-v1",
+      "status": "priced",
+      "input": "0.186",
+      "sourceUrl": "https://superlinked.com/models/fastino-gliner2-large-v1",
+      "readDate": "08/12/2026"
+    },
+    "guard": {
+      "provider": "superlinked-sie",
+      "model": "Qwen/Qwen3Guard-Gen-4B",
+      "status": "priced",
+      "input": "0.05",
+      "output": "0.75",
+      "sourceUrl": "https://superlinked.com/models/qwen-qwen3guard-gen-4b",
+      "readDate": "08/12/2026"
+    }
+  },
+  "llm": {
+    "auto": {
+      "provider": "fireworks",
+      "model": "Nexus Auto router",
+      "status": "unknown",
+      "sourceUrl": "https://fireworks.ai/pricing",
+      "readDate": "08/12/2026",
+      "note": "The router has no per-token price of its own. The ledger prices a call by the model name the provider returns."
+    },
+    "deepseek-v4p1-flash": {
+      "provider": "fireworks",
+      "model": "DeepSeek V4.1 Flash",
+      "status": "priced",
+      "input": "0.30",
+      "cachedInput": "0.006",
+      "output": "1.20",
+      "sourceUrl": "https://fireworks.ai/pricing",
+      "readDate": "08/12/2026"
+    },
+    "deepseek-v4p1-flash-1017": {
+      "provider": "fireworks",
+      "model": "DeepSeek V4.1 Flash 1017",
+      "status": "priced",
+      "input": "0.30",
+      "cachedInput": "0.006",
+      "output": "1.20",
+      "sourceUrl": "https://fireworks.ai/pricing",
+      "readDate": "08/12/2026"
+    },
+    "deepseek-v4p1-flash-1017-ultrafast": {
+      "provider": "fireworks",
+      "model": "DeepSeek V4.1 Flash 1017 Ultra-fast",
+      "status": "priced",
+      "input": "1.20",
+      "cachedInput": "0.024",
+      "output": "4.80",
+      "sourceUrl": "https://docs.fireworks.ai/serverless/pricing",
+      "readDate": "08/12/2026",
+      "note": "The Ultra-fast rate is listed on the docs pricing page, not on fireworks.ai/pricing. The Nexus \"auto\" router answered as this model on 08/12/2026."
+    },
+    "glm-5p3": {
+      "provider": "fireworks",
+      "model": "GLM 5.3",
+      "status": "priced",
+      "input": "1.40",
+      "cachedInput": "0.26",
+      "output": "4.40",
+      "sourceUrl": "https://fireworks.ai/pricing",
+      "readDate": "08/12/2026"
+    },
+    "glm-5p3-flash": {
+      "provider": "fireworks",
+      "model": "GLM 5.3 Flash",
+      "status": "priced",
+      "input": "0.15",
+      "cachedInput": "0.03",
+      "output": "0.50",
+      "sourceUrl": "https://fireworks.ai/pricing",
+      "readDate": "08/12/2026"
+    },
+    "step-5": {
+      "provider": "stepfun",
+      "model": "step-5",
+      "status": "priced",
+      "input": "1.00",
+      "cachedInput": "0.10",
+      "output": "2.70",
+      "sourceUrl": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+      "readDate": "08/12/2026",
+      "note": "Pay-as-you-go list price. The Step Plan subscription consumes plan Credits instead of this rate."
+    },
+    "step-3.7-flash": {
+      "provider": "stepfun",
+      "model": "step-3.7-flash",
+      "status": "priced",
+      "input": "0.20",
+      "cachedInput": "0.04",
+      "output": "1.15",
+      "sourceUrl": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+      "readDate": "08/12/2026",
+      "note": "Pay-as-you-go list price. The Step Plan subscription consumes plan Credits instead of this rate."
+    }
+  }
+}

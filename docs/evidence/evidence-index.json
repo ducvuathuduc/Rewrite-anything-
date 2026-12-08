@@ -1,0 +1,1756 @@
+{
+  "entries": [
+    {
+      "id": "ab-isValid-with-sie-run-mxe8uy2h-f86710-tests-passed",
+      "number": "5",
+      "runId": "run-mxe8uy2h-f86710",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2h-f86710/results.json",
+      "field": "abRow.testsPassed"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxe8uy2h-f86710-tests-total",
+      "number": "5",
+      "runId": "run-mxe8uy2h-f86710",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2h-f86710/results.json",
+      "field": "abRow.testsTotal"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxe8uy2h-f86710-input-tokens",
+      "number": "3897",
+      "runId": "run-mxe8uy2h-f86710",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2h-f86710/results.json",
+      "field": "abRow.inputTokens"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxe8uy2h-f86710-output-tokens",
+      "number": "2051",
+      "runId": "run-mxe8uy2h-f86710",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2h-f86710/results.json",
+      "field": "abRow.outputTokens"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxe8uy2h-f86710-time-ms",
+      "number": "1335 ms",
+      "runId": "run-mxe8uy2h-f86710",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2h-f86710/results.json",
+      "field": "abRow.timeMs"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxe8uy2h-f86710-repairs",
+      "number": "0",
+      "runId": "run-mxe8uy2h-f86710",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2h-f86710/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxe8uy2h-f86710-n",
+      "number": "1",
+      "runId": "run-mxe8uy2h-f86710",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2h-f86710/results.json",
+      "field": "abRow.n"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxe8uy2h-f86710-sie-retrieve",
+      "number": "1",
+      "runId": "run-mxe8uy2h-f86710",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2h-f86710/results.json",
+      "field": "sieCalls.retrieve"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxe8uy2h-f86710-sie-rerank",
+      "number": "1",
+      "runId": "run-mxe8uy2h-f86710",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2h-f86710/results.json",
+      "field": "sieCalls.rerank"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxe8uy2h-f86710-sie-classify",
+      "number": "0",
+      "runId": "run-mxe8uy2h-f86710",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2h-f86710/results.json",
+      "field": "sieCalls.classify"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxe8uy2h-f86710-sie-extract",
+      "number": "1",
+      "runId": "run-mxe8uy2h-f86710",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2h-f86710/results.json",
+      "field": "sieCalls.extract"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxe8uy2h-f86710-sie-guard-check",
+      "number": "0",
+      "runId": "run-mxe8uy2h-f86710",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2h-f86710/results.json",
+      "field": "sieCalls.guard check"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxe8uy2h-f86710-temperature",
+      "number": "0",
+      "runId": "run-mxe8uy2h-f86710",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2h-f86710/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxe8uy2h-f86710-token-limit",
+      "number": "65536",
+      "runId": "run-mxe8uy2h-f86710",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2h-f86710/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxe8uy2i-2fe2de-tests-passed",
+      "number": "5",
+      "runId": "run-mxe8uy2i-2fe2de",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2i-2fe2de/results.json",
+      "field": "abRow.testsPassed"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxe8uy2i-2fe2de-tests-total",
+      "number": "5",
+      "runId": "run-mxe8uy2i-2fe2de",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2i-2fe2de/results.json",
+      "field": "abRow.testsTotal"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxe8uy2i-2fe2de-input-tokens",
+      "number": "663",
+      "runId": "run-mxe8uy2i-2fe2de",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2i-2fe2de/results.json",
+      "field": "abRow.inputTokens"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxe8uy2i-2fe2de-output-tokens",
+      "number": "412",
+      "runId": "run-mxe8uy2i-2fe2de",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2i-2fe2de/results.json",
+      "field": "abRow.outputTokens"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxe8uy2i-2fe2de-time-ms",
+      "number": "1329 ms",
+      "runId": "run-mxe8uy2i-2fe2de",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2i-2fe2de/results.json",
+      "field": "abRow.timeMs"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxe8uy2i-2fe2de-repairs",
+      "number": "0",
+      "runId": "run-mxe8uy2i-2fe2de",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2i-2fe2de/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxe8uy2i-2fe2de-n",
+      "number": "1",
+      "runId": "run-mxe8uy2i-2fe2de",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2i-2fe2de/results.json",
+      "field": "abRow.n"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxe8uy2i-2fe2de-sie-calls",
+      "number": "0",
+      "runId": "run-mxe8uy2i-2fe2de",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2i-2fe2de/results.json",
+      "field": "abRow.sieCredit"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxe8uy2i-2fe2de-temperature",
+      "number": "0",
+      "runId": "run-mxe8uy2i-2fe2de",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2i-2fe2de/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxe8uy2i-2fe2de-token-limit",
+      "number": "65536",
+      "runId": "run-mxe8uy2i-2fe2de",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8uy2i-2fe2de/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxe8vvpm-516290-repairs",
+      "number": "0",
+      "runId": "run-mxe8vvpm-516290",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpm-516290/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxe8vvpm-516290-n",
+      "number": "1",
+      "runId": "run-mxe8vvpm-516290",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpm-516290/results.json",
+      "field": "abRow.n"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxe8vvpm-516290-sie-retrieve",
+      "number": "1",
+      "runId": "run-mxe8vvpm-516290",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpm-516290/results.json",
+      "field": "sieCalls.retrieve"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxe8vvpm-516290-sie-rerank",
+      "number": "1",
+      "runId": "run-mxe8vvpm-516290",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpm-516290/results.json",
+      "field": "sieCalls.rerank"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxe8vvpm-516290-sie-classify",
+      "number": "0",
+      "runId": "run-mxe8vvpm-516290",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpm-516290/results.json",
+      "field": "sieCalls.classify"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxe8vvpm-516290-sie-extract",
+      "number": "1",
+      "runId": "run-mxe8vvpm-516290",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpm-516290/results.json",
+      "field": "sieCalls.extract"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxe8vvpm-516290-sie-guard-check",
+      "number": "0",
+      "runId": "run-mxe8vvpm-516290",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpm-516290/results.json",
+      "field": "sieCalls.guard check"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxe8vvpm-516290-temperature",
+      "number": "0",
+      "runId": "run-mxe8vvpm-516290",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpm-516290/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxe8vvpm-516290-token-limit",
+      "number": "65536",
+      "runId": "run-mxe8vvpm-516290",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpm-516290/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxe8vvpp-7fa80d-repairs",
+      "number": "0",
+      "runId": "run-mxe8vvpp-7fa80d",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpp-7fa80d/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxe8vvpp-7fa80d-n",
+      "number": "1",
+      "runId": "run-mxe8vvpp-7fa80d",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpp-7fa80d/results.json",
+      "field": "abRow.n"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxe8vvpp-7fa80d-sie-calls",
+      "number": "0",
+      "runId": "run-mxe8vvpp-7fa80d",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpp-7fa80d/results.json",
+      "field": "abRow.sieCredit"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxe8vvpp-7fa80d-temperature",
+      "number": "0",
+      "runId": "run-mxe8vvpp-7fa80d",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpp-7fa80d/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxe8vvpp-7fa80d-token-limit",
+      "number": "65536",
+      "runId": "run-mxe8vvpp-7fa80d",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpp-7fa80d/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxe8vvpm-516290-input-tokens",
+      "number": "23689",
+      "runId": "run-mxe8vvpm-516290",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpm-516290/results.json",
+      "field": "failure.inputTokens"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxe8vvpm-516290-output-tokens",
+      "number": "65536",
+      "runId": "run-mxe8vvpm-516290",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpm-516290/results.json",
+      "field": "failure.completionTokens"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxe8vvpp-7fa80d-input-tokens",
+      "number": "19015",
+      "runId": "run-mxe8vvpp-7fa80d",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpp-7fa80d/results.json",
+      "field": "failure.inputTokens"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxe8vvpp-7fa80d-output-tokens",
+      "number": "65536",
+      "runId": "run-mxe8vvpp-7fa80d",
+      "llmLabel": "live LLM",
+      "file": "run-mxe8vvpp-7fa80d/results.json",
+      "field": "failure.completionTokens"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxegkwb4-416397-tests-passed",
+      "number": "5",
+      "runId": "run-mxegkwb4-416397",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb4-416397/results.json",
+      "field": "abRow.testsPassed"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxegkwb4-416397-tests-total",
+      "number": "5",
+      "runId": "run-mxegkwb4-416397",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb4-416397/results.json",
+      "field": "abRow.testsTotal"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxegkwb4-416397-input-tokens",
+      "number": "3888",
+      "runId": "run-mxegkwb4-416397",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb4-416397/results.json",
+      "field": "abRow.inputTokens"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxegkwb4-416397-output-tokens",
+      "number": "734",
+      "runId": "run-mxegkwb4-416397",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb4-416397/results.json",
+      "field": "abRow.outputTokens"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxegkwb4-416397-time-ms",
+      "number": "8052 ms",
+      "runId": "run-mxegkwb4-416397",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb4-416397/results.json",
+      "field": "abRow.timeMs"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxegkwb4-416397-repairs",
+      "number": "0",
+      "runId": "run-mxegkwb4-416397",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb4-416397/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxegkwb4-416397-n",
+      "number": "3",
+      "runId": "run-mxegkwb4-416397",
+      "llmLabel": "live LLM",
+      "file": "ab-table.json",
+      "field": "rows[4].n"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxegkwb4-416397-sie-retrieve",
+      "number": "1",
+      "runId": "run-mxegkwb4-416397",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb4-416397/results.json",
+      "field": "sieCalls.retrieve"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxegkwb4-416397-sie-rerank",
+      "number": "1",
+      "runId": "run-mxegkwb4-416397",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb4-416397/results.json",
+      "field": "sieCalls.rerank"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxegkwb4-416397-sie-classify",
+      "number": "0",
+      "runId": "run-mxegkwb4-416397",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb4-416397/results.json",
+      "field": "sieCalls.classify"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxegkwb4-416397-sie-extract",
+      "number": "1",
+      "runId": "run-mxegkwb4-416397",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb4-416397/results.json",
+      "field": "sieCalls.extract"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxegkwb4-416397-sie-guard-check",
+      "number": "0",
+      "runId": "run-mxegkwb4-416397",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb4-416397/results.json",
+      "field": "sieCalls.guard check"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxegkwb4-416397-temperature",
+      "number": "0",
+      "runId": "run-mxegkwb4-416397",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb4-416397/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxegkwb4-416397-token-limit",
+      "number": "131072",
+      "runId": "run-mxegkwb4-416397",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb4-416397/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxegkwb6-4a8691-tests-passed",
+      "number": "5",
+      "runId": "run-mxegkwb6-4a8691",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb6-4a8691/results.json",
+      "field": "abRow.testsPassed"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxegkwb6-4a8691-tests-total",
+      "number": "5",
+      "runId": "run-mxegkwb6-4a8691",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb6-4a8691/results.json",
+      "field": "abRow.testsTotal"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxegkwb6-4a8691-input-tokens",
+      "number": "801",
+      "runId": "run-mxegkwb6-4a8691",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb6-4a8691/results.json",
+      "field": "abRow.inputTokens"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxegkwb6-4a8691-output-tokens",
+      "number": "433",
+      "runId": "run-mxegkwb6-4a8691",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb6-4a8691/results.json",
+      "field": "abRow.outputTokens"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxegkwb6-4a8691-time-ms",
+      "number": "1145 ms",
+      "runId": "run-mxegkwb6-4a8691",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb6-4a8691/results.json",
+      "field": "abRow.timeMs"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxegkwb6-4a8691-repairs",
+      "number": "0",
+      "runId": "run-mxegkwb6-4a8691",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb6-4a8691/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxegkwb6-4a8691-n",
+      "number": "3",
+      "runId": "run-mxegkwb6-4a8691",
+      "llmLabel": "live LLM",
+      "file": "ab-table.json",
+      "field": "rows[5].n"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxegkwb6-4a8691-sie-calls",
+      "number": "0",
+      "runId": "run-mxegkwb6-4a8691",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb6-4a8691/results.json",
+      "field": "abRow.sieCredit"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxegkwb6-4a8691-temperature",
+      "number": "0",
+      "runId": "run-mxegkwb6-4a8691",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb6-4a8691/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxegkwb6-4a8691-token-limit",
+      "number": "131072",
+      "runId": "run-mxegkwb6-4a8691",
+      "llmLabel": "live LLM",
+      "file": "run-mxegkwb6-4a8691/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguc8g-f94318-tests-passed",
+      "number": "5",
+      "runId": "run-mxeguc8g-f94318",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8g-f94318/results.json",
+      "field": "abRow.testsPassed"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguc8g-f94318-tests-total",
+      "number": "5",
+      "runId": "run-mxeguc8g-f94318",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8g-f94318/results.json",
+      "field": "abRow.testsTotal"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguc8g-f94318-input-tokens",
+      "number": "3888",
+      "runId": "run-mxeguc8g-f94318",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8g-f94318/results.json",
+      "field": "abRow.inputTokens"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguc8g-f94318-output-tokens",
+      "number": "715",
+      "runId": "run-mxeguc8g-f94318",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8g-f94318/results.json",
+      "field": "abRow.outputTokens"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguc8g-f94318-time-ms",
+      "number": "1542 ms",
+      "runId": "run-mxeguc8g-f94318",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8g-f94318/results.json",
+      "field": "abRow.timeMs"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguc8g-f94318-repairs",
+      "number": "0",
+      "runId": "run-mxeguc8g-f94318",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8g-f94318/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguc8g-f94318-n",
+      "number": "3",
+      "runId": "run-mxeguc8g-f94318",
+      "llmLabel": "live LLM",
+      "file": "ab-table.json",
+      "field": "rows[6].n"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguc8g-f94318-sie-retrieve",
+      "number": "1",
+      "runId": "run-mxeguc8g-f94318",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8g-f94318/results.json",
+      "field": "sieCalls.retrieve"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguc8g-f94318-sie-rerank",
+      "number": "1",
+      "runId": "run-mxeguc8g-f94318",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8g-f94318/results.json",
+      "field": "sieCalls.rerank"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguc8g-f94318-sie-classify",
+      "number": "0",
+      "runId": "run-mxeguc8g-f94318",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8g-f94318/results.json",
+      "field": "sieCalls.classify"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguc8g-f94318-sie-extract",
+      "number": "1",
+      "runId": "run-mxeguc8g-f94318",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8g-f94318/results.json",
+      "field": "sieCalls.extract"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguc8g-f94318-sie-guard-check",
+      "number": "0",
+      "runId": "run-mxeguc8g-f94318",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8g-f94318/results.json",
+      "field": "sieCalls.guard check"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguc8g-f94318-temperature",
+      "number": "0",
+      "runId": "run-mxeguc8g-f94318",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8g-f94318/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguc8g-f94318-token-limit",
+      "number": "131072",
+      "runId": "run-mxeguc8g-f94318",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8g-f94318/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguc8i-b041a6-tests-passed",
+      "number": "5",
+      "runId": "run-mxeguc8i-b041a6",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8i-b041a6/results.json",
+      "field": "abRow.testsPassed"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguc8i-b041a6-tests-total",
+      "number": "5",
+      "runId": "run-mxeguc8i-b041a6",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8i-b041a6/results.json",
+      "field": "abRow.testsTotal"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguc8i-b041a6-input-tokens",
+      "number": "801",
+      "runId": "run-mxeguc8i-b041a6",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8i-b041a6/results.json",
+      "field": "abRow.inputTokens"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguc8i-b041a6-output-tokens",
+      "number": "772",
+      "runId": "run-mxeguc8i-b041a6",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8i-b041a6/results.json",
+      "field": "abRow.outputTokens"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguc8i-b041a6-time-ms",
+      "number": "1324 ms",
+      "runId": "run-mxeguc8i-b041a6",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8i-b041a6/results.json",
+      "field": "abRow.timeMs"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguc8i-b041a6-repairs",
+      "number": "0",
+      "runId": "run-mxeguc8i-b041a6",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8i-b041a6/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguc8i-b041a6-n",
+      "number": "3",
+      "runId": "run-mxeguc8i-b041a6",
+      "llmLabel": "live LLM",
+      "file": "ab-table.json",
+      "field": "rows[7].n"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguc8i-b041a6-sie-calls",
+      "number": "0",
+      "runId": "run-mxeguc8i-b041a6",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8i-b041a6/results.json",
+      "field": "abRow.sieCredit"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguc8i-b041a6-temperature",
+      "number": "0",
+      "runId": "run-mxeguc8i-b041a6",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8i-b041a6/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguc8i-b041a6-token-limit",
+      "number": "131072",
+      "runId": "run-mxeguc8i-b041a6",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguc8i-b041a6/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguqaj-fb1834-tests-passed",
+      "number": "5",
+      "runId": "run-mxeguqaj-fb1834",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqaj-fb1834/results.json",
+      "field": "abRow.testsPassed"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguqaj-fb1834-tests-total",
+      "number": "5",
+      "runId": "run-mxeguqaj-fb1834",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqaj-fb1834/results.json",
+      "field": "abRow.testsTotal"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguqaj-fb1834-input-tokens",
+      "number": "3888",
+      "runId": "run-mxeguqaj-fb1834",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqaj-fb1834/results.json",
+      "field": "abRow.inputTokens"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguqaj-fb1834-output-tokens",
+      "number": "596",
+      "runId": "run-mxeguqaj-fb1834",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqaj-fb1834/results.json",
+      "field": "abRow.outputTokens"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguqaj-fb1834-time-ms",
+      "number": "1192 ms",
+      "runId": "run-mxeguqaj-fb1834",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqaj-fb1834/results.json",
+      "field": "abRow.timeMs"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguqaj-fb1834-repairs",
+      "number": "0",
+      "runId": "run-mxeguqaj-fb1834",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqaj-fb1834/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguqaj-fb1834-n",
+      "number": "3",
+      "runId": "run-mxeguqaj-fb1834",
+      "llmLabel": "live LLM",
+      "file": "ab-table.json",
+      "field": "rows[8].n"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguqaj-fb1834-sie-retrieve",
+      "number": "1",
+      "runId": "run-mxeguqaj-fb1834",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqaj-fb1834/results.json",
+      "field": "sieCalls.retrieve"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguqaj-fb1834-sie-rerank",
+      "number": "1",
+      "runId": "run-mxeguqaj-fb1834",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqaj-fb1834/results.json",
+      "field": "sieCalls.rerank"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguqaj-fb1834-sie-classify",
+      "number": "0",
+      "runId": "run-mxeguqaj-fb1834",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqaj-fb1834/results.json",
+      "field": "sieCalls.classify"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguqaj-fb1834-sie-extract",
+      "number": "1",
+      "runId": "run-mxeguqaj-fb1834",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqaj-fb1834/results.json",
+      "field": "sieCalls.extract"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguqaj-fb1834-sie-guard-check",
+      "number": "0",
+      "runId": "run-mxeguqaj-fb1834",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqaj-fb1834/results.json",
+      "field": "sieCalls.guard check"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguqaj-fb1834-temperature",
+      "number": "0",
+      "runId": "run-mxeguqaj-fb1834",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqaj-fb1834/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-isValid-with-sie-run-mxeguqaj-fb1834-token-limit",
+      "number": "131072",
+      "runId": "run-mxeguqaj-fb1834",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqaj-fb1834/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguqal-1d5297-tests-passed",
+      "number": "5",
+      "runId": "run-mxeguqal-1d5297",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqal-1d5297/results.json",
+      "field": "abRow.testsPassed"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguqal-1d5297-tests-total",
+      "number": "5",
+      "runId": "run-mxeguqal-1d5297",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqal-1d5297/results.json",
+      "field": "abRow.testsTotal"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguqal-1d5297-input-tokens",
+      "number": "801",
+      "runId": "run-mxeguqal-1d5297",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqal-1d5297/results.json",
+      "field": "abRow.inputTokens"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguqal-1d5297-output-tokens",
+      "number": "857",
+      "runId": "run-mxeguqal-1d5297",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqal-1d5297/results.json",
+      "field": "abRow.outputTokens"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguqal-1d5297-time-ms",
+      "number": "1175 ms",
+      "runId": "run-mxeguqal-1d5297",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqal-1d5297/results.json",
+      "field": "abRow.timeMs"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguqal-1d5297-repairs",
+      "number": "0",
+      "runId": "run-mxeguqal-1d5297",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqal-1d5297/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguqal-1d5297-n",
+      "number": "3",
+      "runId": "run-mxeguqal-1d5297",
+      "llmLabel": "live LLM",
+      "file": "ab-table.json",
+      "field": "rows[9].n"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguqal-1d5297-sie-calls",
+      "number": "0",
+      "runId": "run-mxeguqal-1d5297",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqal-1d5297/results.json",
+      "field": "abRow.sieCredit"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguqal-1d5297-temperature",
+      "number": "0",
+      "runId": "run-mxeguqal-1d5297",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqal-1d5297/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-isValid-without-sie-run-mxeguqal-1d5297-token-limit",
+      "number": "131072",
+      "runId": "run-mxeguqal-1d5297",
+      "llmLabel": "live LLM",
+      "file": "run-mxeguqal-1d5297/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxegllvt-730b55-tests-passed",
+      "number": "61",
+      "runId": "run-mxegllvt-730b55",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvt-730b55/results.json",
+      "field": "abRow.testsPassed"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxegllvt-730b55-tests-total",
+      "number": "85",
+      "runId": "run-mxegllvt-730b55",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvt-730b55/results.json",
+      "field": "abRow.testsTotal"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxegllvt-730b55-input-tokens",
+      "number": "33592",
+      "runId": "run-mxegllvt-730b55",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvt-730b55/results.json",
+      "field": "abRow.inputTokens"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxegllvt-730b55-output-tokens",
+      "number": "9138",
+      "runId": "run-mxegllvt-730b55",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvt-730b55/results.json",
+      "field": "abRow.outputTokens"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxegllvt-730b55-time-ms",
+      "number": "1427 ms",
+      "runId": "run-mxegllvt-730b55",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvt-730b55/results.json",
+      "field": "abRow.timeMs"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxegllvt-730b55-repairs",
+      "number": "3",
+      "runId": "run-mxegllvt-730b55",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvt-730b55/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxegllvt-730b55-n",
+      "number": "4",
+      "runId": "run-mxegllvt-730b55",
+      "llmLabel": "live LLM",
+      "file": "ab-table.json",
+      "field": "rows[10].n"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxegllvt-730b55-sie-retrieve",
+      "number": "1",
+      "runId": "run-mxegllvt-730b55",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvt-730b55/results.json",
+      "field": "sieCalls.retrieve"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxegllvt-730b55-sie-rerank",
+      "number": "1",
+      "runId": "run-mxegllvt-730b55",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvt-730b55/results.json",
+      "field": "sieCalls.rerank"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxegllvt-730b55-sie-classify",
+      "number": "0",
+      "runId": "run-mxegllvt-730b55",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvt-730b55/results.json",
+      "field": "sieCalls.classify"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxegllvt-730b55-sie-extract",
+      "number": "1",
+      "runId": "run-mxegllvt-730b55",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvt-730b55/results.json",
+      "field": "sieCalls.extract"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxegllvt-730b55-sie-guard-check",
+      "number": "0",
+      "runId": "run-mxegllvt-730b55",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvt-730b55/results.json",
+      "field": "sieCalls.guard check"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxegllvt-730b55-temperature",
+      "number": "0",
+      "runId": "run-mxegllvt-730b55",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvt-730b55/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxegllvt-730b55-token-limit",
+      "number": "131072",
+      "runId": "run-mxegllvt-730b55",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvt-730b55/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxegllvv-189acc-tests-passed",
+      "number": "45",
+      "runId": "run-mxegllvv-189acc",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvv-189acc/results.json",
+      "field": "abRow.testsPassed"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxegllvv-189acc-tests-total",
+      "number": "88",
+      "runId": "run-mxegllvv-189acc",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvv-189acc/results.json",
+      "field": "abRow.testsTotal"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxegllvv-189acc-input-tokens",
+      "number": "28107",
+      "runId": "run-mxegllvv-189acc",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvv-189acc/results.json",
+      "field": "abRow.inputTokens"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxegllvv-189acc-output-tokens",
+      "number": "8709",
+      "runId": "run-mxegllvv-189acc",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvv-189acc/results.json",
+      "field": "abRow.outputTokens"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxegllvv-189acc-time-ms",
+      "number": "1489 ms",
+      "runId": "run-mxegllvv-189acc",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvv-189acc/results.json",
+      "field": "abRow.timeMs"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxegllvv-189acc-repairs",
+      "number": "3",
+      "runId": "run-mxegllvv-189acc",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvv-189acc/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxegllvv-189acc-n",
+      "number": "4",
+      "runId": "run-mxegllvv-189acc",
+      "llmLabel": "live LLM",
+      "file": "ab-table.json",
+      "field": "rows[11].n"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxegllvv-189acc-sie-calls",
+      "number": "0",
+      "runId": "run-mxegllvv-189acc",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvv-189acc/results.json",
+      "field": "abRow.sieCredit"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxegllvv-189acc-temperature",
+      "number": "0",
+      "runId": "run-mxegllvv-189acc",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvv-189acc/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxegllvv-189acc-token-limit",
+      "number": "131072",
+      "runId": "run-mxegllvv-189acc",
+      "llmLabel": "live LLM",
+      "file": "run-mxegllvv-189acc/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl0ij-45963a-tests-passed",
+      "number": "147",
+      "runId": "run-mxehl0ij-45963a",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0ij-45963a/results.json",
+      "field": "abRow.testsPassed"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl0ij-45963a-tests-total",
+      "number": "168",
+      "runId": "run-mxehl0ij-45963a",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0ij-45963a/results.json",
+      "field": "abRow.testsTotal"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl0ij-45963a-input-tokens",
+      "number": "33274",
+      "runId": "run-mxehl0ij-45963a",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0ij-45963a/results.json",
+      "field": "abRow.inputTokens"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl0ij-45963a-output-tokens",
+      "number": "8804",
+      "runId": "run-mxehl0ij-45963a",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0ij-45963a/results.json",
+      "field": "abRow.outputTokens"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl0ij-45963a-time-ms",
+      "number": "2091 ms",
+      "runId": "run-mxehl0ij-45963a",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0ij-45963a/results.json",
+      "field": "abRow.timeMs"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl0ij-45963a-repairs",
+      "number": "3",
+      "runId": "run-mxehl0ij-45963a",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0ij-45963a/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl0ij-45963a-n",
+      "number": "4",
+      "runId": "run-mxehl0ij-45963a",
+      "llmLabel": "live LLM",
+      "file": "ab-table.json",
+      "field": "rows[12].n"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl0ij-45963a-sie-retrieve",
+      "number": "1",
+      "runId": "run-mxehl0ij-45963a",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0ij-45963a/results.json",
+      "field": "sieCalls.retrieve"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl0ij-45963a-sie-rerank",
+      "number": "1",
+      "runId": "run-mxehl0ij-45963a",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0ij-45963a/results.json",
+      "field": "sieCalls.rerank"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl0ij-45963a-sie-classify",
+      "number": "0",
+      "runId": "run-mxehl0ij-45963a",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0ij-45963a/results.json",
+      "field": "sieCalls.classify"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl0ij-45963a-sie-extract",
+      "number": "1",
+      "runId": "run-mxehl0ij-45963a",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0ij-45963a/results.json",
+      "field": "sieCalls.extract"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl0ij-45963a-sie-guard-check",
+      "number": "0",
+      "runId": "run-mxehl0ij-45963a",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0ij-45963a/results.json",
+      "field": "sieCalls.guard check"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl0ij-45963a-temperature",
+      "number": "0",
+      "runId": "run-mxehl0ij-45963a",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0ij-45963a/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl0ij-45963a-token-limit",
+      "number": "131072",
+      "runId": "run-mxehl0ij-45963a",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0ij-45963a/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehl0in-76fed5-repairs",
+      "number": "0",
+      "runId": "run-mxehl0in-76fed5",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0in-76fed5/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehl0in-76fed5-n",
+      "number": "4",
+      "runId": "run-mxehl0in-76fed5",
+      "llmLabel": "live LLM",
+      "file": "ab-table.json",
+      "field": "rows[13].n"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehl0in-76fed5-sie-calls",
+      "number": "0",
+      "runId": "run-mxehl0in-76fed5",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0in-76fed5/results.json",
+      "field": "abRow.sieCredit"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehl0in-76fed5-temperature",
+      "number": "0",
+      "runId": "run-mxehl0in-76fed5",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0in-76fed5/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehl0in-76fed5-token-limit",
+      "number": "131072",
+      "runId": "run-mxehl0in-76fed5",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl0in-76fed5/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl2o1-3302c7-tests-passed",
+      "number": "17",
+      "runId": "run-mxehl2o1-3302c7",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o1-3302c7/results.json",
+      "field": "abRow.testsPassed"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl2o1-3302c7-tests-total",
+      "number": "87",
+      "runId": "run-mxehl2o1-3302c7",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o1-3302c7/results.json",
+      "field": "abRow.testsTotal"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl2o1-3302c7-input-tokens",
+      "number": "33290",
+      "runId": "run-mxehl2o1-3302c7",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o1-3302c7/results.json",
+      "field": "abRow.inputTokens"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl2o1-3302c7-output-tokens",
+      "number": "9398",
+      "runId": "run-mxehl2o1-3302c7",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o1-3302c7/results.json",
+      "field": "abRow.outputTokens"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl2o1-3302c7-time-ms",
+      "number": "2276 ms",
+      "runId": "run-mxehl2o1-3302c7",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o1-3302c7/results.json",
+      "field": "abRow.timeMs"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl2o1-3302c7-repairs",
+      "number": "3",
+      "runId": "run-mxehl2o1-3302c7",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o1-3302c7/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl2o1-3302c7-n",
+      "number": "4",
+      "runId": "run-mxehl2o1-3302c7",
+      "llmLabel": "live LLM",
+      "file": "ab-table.json",
+      "field": "rows[14].n"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl2o1-3302c7-sie-retrieve",
+      "number": "1",
+      "runId": "run-mxehl2o1-3302c7",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o1-3302c7/results.json",
+      "field": "sieCalls.retrieve"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl2o1-3302c7-sie-rerank",
+      "number": "1",
+      "runId": "run-mxehl2o1-3302c7",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o1-3302c7/results.json",
+      "field": "sieCalls.rerank"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl2o1-3302c7-sie-classify",
+      "number": "0",
+      "runId": "run-mxehl2o1-3302c7",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o1-3302c7/results.json",
+      "field": "sieCalls.classify"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl2o1-3302c7-sie-extract",
+      "number": "1",
+      "runId": "run-mxehl2o1-3302c7",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o1-3302c7/results.json",
+      "field": "sieCalls.extract"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl2o1-3302c7-sie-guard-check",
+      "number": "0",
+      "runId": "run-mxehl2o1-3302c7",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o1-3302c7/results.json",
+      "field": "sieCalls.guard check"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl2o1-3302c7-temperature",
+      "number": "0",
+      "runId": "run-mxehl2o1-3302c7",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o1-3302c7/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehl2o1-3302c7-token-limit",
+      "number": "131072",
+      "runId": "run-mxehl2o1-3302c7",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o1-3302c7/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehl2o4-5a9368-tests-passed",
+      "number": "45",
+      "runId": "run-mxehl2o4-5a9368",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o4-5a9368/results.json",
+      "field": "abRow.testsPassed"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehl2o4-5a9368-tests-total",
+      "number": "85",
+      "runId": "run-mxehl2o4-5a9368",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o4-5a9368/results.json",
+      "field": "abRow.testsTotal"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehl2o4-5a9368-input-tokens",
+      "number": "28797",
+      "runId": "run-mxehl2o4-5a9368",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o4-5a9368/results.json",
+      "field": "abRow.inputTokens"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehl2o4-5a9368-output-tokens",
+      "number": "9717",
+      "runId": "run-mxehl2o4-5a9368",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o4-5a9368/results.json",
+      "field": "abRow.outputTokens"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehl2o4-5a9368-time-ms",
+      "number": "2238 ms",
+      "runId": "run-mxehl2o4-5a9368",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o4-5a9368/results.json",
+      "field": "abRow.timeMs"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehl2o4-5a9368-repairs",
+      "number": "3",
+      "runId": "run-mxehl2o4-5a9368",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o4-5a9368/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehl2o4-5a9368-n",
+      "number": "4",
+      "runId": "run-mxehl2o4-5a9368",
+      "llmLabel": "live LLM",
+      "file": "ab-table.json",
+      "field": "rows[15].n"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehl2o4-5a9368-sie-calls",
+      "number": "0",
+      "runId": "run-mxehl2o4-5a9368",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o4-5a9368/results.json",
+      "field": "abRow.sieCredit"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehl2o4-5a9368-temperature",
+      "number": "0",
+      "runId": "run-mxehl2o4-5a9368",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o4-5a9368/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehl2o4-5a9368-token-limit",
+      "number": "131072",
+      "runId": "run-mxehl2o4-5a9368",
+      "llmLabel": "live LLM",
+      "file": "run-mxehl2o4-5a9368/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehutth-2ea376-tests-passed",
+      "number": "47",
+      "runId": "run-mxehutth-2ea376",
+      "llmLabel": "live LLM",
+      "file": "run-mxehutth-2ea376/results.json",
+      "field": "abRow.testsPassed"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehutth-2ea376-tests-total",
+      "number": "68",
+      "runId": "run-mxehutth-2ea376",
+      "llmLabel": "live LLM",
+      "file": "run-mxehutth-2ea376/results.json",
+      "field": "abRow.testsTotal"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehutth-2ea376-input-tokens",
+      "number": "33687",
+      "runId": "run-mxehutth-2ea376",
+      "llmLabel": "live LLM",
+      "file": "run-mxehutth-2ea376/results.json",
+      "field": "abRow.inputTokens"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehutth-2ea376-output-tokens",
+      "number": "9440",
+      "runId": "run-mxehutth-2ea376",
+      "llmLabel": "live LLM",
+      "file": "run-mxehutth-2ea376/results.json",
+      "field": "abRow.outputTokens"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehutth-2ea376-time-ms",
+      "number": "2146 ms",
+      "runId": "run-mxehutth-2ea376",
+      "llmLabel": "live LLM",
+      "file": "run-mxehutth-2ea376/results.json",
+      "field": "abRow.timeMs"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehutth-2ea376-repairs",
+      "number": "3",
+      "runId": "run-mxehutth-2ea376",
+      "llmLabel": "live LLM",
+      "file": "run-mxehutth-2ea376/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehutth-2ea376-n",
+      "number": "4",
+      "runId": "run-mxehutth-2ea376",
+      "llmLabel": "live LLM",
+      "file": "ab-table.json",
+      "field": "rows[16].n"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehutth-2ea376-sie-retrieve",
+      "number": "1",
+      "runId": "run-mxehutth-2ea376",
+      "llmLabel": "live LLM",
+      "file": "run-mxehutth-2ea376/results.json",
+      "field": "sieCalls.retrieve"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehutth-2ea376-sie-rerank",
+      "number": "1",
+      "runId": "run-mxehutth-2ea376",
+      "llmLabel": "live LLM",
+      "file": "run-mxehutth-2ea376/results.json",
+      "field": "sieCalls.rerank"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehutth-2ea376-sie-classify",
+      "number": "0",
+      "runId": "run-mxehutth-2ea376",
+      "llmLabel": "live LLM",
+      "file": "run-mxehutth-2ea376/results.json",
+      "field": "sieCalls.classify"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehutth-2ea376-sie-extract",
+      "number": "1",
+      "runId": "run-mxehutth-2ea376",
+      "llmLabel": "live LLM",
+      "file": "run-mxehutth-2ea376/results.json",
+      "field": "sieCalls.extract"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehutth-2ea376-sie-guard-check",
+      "number": "0",
+      "runId": "run-mxehutth-2ea376",
+      "llmLabel": "live LLM",
+      "file": "run-mxehutth-2ea376/results.json",
+      "field": "sieCalls.guard check"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehutth-2ea376-temperature",
+      "number": "0",
+      "runId": "run-mxehutth-2ea376",
+      "llmLabel": "live LLM",
+      "file": "run-mxehutth-2ea376/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-format-with-sie-run-mxehutth-2ea376-token-limit",
+      "number": "131072",
+      "runId": "run-mxehutth-2ea376",
+      "llmLabel": "live LLM",
+      "file": "run-mxehutth-2ea376/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehuttk-237e89-tests-passed",
+      "number": "44",
+      "runId": "run-mxehuttk-237e89",
+      "llmLabel": "live LLM",
+      "file": "run-mxehuttk-237e89/results.json",
+      "field": "abRow.testsPassed"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehuttk-237e89-tests-total",
+      "number": "88",
+      "runId": "run-mxehuttk-237e89",
+      "llmLabel": "live LLM",
+      "file": "run-mxehuttk-237e89/results.json",
+      "field": "abRow.testsTotal"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehuttk-237e89-input-tokens",
+      "number": "28525",
+      "runId": "run-mxehuttk-237e89",
+      "llmLabel": "live LLM",
+      "file": "run-mxehuttk-237e89/results.json",
+      "field": "abRow.inputTokens"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehuttk-237e89-output-tokens",
+      "number": "9427",
+      "runId": "run-mxehuttk-237e89",
+      "llmLabel": "live LLM",
+      "file": "run-mxehuttk-237e89/results.json",
+      "field": "abRow.outputTokens"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehuttk-237e89-time-ms",
+      "number": "2093 ms",
+      "runId": "run-mxehuttk-237e89",
+      "llmLabel": "live LLM",
+      "file": "run-mxehuttk-237e89/results.json",
+      "field": "abRow.timeMs"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehuttk-237e89-repairs",
+      "number": "3",
+      "runId": "run-mxehuttk-237e89",
+      "llmLabel": "live LLM",
+      "file": "run-mxehuttk-237e89/results.json",
+      "field": "abRow.repairs"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehuttk-237e89-n",
+      "number": "4",
+      "runId": "run-mxehuttk-237e89",
+      "llmLabel": "live LLM",
+      "file": "ab-table.json",
+      "field": "rows[17].n"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehuttk-237e89-sie-calls",
+      "number": "0",
+      "runId": "run-mxehuttk-237e89",
+      "llmLabel": "live LLM",
+      "file": "run-mxehuttk-237e89/results.json",
+      "field": "abRow.sieCredit"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehuttk-237e89-temperature",
+      "number": "0",
+      "runId": "run-mxehuttk-237e89",
+      "llmLabel": "live LLM",
+      "file": "run-mxehuttk-237e89/results.json",
+      "field": "abRow.temperature"
+    },
+    {
+      "id": "ab-format-without-sie-run-mxehuttk-237e89-token-limit",
+      "number": "131072",
+      "runId": "run-mxehuttk-237e89",
+      "llmLabel": "live LLM",
+      "file": "run-mxehuttk-237e89/results.json",
+      "field": "abRow.outputTokenLimit"
+    },
+    {
+      "id": "demo-run-mxelt85a-03dabe-isValid-tests-passed",
+      "number": "5",
+      "runId": "run-mxelt85a-03dabe",
+      "llmLabel": "live LLM",
+      "file": "run-mxelt85a-03dabe/results.json",
+      "field": "cases[0].result.verdict.testsPassed"
+    },
+    {
+      "id": "demo-run-mxelt85a-03dabe-isValid-tests-total",
+      "number": "5",
+      "runId": "run-mxelt85a-03dabe",
+      "llmLabel": "live LLM",
+      "file": "run-mxelt85a-03dabe/results.json",
+      "field": "cases[0].result.verdict.testsTotal"
+    },
+    {
+      "id": "demo-run-mxelt85a-03dabe-isValid-repairs",
+      "number": "0",
+      "runId": "run-mxelt85a-03dabe",
+      "llmLabel": "live LLM",
+      "file": "run-mxelt85a-03dabe/results.json",
+      "field": "cases[0].result.verdict.repairsUsed"
+    },
+    {
+      "id": "demo-run-mxelt85a-03dabe-format-tests-passed",
+      "number": "49",
+      "runId": "run-mxelt85a-03dabe",
+      "llmLabel": "live LLM",
+      "file": "run-mxelt85a-03dabe/results.json",
+      "field": "cases[1].result.verdict.testsPassed"
+    },
+    {
+      "id": "demo-run-mxelt85a-03dabe-format-tests-total",
+      "number": "76",
+      "runId": "run-mxelt85a-03dabe",
+      "llmLabel": "live LLM",
+      "file": "run-mxelt85a-03dabe/results.json",
+      "field": "cases[1].result.verdict.testsTotal"
+    },
+    {
+      "id": "demo-run-mxelt85a-03dabe-format-repairs",
+      "number": "3",
+      "runId": "run-mxelt85a-03dabe",
+      "llmLabel": "live LLM",
+      "file": "run-mxelt85a-03dabe/results.json",
+      "field": "cases[1].result.verdict.repairsUsed"
+    },
+    {
+      "id": "demo-run-mxelt85a-03dabe-case3-ambiguity-score",
+      "number": "3",
+      "runId": "run-mxelt85a-03dabe",
+      "llmLabel": "live LLM",
+      "file": "run-mxelt85a-03dabe/results.json",
+      "field": "case3.selection.ambiguityScore"
+    },
+    {
+      "id": "demo-run-mxelt85a-03dabe-case3-source-lines",
+      "number": "536",
+      "runId": "run-mxelt85a-03dabe",
+      "llmLabel": "live LLM",
+      "file": "run-mxelt85a-03dabe/results.json",
+      "field": "case3.selection.sourceLines"
+    },
+    {
+      "id": "demo-run-mxelt85a-03dabe-case3-output-files",
+      "number": "0",
+      "runId": "run-mxelt85a-03dabe",
+      "llmLabel": "live LLM",
+      "file": "run-mxelt85a-03dabe/audit.jsonl",
+      "field": "run_done[2].detail.outputFiles"
+    },
+    {
+      "id": "demo-run-mxelt85a-03dabe-case3-llm-calls",
+      "number": "0",
+      "runId": "run-mxelt85a-03dabe",
+      "llmLabel": "live LLM",
+      "file": "run-mxelt85a-03dabe/audit.jsonl",
+      "field": "run_done[2].detail.llmCalls"
+    },
+    {
+      "id": "demo-run-mxelt85a-03dabe-classify-entries",
+      "number": "248",
+      "runId": "run-mxelt85a-03dabe",
+      "llmLabel": "live LLM",
+      "file": "run-mxelt85a-03dabe/audit.jsonl",
+      "field": "tool_call[7].detail.entries"
+    },
+    {
+      "id": "gif-run-mxemseyy-81f949-tests-passed",
+      "number": "5",
+      "runId": "run-mxemseyy-81f949",
+      "llmLabel": "live LLM",
+      "file": "run-mxemseyy-81f949/results.json",
+      "field": "verdict.testsPassed"
+    },
+    {
+      "id": "gif-run-mxemseyy-81f949-tests-total",
+      "number": "5",
+      "runId": "run-mxemseyy-81f949",
+      "llmLabel": "live LLM",
+      "file": "run-mxemseyy-81f949/results.json",
+      "field": "verdict.testsTotal"
+    },
+    {
+      "id": "gif-run-mxemseyy-81f949-repairs",
+      "number": "0",
+      "runId": "run-mxemseyy-81f949",
+      "llmLabel": "live LLM",
+      "file": "run-mxemseyy-81f949/results.json",
+      "field": "verdict.repairsUsed"
+    }
+  ]
+}

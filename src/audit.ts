@@ -11,6 +11,8 @@
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { currentKeyValues } from "./config.js";
+import { redactValue } from "./redact.js";
 
 export type AuditEventType =
   | "tool_call"
@@ -52,9 +54,13 @@ export function chainHash(prevHash: string, event: Omit<AuditEvent, "hash">): st
 export class AuditLog {
   readonly filePath: string;
   private lastHash: string;
+  private readonly keyValues: string[];
 
-  constructor(filePath: string, readonly runId: string) {
+  /** `keyValues` are the key values redacted from every event detail;
+   *  default: the SIE, Fireworks and Lebrel keys from env / .env. */
+  constructor(filePath: string, readonly runId: string, keyValues: string[] = currentKeyValues()) {
     this.filePath = filePath;
+    this.keyValues = keyValues;
     mkdirSync(dirname(filePath), { recursive: true });
     if (existsSync(filePath)) {
       const lines = readFileSync(filePath, "utf-8").trim().split("\n").filter(Boolean);
@@ -66,12 +72,14 @@ export class AuditLog {
   }
 
   append(engine: string, type: AuditEventType, detail: Record<string, unknown>): AuditEvent {
+    // Redact before hashing: the hash covers exactly the bytes written, so
+    // verifyChain() still recomputes every link from the file.
     const event: Omit<AuditEvent, "hash"> = {
       ts: new Date().toISOString(),
       runId: this.runId,
       engine,
       type,
-      detail,
+      detail: redactValue(detail, this.keyValues),
     };
     const hash = chainHash(this.lastHash, event);
     const full: AuditEvent = { ...event, hash };

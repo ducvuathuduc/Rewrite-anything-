@@ -12,13 +12,16 @@ import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { generate, generateRepair } from "./analyst/index.js";
+import { EmptyCompletionError, ModelRejectedError } from "./analyst/llm.js";
 import type { LlmClient } from "./analyst/llm.js";
 import { AuditLog } from "./audit.js";
+import type { ModelSource } from "./config.js";
 import { Guard } from "./guard.js";
 import { assembleContext, localScaffoldContext } from "./researcher.js";
 import type { SIEClient } from "./sie/client.js";
-import type { Arm, Difficulty, FunctionUnit, GoArtifact, RunResult, Verdict } from "./types.js";
-import { verify } from "./verifier/index.js";
+import { NOT_REPORTED, tokenCount } from "./types.js";
+import type { Arm, CaseCoverage, Difficulty, FunctionUnit, GoArtifact, RunFailure, RunResult, Verdict } from "./types.js";
+import { compareCaseLists, extractGoCaseNames, extractTsCaseNames, stubGateLines, verdictPassed, verify } from "./verifier/index.js";
 
 export function newRunId(): string {
   return `run-${Date.now().toString(36)}-${randomBytes(3).toString("hex")}`;
@@ -26,7 +29,11 @@ export function newRunId(): string {
 
 export interface RunDeps {
   llm: LlmClient;
+  /** Model label for reports and A/B settings (e.g. "fireworks/nexus-auto"). */
   llmModel: string;
+  /** Where the requested model id came from: "--model", the env variable,
+   *  or the default. Recorded in every `llm_call` event when set. */
+  modelSource?: ModelSource;
   sie: SIEClient | null;
   guard: Guard;
   audit: AuditLog;
@@ -121,14 +128,15 @@ export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promis
     });
   }
 
-  // 2. Generate.
-  let artifact = await generate({ unit, context, sourceDir: deps.sourceDir }, deps.llm, deps.llmModel);
-  audit.append("analyst", "llm_call", {
-    functionName: unit.name,
-    model: deps.llmModel,
-    inputTokens: artifact.inputTokens,
-    outputTokens: artifact.outputTokens,
-  });
+  // 2. Generate. A rejected model id stops the run before any write
+  // (Requirement 3.3): the error is recorded here and propagates. An empty
+  // "length" completion ends the run as "failed" with no Verifier call
+  // (Requirement 3.4).
+  const first = await callLlm(deps, unit.name, undefined, () =>
+    generate({ unit, context, sourceDir: deps.sourceDir }, deps.llm, deps.llmModel),
+  );
+  if (first instanceof EmptyCompletionError) return failedRun(unit.name, deps, first, undefined);
+  let artifact = first;
 
   // 3. Guarded write + verify, repair loop max 3.
   const arm = deps.arm;
@@ -136,6 +144,7 @@ export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promis
   let repairsUsed = 0;
   const maxRepairs = deps.maxRepairs ?? 3;
   const tsTestText = readTestText(deps.sourceDir, unit.name);
+  const tsSourceText = readSourceText(deps.sourceDir, unit.name);
 
   for (let attempt = 0; attempt <= maxRepairs; attempt++) {
     const writeCheck = guard.check({ kind: "write", path: join(deps.sandboxDir, `${unit.name}.go`) });
@@ -155,6 +164,7 @@ export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promis
       repairsUsed,
       tsTestText,
       goTestText: artifact.tests,
+      stubGate: { goCode: artifact.code, goTest: artifact.tests, tsSource: tsSourceText, tsTest: tsTestText },
     });
     audit.append("verifier", "verdict", {
       functionName: unit.name,
@@ -163,9 +173,16 @@ export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promis
       testsTotal: verdict.testsTotal,
       failingCases: verdict.failingCases,
       repairsUsed,
+      ...(verdict.stubGate
+        ? {
+            stubGate: verdict.stubGate.passed
+              ? "passed"
+              : { status: "failed", markerHits: verdict.stubGate.markerHits, copiedAnswers: verdict.stubGate.copiedAnswers },
+          }
+        : {}),
     });
 
-    const passed = verdict.build === "pass" && verdict.testsPassed === verdict.testsTotal && verdict.testsTotal > 0;
+    const passed = verdictPassed(verdict);
     if (passed) break;
     if (attempt === maxRepairs) break;
     repairsUsed = attempt + 1;
@@ -174,25 +191,152 @@ export async function migrateFunction(unit: FunctionUnit, deps: RunDeps): Promis
       verdict.buildLog.slice(-2000),
       `go test: ${verdict.testsPassed}/${verdict.testsTotal} passed`,
       verdict.testLog.slice(-2000),
+      ...(verdict.stubGate && !verdict.stubGate.passed ? stubGateLines(unit.name, verdict.stubGate) : []),
     ].join("\n");
-    artifact = await generateRepair({ unit, context, sourceDir: deps.sourceDir }, deps.llm, deps.llmModel, artifact, failureText);
-    audit.append("analyst", "llm_call", {
-      functionName: unit.name,
-      repair: repairsUsed,
-      model: deps.llmModel,
-      inputTokens: artifact.inputTokens,
-      outputTokens: artifact.outputTokens,
-    });
+    const previous = artifact;
+    const next = await callLlm(deps, unit.name, repairsUsed, () =>
+      generateRepair({ unit, context, sourceDir: deps.sourceDir }, deps.llm, deps.llmModel, previous, failureText),
+    );
+    if (next instanceof EmptyCompletionError) return failedRun(unit.name, deps, next, repairsUsed);
+    artifact = next;
   }
 
-  const status = verdict && verdict.build === "pass" && verdict.testsPassed === verdict.testsTotal && verdict.testsTotal > 0 ? "pass" : "fail";
-  audit.append("cli", "run_done", { functionName: unit.name, status, verdict });
-  return { runId, functionName: unit.name, arm, status, verdict, goArtifact: artifact };
+  const status = verdict && verdictPassed(verdict) ? "pass" : "fail";
+  const caseCoverage: CaseCoverage | undefined = verdict ? coverage(tsTestText, artifact.tests) : undefined;
+  audit.append("cli", "run_done", { functionName: unit.name, status, verdict, ...(caseCoverage ? { caseCoverage } : {}) });
+  return { runId, functionName: unit.name, arm, status, verdict, goArtifact: artifact, ...(caseCoverage ? { caseCoverage } : {}) };
+}
+
+/** TS cases of the function against the Go cases of the final port
+ *  (Requirement 3.6), from the Verifier's own case-list comparison. */
+export function coverage(tsTestText: string, goTestText: string): CaseCoverage {
+  const tsCases = extractTsCaseNames(tsTestText);
+  return { tsTotal: tsCases.length, unported: compareCaseLists(tsCases, extractGoCaseNames(goTestText)) };
+}
+
+/** Run-report lines for the Verifier outcome: compile result, Go cases
+ *  passed of ported, the Stub_Gate line when the gate ran (Requirements
+ *  6.5, 6.6), the TS case total and every unported TS case by name
+ *  or "none" (Requirement 3.6). A "failed" run gets its finish reason and
+ *  token counts and "Verifier: not run" instead (Requirement 3.4). */
+export function verifierReportLines(result: RunResult): string[] {
+  const f = result.failure;
+  if (result.status === "failed" && f) {
+    const where = f.repair !== undefined ? ` on repair ${f.repair}` : "";
+    return [
+      `- Failed${where}: empty completion, finish reason ${f.finishReason}, reasoning tokens ${f.reasoningTokens}, completion tokens ${f.completionTokens}`,
+      `- Verifier: not run${where}`,
+    ];
+  }
+  const v = result.verdict;
+  if (!v) return [];
+  const lines = [`- Compile: ${v.build}`, `- Go test cases: ${v.testsPassed} passed of ${v.testsTotal} ported`];
+  if (v.stubGate) lines.push(...stubGateLines(result.functionName, v.stubGate));
+  const c = result.caseCoverage;
+  if (c) {
+    lines.push(`- TypeScript test cases of ${result.functionName}: ${c.tsTotal}`);
+    if (c.unported.length === 0) lines.push("- Unported TypeScript cases: none");
+    else lines.push(`- Unported TypeScript cases (${c.unported.length}):`, ...c.unported.map((n) => `  - ${n}`));
+  }
+  return lines;
+}
+
+/** Ends the run as "failed" after an empty "length" completion: the finish
+ *  reason and token counts go to the audit log, no Go file is written for
+ *  this attempt and the Verifier is not called (Requirement 3.4). */
+function failedRun(functionName: string, deps: RunDeps, e: EmptyCompletionError, repair: number | undefined): RunResult {
+  const failure: RunFailure = {
+    finishReason: e.finishReason,
+    reasoningTokens: e.reasoningTokens,
+    completionTokens: e.completionTokens,
+    inputTokens: e.inputTokens,
+    ...(e.requestedModel !== undefined ? { requestedModel: e.requestedModel } : {}),
+    ...(e.providerModel !== undefined ? { providerModel: e.providerModel } : {}),
+    ...(repair !== undefined ? { repair } : {}),
+    error: e.message,
+  };
+  deps.audit.append("cli", "run_done", {
+    functionName,
+    status: "failed",
+    finishReason: failure.finishReason,
+    reasoningTokens: failure.reasoningTokens,
+    completionTokens: failure.completionTokens,
+    verifier: "not run",
+    ...(repair !== undefined ? { repair } : {}),
+  });
+  return { runId: deps.audit.runId, functionName, arm: deps.arm, status: "failed", failure };
+}
+
+/** One LLM call plus its `llm_call` audit event. Every event records the
+ *  model id requested (Requirement 3.2) apart from the name the provider
+ *  returned, and the input and output tokens, "not reported" when the
+ *  provider omitted them (Requirement 3.5). A ModelRejectedError is written
+ *  to the audit log (redacted by AuditLog.append), then rethrown so the run
+ *  stops with no Go file. An EmptyCompletionError is written with its
+ *  finish reason and token counts and returned, so the caller can end the
+ *  run as "failed". */
+async function callLlm(
+  deps: RunDeps,
+  functionName: string,
+  repair: number | undefined,
+  call: () => Promise<GoArtifact>,
+): Promise<GoArtifact | EmptyCompletionError> {
+  const base: Record<string, unknown> = { functionName, ...(repair !== undefined ? { repair } : {}), model: deps.llmModel };
+  if (deps.modelSource) base.modelSource = deps.modelSource;
+  let artifact: GoArtifact;
+  try {
+    artifact = await call();
+  } catch (e) {
+    if (e instanceof ModelRejectedError) {
+      deps.audit.append("analyst", "llm_call", {
+        ...base,
+        requestedModel: e.modelId,
+        providerModel: NOT_REPORTED,
+        inputTokens: NOT_REPORTED,
+        outputTokens: NOT_REPORTED,
+        status: "model rejected",
+        error: e.message,
+      });
+      deps.audit.append("cli", "run_done", { functionName, status: "failed", reason: "model rejected", requestedModel: e.modelId, error: e.message });
+    }
+    if (e instanceof EmptyCompletionError) {
+      deps.audit.append("analyst", "llm_call", {
+        ...base,
+        requestedModel: e.requestedModel ?? deps.llmModel,
+        providerModel: e.providerModel ?? NOT_REPORTED,
+        inputTokens: e.inputTokens,
+        outputTokens: e.completionTokens,
+        status: "empty completion",
+        finishReason: e.finishReason,
+        reasoningTokens: e.reasoningTokens,
+        completionTokens: e.completionTokens,
+        error: e.message,
+      });
+      return e;
+    }
+    throw e;
+  }
+  deps.audit.append("analyst", "llm_call", {
+    ...base,
+    requestedModel: artifact.requestedModel ?? deps.llmModel,
+    providerModel: artifact.providerModel ?? NOT_REPORTED,
+    inputTokens: tokenCount(artifact.inputTokens),
+    outputTokens: tokenCount(artifact.outputTokens),
+  });
+  return artifact;
 }
 
 function readTestText(sourceDir: string, name: string): string {
   try {
     return readFileSync(join(sourceDir, name, "test.ts"), "utf-8");
+  } catch {
+    return "";
+  }
+}
+
+function readSourceText(sourceDir: string, name: string): string {
+  try {
+    return readFileSync(join(sourceDir, name, "index.ts"), "utf-8");
   } catch {
     return "";
   }

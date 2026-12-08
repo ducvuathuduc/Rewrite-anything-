@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { plan, scanFunctionDirs } from "../src/planner/index.js";
 
-const MINI_SRC = new URL("./fixtures/mini-src", import.meta.url).pathname;
-const REAL_SRC = new URL("../vendor/date-fns/pkgs/core/src", import.meta.url).pathname;
+const MINI_SRC = fileURLToPath(new URL("./fixtures/mini-src", import.meta.url));
+const REAL_SRC = fileURLToPath(new URL("../vendor/date-fns/pkgs/core/src", import.meta.url));
 
 describe("planner (AST dep graph)", () => {
   it("parses a fixture module: deps, callers, line counts", () => {

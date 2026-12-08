@@ -1,0 +1,43 @@
+{
+  "runId": "run-mxehl0in-76fed5",
+  "functionName": "format",
+  "arm": "without-sie",
+  "status": "failed",
+  "finishReason": "no-go-content",
+  "error": "expected two ```go blocks in completion, got 1",
+  "settings": {
+    "model": "stepfun/step-5",
+    "templateId": "tpl-c2d1c97f4344",
+    "temperature": 0,
+    "outputTokenLimit": 131072,
+    "contextBlock": "none"
+  },
+  "sieCalls": {
+    "retrieve": 0,
+    "rerank": 0,
+    "classify": 0,
+    "extract": 0,
+    "guard check": 0
+  },
+  "abRow": {
+    "functionName": "format",
+    "arm": "without-sie",
+    "runId": "run-mxehl0in-76fed5",
+    "n": 1,
+    "sieCredit": "0",
+    "templateId": "tpl-c2d1c97f4344",
+    "temperature": 0,
+    "outputTokenLimit": 131072,
+    "contextSource": "none",
+    "requestedModel": "stepfun/step-5",
+    "model": "not reported",
+    "compile": "failed",
+    "finishReason": "no-go-content",
+    "testsPassed": null,
+    "testsTotal": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "timeMs": null,
+    "repairs": 0
+  }
+}

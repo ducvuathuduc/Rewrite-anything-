@@ -1,0 +1,2 @@
+Secret_Scan fixture: a file with no key value and no key pattern.
+It must scan clean (tests/secret-scan.test.ts).

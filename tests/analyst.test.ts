@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { fileURLToPath } from "node:url";
 import { generate } from "../src/analyst/index.js";
 import { mockFixtureFor } from "../src/analyst/fixtures.js";
 import { LebrelClient, LebrelError, MockLLMClient } from "../src/analyst/llm.js";
 import { buildGeneratePrompt, parseGoArtifact } from "../src/analyst/prompts.js";
 import type { FunctionUnit, SIEContext } from "../src/types.js";
 
-const REAL_SRC = new URL("../vendor/date-fns/pkgs/core/src", import.meta.url).pathname;
+const REAL_SRC = fileURLToPath(new URL("../vendor/date-fns/pkgs/core/src", import.meta.url));
 
 function unit(): FunctionUnit {
   return {

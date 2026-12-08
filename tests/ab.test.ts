@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { fileURLToPath } from "node:url";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { abTable, runAB } from "../src/ab.js";
+import { abTable, parseAbTable, runAB } from "../src/ab.js";
 import { mockFixtureFor } from "../src/analyst/fixtures.js";
 import { MockLLMClient } from "../src/analyst/llm.js";
 import { AuditLog } from "../src/audit.js";
@@ -13,8 +14,8 @@ import type { RunDeps } from "../src/run.js";
 import { RecordedSIEClient } from "../src/sie/client.js";
 import type { Arm, FunctionUnit } from "../src/types.js";
 
-const REAL_SRC = new URL("../vendor/date-fns/pkgs/core/src", import.meta.url).pathname;
-const REPO_ROOT = new URL("../vendor/date-fns", import.meta.url).pathname;
+const REAL_SRC = fileURLToPath(new URL("../vendor/date-fns/pkgs/core/src", import.meta.url));
+const REPO_ROOT = fileURLToPath(new URL("../vendor/date-fns", import.meta.url));
 
 function recordedSie(): RecordedSIEClient {
   const dir = mkdtempSync(join(tmpdir(), "sie-ab-"));
@@ -74,7 +75,7 @@ describe("A/B harness", () => {
     expect(withSie.contextSource).toBe("sie");
     expect(withoutSie.contextSource).toBe("none");
     const table = abTable([withSie, withoutSie]);
-    expect(table).toContain("isValid | with-sie | pass | 5/5");
-    expect(table).toContain("isValid | without-sie | pass | 5/5");
+    expect(parseAbTable(table)).toEqual([withSie, withoutSie]);
+    expect(table).toContain("| comparable |");
   });
 });

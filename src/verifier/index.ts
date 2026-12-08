@@ -10,6 +10,8 @@
  */
 import { execFile } from "node:child_process";
 import type { Arm, Verdict } from "../types.js";
+import { runStubGate } from "./stub-gate.js";
+import type { StubGateResult } from "./stub-gate.js";
 
 export interface RunCommandResult {
   exitCode: number;
@@ -96,6 +98,8 @@ export interface VerifyOptions {
   /** TS test source for the behaviour diff; when omitted the diff is skipped. */
   tsTestText?: string;
   goTestText?: string;
+  /** Texts for the Stub_Gate; when present the gate runs and its result lands in the verdict. */
+  stubGate?: { goCode: string; goTest: string; tsSource: string; tsTest: string };
 }
 
 export async function verify(goModuleDir: string, functionName: string, opts: VerifyOptions = {}): Promise<Verdict> {
@@ -124,7 +128,7 @@ export async function verify(goModuleDir: string, functionName: string, opts: Ve
     }
   }
 
-  return {
+  const verdict: Verdict = {
     functionName,
     build: buildPass ? "pass" : "fail",
     testsPassed: parsed.passed,
@@ -136,4 +140,27 @@ export async function verify(goModuleDir: string, functionName: string, opts: Ve
     buildLog,
     testLog,
   };
+  // The gate runs on the generated texts whether or not the build passed;
+  // it never changes the measured build and test numbers.
+  if (opts.stubGate) {
+    verdict.stubGate = runStubGate({ functionName, ...opts.stubGate });
+  }
+  return verdict;
+}
+
+/** Overall pass = build pass, every ported test passes, and the Stub_Gate
+ *  passed when it ran (Requirement 6.5). */
+export function verdictPassed(v: Verdict): boolean {
+  return v.build === "pass" && v.testsTotal > 0 && v.testsPassed === v.testsTotal && (v.stubGate === undefined || v.stubGate.passed);
+}
+
+/** Run-report lines for the Stub_Gate: one line when it passed, or the
+ *  marker hits and copied answers in the order the gate returned them. */
+export function stubGateLines(functionName: string, g: StubGateResult): string[] {
+  if (g.passed) return ["- Stub gate: passed"];
+  return [
+    `- Stub gate: failed (${g.markerHits.length} placeholder markers, ${g.copiedAnswers.length} copied test answers)`,
+    ...g.markerHits.map((h) => `  - marker ${h.marker} in ${h.file} line ${h.line}`),
+    ...g.copiedAnswers.map((c) => `  - copied test answer "${c.text}" in ${functionName}.go line ${c.line}`),
+  ];
 }
