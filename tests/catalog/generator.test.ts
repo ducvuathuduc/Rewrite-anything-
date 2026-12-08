@@ -1,7 +1,6 @@
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir, hostname, userInfo } from "node:os";
 import { join, relative, sep } from "node:path";
-import fc from "fast-check";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   AGENT_TARGETS,
@@ -92,25 +91,7 @@ describe("Catalog counts (Req 14.5, 17.1, 17.2, 17.3)", () => {
     expect(capture([]).out).toBe(`${countsLine(catalog)}\n`);
     expect(countsLine(catalog)).toBe(`Catalog: ${catalog.skills.length} Skills, ${catalog.agents.length} Subagents`);
   });
-
-  /** Property 13: Catalog determinism, counts and naming. **Validates: Requirements 17.1, 17.2, 17.3, 17.4** */
-  it("for any non-empty pair subset of size k renders 9k + 1 Skills and 6 Subagents with valid, unique names", () => {
-    fc.assert(
-      fc.property(fc.subarray([...CATALOG_PAIRS], { minLength: 1 }), (pairs) => {
-        const one = generateCatalog({ pairs });
-        const two = generateCatalog({ pairs });
-        expect(one.skills).toHaveLength(9 * pairs.length + 1);
-        expect(one.agents).toHaveLength(6);
-        expect(two).toEqual(one);
-        for (const list of [one.skills, one.agents]) {
-          const names = list.map((e) => e.name);
-          expect(new Set(names).size).toBe(names.length);
-          for (const n of names) expect(n).toMatch(NAME_PATTERN);
-        }
-      }),
-      { numRuns: 15 },
-    );
-  });
+  // Property 13 (pair and template subsets, determinism, naming) lives in tests/catalog/catalog.prop.test.ts.
 });
 
 describe("Catalog naming and content (Req 14.5, 14.6, 17.1, 17.7, 17.8)", () => {
