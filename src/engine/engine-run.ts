@@ -48,6 +48,7 @@ import { currentKeyValues } from "../config.js";
 import { type CostEntry, SIE_CAPABILITIES, type SieCapability, formatUsd6, parseUsd6, readCostEntries } from "../cost.js";
 import { renderParityPatchArtifact } from "../patch.js";
 import { type DifferOptions, differOptions } from "./differ.js";
+import { fixtureEvidence } from "./fixture-file.js";
 import { type FuzzPlan, Fuzzer, unrepresentableDivergences } from "./fuzzer.js";
 import { GATE_ENGINE, type GateDecision, type GateInput, decideVerdict, stubCheck } from "./parity-gate.js";
 import { buildParityReport, parityReportJson, parityReportSummary, renderParityReportMarkdown } from "./parity-report.js";
@@ -305,7 +306,8 @@ async function runEngineSteps(opts: EngineRunOptions): Promise<EngineRunResult> 
   let portFiles = opts.portFiles;
   let before = opts.before;
 
-  const signature: UnitSignature = await opts.source.readSignature(opts.repoRoot, opts.unit);
+  const evidence = opts.fixture === undefined ? undefined : fixtureEvidence(opts.fixture.text);
+  const signature: UnitSignature = await opts.source.readSignature(opts.repoRoot, opts.unit, evidence);
 
   // State gathered by the stages, for the report.
   let skippedRealInputs = 0;

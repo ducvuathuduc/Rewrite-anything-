@@ -410,6 +410,26 @@ describe("Node source: Unit shapes", () => {
     }
   });
 
+  it("counts a non-literal new Date(...) test-call argument as datetime evidence only", async () => {
+    const root = pattern("ts-unknown-date");
+    const a = adapter();
+    try {
+      const sig = await a.readSignature(root, { file: "src/valid.ts", symbol: "looksValid" });
+      expect(memberTags(sig.params[0].type)).toEqual(["datetime", "float", "null"]);
+      expect(sig.inferred).toEqual(["v"]);
+      const h = await a.harvestRealInputs(root, sig);
+      expect(h.cases).toEqual([
+        { origin: "real", args: [float(Number.NaN)] },
+        { origin: "real", args: [{ t: "null" }] },
+      ]);
+      expect(h.skipped).toBe(2);
+      const obs = await a.runCase(root, sig, { origin: "real", args: [{ t: "datetime", v: { ms: "0" } }] }, ENV);
+      expect(obs).toMatchObject({ kind: "return", value: { t: "bool", v: true } });
+    } finally {
+      a.dispose();
+    }
+  });
+
   it("runs a top-level function a CommonJS module does not export, when the Unit names it", async () => {
     const root = pattern("cjs-hidden");
     const before = snapshot(root);

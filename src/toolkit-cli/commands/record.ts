@@ -11,6 +11,7 @@
 
 import { readFileSync } from "node:fs";
 import { currentKeyValues } from "../../config.js";
+import { fixtureEvidence } from "../../engine/fixture-file.js";
 import { Fuzzer } from "../../engine/fuzzer.js";
 import { record, traceFileName } from "../../engine/recorder.js";
 import { fromRun, fromScan, mustRefuse, refuse } from "../../engine/refuse.js";
@@ -102,11 +103,12 @@ export const recordCommand: CommandSpec = {
       const tracePath = traceFileName(unit);
       requireWrites(sandbox, [tracePath]);
       if (fixturePath !== undefined) sandbox.require({ kind: "read", path: fixturePath });
+      const fixture = fixturePath === undefined ? undefined : { path: fixturePath, text: readFileSync(fixturePath) };
       const toolchain = await checkToolchains(registry, pair, sandbox);
       const source = pair.source();
       let signature: UnitSignature;
       try {
-        signature = await source.readSignature(repoRoot, unit);
+        signature = await source.readSignature(repoRoot, unit, fixture === undefined ? undefined : fixtureEvidence(fixture.text));
       } catch (e) {
         throw new CliStop(1, `${id}: ${(e as Error).message}`);
       }
@@ -120,7 +122,6 @@ export const recordCommand: CommandSpec = {
         }
       }
       const fuzzPlan = new Fuzzer({ seed: config.fuzzSeed, caseBudget: config.caseBudget, typeMap: pair.typeMap }).plan(signature);
-      const fixture = fixturePath === undefined ? undefined : { path: fixturePath, text: readFileSync(fixturePath) };
       const rec = await record({
         repoRoot,
         unit,
