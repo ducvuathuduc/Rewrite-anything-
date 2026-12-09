@@ -1,0 +1,472 @@
+{
+  "unit": "pkgs/core/src/isValid/index.ts#isValid",
+  "pair": "typescript->go",
+  "verdict": "failed",
+  "failingCheck": "divergence",
+  "reason": "10 Divergences",
+  "counts": {
+    "real": 4,
+    "generated": 114,
+    "unrecordable": 0,
+    "replayed": 118,
+    "notReplayed": 0
+  },
+  "replayedByOrigin": {
+    "real": 4,
+    "generated": 114
+  },
+  "byCombo": [
+    {
+      "zone": "UTC",
+      "locale": "en-US",
+      "real": 4,
+      "generated": 114,
+      "replayed": 118
+    }
+  ],
+  "numericPolicy": {
+    "kind": "exact"
+  },
+  "numericPolicyText": "exact",
+  "seed": 1,
+  "fuzz": {
+    "seed": 1,
+    "edgeCases": 14,
+    "tupleCases": 0,
+    "randomCases": 100,
+    "unrepresentable": 0
+  },
+  "traceDigest": "cbaa5cabe60e9b19b63d119541d9da5e1c46c87b84c1c4d697c13514f59a7ae5",
+  "skippedRealInputs": 0,
+  "duplicateRealInputs": 0,
+  "unrecordable": [],
+  "notReplayed": [],
+  "nondeterminism": [],
+  "stubHits": [],
+  "divergences": [
+    {
+      "case": [
+        {
+          "t": "float",
+          "v": "1.7976931348623157e308"
+        }
+      ],
+      "origin": "generated",
+      "zone": "UTC",
+      "locale": "en-US",
+      "kind": "value",
+      "fields": [
+        "value"
+      ],
+      "source": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": false
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "target": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": true
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "detail": {
+        "value": {
+          "path": "value",
+          "sourceType": "bool",
+          "targetType": "bool",
+          "sourceText": "{\"t\":\"bool\",\"v\":false}",
+          "targetText": "{\"t\":\"bool\",\"v\":true}"
+        }
+      }
+    },
+    {
+      "case": [
+        {
+          "t": "float",
+          "v": "1e21"
+        }
+      ],
+      "origin": "generated",
+      "zone": "UTC",
+      "locale": "en-US",
+      "kind": "value",
+      "fields": [
+        "value"
+      ],
+      "source": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": false
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "target": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": true
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "detail": {
+        "value": {
+          "path": "value",
+          "sourceType": "bool",
+          "targetType": "bool",
+          "sourceText": "{\"t\":\"bool\",\"v\":false}",
+          "targetText": "{\"t\":\"bool\",\"v\":true}"
+        }
+      }
+    },
+    {
+      "case": [
+        {
+          "t": "float",
+          "v": "5.746320989931188e70"
+        }
+      ],
+      "origin": "generated",
+      "zone": "UTC",
+      "locale": "en-US",
+      "kind": "value",
+      "fields": [
+        "value"
+      ],
+      "source": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": false
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "target": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": true
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "detail": {
+        "value": {
+          "path": "value",
+          "sourceType": "bool",
+          "targetType": "bool",
+          "sourceText": "{\"t\":\"bool\",\"v\":false}",
+          "targetText": "{\"t\":\"bool\",\"v\":true}"
+        }
+      }
+    },
+    {
+      "case": [
+        {
+          "t": "float",
+          "v": "9.314598220104038e104"
+        }
+      ],
+      "origin": "generated",
+      "zone": "UTC",
+      "locale": "en-US",
+      "kind": "value",
+      "fields": [
+        "value"
+      ],
+      "source": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": false
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "target": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": true
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "detail": {
+        "value": {
+          "path": "value",
+          "sourceType": "bool",
+          "targetType": "bool",
+          "sourceText": "{\"t\":\"bool\",\"v\":false}",
+          "targetText": "{\"t\":\"bool\",\"v\":true}"
+        }
+      }
+    },
+    {
+      "case": [
+        {
+          "t": "float",
+          "v": "5.537131382421558e211"
+        }
+      ],
+      "origin": "generated",
+      "zone": "UTC",
+      "locale": "en-US",
+      "kind": "value",
+      "fields": [
+        "value"
+      ],
+      "source": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": false
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "target": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": true
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "detail": {
+        "value": {
+          "path": "value",
+          "sourceType": "bool",
+          "targetType": "bool",
+          "sourceText": "{\"t\":\"bool\",\"v\":false}",
+          "targetText": "{\"t\":\"bool\",\"v\":true}"
+        }
+      }
+    },
+    {
+      "case": [
+        {
+          "t": "float",
+          "v": "1.5463924896349972e236"
+        }
+      ],
+      "origin": "generated",
+      "zone": "UTC",
+      "locale": "en-US",
+      "kind": "value",
+      "fields": [
+        "value"
+      ],
+      "source": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": false
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "target": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": true
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "detail": {
+        "value": {
+          "path": "value",
+          "sourceType": "bool",
+          "targetType": "bool",
+          "sourceText": "{\"t\":\"bool\",\"v\":false}",
+          "targetText": "{\"t\":\"bool\",\"v\":true}"
+        }
+      }
+    },
+    {
+      "case": [
+        {
+          "t": "float",
+          "v": "1.3353840630150638e250"
+        }
+      ],
+      "origin": "generated",
+      "zone": "UTC",
+      "locale": "en-US",
+      "kind": "value",
+      "fields": [
+        "value"
+      ],
+      "source": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": false
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "target": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": true
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "detail": {
+        "value": {
+          "path": "value",
+          "sourceType": "bool",
+          "targetType": "bool",
+          "sourceText": "{\"t\":\"bool\",\"v\":false}",
+          "targetText": "{\"t\":\"bool\",\"v\":true}"
+        }
+      }
+    },
+    {
+      "case": [
+        {
+          "t": "float",
+          "v": "-3.759388290763052e98"
+        }
+      ],
+      "origin": "generated",
+      "zone": "UTC",
+      "locale": "en-US",
+      "kind": "value",
+      "fields": [
+        "value"
+      ],
+      "source": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": false
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "target": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": true
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "detail": {
+        "value": {
+          "path": "value",
+          "sourceType": "bool",
+          "targetType": "bool",
+          "sourceText": "{\"t\":\"bool\",\"v\":false}",
+          "targetText": "{\"t\":\"bool\",\"v\":true}"
+        }
+      }
+    },
+    {
+      "case": [
+        {
+          "t": "float",
+          "v": "7.084096660258053e102"
+        }
+      ],
+      "origin": "generated",
+      "zone": "UTC",
+      "locale": "en-US",
+      "kind": "value",
+      "fields": [
+        "value"
+      ],
+      "source": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": false
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "target": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": true
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "detail": {
+        "value": {
+          "path": "value",
+          "sourceType": "bool",
+          "targetType": "bool",
+          "sourceText": "{\"t\":\"bool\",\"v\":false}",
+          "targetText": "{\"t\":\"bool\",\"v\":true}"
+        }
+      }
+    },
+    {
+      "case": [
+        {
+          "t": "float",
+          "v": "-1.2297705726988214e101"
+        }
+      ],
+      "origin": "generated",
+      "zone": "UTC",
+      "locale": "en-US",
+      "kind": "value",
+      "fields": [
+        "value"
+      ],
+      "source": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": false
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "target": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": true
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "detail": {
+        "value": {
+          "path": "value",
+          "sourceType": "bool",
+          "targetType": "bool",
+          "sourceText": "{\"t\":\"bool\",\"v\":false}",
+          "targetText": "{\"t\":\"bool\",\"v\":true}"
+        }
+      }
+    }
+  ],
+  "divergenceCount": 10,
+  "buildExitCode": 0,
+  "context": "no SIE",
+  "notes": []
+}
