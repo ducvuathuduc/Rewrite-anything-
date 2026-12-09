@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { PROJECT_ROOT } from "../../config.js";
 import { runChild } from "../../engine/child-runner.js";
 import type { UnitRef } from "../../engine/types.js";
+import { PYTHON_ENV_VARS } from "../lang/python.js";
 import { normalizeSignals, ScanError, SIGNAL_KINDS, type NondeterminismSignal, type SignalKind } from "./signal.js";
 
 export const PYTHON_SCAN_SCRIPT: string = join(PROJECT_ROOT, "harness", "python", "twinport_scan.py");
@@ -20,7 +21,7 @@ export interface PythonScanOptions {
   pythonArgs?: string[];
   /** Wall-clock limit for the scan (default 60 s). */
   timeoutMs?: number;
-  /** Environment of the child; defaults to PATH/SYSTEMROOT-style variables copied from the parent. */
+  /** Environment of the child; defaults to `scanChildEnv()`. */
   env?: Record<string, string>;
   /** Script path override, for tests. */
   script?: string;
@@ -28,11 +29,13 @@ export interface PythonScanOptions {
 
 const KINDS = new Set<string>(SIGNAL_KINDS);
 const PASS_VARS = ["PATH", "Path", "SYSTEMROOT", "SystemRoot", "PYTHONHOME", "PYTHONPATH", "TEMP", "TMP", "HOME", "USERPROFILE"];
+const SCAN_ENV_VARS = new Set<string>([...PYTHON_ENV_VARS, ...PASS_VARS]);
 
-function defaultEnv(): Record<string, string> {
+/** Environment of a Python scanner child: the fixed variables plus the allow-listed parent ones. */
+export function scanChildEnv(parent: NodeJS.ProcessEnv = process.env): Record<string, string> {
   const env: Record<string, string> = { PYTHONIOENCODING: "utf-8", PYTHONDONTWRITEBYTECODE: "1" };
-  for (const name of PASS_VARS) {
-    const v = process.env[name];
+  for (const name of SCAN_ENV_VARS) {
+    const v = parent[name];
     if (v !== undefined) env[name] = v;
   }
   return env;
@@ -81,7 +84,7 @@ export async function scanPythonUnit(repoRoot: string, unit: UnitRef, opts: Pyth
   const request = JSON.stringify({ repoRoot, file: unit.file, symbol: unit.symbol });
   const run = await runChild(
     { command: opts.python, args: [...(opts.pythonArgs ?? []), opts.script ?? PYTHON_SCAN_SCRIPT], cwd: repoRoot },
-    { stdin: request, env: opts.env ?? defaultEnv(), timeoutMs: opts.timeoutMs ?? 60_000 },
+    { stdin: request, env: opts.env ?? scanChildEnv(), timeoutMs: opts.timeoutMs ?? 60_000 },
   );
   if (run.kind === "spawn error") throw new ScanError(`python scanner did not start (${opts.python}): ${run.message}`);
   if (run.kind !== "exited") throw new ScanError(`python scanner stopped: ${run.kind}`);

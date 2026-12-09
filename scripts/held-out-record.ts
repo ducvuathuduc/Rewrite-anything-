@@ -3,7 +3,7 @@
  * 19.7, 38.8; design "Benchmark_Harness" and "Dev/Test split and held-out
  * storage").
  *
- * Record (default): for every task of the Task_Set (or the `--task` ids):
+ * Record (default): for every task of the Task_Set (or the `--task`/`--only` ids):
  *   1. Check out the task's repository at its pinned commit into the bench
  *      cache (`%LOCALAPPDATA%\twinport-bench\cache`), cloned over HTTPS with no
  *      credential helper and no prompt. A group whose task files all sit in a
@@ -37,7 +37,7 @@
  *
  * Usage (from the repo root):
  *   npm run build && npm run build:scripts
- *   node dist-scripts/scripts/held-out-record.js [--task <id>]... [--task-set <file>] [--manifest <file>]
+ *   node dist-scripts/scripts/held-out-record.js [--task <id>]... [--only <id,id,...>] [--task-set <file>] [--manifest <file>]
  *   node dist-scripts/scripts/held-out-record.js --verify [--task-set <file>] [--manifest <file>]
  *
  * Exit codes: 0 success, 1 a failed check, 2 usage error.
@@ -70,6 +70,7 @@ import {
 import { type BenchmarkTask, normaliseRepoUrl, validateTaskSet } from "../src/bench/task-set.js";
 import { canonicalEquals } from "../src/engine/canonical.js";
 import { Fuzzer } from "../src/engine/fuzzer.js";
+import { fixtureEvidence } from "../src/engine/fixture-file.js";
 import { type RecordResult, record } from "../src/engine/recorder.js";
 import { fromScan, mustRefuse } from "../src/engine/refuse.js";
 import { Sandbox } from "../src/engine/sandbox.js";
@@ -80,7 +81,7 @@ import { runGit } from "./task-set-verify.js";
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DEFAULT_TASK_SET = "bench/task-set.json";
 const USAGE =
-  "usage: held-out-record [--task <id>]... [--checkout-only] [--task-set <file>] [--manifest <file>]\n" +
+  "usage: held-out-record [--task <id>]... [--only <id,id,...>] [--checkout-only] [--task-set <file>] [--manifest <file>]\n" +
   "       held-out-record --verify [--task-set <file>] [--manifest <file>]";
 
 const log = (line: string): void => console.log(`held-out-record: ${line}`);
@@ -223,7 +224,9 @@ async function recordTask(paths: BenchPaths, task: BenchmarkTask, repoRoot: stri
     const source = pair.source();
     const unit = { file: task.file, symbol: task.symbol };
     const toolchain = sourceToolchain(pair);
-    const signature = await source.readSignature(repoRoot, unit);
+    const fixturePath = fixtureFile(paths, task.id);
+    const fixture = existsSync(fixturePath) ? { path: `${task.id}.fixture.jsonl`, text: readFileSync(fixturePath) } : undefined;
+    const signature = await source.readSignature(repoRoot, unit, fixture === undefined ? undefined : fixtureEvidence(fixture.text));
 
     let nondeterminism = 0;
     if (pair.scanner !== undefined) {
@@ -236,8 +239,6 @@ async function recordTask(paths: BenchPaths, task: BenchmarkTask, repoRoot: stri
     }
 
     const plan = new Fuzzer({ seed: HELD_OUT_SEED, caseBudget: HELD_OUT_CASE_BUDGET, typeMap: pair.typeMap }).plan(signature);
-    const fixturePath = fixtureFile(paths, task.id);
-    const fixture = existsSync(fixturePath) ? { path: `${task.id}.fixture.jsonl`, text: readFileSync(fixturePath) } : undefined;
 
     const once = async (run: string): Promise<RecordResult> => {
       const runId = `${task.id}-${run}`;
@@ -343,16 +344,17 @@ function parseArgs(argv: string[]): Args | string {
     const value = (): string | undefined => argv[++i];
     if (x === "--verify") a.verify = true;
     else if (x === "--checkout-only") a.checkoutOnly = true;
-    else if (x === "--task" || x === "--task-set" || x === "--manifest") {
+    else if (x === "--task" || x === "--only" || x === "--task-set" || x === "--manifest") {
       const v = value();
       if (v === undefined || v.startsWith("--")) return `${x} needs a value`;
       if (x === "--task") a.tasks.push(v);
+      else if (x === "--only") for (const id of v.split(",")) a.tasks.push(id);
       else if (x === "--task-set") a.taskSet = v;
       else a.manifest = v;
     } else if (x === "--help" || x === "-h") return "";
     else return `unknown argument ${x}`;
   }
-  if (a.verify && a.tasks.length > 0) return "--task cannot be combined with --verify";
+  if (a.verify && a.tasks.length > 0) return "--task and --only cannot be combined with --verify";
   return a;
 }
 

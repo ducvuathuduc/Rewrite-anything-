@@ -5,31 +5,31 @@
   "tasks": [
     {
       "id": "tsgo-datefns-isvalid",
-      "status": "missing"
+      "digest": "cbbec8681ce5ecf27647627f442fb0166ff7cb6157c34590764612c939e5f102"
     },
     {
       "id": "tsgo-datefns-getdaysinmonth",
-      "status": "missing"
+      "digest": "6d574b9afbac0effedb2975682d5f386647b2f6b35500a749a4d97cb738342bb"
     },
     {
       "id": "tsgo-datefns-differenceincalendardays",
-      "status": "missing"
+      "digest": "63ed6e4d10050b36c46dd7c8ceea9ae01e6b98b7581d6d8295711e3d57dd5c3a"
     },
     {
       "id": "tsgo-datefns-getquarter",
-      "status": "missing"
+      "digest": "b8b502840764d1d12758a2bb978126f0456e105abacba112bb84b8a12e269f13"
     },
     {
       "id": "tsgo-datefns-getdecade",
-      "status": "missing"
+      "digest": "c167d2d3b16d4c7e70c5ccb105a41c814e8cbe7db270501c89b3169b0ecdcad8"
     },
     {
       "id": "tsgo-datefns-formatiso",
-      "status": "missing"
+      "digest": "1b9e2c58d0e2e8aa222b2c257e93c45026479633e939b43bacc4835d41ef0dd3"
     },
     {
       "id": "tsgo-datefns-roundtonearestminutes",
-      "status": "missing"
+      "digest": "ce836879c264a7e87226c401ec4e08b44fc9c6b5ad72b07916a443323571b175"
     },
     {
       "id": "pygo-calendar-isleap",
@@ -61,11 +61,11 @@
     },
     {
       "id": "jsts-ms-parse",
-      "status": "missing"
+      "digest": "e832e8a2dba97f2a9159499891c9619acb72939a9d1265f8f5f970b97d0dd060"
     },
     {
       "id": "jsts-ms-fmtshort",
-      "status": "missing"
+      "digest": "e5f05924f6f37df827cd8ab3fc9813a3ff74d891a601f2418f58a67b190918f9"
     },
     {
       "id": "jsts-parsems-parsemilliseconds",
@@ -73,19 +73,19 @@
     },
     {
       "id": "jsts-prettyms-prettymilliseconds",
-      "status": "missing"
+      "digest": "043ec3728783a08b0c8983d36426742abf9ff6c95e1150f2885ffeac180a272e"
     },
     {
       "id": "jsts-lodash-tointeger",
-      "status": "missing"
+      "digest": "e0e9cd7445826e08a88c48068a077bd5084b63f467a420095d4c855bdeb22772"
     },
     {
       "id": "jsts-moment-absfloor",
-      "status": "missing"
+      "digest": "19dc00017577ea5f3adcb17af97af1fdc2b515211c9dda7b9633f75f63ffcb48"
     },
     {
       "id": "jsts-moment-daysinmonth",
-      "status": "missing"
+      "digest": "4d2c81cd70ef1cad9fa8dded758b72f72756206b7f127118283e5d5e84e02926"
     },
     {
       "id": "pyts-calendar-weekday",

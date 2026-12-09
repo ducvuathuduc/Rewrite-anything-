@@ -248,7 +248,9 @@ export function createPythonSource(opts: PythonAdapterOptions = {}): PythonSourc
 
     readSignatureDetail,
 
-    async readSignature(repoRoot: string, unit: UnitRef): Promise<UnitSignature> {
+    // `evidence` (fixture Cases) is accepted for signature compatibility only;
+    // the Python signature rules do not infer types from values.
+    async readSignature(repoRoot: string, unit: UnitRef, _evidence?: readonly Case[]): Promise<UnitSignature> {
       const d = await readSignatureDetail(repoRoot, unit);
       const params: ParamSignature[] = d.params.map((p) => (p.mutable ? { name: p.name, type: p.type, mutable: true } : { name: p.name, type: p.type }));
       return { unit: { file: d.unit.file, symbol: d.unit.symbol }, params, returns: d.returns };

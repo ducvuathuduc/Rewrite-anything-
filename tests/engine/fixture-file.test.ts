@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { int, list, nul, str } from "../../src/engine/canonical.js";
-import { parseFixtureFile } from "../../src/engine/fixture-file.js";
+import { fixtureEvidence, parseFixtureFile } from "../../src/engine/fixture-file.js";
 import type { UnitSignature } from "../../src/engine/types.js";
 
 const SIG: UnitSignature = {
@@ -58,5 +58,19 @@ describe("parseFixtureFile", () => {
     const r = parseFixtureFile(bytes, SIG);
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.error).toMatchObject({ line: 2, reason: "invalid UTF-8" });
+  });
+});
+
+describe("fixtureEvidence", () => {
+  it("reads every decodable Case leniently, with no signature check, skipping bad lines", () => {
+    const text = `${ok1}\r\n{oops\n{"args":[{"t":"str","v":"x"}]}\n{"args":[{"t":"complex","v":"1"}]}\n{"origin":"real"}\n\n`;
+    expect(fixtureEvidence(text)).toEqual([
+      { origin: "real", args: [int(1), list([str("a"), nul])] },
+      { origin: "real", args: [str("x")] },
+    ]);
+  });
+
+  it("returns no Cases for invalid UTF-8", () => {
+    expect(fixtureEvidence(Buffer.from([0x7b, 0xff, 0x7d]))).toEqual([]);
   });
 });

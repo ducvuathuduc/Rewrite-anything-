@@ -5,7 +5,8 @@ import { createHash } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { AuditLog } from "../../src/audit.js";
 import { scanNodeUnit } from "../../src/adapters/scan/node.js";
-import { scanPythonUnit } from "../../src/adapters/scan/python.js";
+import { scanChildEnv, scanPythonUnit } from "../../src/adapters/scan/python.js";
+import { PYTHON_ENV_VARS } from "../../src/adapters/lang/python.js";
 import { SIGNAL_KINDS, type NondeterminismSignal, type SignalKind } from "../../src/adapters/scan/signal.js";
 import { fromScan, mustRefuse, refuse, REFUSE_ENGINE } from "../../src/engine/refuse.js";
 import { findPython, requireToolchain } from "../helpers/toolchains.js";
@@ -312,4 +313,33 @@ describe("Python scanner: one fixture per signal kind", () => {
       rmSync(out, { recursive: true, force: true });
     }
   }, 60_000);
+});
+
+describe("python scanner child environment", () => {
+  it("passes the Windows and temp variables, the fixed ones, and nothing else", () => {
+    const env = scanChildEnv({
+      LOCALAPPDATA: "C:\\x\\Local",
+      APPDATA: "C:\\x\\Roaming",
+      SYSTEMDRIVE: "C:",
+      TMPDIR: "/t",
+      PATH: "p",
+      TWINPORT_FAKE_SECRET: "s3cr3t",
+    });
+    expect(env).toMatchObject({
+      LOCALAPPDATA: "C:\\x\\Local",
+      APPDATA: "C:\\x\\Roaming",
+      SYSTEMDRIVE: "C:",
+      TMPDIR: "/t",
+      PATH: "p",
+      PYTHONIOENCODING: "utf-8",
+      PYTHONDONTWRITEBYTECODE: "1",
+    });
+    expect(env).not.toHaveProperty("TWINPORT_FAKE_SECRET");
+  });
+
+  it("passes every PYTHON_ENV_VARS name defined in the parent", () => {
+    const parent = Object.fromEntries(PYTHON_ENV_VARS.map((name) => [name, `value-of-${name}`]));
+    const env = scanChildEnv(parent);
+    for (const name of PYTHON_ENV_VARS) expect(env[name]).toBe(`value-of-${name}`);
+  });
 });
