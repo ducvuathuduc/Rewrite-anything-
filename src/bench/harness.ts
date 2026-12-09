@@ -706,17 +706,20 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
     };
     const processes = new HarnessProcesses();
     const loadedAdditions = toolkitLoadedEntries(pluginSource, TOOLKIT_PLUGIN_ID, TOOLKIT_MCP_NAME);
-    const probe = (snapshot: string, codexHome: string, env: NodeJS.ProcessEnv): { inventory: ArmEntry[]; problem?: string } => {
+    const probe = (snapshot: string, codexHome: string, env: NodeJS.ProcessEnv, expectMcp?: string): { inventory: ArmEntry[]; problem?: string } => {
       const childEnv = buildChildEnv(env, { codexHome, heldOutPaths: [paths.private], keyValues: collectKeyValues({ env, root }) });
       let problem = "";
-      for (let attempt = 1; attempt <= PROBE_ATTEMPTS; attempt++) {
+      let last: ArmEntry[] | undefined;
+      for (let attempt = 1; attempt <= PROBE_ATTEMPTS + 1; attempt++) {
         try {
-          return { inventory: [...inspectArm(snapshot, codexHome), ...probeArm({ codex: command, codexHome, cwd: snapshot, env: childEnv })] };
+          last = [...inspectArm(snapshot, codexHome), ...probeArm({ codex: command, codexHome, cwd: snapshot, env: childEnv })];
+          // A server that is slow to start under load can miss one probe; probe again before comparing arms.
+          if (expectMcp === undefined || last.some((e) => e.kind === "mcp" && e.name === expectMcp && e.fingerprint === "loaded")) return { inventory: last };
         } catch (error) {
           problem = error instanceof Error ? error.message : String(error);
         }
       }
-      return { inventory: [], problem };
+      return last ? { inventory: last } : { inventory: [], problem };
     };
     const result = await runBenchmark({
       config, approval: approved, price, tasks, select, taskSetDigest, toolkitCommit: head, iteration: o.iteration ?? 1,
@@ -751,9 +754,9 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
           // codex exec cannot answer an approval prompt ("MCP tool call requires approval, but
           // approval policy is never"), so without this every Twinport tool call is refused.
           appendFileSync(join(armHome.codexHome, "config.toml"),
-            `\n[mcp_servers.${TOOLKIT_MCP_NAME}]\ncommand = "twinport-mcp"\nargs = []\ndefault_tools_approval_mode = "approve"\n`);
+            `\n[mcp_servers.${TOOLKIT_MCP_NAME}]\ncommand = "twinport-mcp"\nargs = []\nstartup_timeout_sec = 120\ndefault_tools_approval_mode = "approve"\n`);
         }
-        const { inventory, problem } = probe(snapshot, armHome.codexHome, env);
+        const { inventory, problem } = probe(snapshot, armHome.codexHome, env, arm === "toolkit" ? TOOLKIT_MCP_NAME : undefined);
         return {
           prompt: taskPrompt(task, registry.get(task.pair)),
           snapshot, snapshotDigest: treeDigest(snapshot), armHome, env,
