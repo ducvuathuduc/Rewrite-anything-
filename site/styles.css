@@ -740,7 +740,7 @@ hr {
 .home-hero {
   display: grid;
   align-content: center;
-  gap: var(--space-10);
+  gap: var(--space-5);
   min-height: calc(100svh - var(--topbar-h));
 }
 
@@ -760,7 +760,7 @@ hr {
 
 .home-flow {
   align-self: center;
-  padding: var(--space-5);
+  padding: var(--space-4);
   border: var(--border) solid var(--frame);
   border-radius: var(--radius-lg);
   background: var(--well);
@@ -784,7 +784,7 @@ hr {
   grid-template-columns: var(--pixel) 1fr;
   column-gap: var(--space-3);
   align-items: baseline;
-  padding: var(--space-3) 0;
+  padding: var(--space-2) 0;
   border-top: var(--border) solid var(--rule);
 }
 
@@ -910,6 +910,7 @@ hr {
   .home-hero {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: center;
+    gap: var(--space-10);
   }
 
   .home-flow {
@@ -918,6 +919,7 @@ hr {
 
   .home-flow li {
     grid-template-columns: var(--pixel) minmax(0, 1fr) auto;
+    padding: var(--space-3) 0;
   }
 
   .home-flow li span {
