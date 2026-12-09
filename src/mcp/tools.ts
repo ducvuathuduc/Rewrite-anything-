@@ -34,6 +34,7 @@ import { ToolchainMissingError, UnknownPairError } from "../adapters/registry.js
 import type { AdapterPair, SourceAdapter, TargetAdapter } from "../adapters/types.js";
 import { AuditLog } from "../audit.js";
 import { type EngineRunResult, runEngine, unitFileStem } from "../engine/engine-run.js";
+import { fixtureEvidence } from "../engine/fixture-file.js";
 import { Fuzzer } from "../engine/fuzzer.js";
 import { type EnvSupport, DEFAULT_LOCALE, DEFAULT_ZONE, SEED_MAX, createSecretTest, formatIssue } from "../engine/pinned-env.js";
 import { record, traceFileName } from "../engine/recorder.js";
@@ -41,7 +42,7 @@ import { fromRun, fromScan, mustRefuse, refuse } from "../engine/refuse.js";
 import { CASE_BUDGET_MAX, CASE_BUDGET_MIN, type RunConfig, resolveRunConfig, unitId } from "../engine/run-config.js";
 import { Sandbox, describeAction } from "../engine/sandbox.js";
 import type { Toolchain } from "../engine/trace-codec.js";
-import type { UnitRef, UnitSignature } from "../engine/types.js";
+import type { Case, UnitRef, UnitSignature } from "../engine/types.js";
 import { runEvidenceCheck, toOptions } from "../evidence/check.js";
 import { Guard } from "../guard.js";
 import type { GuardAction, GuardDecision } from "../types.js";
@@ -440,7 +441,12 @@ function proposeWrites(call: Call, sandbox: Sandbox, rel: string[]): void {
 const reportFiles = (unit: UnitRef): string[] => [`reports/${unitFileStem(unit)}.parity.json`, `reports/${unitFileStem(unit)}.parity.md`, "cost-ledger.json"];
 
 /** Toolchain version queries of the pair (recorded in the Audit_Log); a missing toolchain is "not found". Then the signature: a missing symbol is "not found". */
-async function prepare(call: Call, setup: EngineSetup, source: SourceAdapter): Promise<{ toolchain: Toolchain; signature: UnitSignature }> {
+async function prepare(
+  call: Call,
+  setup: EngineSetup,
+  source: SourceAdapter,
+  evidence?: readonly Case[],
+): Promise<{ toolchain: Toolchain; signature: UnitSignature }> {
   let toolchain: Toolchain;
   try {
     const results = await call.ctx.registry.checkToolchains(setup.pair.pair, { audit: setup.sandbox.audit });
@@ -453,7 +459,7 @@ async function prepare(call: Call, setup: EngineSetup, source: SourceAdapter): P
     throw e;
   }
   try {
-    return { toolchain, signature: await source.readSignature(setup.repoRoot, setup.unit) };
+    return { toolchain, signature: await source.readSignature(setup.repoRoot, setup.unit, evidence) };
   } catch (e) {
     throw notFound([{ field: "unit", message: `${unitId(setup.unit)}: ${(e as Error).message}` }]);
   }
@@ -568,7 +574,8 @@ const recordTool: Handler<"record"> = async (call, args) => {
   const setup: EngineSetup = { pair, unit, repoRoot, sandbox };
   const source = pair.source();
   try {
-    const { toolchain, signature } = await prepare(call, setup, source);
+    const fixture = paths.fixturePath === undefined ? undefined : { path: paths.fixturePath, text: readFileSync(paths.fixturePath) };
+    const { toolchain, signature } = await prepare(call, setup, source, fixture === undefined ? undefined : fixtureEvidence(fixture.text));
     const id = unitId(unit);
     if (pair.scanner !== undefined) {
       const signals = (await pair.scanner(repoRoot, signature)).map(fromScan);
@@ -578,7 +585,6 @@ const recordTool: Handler<"record"> = async (call, args) => {
       }
     }
     const fuzzPlan = new Fuzzer({ seed: config.fuzzSeed, caseBudget: config.caseBudget, typeMap: pair.typeMap }).plan(signature);
-    const fixture = paths.fixturePath === undefined ? undefined : { path: paths.fixturePath, text: readFileSync(paths.fixturePath) };
     const rec = await record({
       repoRoot,
       unit,

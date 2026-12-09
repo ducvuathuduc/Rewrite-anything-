@@ -12,7 +12,8 @@
 //   stops with SignatureError naming the parameter, with two exceptions:
 //   * a parameter typed `any`/`unknown` (an untyped JavaScript parameter, JSDoc
 //     `{*}`, TS `unknown`) gets the union of the value types its Real_Inputs
-//     show (literal test calls plus the `evidence` Cases, a fixture file) and
+//     show (literal test calls plus the `evidence` Cases, a fixture file; a
+//     `new Date(...)` test-call argument counts as datetime evidence) and
 //     is listed in `inferred`;
 //   * the longest trailing run of optional parameters with no Canonical form
 //     (an `options?` object) is omitted: never passed, listed in `omitted`.
@@ -448,8 +449,8 @@ export interface SignatureContext {
 
 /** The Canonical types the evidence shows at each parameter position, when any value was seen. */
 function evidenceTypes(absFile: string, unit: UnitRef, access: UnitAccess, ctx: SignatureContext): Array<CanonicalType | undefined> {
-  const positions: Canonical[][] = [];
-  const add = (args: readonly (Canonical | undefined)[]): void => {
+  const positions: Array<Array<{ t: CanonicalTag }>> = [];
+  const add = (args: readonly ({ t: CanonicalTag } | undefined)[]): void => {
     args.forEach((v, i) => {
       if (v !== undefined) (positions[i] ??= []).push(v);
     });
@@ -795,15 +796,30 @@ function isUnitCall(node: ts.CallExpression, bindings: CallBindings): boolean {
   );
 }
 
-/** The literal arguments of every call to the Unit in one test file, `undefined` where an argument is not literal. */
-function callArguments(testFile: string, text: string, unitAbsFile: string, access: UnitAccess): Array<Array<Canonical | undefined>> {
+/** A `new Date(...)` argument with any arguments is datetime evidence; its value need not be literal. */
+function dateTypeHint(expr: ts.Expression): { t: "datetime" } | undefined {
+  const e = unwrap(expr);
+  return ts.isNewExpression(e) && ts.isIdentifier(e.expression) && e.expression.text === "Date" ? { t: "datetime" } : undefined;
+}
+
+/**
+ * Type evidence from every call to the Unit in one test file: a literal's
+ * Canonical value, a bare `{t:"datetime"}` hint for `new Date(...)`, or
+ * `undefined` where an argument shows neither.
+ */
+function callArguments(
+  testFile: string,
+  text: string,
+  unitAbsFile: string,
+  access: UnitAccess,
+): Array<Array<Canonical | { t: "datetime" } | undefined>> {
   const sf = ts.createSourceFile(testFile, text, ts.ScriptTarget.Latest, true);
   const bindings = unitCallBindings(sf, testFile, unitAbsFile, access);
-  const out: Array<Array<Canonical | undefined>> = [];
+  const out: Array<Array<Canonical | { t: "datetime" } | undefined>> = [];
   if (bindings.direct.size === 0 && bindings.namespaces.size === 0) return out;
   const visit = (node: ts.Node): void => {
     if (ts.isCallExpression(node) && isUnitCall(node, bindings)) {
-      out.push(node.arguments.map((a) => (ts.isSpreadElement(a) ? undefined : literalCanonical(a, undefined))));
+      out.push(node.arguments.map((a) => (ts.isSpreadElement(a) ? undefined : (literalCanonical(a, undefined) ?? dateTypeHint(a)))));
     }
     ts.forEachChild(node, visit);
   };
