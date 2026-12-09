@@ -1,5 +1,54 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "17.4 [Coder] Property test for Catalog determinism, counts and naming": {
+      "status": "passed",
+      "lastRunTimestamp": 1796749083531
+    },
+    "5.4 [Coder] Property test for trace file canonical form and idempotence (mandatory)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796749875823
+    },
+    "8.5 [Coder] Property test for decimal normalisation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796750082760
+    },
+    "6.3 [Coder] Property test for Recorder determinism": {
+      "status": "passed",
+      "lastRunTimestamp": 1796750106862
+    },
+    "8.4 [Coder] Property test for numeric comparison": {
+      "status": "passed",
+      "lastRunTimestamp": 1796750177236
+    },
+    "8.3 [Coder] Property test for self-parity": {
+      "status": "passed",
+      "lastRunTimestamp": 1796750200204
+    },
+    "8.6 [Coder] Property test for integer overflow detection": {
+      "status": "passed",
+      "lastRunTimestamp": 1796750449355
+    },
+    "8.7 [Coder] Property test for Divergence precedence": {
+      "status": "passed",
+      "lastRunTimestamp": 1796750470620
+    },
+    "9.3 [Coder] Property test for Fuzzer determinism": {
+      "status": "passed",
+      "lastRunTimestamp": 1796751505340
+    },
+    "9.4 [Coder] Property test for Edge_Set coverage": {
+      "status": "passed",
+      "lastRunTimestamp": 1796751673478
+    },
+    "9.5 [Coder] Property test for shrinker monotonicity": {
+      "status": "passed",
+      "lastRunTimestamp": 1796752151635
+    },
+    "10.5 [Coder] Property test for audit chain integrity": {
+      "status": "passed",
+      "lastRunTimestamp": 1796752849925
+    }
+  },
   "executionHistory": {
     "1.1 [Kiro] Create the Pivot_Branch `feat/twinport` and the worktree layout": [
       {
@@ -11,6 +60,11 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742059086
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742260136
       }
     ],
     "1.2 [Coder] Add the product-name constant, MCP SDK dependency and the `twinport` bin entry": [
@@ -18,6 +72,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742047960
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742280007
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796743091209
       }
     ],
     "1.3 [Kiro] Run the USPTO search for \"Twinport\" and record it": [
@@ -25,6 +89,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742047970
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742281240
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796743091254
       }
     ],
     "1.4 [Coder] Add the Legacy_CLI regression check against commit `9860492`": [
@@ -32,6 +106,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742047986
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742282502
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796743091771
       }
     ],
     "2. Checkpoint: Phase 0": [
@@ -46,6 +130,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048015
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796743115846
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796744046449
       }
     ],
     "3.2 [Kiro] Implement adapter interfaces and the adapter registry mechanism": [
@@ -53,6 +147,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048025
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796744066013
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796745699572
       }
     ],
     "3.3 [Coder] Write fixture adapters, registry tests and the no-language-branch static check": [
@@ -60,6 +164,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048037
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796745735018
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796746439741
       }
     ],
     "4.1 [Kiro] Implement the child runner, harness protocol and run configuration": [
@@ -67,6 +181,26 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048049
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796745736034
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796746492475
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796746500558
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796747232880
       }
     ],
     "4.2 [Kiro] Extend the Guard and add the per-run sandbox output directory": [
@@ -74,6 +208,36 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048060
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796745737541
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796746440710
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796746442191
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796746493470
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796746501577
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796747233869
       }
     ],
     "4.3 [Kiro] Write the Pinned_Environment preambles for each harness": [
@@ -81,6 +245,36 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048071
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796745738530
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796746440731
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796746443208
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796746494471
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796746503040
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796747234866
       }
     ],
     "4.4 [Coder] Write the runner loops for Node, Python and Go": [
@@ -88,6 +282,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048085
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796747243851
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748114412
       }
     ],
     "4.5 [Coder] Test the child runner, harness protocol, Pinned_Environment and Guard extension": [
@@ -95,6 +299,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048095
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748129075
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748933275
       }
     ],
     "5.1 [Kiro] Implement the Trace_Codec": [
@@ -102,6 +316,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048107
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796747244849
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748115412
       }
     ],
     "5.2 [Coder] Write shared fast-check arbitraries": [
@@ -109,6 +333,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048118
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748127628
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748932266
       }
     ],
     "5.3 [Coder] Property test for trace entry round trip (mandatory)": [
@@ -116,6 +350,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048128
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749240035
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749955792
       }
     ],
     "5.4 [Coder] Property test for trace file canonical form and idempotence (mandatory)": [
@@ -123,6 +367,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048138
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749241561
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749958052
       }
     ],
     "5.5 [Coder] Example tests for the Trace_Codec": [
@@ -130,6 +384,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048149
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748129669
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748934168
       }
     ],
     "6.1 [Kiro] Implement the Recorder": [
@@ -137,6 +401,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048160
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748125586
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748929270
       }
     ],
     "6.2 [Coder] Example tests for the Recorder": [
@@ -144,6 +418,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048172
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749972067
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796750330106
       }
     ],
     "6.3 [Coder] Property test for Recorder determinism": [
@@ -151,6 +435,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048183
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749973070
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796750331078
       }
     ],
     "7.1 [Kiro] Implement the Replayer": [
@@ -158,6 +452,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048197
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749237531
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749954332
       }
     ],
     "7.2 [Coder] Example tests for the Replayer": [
@@ -165,6 +469,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048211
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751421565
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751912170
       }
     ],
     "8.1 [Kiro] Implement the Differ and the Numeric_Policy": [
@@ -172,6 +486,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048222
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748126579
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748930272
       }
     ],
     "8.2 [Coder] Example tests for the Differ": [
@@ -179,6 +503,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048235
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749242245
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749956784
       }
     ],
     "8.3 [Coder] Property test for self-parity": [
@@ -186,6 +520,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048247
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749974563
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796750332540
       }
     ],
     "8.4 [Coder] Property test for numeric comparison": [
@@ -193,6 +537,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048259
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749975577
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796750333531
       }
     ],
     "8.5 [Coder] Property test for decimal normalisation": [
@@ -200,6 +554,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048271
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749976542
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796750334970
       }
     ],
     "8.6 [Coder] Property test for integer overflow detection": [
@@ -207,6 +571,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048283
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796750341293
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796750547344
       }
     ],
     "8.7 [Coder] Property test for Divergence precedence": [
@@ -214,6 +588,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048293
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796750342138
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796750548339
       }
     ],
     "9.1 [Kiro] Implement the Fuzzer": [
@@ -221,6 +605,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048303
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749239024
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749953289
       }
     ],
     "9.2 [Coder] Example tests for the Fuzzer": [
@@ -228,6 +622,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048314
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751422575
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751913169
       }
     ],
     "9.3 [Coder] Property test for Fuzzer determinism": [
@@ -235,6 +639,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048326
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751423565
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751914665
       }
     ],
     "9.4 [Coder] Property test for Edge_Set coverage": [
@@ -242,6 +656,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048337
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751424379
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751915166
       }
     ],
     "9.5 [Coder] Property test for shrinker monotonicity": [
@@ -249,6 +673,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048353
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751936744
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752169781
       }
     ],
     "10.1 [Kiro] Implement the Parity_Gate and the engine run": [
@@ -256,6 +690,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048364
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796750556427
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751409685
       }
     ],
     "10.2 [Kiro] Extend the Stub_Gate markers to the P0 target languages": [
@@ -263,6 +707,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048374
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751420568
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751916168
       }
     ],
     "10.3 [Coder] Example and integration tests for the gate and the engine run": [
@@ -270,6 +724,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048386
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752179996
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752877550
       }
     ],
     "10.4 [Coder] Property test for the Parity_Gate verdict": [
@@ -277,6 +741,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048399
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752181453
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752878553
       }
     ],
     "10.5 [Coder] Property test for audit chain integrity": [
@@ -284,6 +758,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048411
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752182449
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752879551
       }
     ],
     "11. Checkpoint: engine core": [
@@ -298,6 +782,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048436
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796750557417
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751410679
       }
     ],
     "12.2 [Coder] Implement the Python adapter": [
@@ -305,6 +799,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048448
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796750558929
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751412187
       }
     ],
     "12.3 [Coder] Implement the Go target adapter": [
@@ -312,6 +816,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048460
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796750559911
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751413175
       }
     ],
     "12.4 [Kiro] Implement the Nondeterminism_Signal scanners for the source languages": [
@@ -319,6 +833,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048471
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796750561029
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751413992
       }
     ],
     "12.5 [Coder] Tests for the scanners": [
@@ -326,6 +850,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048482
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752183262
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752880548
       }
     ],
     "13.1 [Kiro] Register the four P0 Adapter_Pairs with their Type_Map and Error_Map": [
@@ -333,6 +867,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048493
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752179451
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752881409
       }
     ],
     "13.2 [Coder] Test the pair tables": [
@@ -340,6 +884,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048504
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796753975352
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796754835238
       }
     ],
     "13.3 [Coder] Offline parity test for TypeScript to Go (mandatory)": [
@@ -347,6 +901,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048516
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752892671
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796753961778
       }
     ],
     "13.4 [Coder] Offline parity test for Python to Go (mandatory)": [
@@ -354,6 +918,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048528
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752893653
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796753962792
       }
     ],
     "13.5 [Coder] Offline parity test for JavaScript to TypeScript (mandatory)": [
@@ -361,6 +935,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048541
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752894655
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796753964274
       }
     ],
     "13.6 [Coder] Offline parity test for Python to TypeScript (mandatory; first item in the Deadline cut order)": [
@@ -368,6 +952,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048555
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752896154
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796753965281
       }
     ],
     "14. Checkpoint: four pairs": [
@@ -382,6 +976,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048579
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752896808
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796753966002
       }
     ],
     "15.2 [Coder] MCP client integration test (mandatory)": [
@@ -389,6 +993,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048590
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796754843148
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796755776755
       }
     ],
     "15.3 [Coder] MCP secret transcript test (mandatory)": [
@@ -396,6 +1010,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048605
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796754844147
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796755777741
       }
     ],
     "15.4 [Coder] MCP error, approval and audit tests": [
@@ -403,6 +1027,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048615
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796754845151
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796755778741
       }
     ],
     "16. Checkpoint: MCP": [
@@ -417,6 +1051,31 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048637
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796745739371
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796746443773
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796746495051
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796746504051
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796747235870
       }
     ],
     "17.2 [Coder] Write the plugin shells and the catalog build, then render the plugins": [
@@ -424,6 +1083,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048647
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796753976352
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796754836239
       }
     ],
     "17.3 [Coder] Write the Catalog check": [
@@ -431,6 +1100,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048657
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796754846646
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796755779738
       }
     ],
     "17.4 [Coder] Property test for Catalog determinism, counts and naming": [
@@ -438,6 +1117,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048675
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748947228
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749225463
       }
     ],
     "17.5 [Coder] Offline plugin checks (mandatory)": [
@@ -445,6 +1134,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048687
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796754847184
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796755780670
       }
     ],
     "18.1 [Kiro] Run `claude plugin validate` and record it": [
@@ -452,6 +1151,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048699
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796757346837
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796763292268
       }
     ],
     "18.2 [Kiro] Run the Claude Code, Codex and Cursor install steps once and record them": [
@@ -459,6 +1168,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048711
+      },
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796780008841
+      },
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796781031970
       }
     ],
     "19. Checkpoint: plugins and Catalog": [
@@ -473,6 +1192,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048736
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796755788670
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796757339613
       }
     ],
     "20.2 [Coder] Implement the remaining commands and flag plumbing": [
@@ -480,6 +1209,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048748
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796757347340
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796763293258
       }
     ],
     "20.3 [Coder] CLI tests (help test mandatory)": [
@@ -487,6 +1226,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048760
+      },
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796780009851
+      },
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796781032035
       }
     ],
     "20.4 [Kiro] Record and gate the date-fns `isValid` Unit against the existing Go port": [
@@ -494,6 +1243,26 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048772
+      },
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796780010835
+      },
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796781210212
+      },
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796781214024
+      },
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796783237613
       }
     ],
     "20.5 [Kiro] Run live ports for at least three public Units per P0 pair": [
@@ -501,6 +1270,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048784
+      },
+      {
+        "executionId": "df6d703b-f085-4a9a-bcc9-2da4f9f6711f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796783640096
+      },
+      {
+        "executionId": "df6d703b-f085-4a9a-bcc9-2da4f9f6711f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796785555059
       }
     ],
     "20.6 [Kiro] Run the CLI and MCP install commands once and record them": [
@@ -508,6 +1287,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048798
+      },
+      {
+        "executionId": "df6d703b-f085-4a9a-bcc9-2da4f9f6711f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796783640773
+      },
+      {
+        "executionId": "df6d703b-f085-4a9a-bcc9-2da4f9f6711f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796785556623
       }
     ],
     "21. Checkpoint: CLI": [
@@ -522,6 +1311,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048822
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796744067019
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796745700566
       }
     ],
     "22.2 [Kiro] Source the real Task_Set": [
@@ -529,6 +1328,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048837
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796753977072
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796754836862
       }
     ],
     "22.3 [Kiro] Implement and apply the seeded Dev/Test split": [
@@ -536,6 +1345,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048850
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796755789217
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796757340026
       }
     ],
     "22.4 [Coder] Tests for the split": [
@@ -543,6 +1362,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048862
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796757348835
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796763294258
       }
     ],
     "22.5 [Kiro] Record Held_Out_Traces into private storage": [
@@ -550,6 +1379,26 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048875
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796757349835
+      },
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796775917834
+      },
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796775959779
+      },
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796780004335
       }
     ],
     "22.6 [Coder] Write the benchmark leak check (mandatory)": [
@@ -557,6 +1406,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048885
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796757350456
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796763294852
       }
     ],
     "23.1 [Owner] Approve the benchmark setup in writing": [
@@ -564,6 +1423,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048897
+      },
+      {
+        "executionId": "df6d703b-f085-4a9a-bcc9-2da4f9f6711f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796783636636
+      },
+      {
+        "executionId": "df6d703b-f085-4a9a-bcc9-2da4f9f6711f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796785551597
       }
     ],
     "23.2 [Coder] Write the Codex driver and transcript redaction": [
@@ -571,6 +1440,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048908
+      },
+      {
+        "executionId": "df6d703b-f085-4a9a-bcc9-2da4f9f6711f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796783637589
+      },
+      {
+        "executionId": "df6d703b-f085-4a9a-bcc9-2da4f9f6711f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796785553069
       }
     ],
     "23.3 [Kiro] Implement the harness orchestration and the arm configuration check": [
@@ -578,6 +1457,11 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048921
+      },
+      {
+        "executionId": "df6d703b-f085-4a9a-bcc9-2da4f9f6711f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796785566081
       }
     ],
     "23.4 [Kiro] Implement the scorer": [
@@ -585,6 +1469,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742048931
+      },
+      {
+        "executionId": "df6d703b-f085-4a9a-bcc9-2da4f9f6711f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796783639089
+      },
+      {
+        "executionId": "df6d703b-f085-4a9a-bcc9-2da4f9f6711f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796785554054
       }
     ],
     "23.5 [Kiro] Implement the Benchmark_Table generator": [
@@ -683,6 +1577,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742049088
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796742282955
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796743092373
       }
     ],
     "27.2 [Kiro] Write the Style_Guide": [
@@ -690,6 +1594,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742049100
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796743115822
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796744047436
       }
     ],
     "27.3 [Kiro] Build the Visual_System, logo and pixel wordmark": [
@@ -697,6 +1611,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742049112
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796744068509
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796745702567
       }
     ],
     "27.4 [Coder] Extend the site build into the docs generator": [
@@ -704,6 +1628,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742049129
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796746504722
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796747236709
       }
     ],
     "27.5 [Kiro] Write the Homepage": [
@@ -711,6 +1645,11 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742049138
+      },
+      {
+        "executionId": "df6d703b-f085-4a9a-bcc9-2da4f9f6711f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796785567574
       }
     ],
     "27.6 [Kiro] Write the Docs_Site pages": [
@@ -718,6 +1657,11 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742049150
+      },
+      {
+        "executionId": "df6d703b-f085-4a9a-bcc9-2da4f9f6711f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796785568573
       }
     ],
     "27.7 [Kiro] Put the published benchmark numbers on the Homepage and the Benchmark page": [
@@ -732,6 +1676,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742049171
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796747245859
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748116900
       }
     ],
     "28.2 [Coder] Property test for the claim check": [
@@ -739,6 +1693,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742049183
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748948724
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749226454
       }
     ],
     "28.3 [Coder] Example tests for the claim check": [
@@ -746,6 +1710,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742049193
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748949143
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749227348
       }
     ],
     "28.4 [Coder] Implement the site check": [
@@ -753,6 +1727,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742049203
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796747246480
+      },
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748117368
       }
     ],
     "28.5 [Kiro] Run the overlap check": [
@@ -788,6 +1772,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742049254
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796743115806
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796744048931
       }
     ],
     "30.2 [Kiro] Run one smoke render per Demo_Tool": [
@@ -795,6 +1789,16 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742049266
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796744069013
+      },
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796745703565
       }
     ],
     "30.3 [Kiro] Record and render the Demo_GIF": [
@@ -802,6 +1806,11 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742049276
+      },
+      {
+        "executionId": "df6d703b-f085-4a9a-bcc9-2da4f9f6711f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796785569600
       }
     ],
     "30.4 [Owner] Watch the Demo_GIF at 1x": [
@@ -837,6 +1846,11 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742049332
+      },
+      {
+        "executionId": "df6d703b-f085-4a9a-bcc9-2da4f9f6711f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796785570405
       }
     ],
     "32.2 [Coder] Extend the evidence check to the site, table and demo inputs": [
@@ -879,6 +1893,26 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742049403
+      },
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796775917869
+      },
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796775960167
+      },
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796775963439
+      },
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796780005318
       }
     ],
     "34.2 [Kiro] Apply the Deadline cut order and finish the roadmap": [
@@ -949,6 +1983,118 @@
         "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796742049514
+      }
+    ],
+    "1. Phase 0: Pivot_Branch, worktree layout, name constant and legacy guard": [
+      {
+        "executionId": "f1d5df34-7d98-42b8-911c-cfda5d1cd1eb",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796743091784
+      }
+    ],
+    "3. Engine core: Canonical_Value, adapter interfaces and registry": [
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796746439760
+      }
+    ],
+    "4. Engine core: runner harness, child-process runner and Pinned_Environment": [
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796748933295
+      }
+    ],
+    "5. Engine core: Trace_Codec": [
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796749958067
+      }
+    ],
+    "6. Engine core: Recorder": [
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796750331095
+      }
+    ],
+    "8. Engine core: Differ, Numeric_Policy and Error_Map comparison": [
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796750548358
+      }
+    ],
+    "7. Engine core: Replayer": [
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796751912183
+      }
+    ],
+    "9. Engine core: Fuzzer, Edge_Set and shrinker": [
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752169796
+      }
+    ],
+    "10. Engine core: Parity_Gate and the guard, audit, refuse, stub and cost chain": [
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752879562
+      }
+    ],
+    "12. Four pairs: language adapters": [
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796752880561
+      }
+    ],
+    "13. Four pairs: registration and offline parity tests": [
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796754835249
+      }
+    ],
+    "15. MCP_Server": [
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796755778753
+      }
+    ],
+    "17. Plugins and Catalog: Catalog_Generator and plugin packages": [
+      {
+        "executionId": "d2045c94-9636-404a-ab03-d82152be421f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796755780682
+      }
+    ],
+    "22. Benchmark: Task_Set sourcing, Held_Out_Traces and Dev/Test split": [
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796780004346
+      }
+    ],
+    "18. Plugins and Catalog: validation and install runs on this machine": [
+      {
+        "executionId": "0ff46dfd-2c9b-40e1-b40d-d116e7121dbe",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796781031986
+      }
+    ],
+    "20. Toolkit_CLI": [
+      {
+        "executionId": "df6d703b-f085-4a9a-bcc9-2da4f9f6711f",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796785556641
       }
     ]
   }

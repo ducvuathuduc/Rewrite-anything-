@@ -790,6 +790,11 @@
         "executionId": "2d90cd31-9a6e-407d-8382-c258a9f7b058",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796698020297
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796731783020
       }
     ],
     "19.1 Implement the patch writer `[CodeBuddy]` (worktree `..\\inferathon-wt\\19.1`)": [
@@ -819,6 +824,11 @@
         "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796730662288
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796731783265
       }
     ],
     "20.1 Implement the ledger and totals `[Kiro]` (money math)": [
@@ -876,6 +886,11 @@
         "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796730662269
+      },
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796731770682
       }
     ],
     "22.2 Export, scan and link the PDF `[Owner]` export and review, `[Kiro]` link": [
@@ -979,6 +994,20 @@
         "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
         "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
         "timestamp": 1796728816998
+      }
+    ],
+    "16.5 Deploy the homepage to Cloudflare Pages `[Owner]` wrangler login, `[Kiro]` deploys and records": [
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796731771465
+      }
+    ],
+    "18. Stub_Gate (Requirement 6, P1)": [
+      {
+        "executionId": "4747a43b-5855-4c5b-9c5b-d310465e25ca",
+        "chatSessionId": "sess_bd325dc4-1fc7-4e67-9749-add92f68d79c",
+        "timestamp": 1796731783032
       }
     ]
   }

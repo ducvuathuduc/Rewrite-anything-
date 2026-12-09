@@ -26,10 +26,12 @@
 
   function mark(btn, text, state) {
     btn.textContent = text;
+    btn.setAttribute("aria-label", text);
     btn.setAttribute("data-state", state);
     window.clearTimeout(btn._reset);
     btn._reset = window.setTimeout(function () {
       btn.textContent = "Copy";
+      btn.setAttribute("aria-label", "Copy commands");
       btn.removeAttribute("data-state");
     }, 2000);
   }
@@ -41,7 +43,7 @@
     btn.hidden = false;
     btn.setAttribute("aria-label", "Copy commands");
     btn.addEventListener("click", function () {
-      var text = code.textContent;
+      var text = code.textContent.trim();
       var done = function () {
         mark(btn, "Copied", "done");
         announce("Copied to clipboard");

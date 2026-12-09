@@ -1,13 +1,14 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/header-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/header-light.svg">
-    <img src="docs/assets/header-light.svg" alt="Verifiable Migration Agent. Port the code. Prove the port." width="720">
-  </picture>
+    <source media="(prefers-color-scheme: dark)" srcset="site/assets/wordmark-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="site/assets/wordmark-light.svg">
+    <img src="site/assets/wordmark-light.svg" alt="Twinport wordmark in pixel lettering with the tagline Port the code. Prove the port." width="224">
+  </picture><br>
+  <sub>Port the code. Prove the port.</sub>
 </p>
 
 <p align="center">
-  <a href="#demo"><img alt="Demo video" src="https://img.shields.io/badge/demo-video-FF8A2A?style=for-the-badge&labelColor=0B0B0C"></a>
+  <a href="#demo"><img alt="Demo recording" src="https://img.shields.io/badge/demo-recording-FF8A2A?style=for-the-badge&labelColor=0B0B0C"></a>
   <a href="https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked"><img alt="Infer-a-thon entry" src="https://img.shields.io/badge/Infer--a--thon-entry-D43DD0?style=for-the-badge&labelColor=0B0B0C"></a>
   <a href="https://nodejs.org/"><img alt="Node 20+" src="https://img.shields.io/badge/node-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=0B0B0C"></a>
   <a href="https://go.dev/"><img alt="Go 1.23+" src="https://img.shields.io/badge/go-1.23%2B-00ADD8?style=for-the-badge&logo=go&logoColor=white&labelColor=0B0B0C"></a>
@@ -15,76 +16,185 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3A78FF?style=for-the-badge&labelColor=0B0B0C"></a>
 </p>
 
-# Verifiable Migration Agent
+# Twinport
 
 > Built for the [Infer-a-thon](https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked) (Agentic Engineering track) on [Superlinked SIE](https://superlinked.com/docs).
 
-**A migration agent that ports date-fns functions from TypeScript to Go and lets go build and go test decide when a port is done.**
+**Twinport, formerly Verifiable Migration Agent, ports deterministic functions between languages and checks the target against the source.**
 
-With StepFun step-5 pinned, both arms of the `isValid` A/B pass 5<!--@ab-isValid-with-sie-run-mxegkwb4-416397-tests-passed-->/5<!--@ab-isValid-with-sie-run-mxegkwb4-416397-tests-total--> Go tests in every run, and the with-SIE prompt costs 3,888<!--@ab-isValid-with-sie-run-mxegkwb4-416397-input-tokens--> input tokens against 801<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-input-tokens--> without SIE. On `format`, the hard case, no run passes every test after 3<!--@ab-format-with-sie-run-mxegllvt-730b55-repairs--> repairs, and the with-SIE pass share swings from run to run. Each arm has fewer than five runs, so these are single observations, not a measured effect.
+In live LLM runs with StepFun step-5 pinned, both arms of the `isValid` A/B pass 5<!--@ab-isValid-with-sie-run-mxegkwb4-416397-tests-passed-->/5<!--@ab-isValid-with-sie-run-mxegkwb4-416397-tests-total--> Go tests in every run, and the with-SIE prompt costs 3,888<!--@ab-isValid-with-sie-run-mxegkwb4-416397-input-tokens--> input tokens against 801<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-input-tokens--> without SIE. On `format`, the hard case, no run passes every test after 3<!--@ab-format-with-sie-run-mxegllvt-730b55-repairs--> repairs, and the with-SIE pass share swings from run to run. Each arm has fewer than five runs, so these are single observations, not a measured effect.
 
-**Use it with a live SIE key, a live LLM provider and a Go toolchain.** The target is date-fns pinned at commit `a9739fb3e5384a810e90d7376446f6d84ecc5029`. Without keys the agent can still run a mock-LLM rehearsal, but its pass counts say nothing about model quality ([Results](#results)).
+**Use it with a live SIE key, a live LLM provider and a Go toolchain.** The target is date-fns pinned at commit `a9739fb3e5384a810e90d7376446f6d84ecc5029`. The legacy demo also has an offline mock LLM mode for rehearsals ([Results](#results)).
 
 [Quick start](#quick-start) · [Results](#results) · [The idea](#the-idea) · [Usage](docs/usage.md) · [Evidence](docs/evidence/README.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-> Alpha. The agent runs `go build` and `go test` on model-written Go code with your user permissions. Writes go to the sandbox output directory and each one needs `--approve`. Mock-LLM results published in this file: none. Every number below comes from a live LLM run.
+> Alpha. The agent runs `go build` and `go test` on model-written Go code with your user permissions. Writes go to the sandbox output directory and each one needs `--approve`. Mock-LLM results published in this file: none. The results label live LLM runs and local replays.
 
 <p align="center">
-  <img src="docs/assets/results-chart.svg" width="900" alt="Bar chart of the StepFun step-5 A/B runs in three panels: tests passed of total, total tokens, and verify time, with SIE against without SIE. isValid has three runs per arm and every run passes. format has four runs per arm; one without-SIE run failed and has no bar.">
+  <img src="docs/assets/results-chart.svg" width="900" alt="Results chart with three panels, tests passed (passed of total), total tokens (input plus output) and verify time in seconds, comparing the with-SIE arm against the without-SIE arm. isValid, N = 3 per arm. isValid, with SIE run 1: tests passed 5/5; total tokens 4,622; verify time 8.052 s. isValid, with SIE run 2: tests passed 5/5; total tokens 4,603; verify time 1.542 s. isValid, with SIE run 3: tests passed 5/5; total tokens 4,484; verify time 1.192 s. isValid, without SIE run 1: tests passed 5/5; total tokens 1,234; verify time 1.145 s. isValid, without SIE run 2: tests passed 5/5; total tokens 1,573; verify time 1.324 s. isValid, without SIE run 3: tests passed 5/5; total tokens 1,658; verify time 1.175 s. format, N = 4 per arm. format, with SIE run 1: tests passed 61/85; total tokens 42,730; verify time 1.427 s. format, with SIE run 2: tests passed 147/168; total tokens 42,078; verify time 2.091 s. format, with SIE run 3: tests passed 17/87; total tokens 42,688; verify time 2.276 s. format, with SIE run 4: tests passed 47/68; total tokens 43,127; verify time 2.146 s. format, without SIE run 1: tests passed 45/88; total tokens 36,816; verify time 1.489 s. format, without SIE run 2: tests passed failed; total tokens failed; verify time failed. format, without SIE run 3: tests passed 45/85; total tokens 38,514; verify time 2.238 s. format, without SIE run 4: tests passed 44/88; total tokens 37,952; verify time 2.093 s.">
 </p>
 
 ## News
 
-- **[2026.12.08]** Pinned StepFun step-5 for the A/B runs, after the Fireworks `auto` router answered the two arms with different models. Results are in [Results](#results).
-- **[2026.12.08]** Mirrored every A/B and demo run into `docs/evidence/`, each with its report, results and hash-chained audit log.
-- **[2026.12.08]** Geek Room moved the Infer-a-thon deadline to 9 Dec 2026.
+- **[2026.12.09]** Twinport added source recording and parity checks for the [language pairs](#language-pairs) below.
+- **[2026.12.08]** The TypeScript-to-Go trial pinned StepFun step-5 for the comparable arms. See [Results](#results).
 
 ## Install
 
-You need Node.js 20 or later, Git, and Go 1.23 or later. The commands below use a POSIX shell; on Windows, use Git Bash or WSL. The agent uses `GO_BIN` if set, then `~/.local/go/bin/go`, then `go` on `PATH`.
+Use Node.js 20 or later and Git. To replay a Go port, use Go 1.23 or later. Twinport looks for `GO_BIN`, then `~/.local/go/bin/go`, then `go` on `PATH`.
+
+Clone the repository and follow the CLI instructions before connecting an agent.
 
 ```bash
 git clone https://github.com/ducvuathuduc/inferathon-migration-agent.git
 cd inferathon-migration-agent
-npm ci
-npm run build
 ```
 
-The agent reads date-fns from `vendor/date-fns`, which is gitignored and never written to. Clone it at the pinned commit:
+### Install in your agent
+
+#### Claude Code
+
+Add your Twinport clone as a marketplace, then install its plugin. Substitute your clone path for `<repo>`.
+
+The local install is verified in the [Claude Code transcript](docs/evidence/install/claude-2026-12-09.txt). The placeholder command block is **not run** as shown.
+
+~~~bash
+claude plugin marketplace add "<repo>"
+claude plugin install twinport@twinport
+~~~
+
+The GitHub marketplace form is **not verified**. Open a new Claude Code session and find the `port` skill and Twinport MCP tools.
+
+#### Codex
+
+##### Plugin
+
+Add your Twinport clone as a marketplace, then install its plugin. Substitute your clone path for `<repo>`.
+
+The local install is verified in the [Codex plugin transcript](docs/evidence/install/codex-plugin-2026-12-09.txt). The placeholder command block is **not run** as shown.
+
+~~~bash
+codex plugin marketplace add "<repo>"
+codex plugin add twinport@twinport
+~~~
+
+The GitHub marketplace form is **not verified**.
+
+##### Repo-local skills
+
+From your project root, create `.agents/skills` and copy the Twinport skill directories into it. Substitute your Twinport clone path for `<repo>`.
+
+The local setup is verified in the [Codex repo-local transcript](docs/evidence/install/codex-agents-skills-2026-12-09.txt). This portable command block is **not run** as shown.
+
+~~~powershell
+New-Item -ItemType Directory -Force .agents/skills | Out-Null
+Copy-Item -Recurse "<repo>/plugins/codex/skills/*" .agents/skills/
+codex mcp add twinport -- twinport-mcp
+~~~
+
+Copy the Twinport parity block from `plugins/codex/AGENTS.md` into your own `AGENTS.md`. Keep the rest of your project instructions.
+
+#### Cursor
+
+Add the Twinport entry to your project configuration or your user configuration. Set `SIE_API_KEY` in your environment if you use SIE.
+
+##### Project configuration
+
+Merge this entry into `.cursor/mcp.json` in your project. See the [Cursor project transcript](docs/evidence/install/cursor-2026-12-09.txt).
+
+```json
+{
+  "mcpServers": {
+    "twinport": {
+      "command": "twinport-mcp",
+      "args": [],
+      "env": {
+        "SIE_API_KEY": "${env:SIE_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+Approve the server and list its tools. The transcript records both commands. This command block is **not run** in the site's command index.
+
+~~~bash
+cursor-agent mcp enable twinport
+cursor-agent mcp list-tools twinport
+~~~
+
+##### Global configuration
+
+Merge this entry into `~/.cursor/mcp.json` to use the server across projects. Global configuration and Cursor plugin directory loading are **not verified**.
+
+```json
+{
+  "mcpServers": {
+    "twinport": {
+      "command": "twinport-mcp",
+      "args": [],
+      "env": {
+        "SIE_API_KEY": "${env:SIE_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+#### MCP
+
+Add Twinport as a stdio server. The [local install transcript](docs/evidence/install/cli-mcp-2026-12-09.txt) records Claude Code connecting to it.
+
+The command is **not run** in the site's command index.
+
+~~~bash
+claude mcp add twinport -- twinport-mcp
+~~~
+
+For another stdio client, set the command to `twinport-mcp` with no arguments. Pass keys through environment variables.
+
+#### CLI
+
+From your Twinport clone, build and pack the local package. Install the tarball to put `twinport` and `twinport-mcp` on your path.
+
+The global install below was **not run**. The [local package transcript](docs/evidence/install/cli-mcp-2026-12-09.txt) verifies a prefixed install.
+
+~~~bash
+npm ci
+npm run build
+npm pack
+npm install -g ./inferathon-migration-agent-0.1.0.tgz
+~~~
+
+Registry installation and `npx twinport` are **not verified**.
+
+## Quick start
+
+Replay the committed TypeScript-to-Go trace against the Go port. The source revision is date-fns `a9739fb3e5384a810e90d7376446f6d84ecc5029`.
 
 ```bash
 git clone https://github.com/date-fns/date-fns.git vendor/date-fns
 git -C vendor/date-fns checkout a9739fb3e5384a810e90d7376446f6d84ecc5029
+twinport gate --pair "typescript->go" --unit "pkgs/core/src/isValid/index.ts#isValid" --repo vendor/date-fns --trace docs/evidence/pairs/ts-go/isValid/record-run/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.trace --port-dir docs/evidence/pairs/ts-go/isValid/port --budget 100 --approve
 ```
 
-For live runs, copy `.env.example` to `.env` (gitignored) and fill in `SIE_API_KEY` and `STEPFUN_API_KEY` (or `FIREWORKS_API_KEY`). Keys never go in a tracked file.
+The parity report lists the recorded and fuzzed cases, any divergences, and the verdict. See the [recorded gate run](docs/evidence/pairs/ts-go/isValid/README.md).
 
-## Quick start
-
-```bash
-node dist/cli.js plan                                              # AST dependency graph -> plan.json
-node dist/cli.js ab isValid --stepfun-llm --approve --difficulty trivial   # both A/B arms, live SIE + live LLM
-node dist/cli.js demo --stepfun-llm --approve                      # Case 1, Case 2, Case 3, blocked push
-node dist/cli.js report <run-id>                                   # print the run report
-
-node dist/cli.js demo --mock-llm --approve --local-context         # offline rehearsal, no keys, mock LLM
-```
-
-Each run writes `report.md`, `results.json` and `audit.jsonl` to `runs/<run-id>/`. Every command and flag is in [docs/usage.md](docs/usage.md).
+For the original SIE trial, use `node dist/cli.js`. Set `SIE_API_KEY` and `STEPFUN_API_KEY` or `FIREWORKS_API_KEY` outside tracked files before a live run. See [legacy usage](docs/usage.md).
 
 ## Demo
 
-<img src="docs/assets/demo.gif" alt="Terminal recording: node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5 prints each step as it runs: plan, SIE context (3 calls), generate with stepfun/step-5, guard allowed G-ALLOW-WRITE, write isValid.go and isValid_test.go, verify go build pass and go test 5/5, stub gate passed, audit chain intact; it ends with migrate isValid: pass, build: pass, tests: 5/5, repairs: 0.">
+<img src="docs/assets/demo.gif" alt="Terminal runs node dist/toolkit-cli.js gate for javascript-to-typescript index.js#escapeHtml. The verifier reports parity after replaying recorded and fuzzed cases, with zero divergences.">
 
-<sub>Command: <code>node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5</code> | Model: step-5 (returned by the StepFun provider), live LLM, with-SIE arm | Result: build pass, 5<!--@gif-run-mxendsfx-d594f5-tests-passed-->/5<!--@gif-run-mxendsfx-d594f5-tests-total--> Go tests pass, 0<!--@gif-run-mxendsfx-d594f5-repairs--> repairs | Playback: 1x, pauses longer than 3 s cut to 3 s (the SIE context call took 4.0 s and the LLM call 6.0 s; the run took 11.6 s, the GIF lasts 12.7 s) | Run: <a href="docs/evidence/run-mxendsfx-d594f5/report.md">run-mxendsfx-d594f5</a> | Recorded with <code>scripts/record-cast.ts</code>, rendered with agg 1.9.0</sub>
+The GIF shows run `cli-20261209-070857-6aaf7f`. Twinport replayed 135<!--@demo-gate-escapeHtml-replayed--> cases and found 0<!--@demo-gate-escapeHtml-divergences--> divergences. The gate ran locally on a port generated by StepFun `step-5` (live LLM). The recording trims the wait before the verdict. [Parity report](docs/evidence/cli-20261209-070857-6aaf7f/index.js_escapeHtml-ebc5ff98e839.parity.md) · [Terminal cast](demo/gif-cast.cast)
 
-The demo video is being recorded. Until it is published, the shot list and the exact commands are in [docs/demo-video-script.md](docs/demo-video-script.md), and the GIF's cast file is [docs/demo-recording/isvalid.cast](docs/demo-recording/isvalid.cast).
+The earlier TypeScript-to-Go run with SIE and StepFun `step-5` (live LLM) passed 5<!--@gif-run-mxendsfx-d594f5-tests-passed-->/5<!--@gif-run-mxendsfx-d594f5-tests-total--> Go tests with 0<!--@gif-run-mxendsfx-d594f5-repairs--> repairs. [Run report](docs/evidence/run-mxendsfx-d594f5/report.md) · [Terminal cast](docs/demo-recording/isvalid.cast)
 
-The demo runs four steps in one process: Case 1 ports `isValid`, Case 2 ports `format`, Case 3 picks an unclear function and refuses it, and a final step asks the guard to `git push` to upstream date-fns. The results of the recorded live run are under [Results](#results).
+The full demo video is pending. The [shot list](docs/demo-video-script.md) records the original TypeScript-to-Go sequence. Its live results are in [Results](#results).
 
 ## The idea
 
-A migration agent that trusts model text produces code with a log attached. This agent splits the work: SIE finds the context, the LLM writes the Go, and only the compiler and the test run decide whether the port counts.
+Twinport records the original function, replays the same inputs against the port and fuzzes both with fresh inputs. The parity gate reports differences in returned values, error kinds and output. The diagram shows the original TypeScript-to-Go migration loop used for the SIE trial.
 
 <p align="center">
   <img src="docs/assets/architecture.svg" width="900" alt="Run loop in nine steps: plan, classify (SIE), context (SIE), generate (LLM), guard, write, verify, repair (LLM) and audit log. A dashed arrow loops from repair back to guard, at most three times. Blue marks SIE steps, amber marks LLM steps, grey marks local steps.">
@@ -99,15 +209,34 @@ A migration agent that trusts model text produces code with a log attached. This
 | What to do with an unclear function | port it anyway | refuse it, write zero files, and log the reason |
 | What happened, in order | a chat transcript | an append-only JSONL audit log with a SHA-256 hash chain |
 
-The source checkout is read-only. SIE and the LLM never swap jobs. If a claim has no audit-log line, the run report does not make it.
+Twinport reads the source checkout and writes approved output to its sandbox. The audit log records the gate verdict and guard decisions.
 
 ## Results
 
-Every number in this section comes from a live run mirrored under `docs/evidence/<run-id>/` and listed in [docs/evidence/evidence-index.json](docs/evidence/evidence-index.json). `npm run evidence-check` compares each printed value with its source file and verifies every audit chain.
+Twinport checks single-process deterministic units. The refusal path stops units with a nondeterminism signal before the port step. Concurrency parity remains outside the checks.
 
-### With SIE against without SIE
+### Language pairs
 
-The table below is copied from [docs/evidence/ab-table.md](docs/evidence/ab-table.md), which `npm run ab-table` generates. Group 2 is the comparable one: both arms used StepFun step-5. The chart above plots that group.
+These live LLM ports used StepFun step-5. The counts are distinct units with a final parity verdict over distinct units run. Each link opens a run report. The [pair evidence index](docs/evidence/pairs/README.md) lists the attempts and final verdicts.
+
+| Language pair | Status | Units at parity / units run | Evidence |
+|---|---|---|---|
+| TypeScript to Go | verified | 4/4 | [date-fns isValid](docs/evidence/pairs/ts-go/isValid/README.md) |
+| Python to Go | verified | 3/3 | [inflection ordinal](docs/evidence/pairs/py-go/ordinal/README.md) |
+| JavaScript to TypeScript | verified | 3/3 | [escapeHtml](docs/evidence/pairs/js-ts/escapeHtml/README.md) |
+| Python to TypeScript | verified | 3/4 | [inflection ordinal](docs/evidence/pairs/py-ts/ordinal/README.md) |
+
+### Codex benchmark
+
+A scored comparison requires paired baseline and Toolkit runs on the held-out split. The scored benchmark was **not run**. There are no paired scores or failed scored runs to report.
+
+The TypeScript-to-Go trial below links measured results to the individual live runs and to the [Evidence Index](docs/evidence/evidence-index.json). `npm run evidence-check` compares marked values with their source files and verifies audit chains.
+
+### TypeScript to Go
+
+#### With SIE against without SIE
+
+The live LLM results below come from [docs/evidence/ab-table.md](docs/evidence/ab-table.md), which `npm run ab-table` generates. Group 2 is the comparable one: both arms used StepFun step-5. The chart above plots that group.
 
 N is the number of live runs each row summarises. Every run is listed with its own run id and token limit. Rows with N below 5 are single observations: a difference between the with-SIE and without-SIE arms of such a function is one observation, not an effect measured over repeated runs. A row marked failed got a provider error or no Go code; the reason follows the word failed, and its compile, test and verify-time cells are left empty, not set to zero. Verify time is the wall time of go build plus go test for the final attempt. A function whose two arms report different model names is marked "not comparable: model mismatch", and no difference is stated for it. SIE shows the credit SIE reported for the with-SIE run, or its call count per capability with the label credit not reported; the without-SIE arm makes 0 SIE calls. Rows run under different shared settings (requested model, template, temperature, output-token limit) are in separate groups.
 
@@ -145,7 +274,7 @@ What the step-5 group shows:
 - `format`, four runs per arm: no run passes all of its tests after 3<!--@ab-format-without-sie-run-mxegllvv-189acc-repairs--> repairs. With SIE, the pass share varies widely, from 17<!--@ab-format-with-sie-run-mxehl2o1-3302c7-tests-passed-->/87<!--@ab-format-with-sie-run-mxehl2o1-3302c7-tests-total--> to 147<!--@ab-format-with-sie-run-mxehl0ij-45963a-tests-passed-->/168<!--@ab-format-with-sie-run-mxehl0ij-45963a-tests-total-->. Without SIE, the three runs that produced code sit near half, and one run failed with no Go content.
 - Each arm has fewer than five runs, so each row is a single observation. Read the format rows as a wide spread with SIE and a narrow one without, not as a gain or a loss.
 
-### Demo run, cases 1 to 3
+#### Demo run, cases 1 to 3
 
 Demo run `run-mxelt85a-03dabe`, live LLM (StepFun step-5), without-SIE context, recorded in [its report](docs/evidence/run-mxelt85a-03dabe/report.md):
 
@@ -161,22 +290,29 @@ Demo run `run-mxelt85a-03dabe`, live LLM (StepFun step-5), without-SIE context, 
 - **The Fireworks rows are not comparable.** The `auto` router answered the with-SIE `isValid` arm with deepseek-v4p1-flash-1017-ultrafast and the without-SIE arm with glm-5p3, so that pair is marked "not comparable: model mismatch". StepFun step-5 was pinned for group 2 for this reason.
 - **Token counts cover the final LLM call only.** Repair calls are not added in, so a `format` run with repairs used more tokens than its row shows.
 - **The `format` test suites differ per run.** The model writes its own Go tests, so totals range from 68<!--@ab-format-with-sie-run-mxehutth-2ea376-tests-total--> to 168<!--@ab-format-with-sie-run-mxehl0ij-45963a-tests-total-->, and a higher pass share can mean an easier suite.
-- **Case 2 has not passed with a live LLM.** The mock-LLM `format` fixture exists for offline rehearsal, and its result is left out of this file.
+- **Case 2 failed the Go test suite in live LLM run `run-mxelt85a-03dabe`.** The StepFun step-5 calls returned Go code, and the run report records the remaining test failures. The mock LLM `format` fixture is for offline rehearsal.
+- **The Python-to-TypeScript trial has a failed unit.** The integer edge cases for `ordinal` exceeded the configured target range. Its next attempt failed to build. See [the failed unit run](docs/evidence/pairs/py-ts/ordinal/README.md).
 
 ### Roadmap
 
-- A fixed Go test suite for each function, ported once and shared by both arms, so pass counts compare like with like (planned).
-- Repeated A/B runs per function, enough to report a spread instead of a single observation (planned).
-- A per-call cost ledger for SIE and LLM calls, printed in every run report (planned).
-- A batch run over the plan in dependency order, with the same verify, guard and audit steps (planned).
-- A reviewable patch and pull-request body for each passing function, kept local and never pushed upstream (planned).
+- **Planned** Concurrency parity would check concurrent units. Twinport currently refuses units with a concurrency Nondeterminism_Signal through the Refuse_Path.
+- **Planned** Shadow-mode traffic replay would compare a port against mirrored production inputs.
+- **Planned** Drift detection after release would identify new differences between the source and deployed port.
+- **Planned** I/O and database side-effect recording would compare external writes made by the port.
+- **P1 attempted** Public-benchmark runs on RepoTransBench did not start because P0 verification was incomplete at the benchmark deadline.
+- **Planned** Requirement 12, Python to C#, remains deferred until P0 verification.
+- **Planned** Requirement 12, Python to Rust, remains deferred pending P0 verification and approval to install rustup.
+- **Planned** Requirement 34, batch whole-module migration would check units in dependency order.
+- **Planned** Requirement 35, a read-only local dashboard would show run verdicts and divergences.
+- **Planned** Requirement 36, argument mutation capture would compare the post-call state of mutable inputs.
+- **Planned** Requirement 30, the full demo video awaits the scored comparison and owner playback review.
 
 ## Compared with other tools
 
 The closest open-source project is [go-anything](https://github.com/boracomet/go-anything), which also moves code to Go and checks the port against the original (source: [go-anything README](https://github.com/boracomet/go-anything), read 08/12/2026). It does three things better than this project:
 
 - **Libraries ported.** Its README lists seven real-world ports, among them Prettier 3.10.1 with 59/59 real files matching byte for byte at 4.6% fallback, and ESLint 10.15.0 with its 90 rules at 11,149/11,149 identical runs and 3.4% fallback (source: [go-anything README, Real-world ports](https://github.com/boracomet/go-anything#real-world-ports), read 08/12/2026).
-- **Record/replay differential checks.** Its `record` command runs the original on generated and given inputs and saves what each call returns, throws and prints, `diff` replays every recorded case against the Go port, and for a whole app `app replay` must stay at 100% while the fallback rate drops to zero (source: [go-anything README](https://github.com/boracomet/go-anything), read 08/12/2026).
+- **Record/replay differential checks.** Its `record` command runs the original on generated and given inputs and saves what each call returns, throws and prints, `diff` replays every recorded case against the Go port, and for a whole app `app replay` checks that every recorded case matches as the project removes fallbacks (source: [go-anything README](https://github.com/boracomet/go-anything), read 08/12/2026).
 - **Fuzzing.** Its `fuzz` command sends fresh inputs from a new seed through both the original and the port, and exits 1 when a fresh case differs (source: [go-anything docs/how-it-works.md](https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md), read 08/12/2026).
 
 Two other tools change code in bulk:
@@ -184,7 +320,7 @@ Two other tools change code in bulk:
 - [OpenRewrite](https://docs.openrewrite.org/) runs refactoring recipes on Lossless Semantic Trees for framework migrations, security fixes and style changes, and its docs name Java as its original focus (source: [docs.openrewrite.org](https://docs.openrewrite.org/), read 08/12/2026).
 - [Codemod](https://docs.codemod.com/introduction) offers a CLI and a platform for large code maintenance work such as framework upgrades and design-system migrations (source: [docs.codemod.com](https://docs.codemod.com/introduction), read 08/12/2026).
 
-This project is narrower: it ports one date-fns function at a time from TypeScript to Go. It has four things that the go-anything, OpenRewrite and Codemod pages above do not describe (sources: [go-anything](https://github.com/boracomet/go-anything), [go-anything docs/how-it-works.md](https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md), [OpenRewrite](https://docs.openrewrite.org/), [Codemod](https://docs.codemod.com/introduction), read 08/12/2026):
+The original TypeScript-to-Go trial and Twinport carry four controls that the go-anything, OpenRewrite and Codemod pages above do not describe (sources: [go-anything](https://github.com/boracomet/go-anything), [go-anything docs/how-it-works.md](https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md), [OpenRewrite](https://docs.openrewrite.org/), [Codemod](https://docs.codemod.com/introduction), read 08/12/2026):
 
 - **Measured with-SIE against without-SIE runs.** The same function is ported with SIE context and without it, every run is listed with its run id, and in the comparable group both arms use the pinned StepFun step-5 model. Evidence: [With SIE against without SIE](#with-sie-against-without-sie), generated from [docs/evidence/evidence-index.json](docs/evidence/evidence-index.json) entries such as `ab-isValid-with-sie-run-mxegkwb4-416397-input-tokens` and `ab-isValid-without-sie-run-mxegkwb6-4a8691-input-tokens`.
 - **A refuse path before porting.** A function marked ambiguous is refused before any LLM call, and no file is written. The demo's Case 3 gets that mark from the Composite_Signal heuristic. go-anything refuses later in its loop: `enable` refuses while a recorded case differs, and `gate` refuses a port that fails a check (source: [go-anything docs/how-it-works.md](https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md), read 08/12/2026). Evidence: test "ambiguous function is refused and writes zero files" in [tests/run.test.ts](tests/run.test.ts), and Evidence_Index entries `demo-run-mxelt85a-03dabe-case3-output-files` and `demo-run-mxelt85a-03dabe-case3-llm-calls`.
@@ -193,7 +329,7 @@ This project is narrower: it ports one date-fns function at a time from TypeScri
 
 ## Models and providers
 
-SIE runs five capabilities, called through one dispatcher in `src/sie/client.ts`. Endpoint shapes are in [docs/sie-api-notes.md](docs/sie-api-notes.md).
+The original migration CLI calls SIE through one dispatcher in `src/sie/client.ts`. Endpoint shapes are in [docs/sie-api-notes.md](docs/sie-api-notes.md).
 
 | Capability | SIE model | Used for |
 |---|---|---|
@@ -214,7 +350,7 @@ SIE runs five capabilities, called through one dispatcher in `src/sie/client.ts`
 
 ## Security
 
-The agent is a local tool that acts with your permissions. A local guard (`src/guard.ts`, no LLM) checks every proposed action before it touches the disk, a process or the network.
+Twinport runs locally with your permissions. The guard checks writes and commands before the engine acts. The legacy CLI applies its own guard to the Go verifier and provider calls.
 
 - Writes outside the sandbox output directory are denied. Writes inside it wait for `--approve`; `--dry-run` writes nothing.
 - `git push` is denied, a push or pull request to upstream date-fns is denied under `G-DENY-8`, and only `go build`, `go test`, `git status` and `git diff` may run.
@@ -234,13 +370,13 @@ npm run build:scripts
 npm run checks           # typecheck, tests, secret scan, README check, evidence check
 ```
 
-The code is TypeScript under `src/`, one CLI with seven engines: planner, researcher (SIE context), analyst (LLM), verifier (`go build` + `go test` and the stub check), guard, audit log and the A/B harness. The README and evidence tooling is under `scripts/`. The rules for a change, including the honesty rules for published numbers, are in [CONTRIBUTING.md](CONTRIBUTING.md).
+Twinport has 37 Skills and 6 Subagents in its generated Catalog. The parity engine, language adapters, MCP server and legacy migration CLI live under `src/`. The Catalog and evidence tooling live under `scripts/`. The rules for a change, including the honesty rules for published numbers, are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Infer-a-thon
 
 Solo entry by Ung Quan Hy (Huynh Dieu Thanh) for the [Infer-a-thon](https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked), Agentic Engineering track, built on Superlinked SIE. The submission deadline is 9 Dec 2026. The state of every submission asset is tracked in [docs/submission-checklist.md](docs/submission-checklist.md).
 
-The product homepage is at [verifiable-migration-agent.pages.dev](https://verifiable-migration-agent.pages.dev/). The pitch deck is [docs/pitch-deck.pdf](docs/pitch-deck.pdf), built from [docs/pitch-deck/slides.md](docs/pitch-deck/slides.md).
+The original submission homepage is at [verifiable-migration-agent.pages.dev](https://verifiable-migration-agent.pages.dev/). The pitch deck is [docs/pitch-deck.pdf](docs/pitch-deck.pdf), built from [docs/pitch-deck/slides.md](docs/pitch-deck/slides.md).
 
 ## Contributing
 

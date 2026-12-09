@@ -1751,6 +1751,174 @@
       "llmLabel": "live LLM",
       "file": "run-mxendsfx-d594f5/results.json",
       "field": "verdict.repairsUsed"
+    },
+    {
+      "id": "homepage-catalog-skills",
+      "number": "37",
+      "runId": "homepage-catalog",
+      "file": "catalog/homepage-counts.json",
+      "field": "skills"
+    },
+    {
+      "id": "homepage-catalog-subagents",
+      "number": "6",
+      "runId": "homepage-catalog",
+      "file": "catalog/homepage-counts.json",
+      "field": "subagents"
+    },
+    {
+      "id": "homepage-catalog-pairs",
+      "number": "4",
+      "runId": "homepage-catalog",
+      "file": "catalog/homepage-counts.json",
+      "field": "pairs"
+    },
+    {
+      "id": "cmd-homepage-install.exit",
+      "number": "0",
+      "runId": "cmd-homepage-install",
+      "file": "commands/homepage-install.json",
+      "field": "exitCode"
+    },
+    {
+      "id": "demo-gate-escapeHtml-replayed",
+      "number": "135",
+      "runId": "cli-20261209-070857-6aaf7f",
+      "file": "cli-20261209-070857-6aaf7f/index.js_escapeHtml-ebc5ff98e839.parity.json",
+      "field": "counts.replayed"
+    },
+    {
+      "id": "demo-gate-escapeHtml-divergences",
+      "number": "0",
+      "runId": "cli-20261209-070857-6aaf7f",
+      "file": "cli-20261209-070857-6aaf7f/index.js_escapeHtml-ebc5ff98e839.parity.json",
+      "field": "divergenceCount"
+    },
+    {
+      "id": "live-pairs-ts-go-attempted",
+      "number": "4",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "pairs.ts-go.attempted"
+    },
+    {
+      "id": "live-pairs-ts-go-parity",
+      "number": "4",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "pairs.ts-go.parity"
+    },
+    {
+      "id": "live-pairs-ts-go-failed",
+      "number": "0",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "pairs.ts-go.failed"
+    },
+    {
+      "id": "live-pairs-ts-go-refused",
+      "number": "0",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "pairs.ts-go.refused"
+    },
+    {
+      "id": "live-pairs-py-go-attempted",
+      "number": "3",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "pairs.py-go.attempted"
+    },
+    {
+      "id": "live-pairs-py-go-parity",
+      "number": "3",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "pairs.py-go.parity"
+    },
+    {
+      "id": "live-pairs-py-go-failed",
+      "number": "0",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "pairs.py-go.failed"
+    },
+    {
+      "id": "live-pairs-py-go-refused",
+      "number": "0",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "pairs.py-go.refused"
+    },
+    {
+      "id": "live-pairs-js-ts-attempted",
+      "number": "3",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "pairs.js-ts.attempted"
+    },
+    {
+      "id": "live-pairs-js-ts-parity",
+      "number": "3",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "pairs.js-ts.parity"
+    },
+    {
+      "id": "live-pairs-js-ts-failed",
+      "number": "0",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "pairs.js-ts.failed"
+    },
+    {
+      "id": "live-pairs-js-ts-refused",
+      "number": "0",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "pairs.js-ts.refused"
+    },
+    {
+      "id": "live-pairs-py-ts-attempted",
+      "number": "4",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "pairs.py-ts.attempted"
+    },
+    {
+      "id": "live-pairs-py-ts-parity",
+      "number": "3",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "pairs.py-ts.parity"
+    },
+    {
+      "id": "live-pairs-py-ts-failed",
+      "number": "1",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "pairs.py-ts.failed"
+    },
+    {
+      "id": "live-pairs-py-ts-refused",
+      "number": "0",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "pairs.py-ts.refused"
+    },
+    {
+      "id": "live-pairs-total-parity",
+      "number": "13",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "totals.parity"
+    },
+    {
+      "id": "live-pairs-total-attempted",
+      "number": "14",
+      "runId": "live-pair-evidence",
+      "file": "pairs/verdict-counts.json",
+      "field": "totals.attempted"
     }
   ]
 }

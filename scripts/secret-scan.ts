@@ -9,7 +9,7 @@
  *   --commit <sha>   one commit (repeatable)
  *   --no-dotenv      read key values from the process environment only, not
  *                    from `<repo>/.env` (lets tests run with a key unset)
- *   (no mode)        --staged --history plus the tracked working tree
+ *   (no mode)        --staged --history, tracked working tree and local output surfaces
  *
  * Checks, in every mode:
  *   - "<NAME> value": the exact SIE, Fireworks (and, when set, Lebrel) key
@@ -46,8 +46,10 @@
  */
 import { spawnSync } from "node:child_process";
 import { lstatSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { homedir } from "node:os";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { PRODUCT } from "../src/product.js";
 import { type KeyValue, readKeySource, scrubbedEnv } from "./lib/key-source.js";
 import { redact } from "./lib/redact.js";
 import {
@@ -93,6 +95,13 @@ export const PATTERN_CHECKS: readonly PatternCheck[] = [
 
 /** Directory names skipped while recursing in --paths mode. */
 export const EXCLUDED_DIRS: ReadonlySet<string> = new Set([".git", "node_modules", "dist", "dist-scripts", "vendor"]);
+
+/** Generated output can contain unstaged or ignored files that git grep cannot see. */
+const REPO_OUTPUT_SURFACES = [
+  "plugins", ".agents/plugins", ".claude-plugin",
+  "docs/evidence", "bench", "runs",
+  "demo", "media", "site",
+];
 
 /** Revisions per `git grep` call, to stay far below the Windows command-line
  *  limit (32 767 chars; a sha plus a space is 41). */
@@ -222,34 +231,36 @@ function scanGitScope(ctx: Ctx, scope: GitScope, allow?: HistoryAllow): Finding[
   return out;
 }
 
-function displayPath(abs: string): string {
-  const rel = relative(process.cwd(), abs);
-  const shown = rel === "" || rel.startsWith("..") || isAbsolute(rel) ? abs : rel;
+function displayPath(abs: string, base: string): string {
+  const rel = relative(base, abs);
+  const shown = rel === "" || rel === ".." || rel.startsWith(`..${sep}`) || isAbsolute(rel) ? abs : rel;
   return shown.split(sep).join("/");
 }
 
-function scanPaths(ctx: Ctx, paths: string[]): Finding[] {
+function scanPaths(ctx: Ctx, paths: string[], defaultSurfaces = false): Finding[] {
   const out: Finding[] = [];
+  const show = (abs: string) => displayPath(abs, defaultSurfaces ? ctx.root : process.cwd());
   const scanFile = (abs: string) => {
     let buf: Buffer;
     try {
       buf = readFileSync(abs);
     } catch (e) {
-      throw new ScanError(`cannot read ${displayPath(abs)}: ${(e as NodeJS.ErrnoException).code ?? "error"}`);
+      throw new ScanError(`cannot read ${show(abs)}: ${(e as NodeJS.ErrnoException).code ?? "error"}`);
     }
     if (buf.subarray(0, 8000).includes(0)) return; // binary, as `git grep -I`
-    for (const m of scanText(buf.toString("utf8"), ctx.keys)) out.push({ where: "worktree", path: displayPath(abs), ...m });
+    for (const m of scanText(buf.toString("utf8"), ctx.keys)) out.push({ where: "worktree", path: show(abs), ...m });
   };
   const walk = (abs: string, explicit: boolean) => {
     let st;
     try {
-      st = lstatSync(abs);
+      st = lstatSync(abs, { throwIfNoEntry: !(defaultSurfaces && explicit) });
+      if (st === undefined) return; // An optional output surface may not have been generated yet.
       if (st.isSymbolicLink()) {
         st = statSync(abs);
         if (st.isDirectory()) return; // do not follow directory links (loops)
       }
     } catch (e) {
-      throw new ScanError(`cannot read ${displayPath(abs)}: ${(e as NodeJS.ErrnoException).code ?? "error"}`);
+      throw new ScanError(`cannot read ${show(abs)}: ${(e as NodeJS.ErrnoException).code ?? "error"}`);
     }
     if (st.isDirectory()) {
       for (const name of readdirSync(abs).sort()) {
@@ -257,7 +268,7 @@ function scanPaths(ctx: Ctx, paths: string[]): Finding[] {
         walk(join(abs, name), false);
       }
     } else if (st.isFile()) scanFile(abs);
-    else if (explicit) throw new ScanError(`not a file or directory: ${displayPath(abs)}`);
+    else if (explicit) throw new ScanError(`not a file or directory: ${show(abs)}`);
   };
   for (const p of paths) walk(resolve(p), true);
   return out;
@@ -338,7 +349,15 @@ export function main(argv: string[]): number {
     }
     if (args.worktree) {
       scopes.push("tracked tree");
-      add(scanGitScope(ctx, { kind: "worktree" }));
+      const tracked = scanGitScope(ctx, { kind: "worktree" });
+      add(tracked);
+      const trackedFindings = new Set(tracked.map(formatFinding));
+      const outputPaths = [
+        ...REPO_OUTPUT_SURFACES.map((path) => join(ctx.root, path)),
+        join(homedir(), `.${PRODUCT.cliName}`, "runs"),
+      ];
+      scopes.push("local output surfaces");
+      add(scanPaths(ctx, outputPaths, true).filter((f) => !trackedFindings.has(formatFinding(f))));
     }
     if (args.staged) {
       scopes.push("staged");

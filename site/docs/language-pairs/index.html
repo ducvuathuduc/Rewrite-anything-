@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Language pairs · Twinport docs</title>
+<meta name="description" content="Select a language pair and review its verified toolchains, type maps, error maps and known gaps.">
+<link rel="canonical" href="https://twinport.pages.dev/docs/language-pairs/">
+<link rel="icon" href="../../assets/logo-dark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../theme.js"></script>
+<script src="../../copy.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../../">
+      <img class="brand-logo only-dark" src="../../assets/logo-dark.svg" width="32" height="32" alt="">
+      <img class="brand-logo only-light" src="../../assets/logo-light.svg" width="32" height="32" alt="">
+      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" alt="Twinport">
+      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" alt="Twinport">
+      <span class="brand-tag">Docs</span>
+    </a>
+    <ul class="topnav">
+      <li><a href="../../docs/getting-started/" aria-current="page">Docs</a></li>
+      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a></li>
+    </ul>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle hidden aria-label="Switch to light theme">
+      <svg class="icon-sun" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#sun"></use></svg>
+      <svg class="icon-moon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#moon"></use></svg>
+    </button>
+    <details class="menu">
+      <summary class="icon-btn" aria-label="Docs menu">
+        <svg class="icon-menu" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#menu"></use></svg>
+        <svg class="icon-close" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#close"></use></svg>
+      </summary>
+      <div class="menu-panel">
+        <nav aria-label="Docs pages (menu)">
+          <p class="nav-heading">Docs</p>
+          <ul class="nav-list">
+            <li><a href="../getting-started/">Getting started</a></li>
+            <li><a href="../install/">Install</a></li>
+            <li><a href="../catalog/">Skills and agents catalog</a></li>
+            <li><a href="../language-pairs/" aria-current="page">Language pairs</a></li>
+            <li><a href="../parity-engine/">Parity engine</a></li>
+            <li><a href="../benchmark/">Benchmark</a></li>
+            <li><a href="../safety/">Safety</a></li>
+          </ul>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header>
+
+<div class="docs-shell">
+  <nav class="docs-nav" aria-label="Docs pages">
+    <p class="nav-heading">Docs</p>
+          <ul class="nav-list">
+            <li><a href="../getting-started/">Getting started</a></li>
+            <li><a href="../install/">Install</a></li>
+            <li><a href="../catalog/">Skills and agents catalog</a></li>
+            <li><a href="../language-pairs/" aria-current="page">Language pairs</a></li>
+            <li><a href="../parity-engine/">Parity engine</a></li>
+            <li><a href="../benchmark/">Benchmark</a></li>
+            <li><a href="../safety/">Safety</a></li>
+          </ul>
+  </nav>
+
+  <main id="main" class="docs-main">
+    <h1>Language pairs</h1>
+    <div class="prose">
+<p>Choose the source and target languages for your port. See the <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/README.md">committed evidence index for the pairs</a> for the public units and their gate results.</p>
+<details class="toc-mobile">
+<summary>On this page</summary>
+<ul class="toc-list">
+<li class="toc-h2"><a href="#end-to-end-evidence">End-to-end evidence</a></li>
+<li class="toc-h2"><a href="#live-port-results">Live port results</a></li>
+<li class="toc-h2"><a href="#typescript-to-go">TypeScript to Go</a></li>
+<li class="toc-h3"><a href="#type-map">Type map</a></li>
+<li class="toc-h3"><a href="#error-map">Error map</a></li>
+<li class="toc-h3"><a href="#known-gaps">Known gaps</a></li>
+<li class="toc-h2"><a href="#python-to-go">Python to Go</a></li>
+<li class="toc-h3"><a href="#type-map-1">Type map</a></li>
+<li class="toc-h3"><a href="#error-map-1">Error map</a></li>
+<li class="toc-h3"><a href="#known-gaps-1">Known gaps</a></li>
+<li class="toc-h2"><a href="#javascript-to-typescript">JavaScript to TypeScript</a></li>
+<li class="toc-h3"><a href="#type-map-2">Type map</a></li>
+<li class="toc-h3"><a href="#error-map-2">Error map</a></li>
+<li class="toc-h3"><a href="#known-gaps-2">Known gaps</a></li>
+<li class="toc-h2"><a href="#python-to-typescript">Python to TypeScript</a></li>
+<li class="toc-h3"><a href="#type-map-3">Type map</a></li>
+<li class="toc-h3"><a href="#error-map-3">Error map</a></li>
+<li class="toc-h3"><a href="#known-gaps-3">Known gaps</a></li>
+</ul>
+</details>
+<h2 id="end-to-end-evidence">End-to-end evidence</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Language pair</th><th scope="col">Priority</th><th scope="col">Verified end to end</th></tr></thead>
+<tbody>
+<tr><td><a href="#typescript-to-go">TypeScript to Go</a></td><td>P0</td><td>Yes</td></tr>
+<tr><td><a href="#python-to-go">Python to Go</a></td><td>P0</td><td>Yes</td></tr>
+<tr><td><a href="#javascript-to-typescript">JavaScript to TypeScript</a></td><td>P0</td><td>Yes</td></tr>
+<tr><td><a href="#python-to-typescript">Python to TypeScript</a></td><td>P0</td><td>Yes</td></tr>
+<tr><td>Python to C#</td><td>P1</td><td>No, deferred</td></tr>
+<tr><td>Python to Rust</td><td>P1</td><td>No, deferred</td></tr>
+</tbody>
+</table>
+</div>
+<p>The site labels a shipped pair experimental when fewer than three distinct units reach parity.</p>
+<h2 id="live-port-results">Live port results</h2>
+<p>The parity gate passed 13<!--@live-pairs-total-parity--> of 14<!--@live-pairs-total-attempted--> public units. Each unit contributes its final recorded gate verdict.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Language pair</th><th scope="col">Attempted</th><th scope="col">At parity</th><th scope="col">Failed</th><th scope="col">Refused</th></tr></thead>
+<tbody>
+<tr><td>TypeScript to Go</td><td>4<!--@live-pairs-ts-go-attempted--></td><td>4<!--@live-pairs-ts-go-parity--></td><td>0<!--@live-pairs-ts-go-failed--></td><td>0<!--@live-pairs-ts-go-refused--></td></tr>
+<tr><td>Python to Go</td><td>3<!--@live-pairs-py-go-attempted--></td><td>3<!--@live-pairs-py-go-parity--></td><td>0<!--@live-pairs-py-go-failed--></td><td>0<!--@live-pairs-py-go-refused--></td></tr>
+<tr><td>JavaScript to TypeScript</td><td>3<!--@live-pairs-js-ts-attempted--></td><td>3<!--@live-pairs-js-ts-parity--></td><td>0<!--@live-pairs-js-ts-failed--></td><td>0<!--@live-pairs-js-ts-refused--></td></tr>
+<tr><td>Python to TypeScript</td><td>4<!--@live-pairs-py-ts-attempted--></td><td>3<!--@live-pairs-py-ts-parity--></td><td>1<!--@live-pairs-py-ts-failed--></td><td>0<!--@live-pairs-py-ts-refused--></td></tr>
+</tbody>
+</table>
+</div>
+<p>Python to TypeScript's <code>ordinal</code> failed on integer edge cases. See the <a href="#python-to-typescript">run history</a> for the divergence and build failure.</p>
+<p>The held-out benchmark uses its own <a href="../benchmark/">task set</a>.</p>
+<h2 id="typescript-to-go">TypeScript to Go</h2>
+<p>Toolchains used in evidence runs are Node.js <code>v22.23.5</code> and Go <code>go version go1.27.4 windows/amd64</code>.</p>
+<h3 id="type-map">Type map</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Canonical value</th><th scope="col">Source</th><th scope="col">Target</th></tr></thead>
+<tbody>
+<tr><td><code>null</code></td><td><code>null</code></td><td><code>nil</code></td></tr>
+<tr><td><code>undefined</code></td><td><code>undefined</code></td><td>unsupported</td></tr>
+<tr><td><code>bool</code></td><td><code>boolean</code></td><td><code>bool</code></td></tr>
+<tr><td><code>int</code></td><td><code>bigint</code></td><td><code>int64</code> (<code>-9223372036854775808</code> to <code>9223372036854775807</code>)</td></tr>
+<tr><td><code>float</code></td><td><code>number</code></td><td><code>float64</code></td></tr>
+<tr><td><code>decimal</code></td><td>unsupported</td><td><code>shopspring/decimal or string</code></td></tr>
+<tr><td><code>str</code></td><td><code>string</code></td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td><code>Uint8Array</code></td><td><code>[]byte</code></td></tr>
+<tr><td><code>datetime</code></td><td><code>Date</code></td><td><code>time.Time</code></td></tr>
+<tr><td><code>list</code></td><td><code>T[]</code></td><td><code>[]T</code></td></tr>
+<tr><td><code>set</code></td><td><code>Set&lt;T&gt;</code></td><td><code>map[T]struct{}</code></td></tr>
+<tr><td><code>map</code></td><td><code>Map&lt;K, V&gt;</code></td><td><code>map[K]V</code></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="error-map">Error map</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Source</th><th scope="col">Target</th></tr></thead>
+<tbody>
+<tr><td><code>RangeError</code></td><td><code>panic ErrRange</code></td></tr>
+<tr><td><code>TypeError</code></td><td><code>panic ErrType</code></td></tr>
+<tr><td><code>Error</code></td><td><code>error</code></td></tr>
+<tr><td><code>timeout</code></td><td><code>timeout</code></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="known-gaps">Known gaps</h3>
+<p>The table marks source decimals and target <code>undefined</code> as unsupported. The trace format has no representation for an invalid JavaScript date.</p>
+<p>The first <code>isLeapYear</code> port diverged. A later attempt reached parity, as did the current <code>isValid</code> port. The older <code>isValid</code> port failed replay.</p>
+<p><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/ts-go/isLeapYear/README.md">isLeapYear run</a> and <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/ts-go/isValid/README.md">isValid run</a>.</p>
+<h2 id="python-to-go">Python to Go</h2>
+<p>Toolchains used in evidence runs are Python <code>Python 3.15.2</code> and Go <code>go version go1.27.4 windows/amd64</code>.</p>
+<h3 id="type-map-1">Type map</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Canonical value</th><th scope="col">Source</th><th scope="col">Target</th></tr></thead>
+<tbody>
+<tr><td><code>null</code></td><td><code>None</code></td><td><code>nil</code></td></tr>
+<tr><td><code>undefined</code></td><td>unsupported</td><td>unsupported</td></tr>
+<tr><td><code>bool</code></td><td><code>bool</code></td><td><code>bool</code></td></tr>
+<tr><td><code>int</code></td><td><code>int</code></td><td><code>int64</code> (<code>-9223372036854775808</code> to <code>9223372036854775807</code>)</td></tr>
+<tr><td><code>float</code></td><td><code>float</code></td><td><code>float64</code></td></tr>
+<tr><td><code>decimal</code></td><td><code>decimal.Decimal</code></td><td><code>string</code></td></tr>
+<tr><td><code>str</code></td><td><code>str</code></td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td><code>bytes</code></td><td><code>[]byte</code></td></tr>
+<tr><td><code>datetime</code></td><td><code>datetime.datetime</code></td><td><code>time.Time</code></td></tr>
+<tr><td><code>list</code></td><td><code>list[T]</code></td><td><code>[]T</code></td></tr>
+<tr><td><code>set</code></td><td><code>set[T]</code></td><td><code>map[T]struct{}</code></td></tr>
+<tr><td><code>map</code></td><td><code>dict[K, V]</code></td><td><code>map[K]V</code></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="error-map-1">Error map</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Source</th><th scope="col">Target</th></tr></thead>
+<tbody>
+<tr><td><code>ValueError</code></td><td><code>ErrValue</code></td></tr>
+<tr><td><code>TypeError</code></td><td><code>ErrType</code></td></tr>
+<tr><td><code>KeyError</code></td><td><code>ErrKey</code></td></tr>
+<tr><td><code>ZeroDivisionError</code></td><td><code>panic ErrDivByZero</code></td></tr>
+<tr><td><code>timeout</code></td><td><code>timeout</code></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="known-gaps-1">Known gaps</h3>
+<p>The table marks <code>undefined</code> as unsupported on both sides.</p>
+<p>Failed or refused units in the final evidence are none. SIE extraction errors stopped earlier attempts for <code>ordinal</code> and <code>ordinalize</code> before those runs reached the gate.</p>
+<p><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/py-go/ordinal/README.md">ordinal run</a> and <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/py-go/ordinalize/README.md">ordinalize run</a>.</p>
+<h2 id="javascript-to-typescript">JavaScript to TypeScript</h2>
+<p>Toolchains used in evidence runs are Node.js <code>v22.23.5</code> on both sides and TypeScript <code>Version 5.9.3</code>.</p>
+<h3 id="type-map-2">Type map</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Canonical value</th><th scope="col">Source</th><th scope="col">Target</th></tr></thead>
+<tbody>
+<tr><td><code>null</code></td><td><code>null</code></td><td><code>null</code></td></tr>
+<tr><td><code>undefined</code></td><td><code>undefined</code></td><td><code>undefined</code></td></tr>
+<tr><td><code>bool</code></td><td><code>boolean</code></td><td><code>boolean</code></td></tr>
+<tr><td><code>int</code></td><td><code>bigint</code></td><td><code>number/bigint</code> (<code>-9007199254740991</code> to <code>9007199254740991</code>)</td></tr>
+<tr><td><code>float</code></td><td><code>number</code></td><td><code>number</code></td></tr>
+<tr><td><code>decimal</code></td><td>unsupported</td><td><code>string</code></td></tr>
+<tr><td><code>str</code></td><td><code>string</code></td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td><code>Uint8Array</code></td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>datetime</code></td><td><code>Date</code></td><td><code>Date (+ zone)</code></td></tr>
+<tr><td><code>list</code></td><td><code>T[]</code></td><td><code>T[]</code></td></tr>
+<tr><td><code>set</code></td><td><code>Set&lt;T&gt;</code></td><td><code>Set&lt;T&gt;</code></td></tr>
+<tr><td><code>map</code></td><td><code>Map&lt;K, V&gt;</code></td><td><code>Map&lt;K, V&gt;</code></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="error-map-2">Error map</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Source</th><th scope="col">Target</th></tr></thead>
+<tbody>
+<tr><td><code>RangeError</code></td><td><code>RangeError</code></td></tr>
+<tr><td><code>TypeError</code></td><td><code>TypeError</code></td></tr>
+<tr><td><code>Error</code></td><td><code>Error</code></td></tr>
+<tr><td><code>timeout</code></td><td><code>timeout</code></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="known-gaps-2">Known gaps</h3>
+<p>The table marks source decimals as unsupported.</p>
+<p>Failed or refused units are none.</p>
+<p><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/js-ts/escapeHtml/README.md">escapeHtml run</a>, <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/js-ts/parse/README.md">parse run</a> and <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/js-ts/escapeStringRegexp/README.md">escapeStringRegexp run</a>.</p>
+<h2 id="python-to-typescript">Python to TypeScript</h2>
+<p>Toolchains used in evidence runs are Python <code>Python 3.15.2</code>, Node.js <code>v22.23.5</code> and TypeScript <code>Version 5.9.3</code>.</p>
+<h3 id="type-map-3">Type map</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Canonical value</th><th scope="col">Source</th><th scope="col">Target</th></tr></thead>
+<tbody>
+<tr><td><code>null</code></td><td><code>None</code></td><td><code>null</code></td></tr>
+<tr><td><code>undefined</code></td><td>unsupported</td><td>unsupported</td></tr>
+<tr><td><code>bool</code></td><td><code>bool</code></td><td><code>boolean</code></td></tr>
+<tr><td><code>int</code></td><td><code>int</code></td><td><code>number/bigint</code> (<code>-9007199254740991</code> to <code>9007199254740991</code>)</td></tr>
+<tr><td><code>float</code></td><td><code>float</code></td><td><code>number</code></td></tr>
+<tr><td><code>decimal</code></td><td><code>decimal.Decimal</code></td><td><code>string</code></td></tr>
+<tr><td><code>str</code></td><td><code>str</code></td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td><code>bytes</code></td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>datetime</code></td><td><code>datetime.datetime</code></td><td><code>Date (+ zone)</code></td></tr>
+<tr><td><code>list</code></td><td><code>list[T]</code></td><td><code>T[]</code></td></tr>
+<tr><td><code>set</code></td><td><code>set[T]</code></td><td><code>Set&lt;T&gt;</code></td></tr>
+<tr><td><code>map</code></td><td><code>dict[K, V]</code></td><td><code>Map&lt;K, V&gt;</code></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="error-map-3">Error map</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Source</th><th scope="col">Target</th></tr></thead>
+<tbody>
+<tr><td><code>ValueError</code></td><td><code>RangeError</code></td></tr>
+<tr><td><code>TypeError</code></td><td><code>TypeError</code></td></tr>
+<tr><td><code>KeyError</code></td><td><code>KeyError</code></td></tr>
+<tr><td><code>ZeroDivisionError</code></td><td><code>RangeError</code></td></tr>
+<tr><td><code>timeout</code></td><td><code>timeout</code></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="known-gaps-3">Known gaps</h3>
+<p>The table marks <code>undefined</code> as unsupported on both sides. Integer edge cases outside the configured target range count as divergences.</p>
+<p>The <code>ordinal</code> port failed on unrepresentable integer inputs. Its retry failed the target build. Refused units are none.</p>
+<p><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/py-ts/ordinal/README.md">ordinal run</a> and <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/py-ts/humanize/README.md">humanize run</a>.</p>
+    </div>
+    <nav class="pager" aria-label="Previous and next page">
+<a href="../catalog/"><span class="pager-label">Previous</span><span class="pager-title">Skills and agents catalog</span></a>
+<a class="pager-next" href="../parity-engine/"><span class="pager-label">Next</span><span class="pager-title">Parity engine</span></a>
+    </nav>
+  </main>
+
+  <nav class="docs-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ul class="toc-list">
+<li class="toc-h2"><a href="#end-to-end-evidence">End-to-end evidence</a></li>
+<li class="toc-h2"><a href="#live-port-results">Live port results</a></li>
+<li class="toc-h2"><a href="#typescript-to-go">TypeScript to Go</a></li>
+<li class="toc-h3"><a href="#type-map">Type map</a></li>
+<li class="toc-h3"><a href="#error-map">Error map</a></li>
+<li class="toc-h3"><a href="#known-gaps">Known gaps</a></li>
+<li class="toc-h2"><a href="#python-to-go">Python to Go</a></li>
+<li class="toc-h3"><a href="#type-map-1">Type map</a></li>
+<li class="toc-h3"><a href="#error-map-1">Error map</a></li>
+<li class="toc-h3"><a href="#known-gaps-1">Known gaps</a></li>
+<li class="toc-h2"><a href="#javascript-to-typescript">JavaScript to TypeScript</a></li>
+<li class="toc-h3"><a href="#type-map-2">Type map</a></li>
+<li class="toc-h3"><a href="#error-map-2">Error map</a></li>
+<li class="toc-h3"><a href="#known-gaps-2">Known gaps</a></li>
+<li class="toc-h2"><a href="#python-to-typescript">Python to TypeScript</a></li>
+<li class="toc-h3"><a href="#type-map-3">Type map</a></li>
+<li class="toc-h3"><a href="#error-map-3">Error map</a></li>
+<li class="toc-h3"><a href="#known-gaps-3">Known gaps</a></li>
+</ul>
+  </nav>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap site-footer-inner">
+    <p>Twinport docs. Open source under the MIT license.</p>
+    <ul class="footer-links">
+      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/LICENSE">MIT license</a></li>
+      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">Repository</a></li>
+      <li><a href="../../llms.txt">llms.txt</a></li>
+    </ul>
+  </div>
+</footer>
+<p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+</body>
+</html>

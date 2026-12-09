@@ -1,0 +1,13 @@
+# Twinport
+
+> Twinport documentation. Each page is listed once with its absolute URL and a one-line summary.
+
+## Docs
+
+- [Getting started](https://twinport.pages.dev/docs/getting-started/): Replay a committed TypeScript-to-Go example and read the parity verdict.
+- [Install](https://twinport.pages.dev/docs/install/): Install Twinport from a local checkout and connect it to Claude Code, Codex, Cursor or an MCP client.
+- [Skills and agents](https://twinport.pages.dev/docs/catalog/): Browse generated Twinport skills and subagents for your coding agent.
+- [Language pairs](https://twinport.pages.dev/docs/language-pairs/): Select a language pair and review its verified toolchains, type maps, error maps and known gaps.
+- [Parity engine](https://twinport.pages.dev/docs/parity-engine/): See what Twinport records, compares and requires before a port passes the gate.
+- [Benchmark](https://twinport.pages.dev/docs/benchmark/): Read the benchmark status and see how a scored comparison will be reproduced.
+- [Safety](https://twinport.pages.dev/docs/safety/): Review approval, sandboxing, refusals, audit logs and secret scanning before you run Twinport.

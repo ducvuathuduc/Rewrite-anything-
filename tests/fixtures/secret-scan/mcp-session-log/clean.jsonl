@@ -1,0 +1,2 @@
+{"engine":"mcp","event":"session_start"}
+{"engine":"mcp","event":"tool_call","detail":{"status":"error","message":"[redacted]"}}

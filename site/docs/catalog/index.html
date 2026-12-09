@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Skills and agents · Twinport docs</title>
+<meta name="description" content="Browse generated Twinport skills and subagents for your coding agent.">
+<link rel="canonical" href="https://twinport.pages.dev/docs/catalog/">
+<link rel="icon" href="../../assets/logo-dark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../theme.js"></script>
+<script src="../../copy.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../../">
+      <img class="brand-logo only-dark" src="../../assets/logo-dark.svg" width="32" height="32" alt="">
+      <img class="brand-logo only-light" src="../../assets/logo-light.svg" width="32" height="32" alt="">
+      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" alt="Twinport">
+      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" alt="Twinport">
+      <span class="brand-tag">Docs</span>
+    </a>
+    <ul class="topnav">
+      <li><a href="../../docs/getting-started/" aria-current="page">Docs</a></li>
+      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a></li>
+    </ul>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle hidden aria-label="Switch to light theme">
+      <svg class="icon-sun" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#sun"></use></svg>
+      <svg class="icon-moon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#moon"></use></svg>
+    </button>
+    <details class="menu">
+      <summary class="icon-btn" aria-label="Docs menu">
+        <svg class="icon-menu" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#menu"></use></svg>
+        <svg class="icon-close" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#close"></use></svg>
+      </summary>
+      <div class="menu-panel">
+        <nav aria-label="Docs pages (menu)">
+          <p class="nav-heading">Docs</p>
+          <ul class="nav-list">
+            <li><a href="../getting-started/">Getting started</a></li>
+            <li><a href="../install/">Install</a></li>
+            <li><a href="../catalog/" aria-current="page">Skills and agents catalog</a></li>
+            <li><a href="../language-pairs/">Language pairs</a></li>
+            <li><a href="../parity-engine/">Parity engine</a></li>
+            <li><a href="../benchmark/">Benchmark</a></li>
+            <li><a href="../safety/">Safety</a></li>
+          </ul>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header>
+
+<div class="docs-shell">
+  <nav class="docs-nav" aria-label="Docs pages">
+    <p class="nav-heading">Docs</p>
+          <ul class="nav-list">
+            <li><a href="../getting-started/">Getting started</a></li>
+            <li><a href="../install/">Install</a></li>
+            <li><a href="../catalog/" aria-current="page">Skills and agents catalog</a></li>
+            <li><a href="../language-pairs/">Language pairs</a></li>
+            <li><a href="../parity-engine/">Parity engine</a></li>
+            <li><a href="../benchmark/">Benchmark</a></li>
+            <li><a href="../safety/">Safety</a></li>
+          </ul>
+  </nav>
+
+  <main id="main" class="docs-main">
+    <h1>Skills and agents</h1>
+    <div class="prose">
+<p>Catalog: 37 Skills, 6 Subagents</p>
+<p>Every Skill and Subagent below is generated from the same templates for Claude Code, Codex and Cursor.</p>
+<details class="toc-mobile">
+<summary>On this page</summary>
+<ul class="toc-list">
+<li class="toc-h2"><a href="#skills">Skills</a></li>
+<li class="toc-h2"><a href="#subagents">Subagents</a></li>
+</ul>
+</details>
+<h2 id="skills">Skills</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Name</th><th scope="col">Description</th><th scope="col">Language pair</th><th scope="col">Claude Code</th><th scope="col">Codex</th><th scope="col">Cursor</th></tr></thead>
+<tbody>
+<tr><td><code>typescript-to-go-plan-module</code></td><td>Plan a module for a TypeScript to Go port with Twinport. Lists every unit with its signature and the order to port them in. Use when you start porting a TypeScript module to Go and need to pick the first unit.</td><td><code>typescript-&gt;go</code></td><td><code>/twinport:typescript-to-go-plan-module</code></td><td><code>$typescript-to-go-plan-module</code></td><td><code>/typescript-to-go-plan-module</code></td></tr>
+<tr><td><code>typescript-to-go-record-behavior</code></td><td>Record behavior of one TypeScript unit before a TypeScript to Go port with Twinport. Captures what the source returns, throws and prints for each input into a trace file. Use before you port a TypeScript unit to Go.</td><td><code>typescript-&gt;go</code></td><td><code>/twinport:typescript-to-go-record-behavior</code></td><td><code>$typescript-to-go-record-behavior</code></td><td><code>/typescript-to-go-record-behavior</code></td></tr>
+<tr><td><code>typescript-to-go-port-unit</code></td><td>Port one unit from TypeScript to Go with Twinport. Writes the Go code for one recorded TypeScript unit, replays the trace and finishes at the parity gate. Use when a TypeScript unit has a trace file and needs its Go port.</td><td><code>typescript-&gt;go</code></td><td><code>/twinport:typescript-to-go-port-unit</code></td><td><code>$typescript-to-go-port-unit</code></td><td><code>/typescript-to-go-port-unit</code></td></tr>
+<tr><td><code>typescript-to-go-replay-fix</code></td><td>Replay and fix divergences in a TypeScript to Go port with Twinport. Replays the recorded trace against the Go port and fixes each case whose answer differs. Use when a Go port of a TypeScript unit has divergences.</td><td><code>typescript-&gt;go</code></td><td><code>/twinport:typescript-to-go-replay-fix</code></td><td><code>$typescript-to-go-replay-fix</code></td><td><code>/typescript-to-go-replay-fix</code></td></tr>
+<tr><td><code>typescript-to-go-fuzz-numeric</code></td><td>Fuzz numeric edges of a TypeScript to Go port with Twinport. Runs seeded differential fuzzing on zero, negatives, limits, NaN and rounding cases and fixes the Go port where answers differ. Use after a TypeScript to Go port passes replay.</td><td><code>typescript-&gt;go</code></td><td><code>/twinport:typescript-to-go-fuzz-numeric</code></td><td><code>$typescript-to-go-fuzz-numeric</code></td><td><code>/typescript-to-go-fuzz-numeric</code></td></tr>
+<tr><td><code>typescript-to-go-pin-clock-locale</code></td><td>Pin clock and locale for a TypeScript to Go port with Twinport. Replaces wall-clock, time-zone and locale reads with injected values so both sides run under the same pinned environment. Use when a TypeScript unit reads the clock or the locale.</td><td><code>typescript-&gt;go</code></td><td><code>/twinport:typescript-to-go-pin-clock-locale</code></td><td><code>$typescript-to-go-pin-clock-locale</code></td><td><code>/typescript-to-go-pin-clock-locale</code></td></tr>
+<tr><td><code>typescript-to-go-map-errors</code></td><td>Map errors for a TypeScript to Go port with Twinport. Makes the Go port fail on the same inputs as the TypeScript unit, with the error kind and message the pair's Error_Map expects. Use when replay shows error-kind or message divergences.</td><td><code>typescript-&gt;go</code></td><td><code>/twinport:typescript-to-go-map-errors</code></td><td><code>$typescript-to-go-map-errors</code></td><td><code>/typescript-to-go-map-errors</code></td></tr>
+<tr><td><code>typescript-to-go-review-port</code></td><td>Review a port from TypeScript to Go made with Twinport. Checks the parity report, the trace digest, the audit log and the Go code for stubs and case-specific branches. Use before you accept a Go port of a TypeScript unit.</td><td><code>typescript-&gt;go</code></td><td><code>/twinport:typescript-to-go-review-port</code></td><td><code>$typescript-to-go-review-port</code></td><td><code>/typescript-to-go-review-port</code></td></tr>
+<tr><td><code>typescript-to-go-write-patch</code></td><td>Write the patch artifact for a TypeScript to Go port with Twinport. Produces one patch and pull-request body for a unit only after the parity gate returns parity. Use when a Go port of a TypeScript unit is ready to land.</td><td><code>typescript-&gt;go</code></td><td><code>/twinport:typescript-to-go-write-patch</code></td><td><code>$typescript-to-go-write-patch</code></td><td><code>/typescript-to-go-write-patch</code></td></tr>
+<tr><td><code>python-to-go-plan-module</code></td><td>Plan a module for a Python to Go port with Twinport. Lists every unit with its signature and the order to port them in. Use when you start porting a Python module to Go and need to pick the first unit.</td><td><code>python-&gt;go</code></td><td><code>/twinport:python-to-go-plan-module</code></td><td><code>$python-to-go-plan-module</code></td><td><code>/python-to-go-plan-module</code></td></tr>
+<tr><td><code>python-to-go-record-behavior</code></td><td>Record behavior of one Python unit before a Python to Go port with Twinport. Captures what the source returns, throws and prints for each input into a trace file. Use before you port a Python unit to Go.</td><td><code>python-&gt;go</code></td><td><code>/twinport:python-to-go-record-behavior</code></td><td><code>$python-to-go-record-behavior</code></td><td><code>/python-to-go-record-behavior</code></td></tr>
+<tr><td><code>python-to-go-port-unit</code></td><td>Port one unit from Python to Go with Twinport. Writes the Go code for one recorded Python unit, replays the trace and finishes at the parity gate. Use when a Python unit has a trace file and needs its Go port.</td><td><code>python-&gt;go</code></td><td><code>/twinport:python-to-go-port-unit</code></td><td><code>$python-to-go-port-unit</code></td><td><code>/python-to-go-port-unit</code></td></tr>
+<tr><td><code>python-to-go-replay-fix</code></td><td>Replay and fix divergences in a Python to Go port with Twinport. Replays the recorded trace against the Go port and fixes each case whose answer differs. Use when a Go port of a Python unit has divergences.</td><td><code>python-&gt;go</code></td><td><code>/twinport:python-to-go-replay-fix</code></td><td><code>$python-to-go-replay-fix</code></td><td><code>/python-to-go-replay-fix</code></td></tr>
+<tr><td><code>python-to-go-fuzz-numeric</code></td><td>Fuzz numeric edges of a Python to Go port with Twinport. Runs seeded differential fuzzing on zero, negatives, limits, NaN and rounding cases and fixes the Go port where answers differ. Use after a Python to Go port passes replay.</td><td><code>python-&gt;go</code></td><td><code>/twinport:python-to-go-fuzz-numeric</code></td><td><code>$python-to-go-fuzz-numeric</code></td><td><code>/python-to-go-fuzz-numeric</code></td></tr>
+<tr><td><code>python-to-go-pin-clock-locale</code></td><td>Pin clock and locale for a Python to Go port with Twinport. Replaces wall-clock, time-zone and locale reads with injected values so both sides run under the same pinned environment. Use when a Python unit reads the clock or the locale.</td><td><code>python-&gt;go</code></td><td><code>/twinport:python-to-go-pin-clock-locale</code></td><td><code>$python-to-go-pin-clock-locale</code></td><td><code>/python-to-go-pin-clock-locale</code></td></tr>
+<tr><td><code>python-to-go-map-errors</code></td><td>Map errors for a Python to Go port with Twinport. Makes the Go port fail on the same inputs as the Python unit, with the error kind and message the pair's Error_Map expects. Use when replay shows error-kind or message divergences.</td><td><code>python-&gt;go</code></td><td><code>/twinport:python-to-go-map-errors</code></td><td><code>$python-to-go-map-errors</code></td><td><code>/python-to-go-map-errors</code></td></tr>
+<tr><td><code>python-to-go-review-port</code></td><td>Review a port from Python to Go made with Twinport. Checks the parity report, the trace digest, the audit log and the Go code for stubs and case-specific branches. Use before you accept a Go port of a Python unit.</td><td><code>python-&gt;go</code></td><td><code>/twinport:python-to-go-review-port</code></td><td><code>$python-to-go-review-port</code></td><td><code>/python-to-go-review-port</code></td></tr>
+<tr><td><code>python-to-go-write-patch</code></td><td>Write the patch artifact for a Python to Go port with Twinport. Produces one patch and pull-request body for a unit only after the parity gate returns parity. Use when a Go port of a Python unit is ready to land.</td><td><code>python-&gt;go</code></td><td><code>/twinport:python-to-go-write-patch</code></td><td><code>$python-to-go-write-patch</code></td><td><code>/python-to-go-write-patch</code></td></tr>
+<tr><td><code>javascript-to-typescript-plan-module</code></td><td>Plan a module for a JavaScript to TypeScript port with Twinport. Lists every unit with its signature and the order to port them in. Use when you start porting a JavaScript module to TypeScript and need to pick the first unit.</td><td><code>javascript-&gt;typescript</code></td><td><code>/twinport:javascript-to-typescript-plan-module</code></td><td><code>$javascript-to-typescript-plan-module</code></td><td><code>/javascript-to-typescript-plan-module</code></td></tr>
+<tr><td><code>javascript-to-typescript-record-behavior</code></td><td>Record behavior of one JavaScript unit before a JavaScript to TypeScript port with Twinport. Captures what the source returns, throws and prints for each input into a trace file. Use before you port a JavaScript unit to TypeScript.</td><td><code>javascript-&gt;typescript</code></td><td><code>/twinport:javascript-to-typescript-record-behavior</code></td><td><code>$javascript-to-typescript-record-behavior</code></td><td><code>/javascript-to-typescript-record-behavior</code></td></tr>
+<tr><td><code>javascript-to-typescript-port-unit</code></td><td>Port one unit from JavaScript to TypeScript with Twinport. Writes the TypeScript code for one recorded JavaScript unit, replays the trace and finishes at the parity gate. Use when a JavaScript unit has a trace file and needs its TypeScript port.</td><td><code>javascript-&gt;typescript</code></td><td><code>/twinport:javascript-to-typescript-port-unit</code></td><td><code>$javascript-to-typescript-port-unit</code></td><td><code>/javascript-to-typescript-port-unit</code></td></tr>
+<tr><td><code>javascript-to-typescript-replay-fix</code></td><td>Replay and fix divergences in a JavaScript to TypeScript port with Twinport. Replays the recorded trace against the TypeScript port and fixes each case whose answer differs. Use when a TypeScript port of a JavaScript unit has divergences.</td><td><code>javascript-&gt;typescript</code></td><td><code>/twinport:javascript-to-typescript-replay-fix</code></td><td><code>$javascript-to-typescript-replay-fix</code></td><td><code>/javascript-to-typescript-replay-fix</code></td></tr>
+<tr><td><code>javascript-to-typescript-fuzz-numeric</code></td><td>Fuzz numeric edges of a JavaScript to TypeScript port with Twinport. Runs seeded differential fuzzing on zero, negatives, limits, NaN and rounding cases and fixes the TypeScript port where answers differ. Use after a JavaScript to TypeScript port passes replay.</td><td><code>javascript-&gt;typescript</code></td><td><code>/twinport:javascript-to-typescript-fuzz-numeric</code></td><td><code>$javascript-to-typescript-fuzz-numeric</code></td><td><code>/javascript-to-typescript-fuzz-numeric</code></td></tr>
+<tr><td><code>javascript-to-typescript-pin-clock-locale</code></td><td>Pin clock and locale for a JavaScript to TypeScript port with Twinport. Replaces wall-clock, time-zone and locale reads with injected values so both sides run under the same pinned environment. Use when a JavaScript unit reads the clock or the locale.</td><td><code>javascript-&gt;typescript</code></td><td><code>/twinport:javascript-to-typescript-pin-clock-locale</code></td><td><code>$javascript-to-typescript-pin-clock-locale</code></td><td><code>/javascript-to-typescript-pin-clock-locale</code></td></tr>
+<tr><td><code>javascript-to-typescript-map-errors</code></td><td>Map errors for a JavaScript to TypeScript port with Twinport. Makes the TypeScript port fail on the same inputs as the JavaScript unit, with the error kind and message the pair's Error_Map expects. Use when replay shows error-kind or message divergences.</td><td><code>javascript-&gt;typescript</code></td><td><code>/twinport:javascript-to-typescript-map-errors</code></td><td><code>$javascript-to-typescript-map-errors</code></td><td><code>/javascript-to-typescript-map-errors</code></td></tr>
+<tr><td><code>javascript-to-typescript-review-port</code></td><td>Review a port from JavaScript to TypeScript made with Twinport. Checks the parity report, the trace digest, the audit log and the TypeScript code for stubs and case-specific branches. Use before you accept a TypeScript port of a JavaScript unit.</td><td><code>javascript-&gt;typescript</code></td><td><code>/twinport:javascript-to-typescript-review-port</code></td><td><code>$javascript-to-typescript-review-port</code></td><td><code>/javascript-to-typescript-review-port</code></td></tr>
+<tr><td><code>javascript-to-typescript-write-patch</code></td><td>Write the patch artifact for a JavaScript to TypeScript port with Twinport. Produces one patch and pull-request body for a unit only after the parity gate returns parity. Use when a TypeScript port of a JavaScript unit is ready to land.</td><td><code>javascript-&gt;typescript</code></td><td><code>/twinport:javascript-to-typescript-write-patch</code></td><td><code>$javascript-to-typescript-write-patch</code></td><td><code>/javascript-to-typescript-write-patch</code></td></tr>
+<tr><td><code>python-to-typescript-plan-module</code></td><td>Plan a module for a Python to TypeScript port with Twinport. Lists every unit with its signature and the order to port them in. Use when you start porting a Python module to TypeScript and need to pick the first unit.</td><td><code>python-&gt;typescript</code></td><td><code>/twinport:python-to-typescript-plan-module</code></td><td><code>$python-to-typescript-plan-module</code></td><td><code>/python-to-typescript-plan-module</code></td></tr>
+<tr><td><code>python-to-typescript-record-behavior</code></td><td>Record behavior of one Python unit before a Python to TypeScript port with Twinport. Captures what the source returns, throws and prints for each input into a trace file. Use before you port a Python unit to TypeScript.</td><td><code>python-&gt;typescript</code></td><td><code>/twinport:python-to-typescript-record-behavior</code></td><td><code>$python-to-typescript-record-behavior</code></td><td><code>/python-to-typescript-record-behavior</code></td></tr>
+<tr><td><code>python-to-typescript-port-unit</code></td><td>Port one unit from Python to TypeScript with Twinport. Writes the TypeScript code for one recorded Python unit, replays the trace and finishes at the parity gate. Use when a Python unit has a trace file and needs its TypeScript port.</td><td><code>python-&gt;typescript</code></td><td><code>/twinport:python-to-typescript-port-unit</code></td><td><code>$python-to-typescript-port-unit</code></td><td><code>/python-to-typescript-port-unit</code></td></tr>
+<tr><td><code>python-to-typescript-replay-fix</code></td><td>Replay and fix divergences in a Python to TypeScript port with Twinport. Replays the recorded trace against the TypeScript port and fixes each case whose answer differs. Use when a TypeScript port of a Python unit has divergences.</td><td><code>python-&gt;typescript</code></td><td><code>/twinport:python-to-typescript-replay-fix</code></td><td><code>$python-to-typescript-replay-fix</code></td><td><code>/python-to-typescript-replay-fix</code></td></tr>
+<tr><td><code>python-to-typescript-fuzz-numeric</code></td><td>Fuzz numeric edges of a Python to TypeScript port with Twinport. Runs seeded differential fuzzing on zero, negatives, limits, NaN and rounding cases and fixes the TypeScript port where answers differ. Use after a Python to TypeScript port passes replay.</td><td><code>python-&gt;typescript</code></td><td><code>/twinport:python-to-typescript-fuzz-numeric</code></td><td><code>$python-to-typescript-fuzz-numeric</code></td><td><code>/python-to-typescript-fuzz-numeric</code></td></tr>
+<tr><td><code>python-to-typescript-pin-clock-locale</code></td><td>Pin clock and locale for a Python to TypeScript port with Twinport. Replaces wall-clock, time-zone and locale reads with injected values so both sides run under the same pinned environment. Use when a Python unit reads the clock or the locale.</td><td><code>python-&gt;typescript</code></td><td><code>/twinport:python-to-typescript-pin-clock-locale</code></td><td><code>$python-to-typescript-pin-clock-locale</code></td><td><code>/python-to-typescript-pin-clock-locale</code></td></tr>
+<tr><td><code>python-to-typescript-map-errors</code></td><td>Map errors for a Python to TypeScript port with Twinport. Makes the TypeScript port fail on the same inputs as the Python unit, with the error kind and message the pair's Error_Map expects. Use when replay shows error-kind or message divergences.</td><td><code>python-&gt;typescript</code></td><td><code>/twinport:python-to-typescript-map-errors</code></td><td><code>$python-to-typescript-map-errors</code></td><td><code>/python-to-typescript-map-errors</code></td></tr>
+<tr><td><code>python-to-typescript-review-port</code></td><td>Review a port from Python to TypeScript made with Twinport. Checks the parity report, the trace digest, the audit log and the TypeScript code for stubs and case-specific branches. Use before you accept a TypeScript port of a Python unit.</td><td><code>python-&gt;typescript</code></td><td><code>/twinport:python-to-typescript-review-port</code></td><td><code>$python-to-typescript-review-port</code></td><td><code>/python-to-typescript-review-port</code></td></tr>
+<tr><td><code>python-to-typescript-write-patch</code></td><td>Write the patch artifact for a Python to TypeScript port with Twinport. Produces one patch and pull-request body for a unit only after the parity gate returns parity. Use when a TypeScript port of a Python unit is ready to land.</td><td><code>python-&gt;typescript</code></td><td><code>/twinport:python-to-typescript-write-patch</code></td><td><code>$python-to-typescript-write-patch</code></td><td><code>/python-to-typescript-write-patch</code></td></tr>
+<tr><td><code>port</code></td><td>Port one unit end to end with Twinport on any registered language pair. Runs plan, record, port, replay, fuzz and gate in that order through the Twinport MCP tools. Stops at the first result that is not parity. Use when you want one unit ported and checked in one pass.</td><td>all pairs</td><td><code>/twinport:port</code></td><td><code>$port</code></td><td><code>/port</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="subagents">Subagents</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Name</th><th scope="col">Description</th><th scope="col">Language pair</th><th scope="col">Claude Code</th><th scope="col">Codex</th><th scope="col">Cursor</th></tr></thead>
+<tbody>
+<tr><td><code>planner</code></td><td>Twinport planner for every language pair. Reads a module through the Twinport MCP tools and returns its units in dependency order with the clock, locale and randomness reads marked. Use before a port starts.</td><td>all pairs</td><td><code>twinport:planner</code></td><td>Skills only in the Codex plugin</td><td><code>planner</code></td></tr>
+<tr><td><code>recorder</code></td><td>Twinport recorder for every language pair. Records what one source unit returns, throws and prints into a trace file through the Twinport record tool. Use when a unit needs a trace before its port.</td><td>all pairs</td><td><code>twinport:recorder</code></td><td>Skills only in the Codex plugin</td><td><code>recorder</code></td></tr>
+<tr><td><code>porter</code></td><td>Twinport porter for every language pair. Writes the target-language code for one recorded unit and finishes only when the Twinport gate tool returns parity. Use when a unit has a trace file and needs its port.</td><td>all pairs</td><td><code>twinport:porter</code></td><td>Skills only in the Codex plugin</td><td><code>porter</code></td></tr>
+<tr><td><code>parity-reviewer</code></td><td>Twinport parity reviewer for every language pair. Checks a finished port against its parity report, trace digest and audit log, and flags stubs and case-specific branches. Use before you accept a port.</td><td>all pairs</td><td><code>twinport:parity-reviewer</code></td><td>Skills only in the Codex plugin</td><td><code>parity-reviewer</code></td></tr>
+<tr><td><code>numeric-auditor</code></td><td>Twinport numeric auditor for every language pair. Runs seeded fuzzing on numeric edges and lists each integer, division, rounding and float divergence with its shrunk input. Use when a port does arithmetic.</td><td>all pairs</td><td><code>twinport:numeric-auditor</code></td><td>Skills only in the Codex plugin</td><td><code>numeric-auditor</code></td></tr>
+<tr><td><code>safety-reviewer</code></td><td>Twinport safety reviewer for every language pair. Checks a port run for secret reads, unapproved writes, network calls and a broken audit chain. Use before a patch artifact leaves the machine.</td><td>all pairs</td><td><code>twinport:safety-reviewer</code></td><td>Skills only in the Codex plugin</td><td><code>safety-reviewer</code></td></tr>
+</tbody>
+</table>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next page">
+<a href="../install/"><span class="pager-label">Previous</span><span class="pager-title">Install</span></a>
+<a class="pager-next" href="../language-pairs/"><span class="pager-label">Next</span><span class="pager-title">Language pairs</span></a>
+    </nav>
+  </main>
+
+  <nav class="docs-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ul class="toc-list">
+<li class="toc-h2"><a href="#skills">Skills</a></li>
+<li class="toc-h2"><a href="#subagents">Subagents</a></li>
+</ul>
+  </nav>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap site-footer-inner">
+    <p>Twinport docs. Open source under the MIT license.</p>
+    <ul class="footer-links">
+      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/LICENSE">MIT license</a></li>
+      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">Repository</a></li>
+      <li><a href="../../llms.txt">llms.txt</a></li>
+    </ul>
+  </div>
+</footer>
+<p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+</body>
+</html>

@@ -222,9 +222,16 @@ export function runEvidenceCheck(opts: CheckOptions): CheckResult {
       problems.push(`FAIL checked-file: ${shown} does not exist.`);
       continue;
     }
-    const md = readFileSync(full, "utf-8");
+    let md: string;
+    try {
+      md = readFileSync(full, "utf-8");
+    } catch (error) {
+      problems.push(`FAIL checked-file: ${shown}: ${(error as Error).message}`);
+      continue;
+    }
     const lines = md.split(/\r?\n/);
-    for (const a of extractAnchors(md)) {
+    const values = md.replace(/<\/span>(?=<!--@)/g, "");
+    for (const a of extractAnchors(values)) {
       anchors.push({ ...a, file: shown, lineText: lines[a.line - 1] ?? "" });
     }
   }
@@ -364,7 +371,21 @@ export function toOptions(a: Args, cwd: string = process.cwd()): CheckOptions {
   const index = resolve(root, a.index ?? join("docs", "evidence", "evidence-index.json"));
   const files: string[] = [];
   const seen = new Set<string>();
-  for (const f of ["README.md", ...a.files]) {
+  const published: string[] = [];
+  const collect = (dir: string, pattern: RegExp) => {
+    if (!existsSync(dir)) return;
+    for (const item of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, item.name);
+      if (item.isDirectory()) collect(path, pattern);
+      else if (item.isFile() && pattern.test(item.name)) published.push(path);
+    }
+  };
+  for (const path of [join(root, "site/index.html"), join(evidenceDir, "bench/benchmark-table.md")]) {
+    if (existsSync(path)) published.push(path);
+  }
+  collect(join(root, "site/docs"), /\.html$/i);
+  collect(join(root, "demo"), /\.(cast|json|html|vtt|srt|md)$/i);
+  for (const f of ["README.md", ...published, ...a.files]) {
     const full = resolve(root, f);
     const key = process.platform === "win32" ? full.toLowerCase() : full;
     if (seen.has(key)) continue;

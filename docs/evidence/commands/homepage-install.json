@@ -1,0 +1,9 @@
+{
+  "id": "cmd-homepage-install",
+  "command": "npm install -g .",
+  "ranAt": "2026-12-09T07:08:55.9217705Z",
+  "exitCode": 0,
+  "platform": "win32",
+  "cwd": ".",
+  "note": "Used an isolated npm prefix. npm added one package and the installed twinport --help exited 0."
+}

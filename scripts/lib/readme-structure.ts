@@ -37,9 +37,10 @@
  *   idea-table  "The idea" holds a table with header
  *               `Decision | Typical migration agent | This agent` and >= 3 rows.
  *   roadmap     exactly one `### Roadmap`, inside Results, after the
- *               "Where the numbers stop" list; five list entries, each with
- *               the word "planned", at most 30 words, and no number with a
+ *               "Where the numbers stop" list; required roadmap entries,
+ *               at most 30 words each, and no number with a
  *               unit, percentage, run id, `<!--@` anchor or date.
+ *   agent-install  each surface's fenced commands match the Docs Install page.
  */
 
 export interface StructureProblem {
@@ -56,6 +57,8 @@ export interface VitestCounts {
 export interface ReadmeStructureOptions {
   /** Counts from `dist-scripts/vitest.json` (`npm run test:json`). Omit to skip the equality and "passing" checks. */
   vitest?: VitestCounts;
+  /** Docs Site Install source for the Twinport README. An empty source fails the install check. */
+  installDocs?: string;
 }
 
 export const EXPECTED_H2 = [
@@ -512,10 +515,10 @@ function checkIdea(lines: string[], h2: Heading[], problems: StructureProblem[])
   problems.push({ line: h2.find((h) => h.text === "The idea")!.line + 1, rule: "idea-table", detail: 'no "Decision | Typical migration agent | This agent" table' });
 }
 
-function roadmapEntryProblems(raw: string): string[] {
+function roadmapEntryProblems(raw: string, publicAttempt: boolean): string[] {
   const out: string[] = [];
   const text = plainText(raw.replace(/<!--[\s\S]*?-->/g, " "));
-  if (!/\bplanned\b/i.test(raw)) out.push('lacks the word "planned"');
+  if (!publicAttempt && !/\bplanned\b/i.test(raw)) out.push('lacks the word "planned"');
   const words = text.split(/\s+/).filter((w) => w !== "").length;
   if (words > 30) out.push(`${words} words, more than 30`);
   if (/<!--\s*@/.test(raw)) out.push("contains an evidence anchor <!--@");
@@ -542,13 +545,38 @@ function roadmapEntryProblems(raw: string): string[] {
   return out;
 }
 
-function checkRoadmap(rawLines: string[], lines: string[], all: Heading[], h2: Heading[], problems: StructureProblem[]): void {
-  const roadmaps = all.filter((h) => h.level === 3 && h.text === "Roadmap");
-  if (roadmaps.length !== 1) {
-    problems.push({ line: roadmaps.length > 1 ? roadmaps[1].line + 1 : 1, rule: "roadmap", detail: `found ${roadmaps.length} "### Roadmap" headings, expected 1` });
-    if (roadmaps.length === 0) return;
+const PUBLIC_ATTEMPT = /\bP1 attempted\b/i;
+const PUBLIC_BENCHMARK = /\b(?:RepoTransBench|RustRepoTrans)\b/i;
+const PLANNED = /\bplanned\b/i;
+const ROADMAP_ITEMS: ReadonlyArray<{ name: string; matches: (raw: string) => boolean }> = [
+  {
+    name: "concurrency parity and its Refuse_Path (planned)",
+    matches: (raw) => PLANNED.test(raw) && /\bconcurrency parity\b/i.test(raw) &&
+      /\bNondeterminism[_ ]Signal\b/i.test(raw) && /\bRefuse[_ ]Path\b/i.test(raw),
+  },
+  { name: "shadow-mode traffic replay (planned)", matches: (raw) => PLANNED.test(raw) && /\bshadow[- ]mode traffic replay\b/i.test(raw) },
+  { name: "drift detection after release (planned)", matches: (raw) => PLANNED.test(raw) && /\bdrift detection after release\b/i.test(raw) },
+  { name: "I/O and database side-effect recording (planned)", matches: (raw) => PLANNED.test(raw) && /\bI\/O and database side[- ]effect recording\b/i.test(raw) },
+  {
+    name: "public-benchmark runs with outcome (P1 attempted)",
+    matches: (raw) => PUBLIC_ATTEMPT.test(raw) && PUBLIC_BENCHMARK.test(raw) &&
+      (/\[[^\]]+\]\([^)]+\)/.test(raw) || /\bbecause\s+\S/i.test(raw)),
+  },
+];
+
+function checkRoadmap(
+  rawLines: string[], lines: string[], all: Heading[], h2: Heading[], twinport: boolean, problems: StructureProblem[],
+): void {
+  const roadmaps = all.filter((h) => h.text === "Roadmap");
+  const rm = roadmaps.find((h) => h.level === 3);
+  if (roadmaps.length !== 1 || !rm) {
+    problems.push({
+      line: roadmaps[1]?.line ?? 0,
+      rule: "roadmap",
+      detail: `found ${roadmaps.length} "Roadmap" headings, expected one at H3`,
+    });
   }
-  const rm = roadmaps[0];
+  if (!rm) return;
   const r = sectionRange(h2, "Results", lines.length);
   if (!r || rm.line < r[0] || rm.line >= r[1]) {
     problems.push({ line: rm.line + 1, rule: "roadmap", detail: "### Roadmap is not inside the Results section" });
@@ -570,11 +598,61 @@ function checkRoadmap(rawLines: string[], lines: string[], all: Heading[], h2: H
       entries[entries.length - 1].raw += " " + rawLines[i].trim();
     }
   }
-  if (entries.length !== 5) {
+  if (twinport) {
+    const used = new Set<number>();
+    for (const item of ROADMAP_ITEMS) {
+      const i = entries.findIndex((entry, index) => !used.has(index) && item.matches(entry.raw));
+      if (i === -1) problems.push({ line: rm.line + 1, rule: "roadmap", detail: `missing Roadmap item: ${item.name}` });
+      else used.add(i);
+    }
+  } else if (entries.length !== 5) {
     problems.push({ line: rm.line + 1, rule: "roadmap", detail: `Roadmap has ${entries.length} entries, expected 5` });
   }
   for (const e of entries) {
-    for (const d of roadmapEntryProblems(e.raw)) problems.push({ line: e.line + 1, rule: "roadmap", detail: `entry ${d}` });
+    const publicAttempt = twinport && PUBLIC_ATTEMPT.test(e.raw) && PUBLIC_BENCHMARK.test(e.raw);
+    for (const d of roadmapEntryProblems(e.raw, publicAttempt)) {
+      problems.push({ line: e.line + 1, rule: "roadmap", detail: `entry ${d}` });
+    }
+  }
+}
+
+const AGENT_SURFACES = ["Claude Code", "Codex", "Cursor", "MCP", "CLI"];
+
+function fencedCommands(lines: string[], heads: Heading[], start: Heading, end: number): string[] {
+  const stop = heads.find((h) => h.line > start.line && h.level <= start.level)?.line ?? end;
+  const text = lines.slice(start.line + 1, Math.min(end, stop)).join("\n");
+  return [...text.matchAll(/^ {0,3}(`{3,}|~{3,})[^\n]*\n([\s\S]*?)^ {0,3}\1[ \t]*$/gm)].map((m) => m[2]);
+}
+
+function checkAgentInstall(raw: string[], all: Heading[], end: number, docs: string, problems: StructureProblem[]): void {
+  const report = (line: number, detail: string) => problems.push({ line: line + 1, rule: "agent-install", detail });
+  const install = all.find((h) => h.level === 2 && h.text === "Install");
+  if (!install) return;
+  const endInstall = all.find((h) => h.line > install.line && h.level <= 2)?.line ?? end;
+  const groups = all.filter((h) => h.level === 3 && h.text === "Install in your agent" && h.line > install.line && h.line < endInstall);
+  if (groups.length !== 1) {
+    report(install.line, 'expected one "### Install in your agent" inside Install');
+    return;
+  }
+  const [group] = groups;
+  const stop = all.find((h) => h.line > group.line && h.level <= group.level)?.line ?? endInstall;
+  const docsText = docs.replace(/\r\n?/g, "\n");
+  const docsLines = docsText.split("\n");
+  const docsHeads = headings(maskReadme(docsText).split("\n"));
+  for (const name of AGENT_SURFACES) {
+    const readmeHead = all.filter((h) => h.text === name && h.level === 4 && h.line > group.line && h.line < stop);
+    const docsHead = docsHeads.filter((h) => h.text === name && h.level === 2);
+    if (readmeHead.length !== 1) {
+      report(group.line, readmeHead.length === 0 ? `missing subsection: ${name}` : `duplicate subsection: ${name}`);
+      continue;
+    }
+    const [head] = readmeHead;
+    const actual = fencedCommands(raw, all, head, stop);
+    const expected = docsHead.length === 1 ? fencedCommands(docsLines, docsHeads, docsHead[0], docsLines.length) : [];
+    if (expected.length === 0) report(head.line, `Docs Install page is missing commands for ${name}`);
+    else if (actual.length !== expected.length || actual.some((block, i) => block !== expected[i])) {
+      report(head.line, `${name} commands differ from the Docs Install page`);
+    }
   }
 }
 
@@ -597,7 +675,8 @@ export function checkReadmeStructure(md: string, opts: ReadmeStructureOptions = 
   checkAlt(lines, problems);
   checkTestCount(masked, badges, opts, problems);
   checkIdea(lines, h2, problems);
-  checkRoadmap(rawLines, lines, all, h2, problems);
+  checkRoadmap(rawLines, lines, all, h2, opts.installDocs !== undefined, problems);
+  if (opts.installDocs !== undefined) checkAgentInstall(rawLines, all, lines.length, opts.installDocs, problems);
 
   return problems.sort((a, b) => a.line - b.line);
 }

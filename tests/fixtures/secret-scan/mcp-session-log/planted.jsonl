@@ -1,0 +1,2 @@
+{"engine":"mcp","event":"session_start"}
+{"engine":"mcp","event":"tool_call","detail":{"status":"error","message":"FAKE_SURFACE_SIE_FIXTURE_8xx2"}}

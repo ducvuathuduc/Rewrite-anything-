@@ -5,10 +5,26 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import fc from "fast-check";
 import { afterEach, describe, expect, it } from "vitest";
-import { buildDocs, DEFAULT_BASE_URL, DOC_PAGES, type DocSource, main, RESULTS_END, RESULTS_START } from "../scripts/site-build.js";
+import { buildDocs, buildSite, DEFAULT_BASE_URL, DOC_PAGES, type DocSource, main, RESULTS_END, RESULTS_START } from "../scripts/site-build.js";
 import { githubSlug, parseFrontMatter, renderInline, renderMarkdown, Slugger } from "../scripts/lib/markdown.js";
 
 const TEMPLATE = readFileSync(fileURLToPath(new URL("../site/templates/docs.html", import.meta.url)), "utf-8");
+
+describe("Twinport homepage", () => {
+  it("renders evidence without injecting the legacy AB table", () => {
+    const entry = { id: "homepage-catalog-skills", number: "37", file: "catalog/homepage-counts.json", field: "skills", runId: "homepage-catalog" };
+    const html = '<main data-twinport-home><span data-ev="homepage-catalog-skills">0</span><!--@homepage-catalog-skills--></main>';
+    const result = buildSite(html, [entry], "legacy table");
+    expect(result.problems).toEqual([]);
+    expect(result.html).toContain('>37</span><!--@homepage-catalog-skills-->');
+    expect(result.html).not.toContain("legacy table");
+  });
+
+  it("rejects legacy AB markers on the Twinport homepage", () => {
+    const result = buildSite(`<main data-twinport-home>${RESULTS_START}${RESULTS_END}</main>`, [], null);
+    expect(result.problems).toHaveLength(1);
+  });
+});
 
 function page(slug: string, title: string, extra = ""): DocSource {
   return {

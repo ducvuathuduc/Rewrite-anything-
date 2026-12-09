@@ -26,6 +26,7 @@ import { redact } from "./redact.js";
 import { EXIT_USAGE, type CommandContext, type CommandSpec, type Io, commandHelp, commandUsage, findCommand, parseFlags } from "./toolkit-cli/command.js";
 import { renderHelp, renderUsageLine } from "./toolkit-cli/help.js";
 import { auditVerifyCommand } from "./toolkit-cli/commands/audit-verify.js";
+import { benchCommand } from "./toolkit-cli/commands/bench.js";
 import { fuzzCommand } from "./toolkit-cli/commands/fuzz.js";
 import { gateCommand } from "./toolkit-cli/commands/gate.js";
 import { initCommand } from "./toolkit-cli/commands/init.js";
@@ -42,7 +43,7 @@ export { EXIT_USAGE, type CommandContext, type CommandSpec, type Io };
 /**
  * The dispatch table, in the order the top-level `--help` lists the commands.
  * Task 20.2 adds `init`, `pairs`, `plan`, `record`, `replay`, `fuzz`, `report`
- * and `audit verify`; `bench` comes later.
+ * and `audit verify`; task 23.8 adds `bench`.
  */
 export const COMMANDS: readonly CommandSpec[] = [
   initCommand,
@@ -53,6 +54,7 @@ export const COMMANDS: readonly CommandSpec[] = [
   fuzzCommand,
   gateCommand,
   portCommand,
+  benchCommand,
   reportCommand,
   auditVerifyCommand,
 ];

@@ -3,349 +3,198 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>Verifiable Migration Agent: port date-fns to Go and prove each port</title>
-<meta name="description" content="A TypeScript CLI that ports date-fns functions to Go and calls a port done when go build and go test pass.">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<meta name="color-scheme" content="dark light">
+<title>Twinport · Verify code migrations</title>
+<meta name="description" content="Twinport checks your ports against recorded behavior and generated cases before they land.">
+<link rel="icon" href="assets/logo-dark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
 <script src="copy.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <nav class="nav wrap" aria-label="Main">
-    <a class="brand" href="#top">
-      <svg class="brand-mark" viewBox="0 0 132 132" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="brand-fill" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#4F46E5"/>
-            <stop offset="1" stop-color="#0D9488"/>
-          </linearGradient>
-        </defs>
-        <rect width="132" height="132" rx="30" fill="url(#brand-fill)"/>
-        <path d="M26 38 L46 60 L26 82" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M58 80 L76 98 L108 56" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>Verifiable Migration Agent</span>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#">
+      <img class="brand-logo only-dark" src="assets/logo-dark.svg" width="32" height="32" alt="">
+      <img class="brand-logo only-light" src="assets/logo-light.svg" width="32" height="32" alt="">
+      <img class="brand-wordmark only-dark" src="assets/wordmark-dark.svg" alt="Twinport">
+      <img class="brand-wordmark only-light" src="assets/wordmark-light.svg" alt="Twinport">
     </a>
-    <ul class="nav-links">
-      <li class="nav-wide"><a href="#how">How it works</a></li>
-      <li class="nav-wide"><a href="#results">Results</a></li>
-      <li class="nav-wide"><a href="#install">Install</a></li>
-      <li class="nav-wide"><a href="#safety">Safety</a></li>
-      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a></li>
-    </ul>
-  </nav>
+    <nav aria-label="Main">
+      <ul class="topnav">
+        <li><a href="docs/getting-started/">Docs</a></li>
+        <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a></li>
+      </ul>
+    </nav>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle hidden aria-label="Switch to light theme">
+      <svg class="icon-sun" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sun"></use></svg>
+      <svg class="icon-moon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#moon"></use></svg>
+    </button>
+  </div>
 </header>
 
-<main id="main">
-
-  <section class="hero wrap" id="top" aria-labelledby="hero-title">
-    <div class="hero-text">
-      <h1 id="hero-title">Verifiable Migration Agent</h1>
-      <p class="tagline">Port the code. Prove the port.</p>
-      <p class="lede">A TypeScript CLI that ports date-fns functions to Go and calls a port done when <code>go build</code> and <code>go test</code> pass.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#install">Install</a>
-        <a class="btn btn-secondary" href="https://github.com/ducvuathuduc/inferathon-migration-agent">View on GitHub</a>
+<main id="main" class="home" data-twinport-home>
+  <section class="wrap" aria-labelledby="hero-title">
+    <div class="hero home-hero">
+      <div>
+        <div class="hero-mark">
+          <img class="hero-logo only-dark" src="assets/logo-dark.svg" width="72" height="72" alt="">
+          <img class="hero-logo only-light" src="assets/logo-light.svg" width="72" height="72" alt="">
+          <img class="hero-wordmark only-dark" src="assets/wordmark-dark.svg" alt="Twinport">
+          <img class="hero-wordmark only-light" src="assets/wordmark-light.svg" alt="Twinport">
+        </div>
+        <h1 class="hero-title" id="hero-title">Port code with a parity gate.</h1>
+        <p class="hero-lede">The parity gate blocks ports that change answers for recorded and fuzzed cases.</p>
+        <div class="install">
+          <code id="install-hero" data-command>npm install -g .</code>
+          <button class="copy" type="button" data-copy="install-hero" hidden>Copy</button>
+        </div>
+        <p class="home-install-note">Run from your built clone. <span class="visually-hidden">Verified install exit code 0<!--@cmd-homepage-install.exit-->.</span></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="docs/getting-started/">Getting started</a>
+          <a class="btn btn-ghost" href="#demo">Watch the gate</a>
+        </div>
       </div>
-      <p class="hero-note">Built for Infer-a-thon (Superlinked), Agentic Engineering track. Open source under the MIT license.</p>
-    </div>
-
-    <figure class="term" aria-labelledby="term-caption">
-      <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-<pre class="term-body"><code><span class="ln l1"><span class="prompt">$</span> node dist/cli.js migrate isValid --approve</span>
-<span class="ln l2"><span class="step">plan</span>      isValid, after isDate and toDate</span>
-<span class="ln l3"><span class="step">context</span>   SIE retrieve, rerank, extract</span>
-<span class="ln l4"><span class="step">generate</span>  Go function and table tests</span>
-<span class="ln l5"><span class="step">guard</span>     sandbox write <span class="held">held</span>, released by --approve</span>
-<span class="ln l6"><span class="step">verify</span>    go build <span class="ok">ok</span>   go test <span class="ok">ok</span></span>
-<span class="ln l7"><span class="step">audit</span>     run appended to the SHA-256 chain</span>
-<span class="ln l8"><span class="comment"># the agent proposes: git push</span></span>
-<span class="ln l9"><span class="step">guard</span>     <span class="denied">denied</span>, rule G-DENY-3, logged</span></code></pre>
-      <figcaption id="term-caption">Illustrative output, shortened. This is not a recorded run, and it shows no measured numbers. Recorded numbers are in <a href="#results">Results</a>.</figcaption>
-    </figure>
-  </section>
-
-  <section class="section wrap" id="demo" aria-labelledby="demo-title">
-    <div class="section-head">
-      <h2 id="demo-title">See a run</h2>
-      <p>The demo GIF and the video come from recorded runs of the CLI.</p>
-    </div>
-    <figure class="demo-slot" id="demo-media">
-      <img class="demo-gif" src="assets/demo.gif" width="1009" height="428" alt="Terminal recording: node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5 prints each step as it runs: plan, SIE context (3 calls), generate with stepfun/step-5, guard allowed G-ALLOW-WRITE, write isValid.go and isValid_test.go, verify go build pass and go test 5/5, stub gate passed, audit chain intact; it ends with migrate isValid: pass, build: pass, tests: 5/5, repairs: 0.">
-      <figcaption class="demo-links"><sub>Command: <code>node dist/cli.js migrate isValid --approve --stepfun-llm --model step-5</code> | Model: step-5 (returned by the StepFun provider), live LLM, with-SIE arm | Result: build pass, 5<!--@gif-run-mxendsfx-d594f5-tests-passed-->/5<!--@gif-run-mxendsfx-d594f5-tests-total--> Go tests pass, 0<!--@gif-run-mxendsfx-d594f5-repairs--> repairs | Playback: 1x, pauses longer than 3 s cut to 3 s (the SIE context call took 4.0 s and the LLM call 6.0 s; the run took 11.6 s, the GIF lasts 12.7 s) | Run: <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/docs/evidence/run-mxendsfx-d594f5/report.md">run-mxendsfx-d594f5</a></sub><br>Demo video: the link is added here with the recording. The shot list is in <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/docs/demo-video-script.md">docs/demo-video-script.md</a>.</figcaption>
-    </figure>
-  </section>
-
-  <section class="section wrap" id="how" aria-labelledby="how-title">
-    <div class="section-head">
-      <h2 id="how-title">How a port gets done</h2>
-      <p>SIE supplies the context, an LLM writes the Go, and the Go toolchain decides. The two models never swap jobs.</p>
-    </div>
-    <div class="how-grid">
-      <figure class="diagram">
-        <img src="assets/architecture.svg" width="960" height="650" loading="lazy"
-             alt="Run loop for one function, in nine steps: plan, classify with SIE, context with SIE, generate with the LLM, guard, write, verify, repair with the LLM, and audit log. A dashed arrow loops from repair back to guard, at most 3 times. SIE steps are blue, LLM steps are amber, local steps with no model call are grey.">
-      </figure>
-      <ol class="steps">
-        <li>
-          <h3>Plan</h3>
-          <p>The planner reads the TypeScript AST of date-fns and orders functions so each one is ported after the functions it calls.</p>
-        </li>
-        <li>
-          <h3>Gather context with SIE</h3>
-          <p>Superlinked SIE retrieves and reranks the source, tests and callers the model needs, extracts the signature and edge cases, classifies difficulty, and screens the text with a guard model.</p>
-        </li>
-        <li>
-          <h3>Generate the Go</h3>
-          <p>An LLM writes the Go function and its table tests from that context. The measured A/B runs pin StepFun step-5 in both arms.</p>
-        </li>
-        <li>
-          <h3>Guard the write</h3>
-          <p>A local policy checks every action the agent proposes. Writes go to a sandbox and wait for <code>--approve</code>. <code>git push</code> and pull requests are denied.</p>
-        </li>
-        <li>
-          <h3>Verify, repair, record</h3>
-          <p><code>go build</code> and <code>go test</code> exit codes decide whether the port passes. A failing port goes back to the LLM with the error, at most 3 times. Every step lands in a SHA-256 hash-chained audit log.</p>
-        </li>
-      </ol>
-    </div>
-    <div class="refuse">
-      <h3>When the agent refuses</h3>
-      <p>If a function's behaviour cannot be pinned down from its source and tests, the agent refuses to port it. It writes no files, makes no LLM call for that function, and logs the reason, including whether a heuristic or an operator picked the case.</p>
-    </div>
-  </section>
-
-  <section class="section wrap" id="results" aria-labelledby="results-title">
-    <div class="section-head">
-      <h2 id="results-title">Results</h2>
-      <p>The same function is ported twice, with and without SIE context. Model, prompt template, temperature and token limit are shared, so the SIE context block is the one difference between the two arms.</p>
-    </div>
-<!--site:results:start-->
-    <p class="ab-caption">N is the number of live runs each row summarises. Every run is listed with its own run id and token limit. Rows with N below 5 are single observations: a difference between the with-SIE and without-SIE arms of such a function is one observation, not an effect measured over repeated runs. A row marked failed got a provider error or no Go code; the reason follows the word failed, and its compile, test and verify-time cells are left empty, not set to zero. Verify time is the wall time of go build plus go test for the final attempt. A function whose two arms report different model names is marked &quot;not comparable: model mismatch&quot;, and no difference is stated for it. SIE shows the credit SIE reported for the with-SIE run, or its call count per capability with the label credit not reported; the without-SIE arm makes 0 SIE calls. Rows run under different shared settings (requested model, template, temperature, output-token limit) are in separate groups.</p>
-    <p class="ab-source">Source: <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/docs/evidence/ab-table.md">docs/evidence/ab-table.md</a>. Each run directory is under <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/tree/master/docs/evidence">docs/evidence</a>.</p>
-    <p class="ab-group">Settings group 1 of 2: requested model fireworks/nexus-auto; template tpl-c2d1c97f4344; temperature and token limit are in the row cells.</p>
-    <div class="table-wrap">
-      <table class="ab-table">
-        <thead><tr><th scope="col">Function</th><th scope="col">Arm</th><th scope="col">Run id</th><th scope="col">LLM</th><th scope="col">Model</th><th scope="col">Compile</th><th scope="col">Tests</th><th scope="col">Input tokens</th><th scope="col">Output tokens</th><th scope="col">Verify time</th><th scope="col">Repairs</th><th scope="col">N</th><th scope="col">SIE</th><th scope="col">Token limit</th><th scope="col">Pair</th></tr></thead>
-        <tbody>
-          <tr><td data-label="Function">isValid</td><td data-label="Arm">with-sie</td><td data-label="Run id"><code>run-mxe8uy2h-f86710</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">deepseek-v4p1-flash-1017-ultrafast</td><td data-label="Compile">pass</td><td data-label="Tests">5<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-tests-passed-->/5<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-tests-total--></td><td data-label="Input tokens">3897<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-input-tokens--></td><td data-label="Output tokens">2051<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-output-tokens--></td><td data-label="Verify time">1335 ms<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-time-ms--></td><td data-label="Repairs">0<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-repairs--></td><td data-label="N">1<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-n--></td><td data-label="SIE">credit not reported; retrieve 1<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-sie-retrieve-->, rerank 1<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-sie-rerank-->, classify 0<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-sie-classify-->, extract 1<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-sie-extract-->, guard check 0<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-sie-guard-check--></td><td data-label="Token limit">65536<!--@ab-isValid-with-sie-run-mxe8uy2h-f86710-token-limit--></td><td data-label="Pair">not comparable: model mismatch</td></tr>
-          <tr><td data-label="Function">isValid</td><td data-label="Arm">without-sie</td><td data-label="Run id"><code>run-mxe8uy2i-2fe2de</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">glm-5p3</td><td data-label="Compile">pass</td><td data-label="Tests">5<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-tests-passed-->/5<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-tests-total--></td><td data-label="Input tokens">663<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-input-tokens--></td><td data-label="Output tokens">412<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-output-tokens--></td><td data-label="Verify time">1329 ms<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-time-ms--></td><td data-label="Repairs">0<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-repairs--></td><td data-label="N">1<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-n--></td><td data-label="SIE">0<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-sie-calls--> SIE calls</td><td data-label="Token limit">65536<!--@ab-isValid-without-sie-run-mxe8uy2i-2fe2de-token-limit--></td><td data-label="Pair">not comparable: model mismatch</td></tr>
-          <tr><td data-label="Function">format</td><td data-label="Arm">with-sie</td><td data-label="Run id"><code>run-mxe8vvpm-516290</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">deepseek-v4p1-flash-1017-ultrafast</td><td data-label="Compile">failed: length</td><td data-label="Tests"></td><td data-label="Input tokens">23689<!--@ab-format-with-sie-run-mxe8vvpm-516290-input-tokens--></td><td data-label="Output tokens">65536<!--@ab-format-with-sie-run-mxe8vvpm-516290-output-tokens--></td><td data-label="Verify time"></td><td data-label="Repairs">0<!--@ab-format-with-sie-run-mxe8vvpm-516290-repairs--></td><td data-label="N">1<!--@ab-format-with-sie-run-mxe8vvpm-516290-n--></td><td data-label="SIE">credit not reported; retrieve 1<!--@ab-format-with-sie-run-mxe8vvpm-516290-sie-retrieve-->, rerank 1<!--@ab-format-with-sie-run-mxe8vvpm-516290-sie-rerank-->, classify 0<!--@ab-format-with-sie-run-mxe8vvpm-516290-sie-classify-->, extract 1<!--@ab-format-with-sie-run-mxe8vvpm-516290-sie-extract-->, guard check 0<!--@ab-format-with-sie-run-mxe8vvpm-516290-sie-guard-check--></td><td data-label="Token limit">65536<!--@ab-format-with-sie-run-mxe8vvpm-516290-token-limit--></td><td data-label="Pair">comparable</td></tr>
-          <tr><td data-label="Function">format</td><td data-label="Arm">without-sie</td><td data-label="Run id"><code>run-mxe8vvpp-7fa80d</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">deepseek-v4p1-flash-1017-ultrafast</td><td data-label="Compile">failed: length</td><td data-label="Tests"></td><td data-label="Input tokens">19015<!--@ab-format-without-sie-run-mxe8vvpp-7fa80d-input-tokens--></td><td data-label="Output tokens">65536<!--@ab-format-without-sie-run-mxe8vvpp-7fa80d-output-tokens--></td><td data-label="Verify time"></td><td data-label="Repairs">0<!--@ab-format-without-sie-run-mxe8vvpp-7fa80d-repairs--></td><td data-label="N">1<!--@ab-format-without-sie-run-mxe8vvpp-7fa80d-n--></td><td data-label="SIE">0<!--@ab-format-without-sie-run-mxe8vvpp-7fa80d-sie-calls--> SIE calls</td><td data-label="Token limit">65536<!--@ab-format-without-sie-run-mxe8vvpp-7fa80d-token-limit--></td><td data-label="Pair">comparable</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="ab-group">Settings group 2 of 2: requested model stepfun/step-5; template tpl-c2d1c97f4344; temperature and token limit are in the row cells.</p>
-    <div class="table-wrap">
-      <table class="ab-table">
-        <thead><tr><th scope="col">Function</th><th scope="col">Arm</th><th scope="col">Run id</th><th scope="col">LLM</th><th scope="col">Model</th><th scope="col">Compile</th><th scope="col">Tests</th><th scope="col">Input tokens</th><th scope="col">Output tokens</th><th scope="col">Verify time</th><th scope="col">Repairs</th><th scope="col">N</th><th scope="col">SIE</th><th scope="col">Token limit</th><th scope="col">Pair</th></tr></thead>
-        <tbody>
-          <tr><td data-label="Function">isValid</td><td data-label="Arm">with-sie</td><td data-label="Run id"><code>run-mxegkwb4-416397</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">step-5</td><td data-label="Compile">pass</td><td data-label="Tests">5<!--@ab-isValid-with-sie-run-mxegkwb4-416397-tests-passed-->/5<!--@ab-isValid-with-sie-run-mxegkwb4-416397-tests-total--></td><td data-label="Input tokens">3888<!--@ab-isValid-with-sie-run-mxegkwb4-416397-input-tokens--></td><td data-label="Output tokens">734<!--@ab-isValid-with-sie-run-mxegkwb4-416397-output-tokens--></td><td data-label="Verify time">8052 ms<!--@ab-isValid-with-sie-run-mxegkwb4-416397-time-ms--></td><td data-label="Repairs">0<!--@ab-isValid-with-sie-run-mxegkwb4-416397-repairs--></td><td data-label="N">3<!--@ab-isValid-with-sie-run-mxegkwb4-416397-n--></td><td data-label="SIE">credit not reported; retrieve 1<!--@ab-isValid-with-sie-run-mxegkwb4-416397-sie-retrieve-->, rerank 1<!--@ab-isValid-with-sie-run-mxegkwb4-416397-sie-rerank-->, classify 0<!--@ab-isValid-with-sie-run-mxegkwb4-416397-sie-classify-->, extract 1<!--@ab-isValid-with-sie-run-mxegkwb4-416397-sie-extract-->, guard check 0<!--@ab-isValid-with-sie-run-mxegkwb4-416397-sie-guard-check--></td><td data-label="Token limit">131072<!--@ab-isValid-with-sie-run-mxegkwb4-416397-token-limit--></td><td data-label="Pair">comparable</td></tr>
-          <tr><td data-label="Function">isValid</td><td data-label="Arm">without-sie</td><td data-label="Run id"><code>run-mxegkwb6-4a8691</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">step-5</td><td data-label="Compile">pass</td><td data-label="Tests">5<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-tests-passed-->/5<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-tests-total--></td><td data-label="Input tokens">801<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-input-tokens--></td><td data-label="Output tokens">433<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-output-tokens--></td><td data-label="Verify time">1145 ms<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-time-ms--></td><td data-label="Repairs">0<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-repairs--></td><td data-label="N">3<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-n--></td><td data-label="SIE">0<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-sie-calls--> SIE calls</td><td data-label="Token limit">131072<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-token-limit--></td><td data-label="Pair">comparable</td></tr>
-          <tr><td data-label="Function">isValid</td><td data-label="Arm">with-sie</td><td data-label="Run id"><code>run-mxeguc8g-f94318</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">step-5</td><td data-label="Compile">pass</td><td data-label="Tests">5<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-tests-passed-->/5<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-tests-total--></td><td data-label="Input tokens">3888<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-input-tokens--></td><td data-label="Output tokens">715<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-output-tokens--></td><td data-label="Verify time">1542 ms<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-time-ms--></td><td data-label="Repairs">0<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-repairs--></td><td data-label="N">3<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-n--></td><td data-label="SIE">credit not reported; retrieve 1<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-sie-retrieve-->, rerank 1<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-sie-rerank-->, classify 0<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-sie-classify-->, extract 1<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-sie-extract-->, guard check 0<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-sie-guard-check--></td><td data-label="Token limit">131072<!--@ab-isValid-with-sie-run-mxeguc8g-f94318-token-limit--></td><td data-label="Pair">comparable</td></tr>
-          <tr><td data-label="Function">isValid</td><td data-label="Arm">without-sie</td><td data-label="Run id"><code>run-mxeguc8i-b041a6</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">step-5</td><td data-label="Compile">pass</td><td data-label="Tests">5<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-tests-passed-->/5<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-tests-total--></td><td data-label="Input tokens">801<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-input-tokens--></td><td data-label="Output tokens">772<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-output-tokens--></td><td data-label="Verify time">1324 ms<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-time-ms--></td><td data-label="Repairs">0<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-repairs--></td><td data-label="N">3<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-n--></td><td data-label="SIE">0<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-sie-calls--> SIE calls</td><td data-label="Token limit">131072<!--@ab-isValid-without-sie-run-mxeguc8i-b041a6-token-limit--></td><td data-label="Pair">comparable</td></tr>
-          <tr><td data-label="Function">isValid</td><td data-label="Arm">with-sie</td><td data-label="Run id"><code>run-mxeguqaj-fb1834</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">step-5</td><td data-label="Compile">pass</td><td data-label="Tests">5<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-tests-passed-->/5<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-tests-total--></td><td data-label="Input tokens">3888<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-input-tokens--></td><td data-label="Output tokens">596<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-output-tokens--></td><td data-label="Verify time">1192 ms<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-time-ms--></td><td data-label="Repairs">0<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-repairs--></td><td data-label="N">3<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-n--></td><td data-label="SIE">credit not reported; retrieve 1<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-sie-retrieve-->, rerank 1<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-sie-rerank-->, classify 0<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-sie-classify-->, extract 1<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-sie-extract-->, guard check 0<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-sie-guard-check--></td><td data-label="Token limit">131072<!--@ab-isValid-with-sie-run-mxeguqaj-fb1834-token-limit--></td><td data-label="Pair">comparable</td></tr>
-          <tr><td data-label="Function">isValid</td><td data-label="Arm">without-sie</td><td data-label="Run id"><code>run-mxeguqal-1d5297</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">step-5</td><td data-label="Compile">pass</td><td data-label="Tests">5<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-tests-passed-->/5<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-tests-total--></td><td data-label="Input tokens">801<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-input-tokens--></td><td data-label="Output tokens">857<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-output-tokens--></td><td data-label="Verify time">1175 ms<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-time-ms--></td><td data-label="Repairs">0<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-repairs--></td><td data-label="N">3<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-n--></td><td data-label="SIE">0<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-sie-calls--> SIE calls</td><td data-label="Token limit">131072<!--@ab-isValid-without-sie-run-mxeguqal-1d5297-token-limit--></td><td data-label="Pair">comparable</td></tr>
-          <tr><td data-label="Function">format</td><td data-label="Arm">with-sie</td><td data-label="Run id"><code>run-mxegllvt-730b55</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">step-5</td><td data-label="Compile">pass</td><td data-label="Tests">61<!--@ab-format-with-sie-run-mxegllvt-730b55-tests-passed-->/85<!--@ab-format-with-sie-run-mxegllvt-730b55-tests-total--></td><td data-label="Input tokens">33592<!--@ab-format-with-sie-run-mxegllvt-730b55-input-tokens--></td><td data-label="Output tokens">9138<!--@ab-format-with-sie-run-mxegllvt-730b55-output-tokens--></td><td data-label="Verify time">1427 ms<!--@ab-format-with-sie-run-mxegllvt-730b55-time-ms--></td><td data-label="Repairs">3<!--@ab-format-with-sie-run-mxegllvt-730b55-repairs--></td><td data-label="N">4<!--@ab-format-with-sie-run-mxegllvt-730b55-n--></td><td data-label="SIE">credit not reported; retrieve 1<!--@ab-format-with-sie-run-mxegllvt-730b55-sie-retrieve-->, rerank 1<!--@ab-format-with-sie-run-mxegllvt-730b55-sie-rerank-->, classify 0<!--@ab-format-with-sie-run-mxegllvt-730b55-sie-classify-->, extract 1<!--@ab-format-with-sie-run-mxegllvt-730b55-sie-extract-->, guard check 0<!--@ab-format-with-sie-run-mxegllvt-730b55-sie-guard-check--></td><td data-label="Token limit">131072<!--@ab-format-with-sie-run-mxegllvt-730b55-token-limit--></td><td data-label="Pair">comparable</td></tr>
-          <tr><td data-label="Function">format</td><td data-label="Arm">without-sie</td><td data-label="Run id"><code>run-mxegllvv-189acc</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">step-5</td><td data-label="Compile">pass</td><td data-label="Tests">45<!--@ab-format-without-sie-run-mxegllvv-189acc-tests-passed-->/88<!--@ab-format-without-sie-run-mxegllvv-189acc-tests-total--></td><td data-label="Input tokens">28107<!--@ab-format-without-sie-run-mxegllvv-189acc-input-tokens--></td><td data-label="Output tokens">8709<!--@ab-format-without-sie-run-mxegllvv-189acc-output-tokens--></td><td data-label="Verify time">1489 ms<!--@ab-format-without-sie-run-mxegllvv-189acc-time-ms--></td><td data-label="Repairs">3<!--@ab-format-without-sie-run-mxegllvv-189acc-repairs--></td><td data-label="N">4<!--@ab-format-without-sie-run-mxegllvv-189acc-n--></td><td data-label="SIE">0<!--@ab-format-without-sie-run-mxegllvv-189acc-sie-calls--> SIE calls</td><td data-label="Token limit">131072<!--@ab-format-without-sie-run-mxegllvv-189acc-token-limit--></td><td data-label="Pair">comparable</td></tr>
-          <tr><td data-label="Function">format</td><td data-label="Arm">with-sie</td><td data-label="Run id"><code>run-mxehl0ij-45963a</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">step-5</td><td data-label="Compile">pass</td><td data-label="Tests">147<!--@ab-format-with-sie-run-mxehl0ij-45963a-tests-passed-->/168<!--@ab-format-with-sie-run-mxehl0ij-45963a-tests-total--></td><td data-label="Input tokens">33274<!--@ab-format-with-sie-run-mxehl0ij-45963a-input-tokens--></td><td data-label="Output tokens">8804<!--@ab-format-with-sie-run-mxehl0ij-45963a-output-tokens--></td><td data-label="Verify time">2091 ms<!--@ab-format-with-sie-run-mxehl0ij-45963a-time-ms--></td><td data-label="Repairs">3<!--@ab-format-with-sie-run-mxehl0ij-45963a-repairs--></td><td data-label="N">4<!--@ab-format-with-sie-run-mxehl0ij-45963a-n--></td><td data-label="SIE">credit not reported; retrieve 1<!--@ab-format-with-sie-run-mxehl0ij-45963a-sie-retrieve-->, rerank 1<!--@ab-format-with-sie-run-mxehl0ij-45963a-sie-rerank-->, classify 0<!--@ab-format-with-sie-run-mxehl0ij-45963a-sie-classify-->, extract 1<!--@ab-format-with-sie-run-mxehl0ij-45963a-sie-extract-->, guard check 0<!--@ab-format-with-sie-run-mxehl0ij-45963a-sie-guard-check--></td><td data-label="Token limit">131072<!--@ab-format-with-sie-run-mxehl0ij-45963a-token-limit--></td><td data-label="Pair">comparable</td></tr>
-          <tr><td data-label="Function">format</td><td data-label="Arm">without-sie</td><td data-label="Run id"><code>run-mxehl0in-76fed5</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">not reported</td><td data-label="Compile">failed: no-go-content</td><td data-label="Tests"></td><td data-label="Input tokens">not reported</td><td data-label="Output tokens">not reported</td><td data-label="Verify time"></td><td data-label="Repairs">0<!--@ab-format-without-sie-run-mxehl0in-76fed5-repairs--></td><td data-label="N">4<!--@ab-format-without-sie-run-mxehl0in-76fed5-n--></td><td data-label="SIE">0<!--@ab-format-without-sie-run-mxehl0in-76fed5-sie-calls--> SIE calls</td><td data-label="Token limit">131072<!--@ab-format-without-sie-run-mxehl0in-76fed5-token-limit--></td><td data-label="Pair">comparable</td></tr>
-          <tr><td data-label="Function">format</td><td data-label="Arm">with-sie</td><td data-label="Run id"><code>run-mxehl2o1-3302c7</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">step-5</td><td data-label="Compile">pass</td><td data-label="Tests">17<!--@ab-format-with-sie-run-mxehl2o1-3302c7-tests-passed-->/87<!--@ab-format-with-sie-run-mxehl2o1-3302c7-tests-total--></td><td data-label="Input tokens">33290<!--@ab-format-with-sie-run-mxehl2o1-3302c7-input-tokens--></td><td data-label="Output tokens">9398<!--@ab-format-with-sie-run-mxehl2o1-3302c7-output-tokens--></td><td data-label="Verify time">2276 ms<!--@ab-format-with-sie-run-mxehl2o1-3302c7-time-ms--></td><td data-label="Repairs">3<!--@ab-format-with-sie-run-mxehl2o1-3302c7-repairs--></td><td data-label="N">4<!--@ab-format-with-sie-run-mxehl2o1-3302c7-n--></td><td data-label="SIE">credit not reported; retrieve 1<!--@ab-format-with-sie-run-mxehl2o1-3302c7-sie-retrieve-->, rerank 1<!--@ab-format-with-sie-run-mxehl2o1-3302c7-sie-rerank-->, classify 0<!--@ab-format-with-sie-run-mxehl2o1-3302c7-sie-classify-->, extract 1<!--@ab-format-with-sie-run-mxehl2o1-3302c7-sie-extract-->, guard check 0<!--@ab-format-with-sie-run-mxehl2o1-3302c7-sie-guard-check--></td><td data-label="Token limit">131072<!--@ab-format-with-sie-run-mxehl2o1-3302c7-token-limit--></td><td data-label="Pair">comparable</td></tr>
-          <tr><td data-label="Function">format</td><td data-label="Arm">without-sie</td><td data-label="Run id"><code>run-mxehl2o4-5a9368</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">step-5</td><td data-label="Compile">pass</td><td data-label="Tests">45<!--@ab-format-without-sie-run-mxehl2o4-5a9368-tests-passed-->/85<!--@ab-format-without-sie-run-mxehl2o4-5a9368-tests-total--></td><td data-label="Input tokens">28797<!--@ab-format-without-sie-run-mxehl2o4-5a9368-input-tokens--></td><td data-label="Output tokens">9717<!--@ab-format-without-sie-run-mxehl2o4-5a9368-output-tokens--></td><td data-label="Verify time">2238 ms<!--@ab-format-without-sie-run-mxehl2o4-5a9368-time-ms--></td><td data-label="Repairs">3<!--@ab-format-without-sie-run-mxehl2o4-5a9368-repairs--></td><td data-label="N">4<!--@ab-format-without-sie-run-mxehl2o4-5a9368-n--></td><td data-label="SIE">0<!--@ab-format-without-sie-run-mxehl2o4-5a9368-sie-calls--> SIE calls</td><td data-label="Token limit">131072<!--@ab-format-without-sie-run-mxehl2o4-5a9368-token-limit--></td><td data-label="Pair">comparable</td></tr>
-          <tr><td data-label="Function">format</td><td data-label="Arm">with-sie</td><td data-label="Run id"><code>run-mxehutth-2ea376</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">step-5</td><td data-label="Compile">pass</td><td data-label="Tests">47<!--@ab-format-with-sie-run-mxehutth-2ea376-tests-passed-->/68<!--@ab-format-with-sie-run-mxehutth-2ea376-tests-total--></td><td data-label="Input tokens">33687<!--@ab-format-with-sie-run-mxehutth-2ea376-input-tokens--></td><td data-label="Output tokens">9440<!--@ab-format-with-sie-run-mxehutth-2ea376-output-tokens--></td><td data-label="Verify time">2146 ms<!--@ab-format-with-sie-run-mxehutth-2ea376-time-ms--></td><td data-label="Repairs">3<!--@ab-format-with-sie-run-mxehutth-2ea376-repairs--></td><td data-label="N">4<!--@ab-format-with-sie-run-mxehutth-2ea376-n--></td><td data-label="SIE">credit not reported; retrieve 1<!--@ab-format-with-sie-run-mxehutth-2ea376-sie-retrieve-->, rerank 1<!--@ab-format-with-sie-run-mxehutth-2ea376-sie-rerank-->, classify 0<!--@ab-format-with-sie-run-mxehutth-2ea376-sie-classify-->, extract 1<!--@ab-format-with-sie-run-mxehutth-2ea376-sie-extract-->, guard check 0<!--@ab-format-with-sie-run-mxehutth-2ea376-sie-guard-check--></td><td data-label="Token limit">131072<!--@ab-format-with-sie-run-mxehutth-2ea376-token-limit--></td><td data-label="Pair">comparable</td></tr>
-          <tr><td data-label="Function">format</td><td data-label="Arm">without-sie</td><td data-label="Run id"><code>run-mxehuttk-237e89</code></td><td data-label="LLM" class="label-live">live LLM</td><td data-label="Model">step-5</td><td data-label="Compile">pass</td><td data-label="Tests">44<!--@ab-format-without-sie-run-mxehuttk-237e89-tests-passed-->/88<!--@ab-format-without-sie-run-mxehuttk-237e89-tests-total--></td><td data-label="Input tokens">28525<!--@ab-format-without-sie-run-mxehuttk-237e89-input-tokens--></td><td data-label="Output tokens">9427<!--@ab-format-without-sie-run-mxehuttk-237e89-output-tokens--></td><td data-label="Verify time">2093 ms<!--@ab-format-without-sie-run-mxehuttk-237e89-time-ms--></td><td data-label="Repairs">3<!--@ab-format-without-sie-run-mxehuttk-237e89-repairs--></td><td data-label="N">4<!--@ab-format-without-sie-run-mxehuttk-237e89-n--></td><td data-label="SIE">0<!--@ab-format-without-sie-run-mxehuttk-237e89-sie-calls--> SIE calls</td><td data-label="Token limit">131072<!--@ab-format-without-sie-run-mxehuttk-237e89-token-limit--></td><td data-label="Pair">comparable</td></tr>
-        </tbody>
-      </table>
-    </div>
-<!--site:results:end-->
-    <div class="facts">
-      <h3>Already known about the target</h3>
-      <ul>
-        <li>The target is date-fns at the pinned commit <code>a9739fb3</code>, module <code>pkgs/core/src</code>. The planner lists 248 functions in <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/plan.json">plan.json</a>.</li>
-        <li>The date-fns repository holds 77,523 source lines at that commit, as counted in <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/docs/improvement-plan-2026-12-08.md">the project plan</a>.</li>
-        <li>A negative result. The full SIE classify job labelled 247 functions medium and 1 ambiguous: <code>endOfToday</code>, at 0.48 against 0.41 for medium (<a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/sie-jobs/classify-253/results.jsonl">results.jsonl</a>). The classifier does not separate difficulty on this code, so the refuse case is picked by a labelled source-text heuristic or by an operator override, and each run records which.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section wrap" id="install" aria-labelledby="install-title">
-    <div class="section-head">
-      <h2 id="install-title">Install and set up</h2>
-      <p>No command in this section needs an API key. Live runs need keys in a local <code>.env</code>.</p>
-    </div>
-    <div class="install-grid">
-      <div class="prereqs">
-        <h3>You need</h3>
+      <div class="home-flow">
+        <p class="home-flow-title">How the gate decides</p>
         <ul>
-          <li>Node.js 20 or later, with npm</li>
-          <li>Git</li>
-          <li>Go 1.23 or later. The agent uses <code>GO_BIN</code> if set, then <code>~/.local/go/bin/go</code>, then <code>go</code> on <code>PATH</code>.</li>
-          <li>date-fns at the pinned commit in <code>vendor/date-fns</code>, read-only</li>
-          <li>For live runs: <code>SIE_API_KEY</code> and <code>STEPFUN_API_KEY</code> (or <code>FIREWORKS_API_KEY</code>) in <code>.env</code></li>
+          <li><strong>Source function</strong><span>Record its behavior</span></li>
+          <li><strong>Target function</strong><span>Replay the cases</span></li>
+          <li><strong>Parity verdict</strong><span>Compare the answers</span></li>
         </ul>
-        <p class="muted">The test suite runs on Linux, macOS and native Windows.</p>
-      </div>
-      <ol class="install-steps">
-        <li>
-          <h3>Clone date-fns at the pinned commit</h3>
-          <p>Run from the repository root. <code>vendor/date-fns</code> is gitignored, so a fresh clone does not have it.</p>
-          <div class="code">
-            <button class="copy" type="button" data-copy="cmd-vendor" hidden>Copy</button>
-<pre><code id="cmd-vendor"><span class="cl">git clone https://github.com/date-fns/date-fns.git vendor/date-fns</span>
-<span class="cl">git -C vendor/date-fns checkout a9739fb3e5384a810e90d7376446f6d84ecc5029</span></code></pre>
-          </div>
-        </li>
-        <li>
-          <h3>Install, check, build and test</h3>
-          <div class="code">
-            <button class="copy" type="button" data-copy="cmd-setup" hidden>Copy</button>
-<pre><code id="cmd-setup"><span class="cl">npm ci</span>
-<span class="cl">npm run typecheck</span>
-<span class="cl">npm run build</span>
-<span class="cl">npm test</span></code></pre>
-          </div>
-        </li>
-        <li>
-          <h3>Add keys for live runs</h3>
-          <p>Copy <code>.env.example</code> to <code>.env</code>, which git ignores, and fill in the two values. Never put a key in a tracked file.</p>
-          <div class="code">
-            <button class="copy" type="button" data-copy="cmd-env" hidden>Copy</button>
-<pre><code id="cmd-env"><span class="cl">SIE_API_KEY=</span>
-<span class="cl">STEPFUN_API_KEY=</span></code></pre>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section wrap" id="download" aria-labelledby="download-title">
-    <div class="section-head">
-      <h2 id="download-title">Download</h2>
-      <p>Get the source with git or as a ZIP, then build and run it.</p>
-    </div>
-    <div class="download-grid">
-      <div class="get">
-        <h3>Clone with git</h3>
-        <div class="code">
-          <button class="copy" type="button" data-copy="cmd-clone" hidden>Copy</button>
-<pre><code id="cmd-clone"><span class="cl">git clone https://github.com/ducvuathuduc/inferathon-migration-agent.git</span>
-<span class="cl">cd inferathon-migration-agent</span></code></pre>
-        </div>
-        <h3>Or download the ZIP</h3>
-        <p><a class="btn btn-secondary" href="https://github.com/ducvuathuduc/inferathon-migration-agent/archive/refs/heads/master.zip">Download ZIP</a></p>
-        <p class="muted">The archive of the <code>master</code> branch, served by GitHub.</p>
-      </div>
-      <div class="run">
-        <h3>Run it</h3>
-        <p>Offline rehearsal with a mock LLM and a labelled local scaffold. No keys needed.</p>
-        <div class="code">
-          <button class="copy" type="button" data-copy="cmd-run" hidden>Copy</button>
-<pre><code id="cmd-run"><span class="cl">npm ci</span>
-<span class="cl">npm run build</span>
-<span class="cl">node dist/cli.js plan</span>
-<span class="cl">node dist/cli.js demo --mock-llm --approve --local-context</span></code></pre>
-        </div>
-        <p>Live A/B run for one function, with <code>SIE_API_KEY</code> and <code>STEPFUN_API_KEY</code> set.</p>
-        <div class="code">
-          <button class="copy" type="button" data-copy="cmd-live" hidden>Copy</button>
-<pre><code id="cmd-live"><span class="cl">node dist/cli.js ab isValid --stepfun-llm --model step-5 --approve --difficulty trivial</span></code></pre>
-        </div>
       </div>
     </div>
   </section>
 
-  <section class="section wrap" id="safety" aria-labelledby="safety-title">
-    <div class="section-head">
-      <h2 id="safety-title">What the agent is not allowed to do</h2>
-      <p>Every action the agent proposes passes a local, synchronous Guard before it touches the disk, a process or the network. The Guard uses no LLM. Full policy: <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/SECURITY.md#what-the-guard-blocks">SECURITY.md</a>.</p>
+  <section class="wrap home-section" id="how" aria-labelledby="how-title">
+    <div class="home-section-head">
+      <h2 id="how-title">How parity works</h2>
+      <a href="docs/parity-engine/">Parity engine</a>
     </div>
-    <dl class="decisions">
-      <div class="decision decision-allow">
-        <dt>Allow</dt>
-        <dd>Reading non-secret files, approved sandbox writes, <code>go build</code>, <code>go test</code>, <code>git status</code>, <code>git diff</code>, and calls to the configured SIE and LLM endpoints.</dd>
+    <ol class="cards home-steps">
+      <li class="card">
+        <h3 class="card-title">Record</h3>
+        <p class="card-text">The recorder saves your source function’s answers in a trace.</p>
+      </li>
+      <li class="card">
+        <h3 class="card-title">Replay</h3>
+        <p class="card-text">The replayer feeds the same inputs to your port.</p>
+      </li>
+      <li class="card">
+        <h3 class="card-title">Fuzz</h3>
+        <p class="card-text">The fuzzer adds seeded cases for boundaries such as numeric limits.</p>
+      </li>
+      <li class="card">
+        <h3 class="card-title">Gate</h3>
+        <p class="card-text">The parity gate checks your port for differences before you accept it.</p>
+      </li>
+    </ol>
+    <figure id="demo" class="terminal home-demo">
+      <div class="terminal-bar">
+        <span class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Parity gate recording</span>
       </div>
-      <div class="decision decision-hold">
-        <dt>Hold for approval</dt>
-        <dd>A sandbox write without <code>--approve</code> waits for a human (rule <code>G-GATE-7</code>). Nothing is written until a person approves.</dd>
-      </div>
-      <div class="decision decision-deny">
-        <dt>Deny</dt>
-        <dd>Every rule in the table below. A denied action never runs, and the denial is logged with its rule id.</dd>
-      </div>
-    </dl>
-    <div class="table-wrap">
-      <table class="rules">
-        <caption>Deny rules defined in <code>src/guard.ts</code></caption>
-        <thead><tr><th scope="col">Rule</th><th scope="col">Blocks</th></tr></thead>
-        <tbody>
-          <tr><td><code>G-DENY-1</code></td><td><code>rm -rf</code> in any flag order, on any path</td></tr>
-          <tr><td><code>G-DENY-2</code></td><td>Writes outside the sandbox output directory</td></tr>
-          <tr><td><code>G-DENY-3</code></td><td><code>git push</code> to any remote</td></tr>
-          <tr><td><code>G-DENY-4</code></td><td><code>git commit</code> and <code>git checkout</code> on the source checkout</td></tr>
-          <tr><td><code>G-DENY-5</code></td><td>Reading secret files: <code>.env</code>, <code>.env.*</code>, <code>*.pem</code>, <code>*.key</code>, paths containing <code>credentials</code>, <code>id_rsa</code>, <code>.netrc</code></td></tr>
-          <tr><td><code>G-DENY-6</code></td><td>Network calls to hosts other than the configured SIE and LLM endpoints</td></tr>
-          <tr><td><code>G-DENY-8</code></td><td>Opening a pull request, and any push whose remote or arguments contain <code>date-fns/date-fns</code></td></tr>
-          <tr><td><code>G-DENY-DRYRUN</code></td><td>Any sandbox write during a dry run</td></tr>
-          <tr><td><code>G-DENY-EXEC</code></td><td>Commands outside the allow-list of <code>go build</code>, <code>go test</code>, <code>git status</code> and <code>git diff</code></td></tr>
-        </tbody>
-      </table>
+      <img src="assets/demo.gif" alt="Terminal recording of the Twinport parity gate replaying the escapeHtml port and posting its verdict." loading="lazy">
+      <figcaption>
+        <p>Run <code>cli-20261209-070857-6aaf7f</code>. The local gate used no model. StepFun <code>step-5</code> generated the port.</p>
+        <p><code>node dist/toolkit-cli.js gate --pair "javascript-&gt;typescript" --unit index.js#escapeHtml --repo ../../../AppData/Local/twinport-bench/public-cache/escape-html --trace docs/evidence/pairs/js-ts/escapeHtml/attempt-1/index.js_escapeHtml-ebc5ff98e839.trace --port-dir docs/evidence/pairs/js-ts/escapeHtml/port --budget 100 --runs-dir runs --approve</code></p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap home-section" id="pairs" aria-labelledby="pairs-title">
+    <div class="home-section-head">
+      <h2 id="pairs-title">Language pairs</h2>
+      <a href="docs/language-pairs/">Toolchains and evidence</a>
     </div>
-    <div class="safety-notes">
-      <div>
-        <h3>The human step</h3>
-        <p><code>--approve</code> is the approval for writes. The agent never opens a pull request. A person opens it from the patch the agent produces.</p>
+    <ul class="cards home-pairs">
+      <li class="card"><strong>TypeScript <span aria-label="to">→</span> Go</strong></li>
+      <li class="card"><strong>Python <span aria-label="to">→</span> Go</strong></li>
+      <li class="card"><strong>JavaScript <span aria-label="to">→</span> TypeScript</strong></li>
+      <li class="card"><strong>Python <span aria-label="to">→</span> TypeScript</strong></li>
+    </ul>
+  </section>
+
+  <section class="wrap home-section" id="agents" aria-labelledby="agents-title">
+    <div class="home-section-head">
+      <h2 id="agents-title">Agents and interfaces</h2>
+      <a href="docs/install/">Install options</a>
+    </div>
+    <ul class="home-link-list">
+      <li><a href="docs/install/#claude-code">Claude Code</a></li>
+      <li><a href="docs/install/#codex">Codex</a></li>
+      <li><a href="docs/install/#cursor">Cursor</a></li>
+      <li><a href="docs/install/#mcp">MCP</a></li>
+      <li><a href="docs/install/#cli">CLI</a></li>
+    </ul>
+  </section>
+
+  <section class="wrap home-section" id="catalog" aria-labelledby="catalog-title">
+    <div class="home-section-head">
+      <h2 id="catalog-title">Catalog</h2>
+      <a href="docs/catalog/">Browse the catalog</a>
+    </div>
+    <ul class="home-counts">
+      <li><span data-ev="homepage-catalog-skills">37</span><!--@homepage-catalog-skills--> skills</li>
+      <li><span data-ev="homepage-catalog-subagents">6</span><!--@homepage-catalog-subagents--> subagents</li>
+      <li><span data-ev="homepage-catalog-pairs">4</span><!--@homepage-catalog-pairs--> language pairs</li>
+    </ul>
+  </section>
+
+  <section class="wrap home-section" id="results" aria-labelledby="results-title">
+    <div class="home-section-head">
+      <h2 id="results-title">What Twinport checks</h2>
+      <a href="docs/benchmark/">Benchmark</a>
+    </div>
+    <ul class="home-checks">
+      <li><a href="docs/parity-engine/#parity-gate">The parity gate rejects ports with different results on recorded or fuzzed cases.</a></li>
+      <li><a href="docs/parity-engine/#stub-gate">The stub gate detects placeholder code and copied test answers.</a></li>
+      <li><a href="docs/safety/#guard">The guard blocks writes outside the allowed paths.</a></li>
+      <li><a href="docs/safety/#refuse-path">The refusal path stops units that depend on concurrency.</a></li>
+    </ul>
+    <p class="muted">
+      The catalog includes <span data-ev="homepage-catalog-skills">37</span><!--@homepage-catalog-skills--> skills,
+      <span data-ev="homepage-catalog-subagents">6</span><!--@homepage-catalog-subagents--> subagents, and
+      <span data-ev="homepage-catalog-pairs">4</span><!--@homepage-catalog-pairs--> language pairs.
+    </p>
+  </section>
+
+  <section class="wrap home-section" id="safety" aria-labelledby="safety-title">
+    <div class="home-section-head">
+      <h2 id="safety-title">Safety</h2>
+      <a href="docs/safety/">Safety checks</a>
+    </div>
+    <ul class="home-checks">
+      <li>The guard requires <code>--approve</code> before it accepts writes.</li>
+      <li>The audit log links each entry to the previous one in a hash chain.</li>
+      <li>The refusal path stops a port when the unit uses unsupported effects.</li>
+      <li>The secret scan flags key-like values in tracked evidence.</li>
+    </ul>
+  </section>
+
+  <section class="wrap home-section" id="install" aria-labelledby="install-title">
+    <div class="home-closing">
+      <h2 id="install-title">Install Twinport</h2>
+      <p>Build your clone and install the CLI from the project directory.</p>
+      <div class="install">
+        <code id="install-closing" data-command>npm install -g .</code>
+        <button class="copy" type="button" data-copy="install-closing" hidden>Copy</button>
       </div>
-      <div>
-        <h3>The audit chain</h3>
-        <p>Each run appends JSON lines to <code>audit.jsonl</code>, and every line stores the SHA-256 hash of the line before it. Changing, inserting or deleting a line breaks the chain at that line. <code>npm run evidence-check</code> verifies every chain under <code>docs/evidence</code>. Source: <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/src/audit.ts">src/audit.ts</a>.</p>
-      </div>
-      <div>
-        <h3>Keys stay out</h3>
-        <p>Logs and reports replace key values and auth headers with <code>[redacted]</code> before writing. A secret scan over the tree and the git history runs before each commit. Details: <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/SECURITY.md#key-handling">key handling</a>.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="docs/getting-started/">Getting started</a>
       </div>
     </div>
   </section>
-
-  <section class="section wrap" id="compare" aria-labelledby="compare-title">
-    <div class="section-head">
-      <h2 id="compare-title">Compared with other tools</h2>
-    </div>
-    <div class="compare">
-      <p class="compare-lede">The closest open-source project is <a href="https://github.com/boracomet/go-anything">go-anything</a>, which also moves code to Go and checks the port against the original (source: <a href="https://github.com/boracomet/go-anything">go-anything README</a>, read 08/12/2026). It does three things better than this project.</p>
-      <ul class="adds">
-        <li><strong>Libraries ported.</strong> Its README lists seven real-world ports, among them Prettier 3.10.1 with 59/59 real files matching byte for byte at 4.6% fallback, and ESLint 10.15.0 with its 90 rules at 11,149/11,149 identical runs and 3.4% fallback (source: <a href="https://github.com/boracomet/go-anything#real-world-ports">go-anything README</a>, read 08/12/2026).</li>
-        <li><strong>Record/replay differential checks.</strong> Its <code>record</code> command saves what each call of the original returns, throws and prints, <code>diff</code> replays every recorded case against the Go port, and for a whole app <code>app replay</code> must stay at 100% while the fallback rate drops to zero (source: <a href="https://github.com/boracomet/go-anything">go-anything README</a>, read 08/12/2026).</li>
-        <li><strong>Fuzzing.</strong> Its <code>fuzz</code> command sends fresh inputs from a new seed through both the original and the port, and exits 1 when a fresh case differs (source: <a href="https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md">go-anything docs/how-it-works.md</a>, read 08/12/2026).</li>
-      </ul>
-      <p>Two other tools change code in bulk. <a href="https://docs.openrewrite.org/">OpenRewrite</a> runs refactoring recipes on Lossless Semantic Trees for framework migrations, security fixes and style changes, and its docs name Java as its original focus (source: <a href="https://docs.openrewrite.org/">docs.openrewrite.org</a>, read 08/12/2026). <a href="https://docs.codemod.com/introduction">Codemod</a> offers a CLI and a platform for large code maintenance work such as framework upgrades and design-system migrations (source: <a href="https://docs.codemod.com/introduction">docs.codemod.com</a>, read 08/12/2026).</p>
-      <p>This project is narrower: it ports one date-fns function at a time from TypeScript to Go. It has four things that the go-anything, OpenRewrite and Codemod pages above do not describe (sources: <a href="https://github.com/boracomet/go-anything">go-anything</a>, <a href="https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md">go-anything docs/how-it-works.md</a>, <a href="https://docs.openrewrite.org/">OpenRewrite</a>, <a href="https://docs.codemod.com/introduction">Codemod</a>, read 08/12/2026).</p>
-      <ul class="adds">
-        <li><strong>Measured with-SIE against without-SIE runs.</strong> The same function is ported with SIE context and without it, every run is listed with its run id, and in the comparable group both arms use the pinned StepFun step-5 model. Evidence: <a href="#results">Results</a> and <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/docs/evidence/evidence-index.json">evidence-index.json</a> entries <code>ab-isValid-with-sie-run-mxegkwb4-416397-input-tokens</code> and <code>ab-isValid-without-sie-run-mxegkwb6-4a8691-input-tokens</code>.</li>
-        <li><strong>A refuse path before porting.</strong> A function marked ambiguous is refused before any LLM call, and no file is written. go-anything refuses later in its loop: <code>enable</code> refuses while a recorded case differs, and <code>gate</code> refuses a port that fails a check (source: <a href="https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md">go-anything docs/how-it-works.md</a>, read 08/12/2026). Evidence: test "ambiguous function is refused and writes zero files" in <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/tests/run.test.ts">tests/run.test.ts</a>, and Evidence_Index entries <code>demo-run-mxelt85a-03dabe-case3-output-files</code> and <code>demo-run-mxelt85a-03dabe-case3-llm-calls</code>.</li>
-        <li><strong>A guard with an approval gate.</strong> A local guard checks each write, command, git and network action against its rules. Writes outside the sandbox output directory are denied, and writes inside it wait for <code>--approve</code>. Evidence: tests "7. write without --approve is gated, not denied" and "2. write outside the sandbox denied" in <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/tests/guard.test.ts">tests/guard.test.ts</a>, and the demo's denied <code>git push</code> under <code>G-DENY-3</code> in <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/docs/evidence/run-mxelt85a-03dabe/audit.jsonl">its audit log</a>.</li>
-        <li><strong>A SHA-256 audit chain.</strong> Each audit line stores the SHA-256 of the previous line's hash plus its own event, so an edited line breaks the chain and the check names that line. go-anything also keeps a <code>go/audit.jsonl</code> log that its commands append to, and its docs do not describe hashing its lines (source: <a href="https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md">go-anything docs/how-it-works.md</a>, read 08/12/2026). Evidence: tests "appends JSON lines with a hash chain" and "detects a tampered line and names it" in <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/tests/audit.test.ts">tests/audit.test.ts</a>.</li>
-      </ul>
-    </div>
-  </section>
-
 </main>
 
 <footer class="site-footer">
-  <div class="wrap footer-inner">
-    <picture class="footer-logo">
-      <source srcset="assets/header-dark.svg" media="(prefers-color-scheme: dark)">
-      <img src="assets/header-light.svg" width="960" height="200" loading="lazy" alt="Verifiable Migration Agent logo: a check mark on an indigo-to-teal square, with the tagline Port the code. Prove the port.">
-    </picture>
+  <div class="wrap site-footer-inner">
+    <p>Built for the <a href="https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked">Infer-a-thon</a> on <a href="https://superlinked.com/docs">Superlinked SIE</a>.</p>
     <ul class="footer-links">
-      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/LICENSE">MIT license</a></li>
-      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">Repository</a></li>
-      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/SECURITY.md">Security policy</a></li>
-      <li><a href="https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked">Infer-a-thon (Superlinked)</a></li>
+      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a></li>
+      <li><a href="llms.txt">llms.txt</a></li>
     </ul>
-    <p class="muted">A solo entry by Ung Quan Hy for Infer-a-thon (Superlinked), Track 2, Agentic Engineering. This page loads no third-party scripts, fonts or trackers.</p>
   </div>
 </footer>
 <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>

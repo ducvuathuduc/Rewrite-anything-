@@ -340,7 +340,7 @@ function blocks(rows: ABRow[]): Block[] {
     for (const arm of ["with-sie", "without-sie"] as const) {
       const rs = byArm[arm];
       if (rs.length === 0) slots.push({ row: null, arm, armLabel: ARM_TEXT[arm] });
-      rs.forEach((r, k) => slots.push({ row: r, arm, armLabel: rs.length > 1 ? `${ARM_TEXT[arm]} #${k + 1}` : ARM_TEXT[arm] }));
+      rs.forEach((r, k) => slots.push({ row: r, arm, armLabel: rs.length > 1 ? `${ARM_TEXT[arm]} run ${k + 1}` : ARM_TEXT[arm] }));
     }
     return { functionName, nText: nText(byArm), slots };
   });

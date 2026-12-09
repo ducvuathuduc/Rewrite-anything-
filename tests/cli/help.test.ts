@@ -18,7 +18,7 @@ import { COMMANDS, run } from "../../src/toolkit-cli.js";
 const CLI = PRODUCT.cliName;
 
 /** Registered commands, in dispatch-table order. Task 23.8 adds "bench" (Requirement 18.1: 11 commands). */
-const EXPECTED_COMMANDS = ["init", "pairs", "plan", "record", "replay", "fuzz", "gate", "port", "report", "audit verify"];
+const EXPECTED_COMMANDS = ["init", "pairs", "plan", "record", "replay", "fuzz", "gate", "port", "bench", "report", "audit verify"];
 
 function cli(argv: string[]): { code: number; out: string; err: string } {
   let out = "";

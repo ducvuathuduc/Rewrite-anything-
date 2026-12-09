@@ -1,0 +1,100 @@
+{
+  "source": "pairs/README.md",
+  "sourceCommit": "778cf9fe6e48bccd0ba5de7f982b3a98bc4cd14a",
+  "totals": {
+    "attempted": 14,
+    "parity": 13,
+    "failed": 1,
+    "refused": 0
+  },
+  "pairs": {
+    "ts-go": {
+      "attempted": 4,
+      "parity": 4,
+      "failed": 0,
+      "refused": 0,
+      "units": {
+        "isLeapYear": {
+          "verdict": "parity",
+          "report": "ts-go/isLeapYear/attempt-2/pkgs_core_src_isLeapYear_index.ts_isLeapYear-832e776476e2.parity.json"
+        },
+        "hoursToMinutes": {
+          "verdict": "parity",
+          "report": "ts-go/hoursToMinutes/attempt-1/pkgs_core_src_hoursToMinutes_index.ts_hoursToMinutes-b63dcce7fbf3.parity.json"
+        },
+        "isValid": {
+          "verdict": "parity",
+          "report": "ts-go/isValid/gate-run/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json"
+        },
+        "minutesToHours": {
+          "verdict": "parity",
+          "report": "ts-go/minutesToHours/attempt-1/pkgs_core_src_minutesToHours_index.ts_minutesToHours-9b4e386eb4d3.parity.json"
+        }
+      }
+    },
+    "py-go": {
+      "attempted": 3,
+      "parity": 3,
+      "failed": 0,
+      "refused": 0,
+      "units": {
+        "dasherize": {
+          "verdict": "parity",
+          "report": "py-go/dasherize/attempt-1/inflection___init__.py_dasherize-e1e7cd97ac00.parity.json"
+        },
+        "ordinal": {
+          "verdict": "parity",
+          "report": "py-go/ordinal/attempt-1/inflection___init__.py_ordinal-f9dc48028508.parity.json"
+        },
+        "ordinalize": {
+          "verdict": "parity",
+          "report": "py-go/ordinalize/attempt-1/inflection___init__.py_ordinalize-bb505ae4e6ff.parity.json"
+        }
+      }
+    },
+    "js-ts": {
+      "attempted": 3,
+      "parity": 3,
+      "failed": 0,
+      "refused": 0,
+      "units": {
+        "escapeHtml": {
+          "verdict": "parity",
+          "report": "js-ts/escapeHtml/attempt-1/index.js_escapeHtml-ebc5ff98e839.parity.json"
+        },
+        "escapeStringRegexp": {
+          "verdict": "parity",
+          "report": "js-ts/escapeStringRegexp/attempt-1/index.js_default-4350d2abb077.parity.json"
+        },
+        "parse": {
+          "verdict": "parity",
+          "report": "js-ts/parse/attempt-1/index.js_parse-1d3a5b80f062.parity.json"
+        }
+      }
+    },
+    "py-ts": {
+      "attempted": 4,
+      "parity": 3,
+      "failed": 1,
+      "refused": 0,
+      "units": {
+        "ordinal": {
+          "verdict": "failed",
+          "report": "py-ts/ordinal/attempt-2/inflection___init__.py_ordinal-f9dc48028508.parity.json"
+        },
+        "dasherize": {
+          "verdict": "parity",
+          "report": "py-ts/dasherize/attempt-1/inflection___init__.py_dasherize-e1e7cd97ac00.parity.json"
+        },
+        "humanize": {
+          "verdict": "parity",
+          "report": "py-ts/humanize/attempt-1/inflection___init__.py_humanize-b74f7614ad84.parity.json"
+        },
+        "underscore": {
+          "verdict": "parity",
+          "report": "py-ts/underscore/attempt-1/inflection___init__.py_underscore-9e4cedeb8be9.parity.json"
+        }
+      }
+    }
+  }
+}

@@ -5,7 +5,7 @@
  * Edits `site/index.html` in place, and, when `site/docs-src/` exists, writes
  * `site/docs/<slug>/index.html` for each of the seven pages and `site/llms.txt`.
  *
- * 1. Results region. When `docs/evidence/ab-table.md` exists, the text between
+ * 1. Legacy results region. When `docs/evidence/ab-table.md` exists, the text between
  *    `<!--site:results:start-->` and `<!--site:results:end-->` is replaced with an
  *    HTML copy of its AB table: the caption from `abCaption`, then one table per
  *    settings group. Each row sits on one line, every numeric cell keeps the same
@@ -45,6 +45,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { abCaption, parseAbTable } from "../src/ab.js";
+import { buildCatalogTree, DOCS_PAGE } from "../src/catalog/build.js";
+import { CATALOG_PAIRS } from "../src/catalog/task-kinds.js";
 import { escHtml, type Heading, parseFrontMatter, renderMarkdown } from "./lib/markdown.js";
 import { type EvidenceEntry, extractAnchors, numbersEqual } from "./lib/numbers.js";
 
@@ -52,6 +54,7 @@ export const RESULTS_START = "<!--site:results:start-->";
 export const RESULTS_END = "<!--site:results:end-->";
 const ANCHOR_RE = /<!--@([^\s>]+?)\s*-->/g;
 const SPAN_RE = /<span data-ev="([^"]+)">([^<]*)<\/span><!--@([^\s>]+?)\s*-->/g;
+const TWINPORT_HOME = /<main\b[^>]*\sdata-twinport-home(?=[\s>])/;
 const HEAD_PREFIX = "| Function | Arm | Run id |";
 const MOCK_TEXT = "mock LLM";
 const LIVE_TEXT = "live LLM";
@@ -197,7 +200,9 @@ export function buildSite(html: string, entries: EvidenceEntry[], abTableMd: str
   const starts = html.split(RESULTS_START).length - 1;
   const ends = html.split(RESULTS_END).length - 1;
   let out = html;
-  if (starts !== 1 || ends !== 1 || html.indexOf(RESULTS_START) > html.indexOf(RESULTS_END)) {
+  if (TWINPORT_HOME.test(html)) {
+    if (starts !== 0 || ends !== 0) problems.push("markers: Twinport cannot show legacy AB results");
+  } else if (starts !== 1 || ends !== 1 || html.indexOf(RESULTS_START) > html.indexOf(RESULTS_END)) {
     problems.push(`markers: expected one ${RESULTS_START} before one ${RESULTS_END}, found ${starts} and ${ends}`);
   } else if (abTableMd !== null) {
     try {
@@ -223,7 +228,7 @@ export function buildSite(html: string, entries: EvidenceEntry[], abTableMd: str
   });
 
   const lines = out.split(/\r?\n/);
-  for (const a of extractAnchors(out)) {
+  for (const a of extractAnchors(out.replace(SPAN_RE, "$2<!--@$3-->"))) {
     const e = byId.get(a.id);
     if (!e) {
       problems.push(`anchor: @${a.id} at line ${a.line} has no Evidence_Index entry`);
@@ -489,7 +494,16 @@ function readDocSources(dir: string): DocSource[] {
     .filter((d) => d.isFile() && d.name.toLowerCase().endsWith(".md"))
     .map((d) => d.name)
     .sort()
-    .map((name) => ({ slug: name.slice(0, -3), markdown: readFileSync(join(dir, name), "utf-8") }));
+    .map((name) => {
+      const markdown = readFileSync(join(dir, name), "utf-8");
+      if (name === DOCS_PAGE.split("/").at(-1)) {
+        return {
+          slug: "catalog",
+          markdown: "---\nsummary: Browse generated Twinport skills and subagents for your coding agent.\n---\n" + markdown,
+        };
+      }
+      return { slug: name.slice(0, -3), markdown };
+    });
 }
 
 function sameFile(path: string, content: string): boolean {
@@ -539,6 +553,23 @@ export function main(
   const before = readFileSync(sitePath, "utf-8");
   const abMd = existsSync(abPath) ? readFileSync(abPath, "utf-8") : null;
   const r = buildSite(before, entries, abMd);
+  if (TWINPORT_HOME.test(before)) {
+    try {
+      const { skillCount, agentCount } = buildCatalogTree({ root });
+      const catalogCounts = {
+        "homepage-catalog-skills": skillCount,
+        "homepage-catalog-subagents": agentCount,
+        "homepage-catalog-pairs": CATALOG_PAIRS.length,
+      };
+      for (const [id, count] of Object.entries(catalogCounts)) {
+        if (!numbersEqual(entries.find((entry) => entry.id === id)?.number, count)) {
+          r.problems.push(`catalog: @${id} must match the generator count (${count})`);
+        }
+      }
+    } catch (e) {
+      r.problems.push(`catalog: ${(e as Error).message}`);
+    }
+  }
 
   // Docs pages and llms.txt. A missing docs-src folder is not an error: the
   // sources arrive with task 27.6.

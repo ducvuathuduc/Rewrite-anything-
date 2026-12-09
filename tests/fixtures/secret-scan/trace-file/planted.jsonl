@@ -1,0 +1,4 @@
+{"v":1,"commit":"0123456789abcdef0123456789abcdef01234567","unit":"src/isValid/index.ts#isValid","env":{"instant":"2026-01-15T12:00:00.000Z","zones":["UTC"],"locales":["en-US"],"seed":1,"vars":{},"defaults":[]},"seed":7,"toolchain":{"name":"node","version":"v22.0.0"},"counts":{"real":0,"generated":3,"unrecordable":0},"digest":"7841fa51b198d49311392da5346c06079d2d42107d5b6b4dc3214261ba23da6d"}
+{"origin":"generated","seed":7,"zone":"UTC","locale":"en-US","args":[{"t":"int","v":"1"}],"obs":{"kind":"return","value":{"t":"str","v":"ok"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":7,"zone":"UTC","locale":"en-US","args":[{"t":"int","v":"2"}],"obs":{"kind":"return","value":{"t":"str","v":"ok"},"stdout":"key=FAKE_SURFACE_SIE_FIXTURE_8xx2\n","mutated":[]}}
+{"origin":"generated","seed":7,"zone":"UTC","locale":"en-US","args":[{"t":"int","v":"3"}],"obs":{"kind":"return","value":{"t":"str","v":"ok"},"stdout":"","mutated":[]}}

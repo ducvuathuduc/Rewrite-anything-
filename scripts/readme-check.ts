@@ -57,6 +57,7 @@ import { checkReadmeStructure, type VitestCounts } from "./lib/readme-structure.
 import { checkEmDash, checkEmoji, findEmoji, runStyleChecks } from "./lib/style-check.js";
 
 export const README = "README.md";
+const DOCS_INSTALL = "site/docs-src/install.md";
 export const BANNED_WORDS_FILE = "docs/banned-words.txt";
 export const VITEST_JSON = "dist-scripts/vitest.json";
 
@@ -363,7 +364,9 @@ export async function runReadmeCheck(opts: ReadmeCheckOptions = {}): Promise<Rea
     if (path === README) {
       const vitest = readVitestCounts(resolve(root, VITEST_JSON));
       testCountChecked = vitest !== undefined;
-      for (const p of checkReadmeStructure(raw, vitest ? { vitest } : {})) add(path, p.line, `${p.rule}: ${p.detail}`);
+      const installPath = resolve(root, DOCS_INSTALL);
+      const installDocs = existsSync(installPath) ? readText(installPath) : /^# Twinport\s*$/m.test(raw) ? "" : undefined;
+      for (const p of checkReadmeStructure(raw, { vitest, installDocs })) add(path, p.line, `${p.rule}: ${p.detail}`);
     }
   }
 

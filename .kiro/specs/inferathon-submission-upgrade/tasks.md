@@ -328,7 +328,7 @@ P1 work (Stub_Gate, Patch_Artifact, Cost_Ledger, batch run, pitch deck) starts o
     - Load the `frontend-design` skill first. Create `site/index.html`, `site/styles.css`, `site/assets/*` (copied from `docs/assets/`), optional `site/copy.js` and optional `scripts/site-build.ts` (injects Evidence_Index values before each `<!--@id-->` anchor). Sections in order: hero (name, one-line description, "Install" and "View on GitHub" CTAs), demo, how it works, results (AB_Table numbers with run id and live/mock label), install and setup, download, safety, comparison with go-anything, footer. Light/dark via `prefers-color-scheme`, no third-party hosts or trackers. Every number carries its README `<!--@id-->` anchor; final values are injected by `scripts/site-build.ts` after 13.3.
     - Acceptance: `npm run build:scripts`; `npm run secret-scan -- --paths site`; `npm run evidence-check -- --file site/index.html`; `npm run readme-check -- --file site/index.html`; headless Edge screenshots at 390 px and 1440 px (light and dark) with no horizontal scroll; `site/` weight ≤ 1.5 MB excluding the GIF.
     - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 19.8, 19.9, 19.10, 19.11, 19.12, 19.13, 19.14, 19.15, 19.16, 19.17, 19.18_
-  - [ ] 16.5 Deploy the homepage to Cloudflare Pages `[Owner]` wrangler login, `[Kiro]` deploys and records
+  - [x] 16.5 Deploy the homepage to Cloudflare Pages `[Owner]` wrangler login, `[Kiro]` deploys and records
     - After Owner approval and `npx wrangler login` by the Owner, Kiro runs `npx wrangler pages deploy site --project-name <name>`, opens the https URL logged out (expect HTTP 200), records it in `docs/submission-checklist.md` as the "Demo Link (If any)" asset, and links it from the README badge or nav row. If the deploy is not possible before the deadline, use the GitHub Pages or repository URL and record why in the checklist.
     - _Requirements: 19.19, 19.20, 19.21, 16.4_
 
@@ -337,7 +337,7 @@ P1 work (Stub_Gate, Patch_Artifact, Cost_Ledger, batch run, pitch deck) starts o
 
 ### P1 (only after task 17 passes)
 
-- [ ] 18. Stub_Gate (Requirement 6, P1)
+- [x] 18. Stub_Gate (Requirement 6, P1)
   - [x] 18.1 Implement `runStubGate` `[CodeBuddy]` (worktree `..\inferathon-wt\18.1`)
     - Create `src/verifier/stub-gate.ts` with `StubGateResult` and `runStubGate` per the design: markers `TODO`, `FIXME`, `unimplemented`, `not implemented`, `panic("todo")`, `stub` (case-insensitive whole word, both files, comments and strings included); copied answers = string literals ≥ 6 chars in the TS test file and not in the TS source, found in the non-test `.go` file; every hit with marker or text, file and line.
     - May touch: `src/verifier/stub-gate.ts`. Acceptance: `ACC`.
@@ -346,7 +346,7 @@ P1 work (Stub_Gate, Patch_Artifact, Cost_Ledger, batch run, pitch deck) starts o
     - `src/verifier/index.ts`: optional `stubGate` input; overall pass requires build pass, all ported tests pass and gate pass; build result and pass count unchanged in the verdict. `src/run.ts`: pass the four texts, write gate result ("passed" or every hit) to the run report and Audit_Log.
     - May touch: `src/verifier/index.ts`, `src/run.ts`. Acceptance: `ACC`.
     - _Requirements: 6.5, 6.6, 6.7_
-  - [ ] 18.3 Write the required Stub_Gate tests `[CodeBuddy]` (worktree `..\inferathon-wt\18.3`)
+  - [x] 18.3 Write the required Stub_Gate tests `[CodeBuddy]` (worktree `..\inferathon-wt\18.3`)
     - File: `tests/stub-gate.test.ts`: marker port fails with marker and line asserted; copied-answer port fails with string and line asserted; clean port passes; `isValid` and `format` fixtures from `src/analyst/fixtures.ts` pass with verdict and pass count unchanged. No network, no live LLM.
     - Acceptance: `ACC`.
     - _Requirements: 6.7, 6.8_
@@ -364,7 +364,7 @@ P1 work (Stub_Gate, Patch_Artifact, Cost_Ledger, batch run, pitch deck) starts o
     - Create `src/patch.ts`: `writePatchArtifact(runDir, {before, after, runId, functionName, model, testCommand, passed, total, unported, abRows})` writes `changes.patch` (unified diff of every written Go file) and `pr-body.md` (all fields, "none" / "no A/B run" for empty sections, numbers from the Audit_Log values passed in). AB rows come from `parseAbTable` on `docs/evidence/ab-table.md`.
     - May touch: `src/patch.ts`. Acceptance: `ACC`.
     - _Requirements: 7.1, 7.4, 7.5_
-  - [-] 19.2 Wire the patch writer into the run loop `[CodeBuddy]`, Kiro reviews
+  - [ ] 19.2 Wire the patch writer into the run loop `[CodeBuddy]`, Kiro reviews
     - `src/run.ts`: write the artifact only on an overall pass (build, tests, Stub_Gate); on fail or refusal write none and record the reason in the Audit_Log. No PR or push command anywhere.
     - May touch: `src/run.ts`. Acceptance: `ACC`.
     - _Requirements: 7.1, 7.3, 7.7_
@@ -407,7 +407,7 @@ P1 work (Stub_Gate, Patch_Artifact, Cost_Ledger, batch run, pitch deck) starts o
     - _Requirements: 9.1, 9.3, 1.1_
 
 - [ ] 22. Pitch deck (Requirement 17, P1; P0 if the Entry_Form requires it)
-  - [-] 22.1 Write the deck source `[Kiro]`
+  - [x] 22.1 Write the deck source `[Kiro]`
     - Create `docs/pitch-deck/slides.md` (Marp markdown, ≤ 10 slides) covering the nine topics, with anchors on every number, "mock LLM" beside mock numbers, N on the AB slide, go-anything claims with URL and read date, next steps only from the README Roadmap labelled "planned".
     - Acceptance: `npm run readme-check -- --file docs/pitch-deck/slides.md` and `npm run evidence-check -- --file docs/pitch-deck/slides.md`.
     - _Requirements: 17.1, 17.2, 17.4, 17.5, 18.5_

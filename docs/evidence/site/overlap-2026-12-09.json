@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-09T07:24:06.616Z",
+  "minimumWords": 8,
+  "reference": "design-reference/style-passages.md",
+  "passages": 15,
+  "files": [
+    "docs/style-guide.md",
+    "README.md",
+    "site/index.html",
+    "site/docs/getting-started/index.html",
+    "site/docs/install/index.html",
+    "site/docs/catalog/index.html",
+    "site/docs/language-pairs/index.html",
+    "site/docs/parity-engine/index.html",
+    "site/docs/benchmark/index.html",
+    "site/docs/safety/index.html"
+  ],
+  "matchingWindows": 0,
+  "matches": []
+}
