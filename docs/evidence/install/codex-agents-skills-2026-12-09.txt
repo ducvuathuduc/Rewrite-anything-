@@ -1,0 +1,215 @@
+# Evidence: Codex repo-local .agents/skills install (Requirement 15.4, 15.7; task 18.2)
+date: 2026-12-09
+ran-at: 2026-12-09T01:42:58Z
+codex-version: codex-cli 0.172.0
+platform: win32 (Windows), Node v22.23.5
+commit: 3a2166b2c4825ff6c9f9fd83608d34a679656fad
+result: verified. Every command below exited 0.
+isolation: every command ran with USERPROFILE and HOME pointed at a throwaway directory <sandbox>\home, so nothing was written to the real home directory. The tool's own config directory was also redirected (see below). The real ~/.claude, ~/.codex and ~/.cursor files were not modified (their timestamps were checked after the run), and <sandbox> was deleted after this file was written.
+side effect seen: the MCP server writes one session folder per start under ~/.twinport/runs (mcp-<id>, its audit log). Unrecorded trial runs before this one wrote such folders to the real home; those folders, and the ~/.twinport directory they created, were deleted. In the recorded run they went to <sandbox>\home\.twinport.
+twinport-mcp: not installed globally and no npm link. A PATH shim <sandbox>\bin\twinport-mcp.cmd was put first on PATH for these commands only; it contains the single line: @node "<repo>\dist\mcp\main.js" %*  (the worktree build of this commit, after npm ci, npm run build and npm run build:scripts). An npm global install or npm link creates the same twinport-mcp.cmd shim.
+redaction: the throwaway directory is shown as <sandbox>, the repository worktree as <repo>, the home directory as <home> and the Windows user name as <user>. No other edits. No key value appears in any output; Codex prints configured env vars masked (*****).
+config-dir: CODEX_HOME=<sandbox>\codex-agents-home (the MCP server entry written by codex mcp add went to its config.toml).
+target repository: a new empty git repository at <sandbox>\proj-codex-agents stands in for the user's project.
+install steps, as run:
+  1. copy <repo>\plugins\codex\skills into the project's .agents\skills (37 Skill folders)
+  2. append the AGENTS.md block between <!-- twinport:parity:start --> and <!-- twinport:parity:end --> from <repo>\plugins\codex\AGENTS.md to the project's AGENTS.md
+  3. codex mcp add twinport -- twinport-mcp
+listing: codex-probe.mjs (source at the end of this file) asks "codex app-server" for skills/list in the project directory and mcpServerStatus/list. Codex lists the repo-local Skill port and the other 36 catalog Skills, and the twinport MCP server with all nine tools.
+uninstall: "codex mcp remove twinport" was run and recorded at the end; the project directory was deleted with <sandbox>.
+
+--- commands ---
+$ codex --version
+cwd: <sandbox>\proj-codex-agents
+exit-code: 0
+elapsed-seconds: 0.1
+--- output ---
+codex-cli 0.172.0
+--- end ---
+
+$ where twinport-mcp
+cwd: <sandbox>\proj-codex-agents
+exit-code: 0
+elapsed-seconds: 0.1
+--- output ---
+<sandbox>\bin\twinport-mcp.cmd
+--- end ---
+
+$ git init -q && git rev-parse --is-inside-work-tree
+cwd: <sandbox>\proj-codex-agents
+exit-code: 0
+elapsed-seconds: 0.1
+--- output ---
+true
+--- end ---
+
+$ powershell -Command "New-Item -ItemType Directory -Force .agents | Out-Null; Copy-Item -Recurse '<repo>\plugins\codex\skills' '.agents\skills'; (Get-ChildItem .agents\skills -Directory).Count"
+cwd: <sandbox>\proj-codex-agents
+exit-code: 0
+elapsed-seconds: 0.4
+--- output ---
+37
+--- end ---
+
+$ powershell -Command "$t = Get-Content -Raw '<repo>\plugins\codex\AGENTS.md'; $m = [regex]::Match($t, '(?s)<!-- twinport:parity:start -->.*?<!-- twinport:parity:end -->'); Add-Content -Path AGENTS.md -Value $m.Value; Get-Content AGENTS.md -TotalCount 3"
+cwd: <sandbox>\proj-codex-agents
+exit-code: 0
+elapsed-seconds: 0.4
+--- output ---
+<!-- twinport:parity:start -->
+A port lands only when the Twinport parity gate returns verdict `parity`.
+--- end ---
+
+$ codex mcp add twinport -- twinport-mcp
+cwd: <sandbox>\proj-codex-agents
+exit-code: 0
+elapsed-seconds: 0.1
+--- output ---
+Added global MCP server 'twinport'.
+--- end ---
+
+$ codex mcp list
+cwd: <sandbox>\proj-codex-agents
+exit-code: 0
+elapsed-seconds: 0.1
+--- output ---
+Name      Command       Args  Env  Cwd  Status   Auth       
+twinport  twinport-mcp  -     -    -    enabled  Unsupported
+--- end ---
+
+$ node "<sandbox>\codex-probe.mjs" "<sandbox>\proj-codex-agents"
+cwd: <sandbox>\proj-codex-agents
+exit-code: 0
+elapsed-seconds: 1.0
+--- output ---
+skills/list: 68 skills, 37 Twinport catalog skills
+  skill javascript-to-typescript-fuzz-numeric
+  skill javascript-to-typescript-map-errors
+  skill javascript-to-typescript-pin-clock-locale
+  skill javascript-to-typescript-plan-module
+  skill javascript-to-typescript-port-unit
+  skill javascript-to-typescript-record-behavior
+  skill javascript-to-typescript-replay-fix
+  skill javascript-to-typescript-review-port
+  skill javascript-to-typescript-write-patch
+  skill port
+  skill python-to-go-fuzz-numeric
+  skill python-to-go-map-errors
+  skill python-to-go-pin-clock-locale
+  skill python-to-go-plan-module
+  skill python-to-go-port-unit
+  skill python-to-go-record-behavior
+  skill python-to-go-replay-fix
+  skill python-to-go-review-port
+  skill python-to-go-write-patch
+  skill python-to-typescript-fuzz-numeric
+  skill python-to-typescript-map-errors
+  skill python-to-typescript-pin-clock-locale
+  skill python-to-typescript-plan-module
+  skill python-to-typescript-port-unit
+  skill python-to-typescript-record-behavior
+  skill python-to-typescript-replay-fix
+  skill python-to-typescript-review-port
+  skill python-to-typescript-write-patch
+  skill typescript-to-go-fuzz-numeric
+  skill typescript-to-go-map-errors
+  skill typescript-to-go-pin-clock-locale
+  skill typescript-to-go-plan-module
+  skill typescript-to-go-port-unit
+  skill typescript-to-go-record-behavior
+  skill typescript-to-go-replay-fix
+  skill typescript-to-go-review-port
+  skill typescript-to-go-write-patch
+mcp server twinport (plugin: none): 9 tools
+  tool audit_verify
+  tool evidence_check
+  tool fuzz
+  tool gate
+  tool list_pairs
+  tool parity_report
+  tool plan
+  tool record
+  tool replay
+port skill listed: yes; missing Twinport tools: none
+--- end ---
+
+$ codex mcp remove twinport
+cwd: <sandbox>\proj-codex-agents
+exit-code: 0
+elapsed-seconds: 0.1
+--- output ---
+Removed global MCP server 'twinport'.
+--- end ---
+
+$ codex mcp list
+cwd: <sandbox>\proj-codex-agents
+exit-code: 0
+elapsed-seconds: 0.1
+--- output ---
+No MCP servers configured yet. Try `codex mcp add my-tool -- my-command`.
+--- end ---
+
+--- codex-probe.mjs (run with node from <sandbox>) ---
+// Asks a local `codex app-server` (stdio JSON-RPC) for the skills it sees in a
+// working directory and the tools of each configured MCP server. No model call.
+// Usage: node codex-probe.mjs <cwd> ; exit 0 only when the `port` skill and the
+// nine Twinport MCP tools are listed.
+import { spawn } from "node:child_process";
+
+const cwd = process.argv[2] ?? process.cwd();
+const EXPECTED = ["list_pairs", "plan", "record", "replay", "fuzz", "gate", "parity_report", "audit_verify", "evidence_check"];
+const child = spawn("codex", ["app-server"], { cwd, shell: true, stdio: ["pipe", "pipe", "pipe"] });
+const pending = new Map();
+let buf = "";
+child.stdout.setEncoding("utf8");
+child.stdout.on("data", (chunk) => {
+  buf += chunk;
+  let i;
+  while ((i = buf.indexOf("\n")) >= 0) {
+    const line = buf.slice(0, i).trim();
+    buf = buf.slice(i + 1);
+    if (!line) continue;
+    let msg;
+    try { msg = JSON.parse(line); } catch { continue; }
+    if (msg.id !== undefined && pending.has(msg.id)) {
+      pending.get(msg.id)(msg);
+      pending.delete(msg.id);
+    }
+  }
+});
+child.stderr.on("data", () => {});
+let next = 1;
+function request(method, params) {
+  const id = next++;
+  child.stdin.write(JSON.stringify({ id, method, params }) + "\n");
+  return new Promise((resolve) => pending.set(id, resolve));
+}
+const timer = setTimeout(() => { console.log("probe: timed out after 60 s"); process.exit(2); }, 60000);
+
+const init = await request("initialize", { clientInfo: { name: "twinport-install-probe", title: null, version: "0.1.0" }, capabilities: null });
+if (init.error) { console.log("initialize error: " + JSON.stringify(init.error)); process.exit(1); }
+child.stdin.write(JSON.stringify({ method: "initialized" }) + "\n");
+
+const skills = await request("skills/list", { cwds: [cwd], forceReload: true });
+const names = [];
+for (const entry of skills.result?.data ?? []) for (const s of entry.skills ?? []) names.push(s.name);
+const tw = names.filter((n) => /^(twinport:)?(port|(javascript|python|typescript)-to-(typescript|go)-[a-z-]+)$/.test(n)).sort();
+console.log(`skills/list: ${names.length} skills, ${tw.length} Twinport catalog skills`);
+for (const n of tw) console.log("  skill " + n);
+if (skills.error) console.log("skills/list error: " + JSON.stringify(skills.error));
+
+const status = await request("mcpServerStatus/list", {});
+if (status.error) console.log("mcpServerStatus/list error: " + JSON.stringify(status.error));
+let toolNames = [];
+for (const s of status.result?.data ?? []) {
+  const tools = Object.keys(s.tools ?? {}).sort();
+  console.log(`mcp server ${s.name} (plugin: ${s.pluginId ?? "none"}): ${tools.length} tools${s.toolsError ? ", error: " + s.toolsError : ""}`);
+  for (const t of tools) console.log("  tool " + t);
+  if (s.name === "twinport") toolNames = tools;
+}
+clearTimeout(timer);
+const hasPort = names.some((n) => n === "port" || n.endsWith(":port"));
+const missing = EXPECTED.filter((t) => !toolNames.includes(t));
+console.log(`port skill listed: ${hasPort ? "yes" : "no"}; missing Twinport tools: ${missing.length ? missing.join(", ") : "none"}`);
+child.kill();
+process.exit(hasPort && missing.length === 0 ? 0 : 1);

@@ -1,0 +1,112 @@
+# Evidence: Cursor MCP tool listing with the project .cursor/mcp.json (Requirement 16.3, 16.6; task 18.2)
+date: 2026-12-09
+ran-at: 2026-12-09T01:43:07Z
+cursor-agent-version: 2026.12.02-5c6ebdc
+platform: win32 (Windows), Node v22.23.5
+commit: 3a2166b2c4825ff6c9f9fd83608d34a679656fad
+result: verified. Every command below exited 0. "cursor-agent mcp list-tools twinport" finished in 4.1 s (limit 60 s) and named all nine tools.
+isolation: every command ran with USERPROFILE and HOME pointed at a throwaway directory <sandbox>\home, so nothing was written to the real home directory. The tool's own config directory was also redirected (see below). The real ~/.claude, ~/.codex and ~/.cursor files were not modified (their timestamps were checked after the run), and <sandbox> was deleted after this file was written.
+side effect seen: the MCP server writes one session folder per start under ~/.twinport/runs (mcp-<id>, its audit log). Unrecorded trial runs before this one wrote such folders to the real home; those folders, and the ~/.twinport directory they created, were deleted. In the recorded run they went to <sandbox>\home\.twinport.
+twinport-mcp: not installed globally and no npm link. A PATH shim <sandbox>\bin\twinport-mcp.cmd was put first on PATH for these commands only; it contains the single line: @node "<repo>\dist\mcp\main.js" %*  (the worktree build of this commit, after npm ci, npm run build and npm run build:scripts). An npm global install or npm link creates the same twinport-mcp.cmd shim.
+redaction: the throwaway directory is shown as <sandbox>, the repository worktree as <repo>, the home directory as <home> and the Windows user name as <user>. No other edits. No key value appears in any output; Codex prints configured env vars masked (*****).
+config-dir: cursor-agent keeps its approvals under the home directory, so the USERPROFILE redirect above covers it (<sandbox>\home\.cursor).
+project: <sandbox>\proj-cursor, whose .cursor\mcp.json is a byte copy of <repo>\plugins\cursor\mcp.json (shown in the output below; the key is named only by its environment variable, SIE_API_KEY).
+steps, as run:
+  1. create .cursor\mcp.json in the project
+  2. cursor-agent mcp enable twinport   (approves the project server; without it list-tools refuses an unapproved server)
+  3. cursor-agent mcp list-tools twinport
+cleanup: "cursor-agent mcp disable twinport" was run and recorded at the end; the project and its approval were deleted with <sandbox>.
+not covered: loading the Cursor_Plugin directory itself (cursor-agent --plugin-dir) was not part of this run.
+
+--- commands ---
+$ cursor-agent --version
+cwd: <sandbox>\proj-cursor
+exit-code: 0
+elapsed-seconds: 1.5
+--- output ---
+2026.12.02-5c6ebdc
+--- end ---
+
+$ where twinport-mcp
+cwd: <sandbox>\proj-cursor
+exit-code: 0
+elapsed-seconds: 0.1
+--- output ---
+<sandbox>\bin\twinport-mcp.cmd
+--- end ---
+
+$ powershell -Command "New-Item -ItemType Directory -Force .cursor | Out-Null; Copy-Item '<repo>\plugins\cursor\mcp.json' '.cursor\mcp.json'; Get-Content .cursor\mcp.json"
+cwd: <sandbox>\proj-cursor
+exit-code: 0
+elapsed-seconds: 0.5
+--- output ---
+{
+  "mcpServers": {
+    "twinport": {
+      "command": "twinport-mcp",
+      "args": [],
+      "env": {
+        "SIE_API_KEY": "${env:SIE_API_KEY}"
+      }
+    }
+  }
+}
+--- end ---
+
+$ cursor-agent mcp list
+cwd: <sandbox>\proj-cursor
+exit-code: 0
+elapsed-seconds: 3.0
+--- output ---
+twinport: not loaded (needs approval)
+--- end ---
+
+$ cursor-agent mcp enable twinport
+cwd: <sandbox>\proj-cursor
+exit-code: 0
+elapsed-seconds: 1.2
+--- output ---
+✓ Enabled and approved MCP server: twinport
+--- end ---
+
+$ cursor-agent mcp list
+cwd: <sandbox>\proj-cursor
+exit-code: 0
+elapsed-seconds: 3.8
+--- output ---
+twinport: ready
+--- end ---
+
+$ cursor-agent mcp list-tools twinport
+cwd: <sandbox>\proj-cursor
+exit-code: 0
+elapsed-seconds: 4.1
+--- output ---
+Tools for twinport (9):
+- audit_verify (auditPath)
+- evidence_check (root)
+- fuzz (pair, unit, seed, budget, portDir, repoRoot, configPath)
+- gate (pair, unit, tracePath, portDir, repoRoot, configPath)
+- list_pairs (evidenceDir)
+- parity_report (reportPath)
+- plan (repoRoot, pair)
+- record (pair, unit, configPath, repoRoot, fixturePath)
+- replay (pair, unit, tracePath, portDir, repoRoot, configPath)
+--- end ---
+
+$ cursor-agent mcp disable twinport
+cwd: <sandbox>\proj-cursor
+exit-code: 0
+elapsed-seconds: 1.4
+--- output ---
+✓ Disabled MCP server: twinport
+The server will no longer be loaded or prompted for approval.
+--- end ---
+
+$ cursor-agent mcp list
+cwd: <sandbox>\proj-cursor
+exit-code: 0
+elapsed-seconds: 3.8
+--- output ---
+twinport: disabled
+--- end ---

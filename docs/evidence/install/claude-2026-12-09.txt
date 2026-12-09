@@ -1,0 +1,262 @@
+# Evidence: Claude Code plugin install (Requirement 14.8, 14.9; task 18.2)
+date: 2026-12-09
+ran-at: 2026-12-09T01:41:45Z
+claude-version: 2.1.326 (Claude Code)
+platform: win32 (Windows), Node v22.23.5
+commit: 3a2166b2c4825ff6c9f9fd83608d34a679656fad
+result: verified. Every command below exited 0.
+isolation: every command ran with USERPROFILE and HOME pointed at a throwaway directory <sandbox>\home, so nothing was written to the real home directory. The tool's own config directory was also redirected (see below). The real ~/.claude, ~/.codex and ~/.cursor files were not modified (their timestamps were checked after the run), and <sandbox> was deleted after this file was written.
+side effect seen: the MCP server writes one session folder per start under ~/.twinport/runs (mcp-<id>, its audit log). Unrecorded trial runs before this one wrote such folders to the real home; those folders, and the ~/.twinport directory they created, were deleted. In the recorded run they went to <sandbox>\home\.twinport.
+twinport-mcp: not installed globally and no npm link. A PATH shim <sandbox>\bin\twinport-mcp.cmd was put first on PATH for these commands only; it contains the single line: @node "<repo>\dist\mcp\main.js" %*  (the worktree build of this commit, after npm ci, npm run build and npm run build:scripts). An npm global install or npm link creates the same twinport-mcp.cmd shim.
+redaction: the throwaway directory is shown as <sandbox>, the repository worktree as <repo>, the home directory as <home> and the Windows user name as <user>. No other edits. No key value appears in any output; Codex prints configured env vars masked (*****).
+config-dir: CLAUDE_CONFIG_DIR=<sandbox>\claude-config (plugin settings, plugin cache and session data went there).
+marketplace: the repository root holds .claude-plugin/marketplace.json (marketplace "twinport", one plugin "twinport" with source ./plugins/claude).
+install commands, as run (local clone path):
+  claude plugin marketplace add <repo>
+  claude plugin install twinport@twinport
+not verified: the GitHub form "claude plugin marketplace add <owner>/<repo>" was not run, because the marketplace file is not on a pushed branch yet.
+session listing: "claude -p "/context"" starts a Claude Code session and prints its context inventory without a model call (this config dir has no login). Its MCP Tools table lists all nine Twinport tools (mcp__plugin_twinport_twinport__ list_pairs, plan, record, replay, fuzz, gate, parity_report, audit_verify, evidence_check) and its Skills table lists twinport:port and the other 36 catalog Skills. The table also shows skills and a memory file that Claude Code found in parent directories of <sandbox>; they are not part of this plugin.
+uninstall: "claude plugin uninstall twinport@twinport" and "claude plugin marketplace remove twinport" were run and recorded at the end; the final "claude plugin list" shows no plugins.
+
+--- commands ---
+$ claude --version
+cwd: <repo>
+exit-code: 0
+elapsed-seconds: 0.1
+--- output ---
+2.1.326 (Claude Code)
+--- end ---
+
+$ where twinport-mcp
+cwd: <repo>
+exit-code: 0
+elapsed-seconds: 0.1
+--- output ---
+<sandbox>\bin\twinport-mcp.cmd
+--- end ---
+
+$ claude plugin validate .
+cwd: <repo>
+exit-code: 0
+elapsed-seconds: 0.7
+--- output ---
+Validating marketplace manifest: <repo>\.claude-plugin\marketplace.json
+
+i Advice (does not change the verdict):
+
+  > <repo>\README.md: This README has no line that installs "twinport" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. In it, replace <owner>/<repo> with the repository that holds the marketplace.
+      /plugin install twinport --marketplace <owner>/<repo>
+
+√ Validation passed
+--- end ---
+
+$ claude plugin marketplace add "<repo>"
+cwd: <repo>
+exit-code: 0
+elapsed-seconds: 0.8
+--- output ---
+Adding marketplace…√ Successfully added marketplace: twinport (declared in user settings)
+--- end ---
+
+$ claude plugin install twinport@twinport
+cwd: <repo>
+exit-code: 0
+elapsed-seconds: 0.9
+--- output ---
+Installing plugin "twinport@twinport"...√ Successfully installed plugin: twinport@twinport (scope: user)
+--- end ---
+
+$ claude plugin list
+cwd: <repo>
+exit-code: 0
+elapsed-seconds: 0.8
+--- output ---
+Installed plugins:
+
+  > twinport@twinport
+    Version: 0.1.0
+    Read from: <repo>\plugins\claude
+    Scope: user
+    Status: √ enabled
+--- end ---
+
+$ claude mcp list
+cwd: <repo>
+exit-code: 0
+elapsed-seconds: 1.3
+--- output ---
+Checking MCP server health…
+
+plugin:twinport:twinport: twinport-mcp  - √ Connected
+--- end ---
+
+$ claude -p "/context"
+cwd: <sandbox>\proj-claude
+exit-code: 0
+elapsed-seconds: 1.7
+--- output ---
+## Context Usage
+
+**Model:** claude-opus-5-5  
+**Tokens:** 14.4k / 1m (1%)
+
+### Estimated usage by category
+
+| Category | Tokens | Percentage |
+|----------|--------|------------|
+| System prompt | 2k | 0.2% |
+| System tools | 1.7k | 0.2% |
+| MCP tools (deferred) | 2.4k | 0.2% |
+| System tools (deferred) | 13.4k | 1.3% |
+| Custom agents | 446 | 0.0% |
+| Memory files | 316 | 0.0% |
+| Skills | 10k | 1.0% |
+| Free space | 952.6k | 95.3% |
+| Autocompact buffer | 33k | 3.3% |
+
+### MCP Tools
+
+| Tool | Server | Tokens |
+|------|--------|--------|
+| mcp__plugin_twinport_twinport__audit_verify | plugin_twinport_twinport | 136 |
+| mcp__plugin_twinport_twinport__evidence_check | plugin_twinport_twinport | 162 |
+| mcp__plugin_twinport_twinport__fuzz | plugin_twinport_twinport | 455 |
+| mcp__plugin_twinport_twinport__gate | plugin_twinport_twinport | 393 |
+| mcp__plugin_twinport_twinport__list_pairs | plugin_twinport_twinport | 168 |
+| mcp__plugin_twinport_twinport__parity_report | plugin_twinport_twinport | 136 |
+| mcp__plugin_twinport_twinport__plan | plugin_twinport_twinport | 172 |
+| mcp__plugin_twinport_twinport__record | plugin_twinport_twinport | 342 |
+| mcp__plugin_twinport_twinport__replay | plugin_twinport_twinport | 394 |
+
+### Custom Agents
+
+| Agent Type | Source | Tokens |
+|------------|--------|--------|
+| twinport:numeric-auditor | Plugin | 77 |
+| twinport:parity-reviewer | Plugin | 75 |
+| twinport:planner | Plugin | 75 |
+| twinport:porter | Plugin | 75 |
+| twinport:recorder | Plugin | 72 |
+| twinport:safety-reviewer | Plugin | 72 |
+
+### Memory Files
+
+| Type | Path | Tokens |
+|------|------|--------|
+| Project | <home>\.claude\CLAUDE.md | 316 |
+
+### Skills
+
+| Skill | Source | Tokens |
+|-------|--------|--------|
+| amazon-bedrock | Project | ~340 |
+| aws-ai-ml | Project | ~310 |
+| aws-auth | Project | ~340 |
+| aws-billing-and-cost-management | Project | ~180 |
+| aws-blocks | Project | ~180 |
+| aws-cdk | Project | ~140 |
+| aws-cloudformation | Project | ~210 |
+| aws-compute | Project | ~340 |
+| aws-containers | Project | ~230 |
+| aws-database | Project | ~220 |
+| aws-deployment | Project | ~270 |
+| aws-iam | Project | ~330 |
+| aws-messaging-and-streaming | Project | ~320 |
+| aws-networking | Project | ~280 |
+| aws-observability | Project | ~350 |
+| aws-sdk-js-v3-usage | Project | ~100 |
+| aws-sdk-python-usage | Project | ~190 |
+| aws-sdk-swift-usage | Project | ~50 |
+| aws-security | Project | ~240 |
+| aws-serverless | Project | ~340 |
+| aws-storage | Project | ~350 |
+| aws-well-architected-review | Project | ~260 |
+| launch-with-aws | Project | ~250 |
+| screenplay | Project | ~90 |
+| signing-in-to-aws | Project | ~160 |
+| twinport:javascript-to-typescript-fuzz-numeric | Plugin (twinport) | ~100 |
+| twinport:javascript-to-typescript-map-errors | Plugin (twinport) | ~100 |
+| twinport:javascript-to-typescript-pin-clock-locale | Plugin (twinport) | ~100 |
+| twinport:javascript-to-typescript-plan-module | Plugin (twinport) | ~90 |
+| twinport:javascript-to-typescript-port-unit | Plugin (twinport) | ~100 |
+| twinport:javascript-to-typescript-record-behavior | Plugin (twinport) | ~100 |
+| twinport:javascript-to-typescript-replay-fix | Plugin (twinport) | ~100 |
+| twinport:javascript-to-typescript-review-port | Plugin (twinport) | ~100 |
+| twinport:javascript-to-typescript-write-patch | Plugin (twinport) | ~100 |
+| twinport:port | Plugin (twinport) | ~100 |
+| twinport:python-to-go-fuzz-numeric | Plugin (twinport) | ~90 |
+| twinport:python-to-go-map-errors | Plugin (twinport) | ~90 |
+| twinport:python-to-go-pin-clock-locale | Plugin (twinport) | ~90 |
+| twinport:python-to-go-plan-module | Plugin (twinport) | ~80 |
+| twinport:python-to-go-port-unit | Plugin (twinport) | ~80 |
+| twinport:python-to-go-record-behavior | Plugin (twinport) | ~80 |
+| twinport:python-to-go-replay-fix | Plugin (twinport) | ~80 |
+| twinport:python-to-go-review-port | Plugin (twinport) | < 20 |
+| twinport:python-to-go-write-patch | Plugin (twinport) | < 20 |
+| twinport:python-to-typescript-fuzz-numeric | Plugin (twinport) | < 20 |
+| twinport:python-to-typescript-map-errors | Plugin (twinport) | < 20 |
+| twinport:python-to-typescript-pin-clock-locale | Plugin (twinport) | < 20 |
+| twinport:python-to-typescript-plan-module | Plugin (twinport) | < 20 |
+| twinport:python-to-typescript-port-unit | Plugin (twinport) | < 20 |
+| twinport:python-to-typescript-record-behavior | Plugin (twinport) | < 20 |
+| twinport:python-to-typescript-replay-fix | Plugin (twinport) | < 20 |
+| twinport:python-to-typescript-review-port | Plugin (twinport) | < 20 |
+| twinport:python-to-typescript-write-patch | Plugin (twinport) | < 20 |
+| twinport:typescript-to-go-fuzz-numeric | Plugin (twinport) | < 20 |
+| twinport:typescript-to-go-map-errors | Plugin (twinport) | < 20 |
+| twinport:typescript-to-go-pin-clock-locale | Plugin (twinport) | < 20 |
+| twinport:typescript-to-go-plan-module | Plugin (twinport) | < 20 |
+| twinport:typescript-to-go-port-unit | Plugin (twinport) | < 20 |
+| twinport:typescript-to-go-record-behavior | Plugin (twinport) | < 20 |
+| twinport:typescript-to-go-replay-fix | Plugin (twinport) | < 20 |
+| twinport:typescript-to-go-review-port | Plugin (twinport) | < 20 |
+| twinport:typescript-to-go-write-patch | Plugin (twinport) | < 20 |
+| dataviz | Built-in | ~480 |
+| update-config | Built-in | ~240 |
+| keybindings-help | Built-in | ~80 |
+| code-review | Built-in | ~280 |
+| simplify | Built-in | ~60 |
+| fewer-permission-prompts | Built-in | ~60 |
+| loop | Built-in | ~120 |
+| claude-api | Built-in | ~390 |
+| workflow-authoring | Built-in | ~80 |
+| run | Built-in | ~120 |
+| plugin-authoring | Built-in | ~90 |
+| init | Built-in | ~20 |
+| security-review | Built-in | ~30 |
+--- end ---
+
+$ claude plugin uninstall twinport@twinport
+cwd: <repo>
+exit-code: 0
+elapsed-seconds: 0.8
+--- output ---
+√ Successfully uninstalled plugin: twinport (scope: user)
+--- end ---
+
+$ claude plugin marketplace remove twinport
+cwd: <repo>
+exit-code: 0
+elapsed-seconds: 0.8
+--- output ---
+√ Successfully removed marketplace: twinport
+--- end ---
+
+$ claude plugin list
+cwd: <repo>
+exit-code: 0
+elapsed-seconds: 0.9
+--- output ---
+No plugins installed. Use `claude plugin install` to install a plugin.
+--- end ---
+
+$ claude plugin marketplace list
+cwd: <repo>
+exit-code: 0
+elapsed-seconds: 0.7
+--- output ---
+Configured marketplaces:
+
+  > anthropic-plugin-directory
+    Source: Built in (Anthropic Directory)
+--- end ---
