@@ -37,6 +37,12 @@
  * them). In --paths mode, directory recursion skips the generated or vendored
  * directories in EXCLUDED_DIRS for speed; a path given explicitly is always
  * scanned. tests/fixtures is never excluded.
+ *
+ * History allowlist (task 34.1, Owner decision 2026-12-09): in --history mode
+ * only, a key *pattern* finding is suppressed when its path and the SHA-256 of
+ * every matched value on the line are listed in docs/secret-scan-allowlist.json
+ * (scripts/lib/secret-allowlist.ts). Exact key-value findings are never
+ * suppressed; the summary prints the suppressed count and the allowlist path.
  */
 import { spawnSync } from "node:child_process";
 import { lstatSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -44,6 +50,14 @@ import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { type KeyValue, readKeySource, scrubbedEnv } from "./lib/key-source.js";
 import { redact } from "./lib/redact.js";
+import {
+  ALLOWLIST_REL_PATH,
+  type AllowlistEntry,
+  AllowlistError,
+  assertNoRealKeyEntries,
+  isAllowlisted,
+  loadAllowlist,
+} from "./lib/secret-allowlist.js";
 
 export interface PatternCheck {
   name: string;
@@ -140,6 +154,13 @@ function gitFailure(ctx: Ctx, what: string, r: { status: number; stderr: string 
   return new ScanError(`${what} failed (exit ${r.status})${msg ? `: ${msg}` : ""}`);
 }
 
+/** History-mode allowlist state: the entries and a count of suppressed
+ *  findings. Passed only for `--history`. */
+interface HistoryAllow {
+  entries: AllowlistEntry[];
+  suppressed: number;
+}
+
 /** One `git grep` call. `scope` is [] for the working tree, ["--cached"] for
  *  the index, or a list of revisions. Patterns go through stdin. */
 function gitGrep(
@@ -149,6 +170,7 @@ function gitGrep(
   scope: GitScope,
   check: string,
   refine?: RegExp,
+  allow?: HistoryAllow,
 ): Finding[] {
   const args = ["grep", "-n", "-I", "-z", "--no-color", ...flags, "-f", "-"];
   if (scope.kind === "staged") args.push("--cached");
@@ -174,12 +196,18 @@ function gitGrep(
       where = name.slice(0, c);
       name = name.slice(c + 1);
     }
+    // Pattern findings only (`refine` is set for patterns, never for the
+    // exact key-value checks), and only in --history mode.
+    if (allow && refine && isAllowlisted(allow.entries, name, refine, rec.slice(b + 1))) {
+      allow.suppressed++;
+      continue;
+    }
     out.push({ where, path: name, line, check });
   }
   return out;
 }
 
-function scanGitScope(ctx: Ctx, scope: GitScope): Finding[] {
+function scanGitScope(ctx: Ctx, scope: GitScope, allow?: HistoryAllow): Finding[] {
   const scopes: GitScope[] = [];
   if (scope.kind === "revs") {
     for (let i = 0; i < scope.revs.length; i += REV_BATCH) scopes.push({ kind: "revs", revs: scope.revs.slice(i, i + REV_BATCH) });
@@ -187,8 +215,9 @@ function scanGitScope(ctx: Ctx, scope: GitScope): Finding[] {
   const out: Finding[] = [];
   for (const s of scopes) {
     // One call per key so each match names its key; the value goes via stdin.
+    // Key-value checks never get the allowlist.
     for (const k of ctx.keys) out.push(...gitGrep(ctx, k.value, ["-F"], s, valueCheckName(k)));
-    for (const p of PATTERN_CHECKS) out.push(...gitGrep(ctx, p.ere, p.ignoreCase ? ["-E", "-i"] : ["-E"], s, p.name, p.js));
+    for (const p of PATTERN_CHECKS) out.push(...gitGrep(ctx, p.ere, p.ignoreCase ? ["-E", "-i"] : ["-E"], s, p.name, p.js, allow));
   }
   return out;
 }
@@ -315,12 +344,21 @@ export function main(argv: string[]): number {
       scopes.push("staged");
       add(scanGitScope(ctx, { kind: "staged" }));
     }
+    let historyAllow: HistoryAllow | undefined;
     if (args.history) {
       const rl = runGit(ctx, ["rev-list", "--all"]);
       if (rl.status !== 0) throw gitFailure(ctx, "git rev-list --all", rl);
       const revs = rl.stdout.split(/\r?\n/).filter((s) => s !== "");
       scopes.push(`history (${revs.length} commits)`);
-      if (revs.length > 0) add(scanGitScope(ctx, { kind: "revs", revs }));
+      try {
+        const entries = loadAllowlist(root);
+        assertNoRealKeyEntries(entries, ctx.keys.map((k) => k.value));
+        historyAllow = { entries, suppressed: 0 };
+      } catch (e) {
+        if (e instanceof AllowlistError) throw new ScanError(e.message);
+        throw e;
+      }
+      if (revs.length > 0) add(scanGitScope(ctx, { kind: "revs", revs }, historyAllow));
     }
     for (const c of args.commits) {
       const rp = runGit(ctx, ["rev-parse", "--verify", "--quiet", `${c}^{commit}`]);
@@ -336,6 +374,12 @@ export function main(argv: string[]): number {
     for (const name of source.missing) err(`check not run: ${name} value (no value in the environment or .env)`);
     const matchCount = findings.length + (envNotIgnored ? 1 : 0);
     err(`scanned ${scopes.join(", ")} with checks: ${checks.join(", ")}`);
+    if (historyAllow) {
+      err(
+        `history allowlist ${ALLOWLIST_REL_PATH} (${historyAllow.entries.length} entr${historyAllow.entries.length === 1 ? "y" : "ies"}): ` +
+          `${historyAllow.suppressed} history match(es) suppressed`,
+      );
+    }
     if (matchCount > 0) {
       err(`${findings.length} match(es)${envNotIgnored ? " and .env not ignored" : ""}; values not printed`);
       return 1;
