@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "codingAgent": {
+    "name": "codex",
+    "version": "0.172.0",
+    "versionOutput": "codex-cli 0.172.0"
+  },
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "high",
+  "spendingCap": {
+    "kind": "subscription",
+    "plan": "team",
+    "planSource": "ChatGPT plan claim (chatgpt_plan_type) of the local Codex login, read 2026-12-09; `codex login status` reports \"Logged in using ChatGPT\"",
+    "runCountCap": 400,
+    "costCapUsd": null
+  },
+  "mergeGateDeadline": "2026-12-08T23:59:59Z",
+  "priceTable": "bench/prices.json",
+  "modelCheck": {
+    "command": "codex exec -m gpt-6.2-sol -c model_reasoning_effort=high --skip-git-repo-check -s read-only -C <temp dir> \"reply OK\"",
+    "checkedAt": "2026-12-09T02:35:37Z",
+    "exitCode": 0,
+    "reply": "OK",
+    "returnedModel": "gpt-6.2-sol",
+    "returnedReasoningEffort": "high",
+    "provider": "openai"
+  },
+  "approval": {
+    "approvedBy": "Owner",
+    "date": "2026-12-09",
+    "channel": "chat",
+    "request": "Codex CLI 0.172.0, model gpt-6.2-sol, effort high, tối đa 400 lần chạy, hạn chót trước 9/12/2026 UTC",
+    "quote": "rồi nhanh đi em"
+  }
+}
