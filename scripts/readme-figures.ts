@@ -1,5 +1,5 @@
 /**
- * readme-figures: render the two README figures from committed evidence (task 32.4).
+ * readme-figures: render the README figures from committed evidence (task 32.4).
  *
  * Usage: node dist-scripts/scripts/readme-figures.js [--root <dir>] [--data-only] [--check]
  *   --root <dir>   repository root (default: the current directory)
@@ -19,14 +19,17 @@
  * their entry ids and their sources are written to docs/assets/readme-figures.json.
  *
  * Output: docs/assets/readme-header-results.png and docs/assets/how-it-works.png,
- * rendered from HTML by Playwright (Chromium) at device scale factor 2 with fixed
- * viewports. Playwright is not a project dependency: install it for one run with
+ * plus the README logo, hero and showcase images in docs/assets/readme/ (see
+ * scripts/lib/readme-showcase.ts; their values and sources are written to
+ * docs/assets/readme/figures.json), all rendered from HTML by Playwright
+ * (Chromium) at device scale factor 2 with fixed viewports. Playwright is not a project dependency: install it for one run with
  * `npm i --no-save playwright` (browsers from the local Playwright cache).
  */
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, relative, resolve, sep } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { buildShowcaseData, SHOWCASE_DATA_FILE, showcaseJobs, ShowcaseError } from "./lib/readme-showcase.js";
 
 const EVIDENCE = "docs/evidence";
 const ASSETS = "docs/assets";
@@ -374,7 +377,7 @@ export function howHtml(): string {
 // ---------------------------------------------------------------------------
 // Rendering and CLI
 
-async function render(root: string, jobs: Array<{ html: string; out: string; width: number; height: number }>): Promise<void> {
+async function render(root: string, jobs: Array<{ html: string; out: string; width: number; height: number; transparent?: boolean }>): Promise<void> {
   const name = "playwright";
   let pw: { chromium: { launch: () => Promise<any> } };
   try {
@@ -391,7 +394,13 @@ async function render(root: string, jobs: Array<{ html: string; out: string; wid
       const page = await browser.newPage({ viewport: { width: j.width, height: j.height }, deviceScaleFactor: 2 });
       await page.goto(pathToFileURL(htmlPath).href);
       await page.evaluate("document.fonts.ready");
-      await page.screenshot({ path: resolve(root, j.out), clip: { x: 0, y: 0, width: j.width, height: j.height }, animations: "disabled" });
+      mkdirSync(dirname(resolve(root, j.out)), { recursive: true });
+      await page.screenshot({
+        path: resolve(root, j.out),
+        clip: { x: 0, y: 0, width: j.width, height: j.height },
+        animations: "disabled",
+        omitBackground: j.transparent === true,
+      });
       await page.close();
     }
   } finally {
@@ -420,28 +429,39 @@ export async function main(argv: readonly string[] = process.argv.slice(2)): Pro
   }
   try {
     const data = buildData(root);
-    const json = dataJson(data);
-    const dataAbs = resolve(root, DATA_FILE);
+    const showcase = buildShowcaseData(root);
+    const outputs: Array<[string, string]> = [
+      [DATA_FILE, dataJson(data)],
+      [SHOWCASE_DATA_FILE, `${JSON.stringify(showcase, null, 2)}\n`],
+    ];
     if (check) {
-      const committed = existsSync(dataAbs) ? readFileSync(dataAbs, "utf8").replace(/\r\n/g, "\n") : "";
-      if (committed !== json) {
-        process.stdout.write(`readme-figures: ${DATA_FILE} is out of date; run node dist-scripts/scripts/readme-figures.js\n`);
-        return 1;
+      let stale = 0;
+      for (const [file, json] of outputs) {
+        const abs = resolve(root, file);
+        const committed = existsSync(abs) ? readFileSync(abs, "utf8").replace(/\r\n/g, "\n") : "";
+        if (committed !== json) {
+          process.stdout.write(`readme-figures: ${file} is out of date; run node dist-scripts/scripts/readme-figures.js\n`);
+          stale++;
+        }
       }
-      process.stdout.write(`readme-figures: ${DATA_FILE} matches the evidence\n`);
+      if (stale > 0) return 1;
+      process.stdout.write(`readme-figures: ${outputs.map(([f]) => f).join(" and ")} match the evidence\n`);
       return 0;
     }
-    writeFileSync(dataAbs, json);
-    if (!dataOnly) {
-      await render(root, [
-        { html: headerHtml(data), out: HEADER_PNG, width: 1600, height: headerHeight(data) },
-        { html: howHtml(), out: HOW_PNG, width: 1600, height: 516 },
-      ]);
+    for (const [file, json] of outputs) {
+      mkdirSync(dirname(resolve(root, file)), { recursive: true });
+      writeFileSync(resolve(root, file), json);
     }
-    process.stdout.write(`readme-figures: wrote ${DATA_FILE}${dataOnly ? "" : `, ${HEADER_PNG}, ${HOW_PNG}`}\n`);
+    const jobs = [
+      { html: headerHtml(data), out: HEADER_PNG, width: 1600, height: headerHeight(data) },
+      { html: howHtml(), out: HOW_PNG, width: 1600, height: 516 },
+      ...showcaseJobs(root, showcase),
+    ];
+    if (!dataOnly) await render(root, jobs);
+    process.stdout.write(`readme-figures: wrote ${outputs.map(([f]) => f).join(", ")}${dataOnly ? "" : `, ${jobs.map((j) => j.out).join(", ")}`}\n`);
     return 0;
   } catch (e) {
-    process.stderr.write(`readme-figures: ${e instanceof Error ? e.message : String(e)}\n`);
+    process.stderr.write(`readme-figures: ${e instanceof FigureError || e instanceof ShowcaseError ? "" : "unexpected: "}${e instanceof Error ? e.message : String(e)}\n`);
     return 1;
   }
 }

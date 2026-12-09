@@ -4,75 +4,50 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { htmlVisibleText, runReadmeCheck } from "../scripts/readme-check.js";
 
-const Q = "style=flat";
-const badge = (path: string, alt: string): string => `  <img src="https://img.shields.io/badge/${path}?${Q}" alt="${alt}">`;
+const shield = (path: string, alt: string, link: string): string => `[![${alt}](https://img.shields.io/${path}${path.includes("?") ? "&" : "?"}style=flat-square)](${link})`;
+const button = (label: string): string =>
+  `<a href="#get-started"><img alt="${label}" src="https://img.shields.io/badge/${encodeURIComponent(label)}-ff80d9?style=for-the-badge" height="40"></a>`;
+
+const H2 = [
+  "What Twinport does", "Get started", "Showcases", "How Twinport works", "What you can port", "Also in the box",
+  "Questions", "Documentation", "Community", "Contributing", "License",
+];
 
 /** A README that passes every structure, style and offline link rule (same shape as readme-structure tests). */
-function goodReadme(development = "See the [notes](docs/notes.md)."): string {
+function goodReadme(contributing = "See the [notes](docs/notes.md)."): string {
+  const card = (title: string): string =>
+    [`### ${title}`, "", '<a href="docs/evidence/x/README.md"><img src="docs/assets/readme/x.png" alt="A card" width="800" /></a>', "",
+      "One line. [Read the case study](docs/evidence/x/README.md)"].join("\n");
   const sections: Record<string, string> = {
-    "The idea": [
-      "![Architecture diagram of the migrate and verify loop](docs/assets/architecture.svg)",
-      "",
-      "| Decision | Typical migration | Twinport |",
-      "|---|---|---|",
-      "| Proof | Reads the diff | Runs go test |",
-      "| Scope | Whole repo | One function |",
-      "| Writes | Direct | Need --approve |",
-    ].join("\n"),
-    Results: [
-      "The suite has 120 tests and all pass.",
-      "",
-      "**Where the numbers stop**",
-      "",
-      "- The SIE classifier result was negative.",
-      "",
-      "### Roadmap",
-      "",
-      "- Differential fuzz oracle (planned): replays recorded inputs against both versions.",
-      "- MCP server (planned): exposes the agent to editors.",
-      "- SIE clustering (planned): groups similar functions before migration.",
-      "- More targets (planned): adds other repositories and languages.",
-      "- Web dashboard (planned): shows runs and evidence in a browser.",
-    ].join("\n"),
-    Development: development,
+    Showcases: [card("A: one"), card("B: two"), card("C: three"), card("D: four")].join("\n\n"),
+    "How Twinport works": ["1. **Records** it.", "2. **Ports** it.", "3. **Replays** it.", "4. **Gates** it."].join("\n"),
+    Contributing: `The suite has 120 tests and all pass. ${contributing}`,
   };
-  const h2 = [
-    "News", "Install", "Quick start", "Demo", "The idea", "Results", "Compared with other tools",
-    "Models and providers", "Security", "Development", "Infer-a-thon", "Contributing", "Trademarks", "License",
-  ];
   return [
-    '<p align="center">',
-    "<picture>",
-    '  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/header-dark.svg">',
-    '  <source media="(prefers-color-scheme: light)" srcset="docs/assets/header-light.svg">',
-    '  <img src="docs/assets/header-light.svg" alt="Verifiable Migration Agent header" width="100%">',
-    "</picture>",
-    "</p>",
+    '<div align="center">',
     "",
-    '<p align="center">',
-    badge("project_page-Twinport-ff80d9", "Project page"),
-    badge("license-MIT-1565C0", "License"),
-    badge("node-%3E%3D20-339933", "Node version"),
-    badge("tests-120%20passing-2E7D32", "Tests"),
-    "</p>",
+    '<img src="docs/assets/readme/logo.png" alt="Twinport logo" width="200">',
     "",
-    "# Verifiable Migration Agent",
+    "# Twinport: port the code, prove the port",
     "",
-    "> Built for the [Infer-a-thon](https://example.com/event) on [Superlinked SIE](https://example.com/sie).",
+    "**A CLI that ports functions and checks each port against the original.**",
     "",
-    "**A CLI that ports date-fns functions to Go and proves each one with go test.**",
+    "It records the original and replays the cases. Every number links to a committed run.",
     "",
-    "It migrated isValid and the Go tests passed. Every number links to a committed run.",
+    shield("github/stars/owner/repo", "GitHub stars", "https://github.com/owner/repo"),
+    shield("npm/v/twinport?label=npm", "npm version", "#get-started"),
+    shield("badge/license-MIT-bb9cff", "MIT license", "LICENSE"),
+    shield("badge/tests-120%20passing-2E7D32", "Tests", "CONTRIBUTING.md"),
     "",
-    "**Use it with** a live SIE key, a live LLM, Go and the pinned commit. See [Results](#results).",
+    [button("Get started"), button("Docs"), button("Benchmark")].join(" "),
     "",
-    "[Install](#install) · [Quick start](#quick-start) · [Results](#results)",
+    '<img src="docs/assets/readme/hero.png" alt="Two windows" width="1000" />',
     "",
-    "> The agent runs go build and go test with your permissions. Writes need --approve.",
+    "<sub>Twinport checking a port.</sub>",
     "",
-    '<p align="center"><img src="docs/assets/results-chart.svg" alt="Bar chart of tests passed per arm"></p>',
+    "</div>",
     "",
-    ...h2.flatMap((h) => [`## ${h}`, "", sections[h] ?? `Text for ${h}.`, ""]),
+    ...H2.flatMap((h) => [`## ${h}`, "", sections[h] ?? `Text for ${h}.`, ""]),
   ].join("\n");
 }
 
@@ -82,10 +57,12 @@ function repo(files: Record<string, string>): { root: string; tracked: string[] 
   const all: Record<string, string> = {
     "docs/banned-words.txt": "# test list\nleverage\nseamlessly\n",
     "docs/notes.md": "# Notes\n\nPlain notes.\n",
-    "docs/assets/header-dark.svg": "<svg></svg>",
-    "docs/assets/header-light.svg": "<svg></svg>",
-    "docs/assets/architecture.svg": "<svg></svg>",
-    "docs/assets/results-chart.svg": "<svg></svg>",
+    "docs/evidence/x/README.md": "# Case\n\nPlain case notes.\n",
+    "docs/assets/readme/logo.png": "png",
+    "docs/assets/readme/hero.png": "png",
+    "docs/assets/readme/x.png": "png",
+    "CONTRIBUTING.md": "# Contributing\n",
+    "LICENSE": "MIT\n",
     "dist-scripts/vitest.json": JSON.stringify({ numPassedTests: 120, numFailedTests: 0 }),
     ...files,
   };

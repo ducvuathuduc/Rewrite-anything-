@@ -25,7 +25,12 @@
  *   --index <path>        index file (default: <root>/docs/evidence/evidence-index.json)
  *   --evidence-dir <dir>  evidence directory (default: <root>/docs/evidence)
  *   --file <md>           extra markdown file to check, repeatable (README.md is always checked)
+ *
+ * Besides README.md and the published pages that toOptions adds, the check always
+ * reads DEFAULT_FILES when they exist: the README shows only the strongest
+ * numbers, and the rest of the anchored numbers live in these files.
  */
+import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { type Args, type CheckOptions, runEvidenceCheck, toOptions } from "../src/evidence/check.js";
@@ -51,6 +56,9 @@ export function parseArgs(argv: string[]): Args {
   return a;
 }
 
+/** Markdown files that hold Evidence_Index anchors the README no longer prints. */
+export const DEFAULT_FILES = ["docs/evidence/README.md", "docs/evidence/ab-table.md"] as const;
+
 export function main(
   argv: string[],
   out: (s: string) => void = (s) => console.log(s),
@@ -58,7 +66,10 @@ export function main(
 ): number {
   let opts: CheckOptions;
   try {
-    opts = toOptions(parseArgs(argv));
+    const args = parseArgs(argv);
+    const root = resolve(args.root ?? ".");
+    args.files.push(...DEFAULT_FILES.filter((f) => existsSync(resolve(root, f))));
+    opts = toOptions(args);
   } catch (e) {
     err(`evidence-check: ${(e as Error).message}`);
     err("usage: evidence-check [--root <dir>] [--index <path>] [--evidence-dir <dir>] [--file <md>]...");
