@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { appendFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, delimiter, dirname, join, relative, resolve } from "node:path";
 import { createDefaultRegistry } from "../adapters/index.js";
 import { approvalMatches, effectiveApproval, validateOwnerApproval, validatePriceTable, type DriverConfig, type ModelPrice, type OwnerApproval, type PriceTable } from "./approval.js";
@@ -548,7 +549,10 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
     ? parseSourceTests(committed(root, head, SOURCE_TESTS_PATH, "source-test manifest"), selected, { optional: true })
     : undefined;
   const suppliedMeasurements = o.measurements && requireBenchmarkMeasurements(selected, o.measurements);
-  const workspaceParent = join(paths.home, "workspaces");
+  // Agent-visible directories (snapshots, arm homes, MCP shims) live outside the bench home under neutral
+  // names, so neither a working directory nor CODEX_HOME points an agent at the cache or the private data.
+  const agentRoot = process.env.TWINPORT_AGENT_ROOT?.trim() || join(tmpdir(), "tpw");
+  const workspaceParent = join(agentRoot, "w");
   const overlap = privateLocationProblems(paths.private, [
     { label: "benchmark repository", path: root }, { label: "agent workspaces", path: workspaceParent },
   ]);
@@ -591,10 +595,10 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
     if (traceProblems.length > 0) throw new Error(traceProblems.join("\n"));
 
     mkdirSync(workspaceParent, { recursive: true });
-    const staging = workspace = mkdtempSync(join(workspaceParent, "bench-"));
+    const staging = workspace = mkdtempSync(join(workspaceParent, "r"));
     const mcpEntry = join(root, "dist", "mcp", "main.js");
     if (!existsSync(mcpEntry)) throw new Error("built Twinport MCP entry is missing. Run npm run build");
-    const armsHome = join(paths.home, "arms", basename(staging));
+    const armsHome = join(agentRoot, "h", basename(staging));
     const marketplaceRoot = join(armsHome, "marketplace");
     cpSync(join(root, ".agents", "plugins"), join(marketplaceRoot, ".agents", "plugins"), { recursive: true });
     const pluginSource = join(root, "plugins", "codex");
@@ -763,7 +767,7 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
       key?.fill(0);
       registry.disposeAll();
       if (workspace) rmSync(workspace, { recursive: true, force: true, maxRetries: 3, retryDelay: 150 });
-      if (workspace) rmSync(join(paths.home, "arms", basename(workspace)), { recursive: true, force: true, maxRetries: 3, retryDelay: 150 });
+      if (workspace) rmSync(join(agentRoot, "h", basename(workspace)), { recursive: true, force: true, maxRetries: 3, retryDelay: 150 });
     } finally {
       release();
     }
