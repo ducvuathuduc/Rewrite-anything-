@@ -30,7 +30,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { type Args, type CheckOptions, runEvidenceCheck, toOptions } from "../src/evidence/check.js";
 
-export { type Args, type CheckOptions, type CheckResult, runEvidenceCheck, toOptions } from "../src/evidence/check.js";
+export { type Args, type CheckOptions, runEvidenceCheck, toOptions } from "../src/evidence/check.js";
 
 export function parseArgs(argv: string[]): Args {
   const a: Args = { files: [] };

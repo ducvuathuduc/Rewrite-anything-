@@ -23,7 +23,6 @@
  *                                  empty after scripts/held-out-seal.ts
  *       inputs\<task id>.fixture.jsonl     Real_Inputs copied from upstream tests
  *                                          when the adapter cannot harvest them
- *       inputs\<task id>.provenance.json   upstream file and lines of those inputs
  *       runs\                      Recorder sandboxes and Audit_Logs
  *       test-split\                Test_Split Divergences, Parity_Reports, final ports
  *       record-log.json            per-task counts of the last recording
@@ -129,7 +128,6 @@ function safeId(taskId: string): string {
 
 export const traceFile = (paths: BenchPaths, taskId: string): string => join(paths.traces, `${safeId(taskId)}.trace`);
 export const fixtureFile = (paths: BenchPaths, taskId: string): string => join(paths.inputs, `${safeId(taskId)}.fixture.jsonl`);
-export const provenanceFile = (paths: BenchPaths, taskId: string): string => join(paths.inputs, `${safeId(taskId)}.provenance.json`);
 
 /** True when `child` is `parent` or inside it (case-insensitive on Windows). */
 export function isInside(parent: string, child: string): boolean {

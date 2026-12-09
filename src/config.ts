@@ -12,7 +12,6 @@ export const SOURCE_DIR = join(PROJECT_ROOT, "vendor", "date-fns", "pkgs", "core
 export const REPO_ROOT = join(PROJECT_ROOT, "vendor", "date-fns");
 export const RUNS_DIR = join(PROJECT_ROOT, "runs");
 export const SIE_JOBS_DIR = join(PROJECT_ROOT, "sie-jobs");
-export const GO_MODULE_NAME = "datefns-port";
 
 /** Name of the Held_Out_Trace vault key variable (src/bench/held-out-vault.ts); never loaded from .env here. */
 const HELDOUT_KEY_ENV_NAME = "TWINPORT_HELDOUT_KEY";
