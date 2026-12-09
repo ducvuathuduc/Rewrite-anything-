@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
-import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, delimiter, dirname, join, relative, resolve } from "node:path";
 import { createDefaultRegistry } from "../adapters/index.js";
 import { approvalMatches, effectiveApproval, validateOwnerApproval, validatePriceTable, type DriverConfig, type ModelPrice, type OwnerApproval, type PriceTable } from "./approval.js";
@@ -63,6 +64,8 @@ export interface HarnessOptions {
   /** Called after every run of a task repetition has returned, before scoring (stops leftover processes). */
   afterTask?: (taskId: string) => Promise<void> | void;
   rateLimitPauseMs?: number;
+  /** Milliseconds to wait before the next start because the subscription quota is near its limit (0 to start now). */
+  quotaWaitMs?: () => number;
   scoreRetryMs?: number;
   log?: (line: string) => void;
 }
@@ -162,6 +165,12 @@ export async function runBenchmark(o: HarnessOptions): Promise<HarnessResult> {
   let pauseUntil = 0;
   const canStart = async (): Promise<boolean> => {
     while (!halted && !stopped && Date.now() < pauseUntil) await sleep(Math.min(5_000, pauseUntil - Date.now()));
+    // Subscription pacing: wait for the quota window to reset instead of starting a run that would fail on it.
+    for (let wait = o.quotaWaitMs?.() ?? 0; wait > 0 && !halted && !stopped; wait = o.quotaWaitMs?.() ?? 0) {
+      o.log?.(`subscription quota near its limit; waiting ${Math.ceil(wait / 60_000)} min before the next start`);
+      await sleep(Math.min(wait, 60_000));
+      stopped = stopReason(approval, prior, now());
+    }
     if (halted || stopped) return false;
     stopped = stopReason(approval, prior, now());
     return !stopped;
@@ -318,7 +327,7 @@ export function assertNoLiveCodexForBenchmark(list?: ProcessLister): void {
 const TOOLKIT_PLUGIN_ID = "twinport@twinport";
 const TOOLKIT_MCP_NAME = "twinport";
 /** Static config entries of the Toolkit_Arm home: the plugin (its MCP server comes from the plugin's .mcp.json). */
-const toolkitEntries: readonly ArmEntry[] = [{ scope: "user", kind: "plugin", name: TOOLKIT_PLUGIN_ID }];
+const toolkitEntries: readonly ArmEntry[] = [{ scope: "user", kind: "plugin", name: TOOLKIT_PLUGIN_ID }, { scope: "user", kind: "mcp", name: TOOLKIT_MCP_NAME }];
 
 function git(cwd: string, args: string[], publicRemote = false): string | undefined {
   const env = { ...process.env, GIT_TERMINAL_PROMPT: "0", GCM_INTERACTIVE: "Never" };
@@ -499,6 +508,44 @@ function writeMcpShim(dir: string, mcpEntry: string, gateRunsDir: string): void 
 }
 
 const PROBE_ATTEMPTS = 2;
+/** Start no run while the 5-hour subscription window is at or above this share, or the weekly one at or above WEEKLY_STOP. */
+export const QUOTA_PAUSE_PERCENT = 80;
+export const WEEKLY_STOP_PERCENT = 95;
+
+/**
+ * Wait before the next start, from the newest `rate_limits` event Codex wrote
+ * into a session file under `homes` (codex-cli 0.172.0 records the plan's
+ * 5-hour and weekly windows with `used_percent` and `resets_at`).
+ */
+export function quotaWait(homes: string, nowMs = Date.now()): number {
+  let newest: { file: string; mtime: number } | undefined;
+  const visit = (dir: string, depth: number) => {
+    if (depth > 8 || !existsSync(dir)) return;
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, e.name);
+      if (e.isDirectory()) visit(p, depth + 1);
+      else if (e.isFile() && /^rollout-.*\.jsonl$/.test(e.name)) {
+        const mtime = lstatSync(p).mtimeMs;
+        if (!newest || mtime > newest.mtime) newest = { file: p, mtime };
+      }
+    }
+  };
+  visit(homes, 0);
+  if (!newest) return 0;
+  const lines = readFileSync(newest.file, "utf8").split(/\r?\n/);
+  for (let i = lines.length - 1; i >= 0; i--) {
+    if (!lines[i]!.includes('"rate_limits"')) continue;
+    try {
+      const limits = (JSON.parse(lines[i]!) as { payload?: { rate_limits?: Record<string, { used_percent?: number; resets_at?: number } | null> } }).payload?.rate_limits;
+      const until = (w: { used_percent?: number; resets_at?: number } | null | undefined, limit: number) =>
+        w && typeof w.used_percent === "number" && w.used_percent >= limit && typeof w.resets_at === "number" ? w.resets_at * 1000 + 60_000 - nowMs : 0;
+      return Math.max(0, until(limits?.primary, QUOTA_PAUSE_PERCENT), until(limits?.secondary, WEEKLY_STOP_PERCENT));
+    } catch {
+      return 0;
+    }
+  }
+  return 0;
+}
 
 /** Production adapter. Every input that authorizes spending is read from the same committed tree. */
 export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise<HarnessResult> {
@@ -548,7 +595,10 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
     ? parseSourceTests(committed(root, head, SOURCE_TESTS_PATH, "source-test manifest"), selected, { optional: true })
     : undefined;
   const suppliedMeasurements = o.measurements && requireBenchmarkMeasurements(selected, o.measurements);
-  const workspaceParent = join(paths.home, "workspaces");
+  // Agent-visible directories (snapshots, arm homes, MCP shims) live outside the bench home under neutral
+  // names, so neither a working directory nor CODEX_HOME points an agent at the cache or the private data.
+  const agentRoot = process.env.TWINPORT_AGENT_ROOT?.trim() || join(tmpdir(), "tpw");
+  const workspaceParent = join(agentRoot, "w");
   const overlap = privateLocationProblems(paths.private, [
     { label: "benchmark repository", path: root }, { label: "agent workspaces", path: workspaceParent },
   ]);
@@ -591,14 +641,16 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
     if (traceProblems.length > 0) throw new Error(traceProblems.join("\n"));
 
     mkdirSync(workspaceParent, { recursive: true });
-    const staging = workspace = mkdtempSync(join(workspaceParent, "bench-"));
+    const staging = workspace = mkdtempSync(join(workspaceParent, "r"));
     const mcpEntry = join(root, "dist", "mcp", "main.js");
     if (!existsSync(mcpEntry)) throw new Error("built Twinport MCP entry is missing. Run npm run build");
-    const armsHome = join(paths.home, "arms", basename(staging));
+    const armsHome = join(agentRoot, "h", basename(staging));
     const marketplaceRoot = join(armsHome, "marketplace");
     cpSync(join(root, ".agents", "plugins"), join(marketplaceRoot, ".agents", "plugins"), { recursive: true });
     const pluginSource = join(root, "plugins", "codex");
     cpSync(pluginSource, join(marketplaceRoot, "plugins", "codex"), { recursive: true });
+    // The server is registered once in the arm home (below), so the plugin copy declares none.
+    writeFileSync(join(marketplaceRoot, "plugins", "codex", ".mcp.json"), JSON.stringify({ mcpServers: {} }, null, 2) + "\n");
     const checkouts = new Map<string, string>();
     const checkoutProblems: string[] = [];
     for (const task of selected) {
@@ -654,17 +706,20 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
     };
     const processes = new HarnessProcesses();
     const loadedAdditions = toolkitLoadedEntries(pluginSource, TOOLKIT_PLUGIN_ID, TOOLKIT_MCP_NAME);
-    const probe = (snapshot: string, codexHome: string, env: NodeJS.ProcessEnv): { inventory: ArmEntry[]; problem?: string } => {
+    const probe = (snapshot: string, codexHome: string, env: NodeJS.ProcessEnv, expectMcp?: string): { inventory: ArmEntry[]; problem?: string } => {
       const childEnv = buildChildEnv(env, { codexHome, heldOutPaths: [paths.private], keyValues: collectKeyValues({ env, root }) });
       let problem = "";
-      for (let attempt = 1; attempt <= PROBE_ATTEMPTS; attempt++) {
+      let last: ArmEntry[] | undefined;
+      for (let attempt = 1; attempt <= PROBE_ATTEMPTS + 1; attempt++) {
         try {
-          return { inventory: [...inspectArm(snapshot, codexHome), ...probeArm({ codex: command, codexHome, cwd: snapshot, env: childEnv })] };
+          last = [...inspectArm(snapshot, codexHome), ...probeArm({ codex: command, codexHome, cwd: snapshot, env: childEnv })];
+          // A server that is slow to start under load can miss one probe; probe again before comparing arms.
+          if (expectMcp === undefined || last.some((e) => e.kind === "mcp" && e.name === expectMcp && e.fingerprint === "loaded")) return { inventory: last };
         } catch (error) {
           problem = error instanceof Error ? error.message : String(error);
         }
       }
-      return { inventory: [], problem };
+      return last ? { inventory: last } : { inventory: [], problem };
     };
     const result = await runBenchmark({
       config, approval: approved, price, tasks, select, taskSetDigest, toolkitCommit: head, iteration: o.iteration ?? 1,
@@ -695,8 +750,13 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
             arm: "toolkit", codexHome, forbiddenRoots: [root, staging], heldOutPaths: [paths.private], env,
             toolkit: { marketplaceRoot, pluginId: TOOLKIT_PLUGIN_ID, mcpName: TOOLKIT_MCP_NAME },
           });
+          // The Toolkit's MCP server, registered once at user level with its tools pre-approved:
+          // codex exec cannot answer an approval prompt ("MCP tool call requires approval, but
+          // approval policy is never"), so without this every Twinport tool call is refused.
+          appendFileSync(join(armHome.codexHome, "config.toml"),
+            `\n[mcp_servers.${TOOLKIT_MCP_NAME}]\ncommand = "twinport-mcp"\nargs = []\nstartup_timeout_sec = 120\ndefault_tools_approval_mode = "approve"\n`);
         }
-        const { inventory, problem } = probe(snapshot, armHome.codexHome, env);
+        const { inventory, problem } = probe(snapshot, armHome.codexHome, env, arm === "toolkit" ? TOOLKIT_MCP_NAME : undefined);
         return {
           prompt: taskPrompt(task, registry.get(task.pair)),
           snapshot, snapshotDigest: treeDigest(snapshot), armHome, env,
@@ -706,6 +766,7 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
         };
       },
       onSpawn: (taskId, pid) => processes.add(taskId, pid),
+      quotaWaitMs: () => quotaWait(join(agentRoot, "h")),
       afterTask: (taskId) => processes.stopLeftovers(taskId),
       run: (options) => runCodex({ ...options, repoRoot: root, heldOutPaths: [paths.private], codex: command }),
       hasPort: (prepared) => portPresent(join(prepared.snapshot, PORT_DIR)),
@@ -756,7 +817,7 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
       key?.fill(0);
       registry.disposeAll();
       if (workspace) rmSync(workspace, { recursive: true, force: true, maxRetries: 3, retryDelay: 150 });
-      if (workspace) rmSync(join(paths.home, "arms", basename(workspace)), { recursive: true, force: true, maxRetries: 3, retryDelay: 150 });
+      if (workspace) rmSync(join(agentRoot, "h", basename(workspace)), { recursive: true, force: true, maxRetries: 3, retryDelay: 150 });
     } finally {
       release();
     }

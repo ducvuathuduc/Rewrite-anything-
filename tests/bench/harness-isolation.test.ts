@@ -9,7 +9,7 @@ import { armDifferences } from "../../src/bench/arm-check.js";
 import { parsePromptInput, toolkitLoadedEntries } from "../../src/bench/arm-probe.js";
 import type { OwnerApproval } from "../../src/bench/approval.js";
 import type { CodexRunResult, RunCodexOptions } from "../../src/bench/codex-driver.js";
-import { HarnessProcesses, removeUnitTests, runBenchmark, type HarnessOptions } from "../../src/bench/harness.js";
+import { HarnessProcesses, quotaWait, removeUnitTests, runBenchmark, type HarnessOptions } from "../../src/bench/harness.js";
 import { type BenchPaths, benchPaths } from "../../src/bench/held-out.js";
 import { type ProcessInfo, VaultError, processTree, sealTrace, withHeldOutTrace } from "../../src/bench/held-out-vault.js";
 import { taskPrompt } from "../../src/bench/prompt.js";
@@ -124,6 +124,24 @@ describe("snapshot and prompt", () => {
 });
 
 describe("concurrent tasks", () => {
+  it("quotaWait waits for the 5-hour window to reset at 80 % and starts below it", () => {
+    const dir = mkdtempSync(join(tmpdir(), "twinport-quota-"));
+    try {
+      const file = join(dir, "a", "sessions", "rollout-1.jsonl");
+      mkdirSync(join(dir, "a", "sessions"), { recursive: true });
+      const line = (p: number, w: number) => JSON.stringify({ payload: { type: "token_count", rate_limits: { primary: { used_percent: p, resets_at: 1_000 }, secondary: { used_percent: w, resets_at: 9_000 } } } });
+      writeFileSync(file, `${line(10, 10)}\n${line(85, 50)}\n`);
+      expect(quotaWait(dir, 500_000)).toBe(560_000);
+      writeFileSync(file, `${line(79, 50)}\n`);
+      expect(quotaWait(dir, 500_000)).toBe(0);
+      writeFileSync(file, `${line(10, 96)}\n`);
+      expect(quotaWait(dir, 500_000)).toBe(8_560_000);
+      expect(quotaWait(join(dir, "none"))).toBe(0);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   const approval: OwnerApproval = {
     schemaVersion: 1, codingAgent: { name: "codex", version: "0.172.0" }, model: "m", reasoningEffort: "high",
     spendingCap: { kind: "subscription", plan: "p", runCountCap: 100, costCapUsd: null },

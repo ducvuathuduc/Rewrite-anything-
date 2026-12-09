@@ -340,6 +340,9 @@ export interface ArmConfigOptions {
 const CONFIG_HEADER = "# Written by Twinport's Benchmark_Harness (src/bench/codex-driver.ts). Per-arm Codex home.\n"
   // Same in both arms. Without a Windows sandbox mode codex-cli 0.172.0 blocks every shell command under
   // workspace-write; "elevated" needs a per-home setup helper, "unelevated" uses a restricted token.
+  // Same in both arms: wait for every MCP server's own startup timeout instead of a shared 1 s grace, so a
+  // server that starts in 2 s is in the first tool catalog of the session (and of the arm probe).
+  + "mcp_optional_startup_grace_ms = 0\n"
   + (process.platform === "win32" ? "[windows]\nsandbox = \"unelevated\"\n" : "");
 
 /**
