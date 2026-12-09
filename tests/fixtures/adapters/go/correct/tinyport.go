@@ -46,6 +46,25 @@ func Greet(name string) string {
 	return strings.ToUpper(name) + "@" + Locale
 }
 
+// Sum is variadic: the Case gives the fixed argument and any number of the rest.
+func Sum(a int64, rest ...int64) int64 {
+	for _, r := range rest {
+		a += r
+	}
+	return a
+}
+
+// ScaleOptions is an optional argument of the source.
+type ScaleOptions struct{ By int64 }
+
+// Scale takes an optional pointer argument that a one-argument Case leaves nil.
+func Scale(a int64, opts *ScaleOptions) int64 {
+	if opts == nil {
+		return a
+	}
+	return a * opts.By
+}
+
 // Max is generic, so it is not callable without instantiation and is skipped.
 func Max[T int64 | float64](a, b T) T {
 	if a > b {

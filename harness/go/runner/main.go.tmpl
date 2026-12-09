@@ -662,22 +662,49 @@ func main() {
 	if ft.Kind() != reflect.Func {
 		fail("%s is not a function", c.Unit.Symbol)
 	}
+	// A variadic function takes its fixed parameters, then any number of the element type.
+	// Trailing parameters the Case does not give (an absent optional argument of the source) are
+	// passed as their zero value when that value is nil (pointer, interface, slice, map, func).
+	fixed := ft.NumIn()
 	if ft.IsVariadic() {
-		writeLine(protoOut, unbuildableLine{protocolVersion, "unbuildable", "variadic Go functions are not supported"})
-		return
+		fixed--
 	}
-	if ft.NumIn() != len(c.Args) {
+	nilable := func(t reflect.Type) bool {
+		switch t.Kind() {
+		case reflect.Pointer, reflect.Interface, reflect.Slice, reflect.Map, reflect.Func:
+			return true
+		}
+		return false
+	}
+	missing := 0
+	if len(c.Args) < fixed {
+		for i := len(c.Args); i < fixed; i++ {
+			if !nilable(ft.In(i)) {
+				writeLine(protoOut, unbuildableLine{protocolVersion, "unbuildable", fmt.Sprintf("%s takes %d arguments, the Case has %d", c.Unit.Symbol, ft.NumIn(), len(c.Args))})
+				return
+			}
+		}
+		missing = fixed - len(c.Args)
+	}
+	if !ft.IsVariadic() && len(c.Args) > fixed {
 		writeLine(protoOut, unbuildableLine{protocolVersion, "unbuildable", fmt.Sprintf("%s takes %d arguments, the Case has %d", c.Unit.Symbol, ft.NumIn(), len(c.Args))})
 		return
 	}
-	in := make([]reflect.Value, len(c.Args))
+	in := make([]reflect.Value, 0, len(c.Args)+missing)
 	for i, a := range c.Args {
-		v, err := decode(a, ft.In(i), 1)
+		pt := ft.In(min(i, ft.NumIn()-1))
+		if ft.IsVariadic() && i >= fixed {
+			pt = ft.In(fixed).Elem()
+		}
+		v, err := decode(a, pt, 1)
 		if err != nil {
 			writeLine(protoOut, unbuildableLine{protocolVersion, "unbuildable", fmt.Sprintf("argument %d: %v", i, err)})
 			return
 		}
-		in[i] = v
+		in = append(in, v)
+	}
+	for i := len(c.Args); i < len(c.Args)+missing; i++ {
+		in = append(in, reflect.Zero(ft.In(i)))
 	}
 
 	// Reapply so the random source starts at the seed for the call itself.
