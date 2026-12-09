@@ -31,5 +31,31 @@
     "channel": "chat",
     "request": "Codex CLI 0.172.0, model gpt-6.2-sol, effort high, tối đa 400 lần chạy, hạn chót trước 9/12/2026 UTC",
     "quote": "rồi nhanh đi em"
-  }
+  },
+  "amendments": [
+    {
+      "date": "2026-12-09",
+      "approvedBy": "Owner",
+      "channel": "chat",
+      "reason": "The original mergeGateDeadline passed before any scored run. The Owner approved post-deadline runs and delegated the new run window to Kiro, asking for real numbers on 2026-12-09.",
+      "quotes": [
+        "duyệt em",
+        "là sao , cái này em nghĩ rồi quyết định chứ sao anh biết nhỉ"
+      ],
+      "mergeGateDeadline": "2026-12-09T16:30:00Z",
+      "deadlineMeaning": "No new benchmark run starts at or after this instant; runs already started finish within the 1200 s wall limit.",
+      "codingAgent": {
+        "name": "codex",
+        "version": "0.172.0"
+      },
+      "model": "gpt-6.2-sol",
+      "reasoningEffort": "high",
+      "spendingCap": {
+        "kind": "subscription",
+        "plan": "team",
+        "runCountCap": 400,
+        "costCapUsd": null
+      }
+    }
+  ]
 }

@@ -32,6 +32,30 @@ export interface OwnerApproval {
   priceTable: string;
   modelCheck?: { returnedModel: string; [k: string]: unknown };
   approval: { approvedBy: "Owner"; date: string; channel?: string; request?: string; quote: string };
+  /**
+   * Later Owner decisions, oldest first. Each one restates the agent, model,
+   * effort and cap (they must equal the original record) and moves the
+   * deadline for starting new runs. The latest amendment's deadline is the
+   * effective one (`effectiveApproval`).
+   */
+  amendments?: ApprovalAmendment[];
+}
+
+/** One Owner amendment of the approval record. */
+export interface ApprovalAmendment {
+  date: string;
+  approvedBy: "Owner";
+  channel?: string;
+  reason?: string;
+  /** The Owner's words, verbatim; at least one. */
+  quotes: string[];
+  /** New deadline for starting runs, UTC `YYYY-MM-DDTHH:MM:SSZ`. */
+  mergeGateDeadline: string;
+  deadlineMeaning?: string;
+  codingAgent: { name: string; version: string };
+  model: string;
+  reasoningEffort: string;
+  spendingCap: OwnerApproval["spendingCap"];
 }
 
 /** Configured benchmark driver that the approval must match. */
@@ -43,6 +67,11 @@ export interface DriverConfig {
 
 /** Project deadline; the Merge_Gate deadline must be earlier. */
 export const PROJECT_DEADLINE_UTC = "2026-12-09T00:00:00Z";
+/**
+ * Hackathon end (9 Dec 2026, end of day IST = 18:30 UTC). An amendment may
+ * move the deadline for starting runs, but never to this instant or later.
+ */
+export const HACKATHON_END_UTC = "2026-12-09T18:30:00Z";
 
 const UTC_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -96,7 +125,68 @@ export function validateOwnerApproval(raw: unknown): string[] {
     if (!nonEmpty(ap.quote)) errors.push("approval.quote is missing");
     if (typeof ap.date !== "string" || !ISO_DATE.test(ap.date)) errors.push("approval.date must be YYYY-MM-DD");
   }
+  if (raw.amendments !== undefined) errors.push(...validateAmendments(raw));
   return errors;
+}
+
+function sameCap(a: unknown, b: unknown): boolean {
+  if (!isObj(a) || !isObj(b)) return false;
+  return a.kind === b.kind && a.plan === b.plan && a.costCapUsd === b.costCapUsd;
+}
+
+/**
+ * Amendments: a non-empty array, each with the Owner's verbatim quotes and
+ * date, the same agent, model, effort and cap kind/plan as the original
+ * record, a Run-count cap no higher than the original, and a deadline later
+ * than the one it replaces and earlier than HACKATHON_END_UTC.
+ */
+function validateAmendments(raw: Record<string, unknown>): string[] {
+  const errors: string[] = [];
+  const list = raw.amendments;
+  if (!Array.isArray(list) || list.length === 0) return ["amendments must be a non-empty array when present"];
+  const agent = isObj(raw.codingAgent) ? raw.codingAgent : {};
+  const cap = isObj(raw.spendingCap) ? raw.spendingCap : {};
+  let previous = typeof raw.mergeGateDeadline === "string" ? Date.parse(raw.mergeGateDeadline) : Number.NaN;
+  list.forEach((am: unknown, i) => {
+    const at = `amendments[${i}]`;
+    if (!isObj(am)) {
+      errors.push(`${at} must be an object`);
+      return;
+    }
+    if (am.approvedBy !== "Owner") errors.push(`${at}.approvedBy must be "Owner"`);
+    if (typeof am.date !== "string" || !ISO_DATE.test(am.date)) errors.push(`${at}.date must be YYYY-MM-DD`);
+    if (!Array.isArray(am.quotes) || am.quotes.length === 0 || !am.quotes.every(nonEmpty)) errors.push(`${at}.quotes must hold at least one verbatim Owner quote`);
+    const ag = am.codingAgent;
+    if (!isObj(ag) || ag.name !== agent.name || ag.version !== agent.version) errors.push(`${at}.codingAgent must equal the approved Coding_Agent name and version`);
+    if (am.model !== raw.model) errors.push(`${at}.model must equal the approved model`);
+    if (am.reasoningEffort !== raw.reasoningEffort) errors.push(`${at}.reasoningEffort must equal the approved reasoning effort`);
+    const c = am.spendingCap;
+    if (!sameCap(c, cap)) errors.push(`${at}.spendingCap must keep the approved cap kind, plan and cost cap`);
+    else if (cap.kind === "subscription") {
+      const n = (c as Record<string, unknown>).runCountCap;
+      if (!(Number.isSafeInteger(n) && (n as number) > 0 && (n as number) <= (cap.runCountCap as number))) errors.push(`${at}.spendingCap.runCountCap must be greater than 0 and at most the approved cap`);
+    }
+    const d = am.mergeGateDeadline;
+    if (typeof d !== "string" || !UTC_INSTANT.test(d) || Number.isNaN(Date.parse(d))) {
+      errors.push(`${at}.mergeGateDeadline must be a UTC instant YYYY-MM-DDTHH:MM:SSZ`);
+      return;
+    }
+    const t = Date.parse(d);
+    if (!(t > previous)) errors.push(`${at}.mergeGateDeadline must be later than the deadline it replaces`);
+    if (t >= Date.parse(HACKATHON_END_UTC)) errors.push(`${at}.mergeGateDeadline must be earlier than ${HACKATHON_END_UTC}`);
+    previous = t;
+  });
+  return errors;
+}
+
+/**
+ * The approval in force: the original record with the latest amendment's
+ * deadline and Run-count cap. Call only on a record that validated.
+ */
+export function effectiveApproval(a: OwnerApproval): OwnerApproval {
+  const last = a.amendments?.at(-1);
+  if (!last) return a;
+  return { ...a, mergeGateDeadline: last.mergeGateDeadline, spendingCap: { ...a.spendingCap, runCountCap: last.spendingCap.runCountCap } };
 }
 
 /**

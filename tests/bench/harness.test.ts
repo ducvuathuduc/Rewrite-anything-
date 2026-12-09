@@ -177,4 +177,23 @@ describe("benchmark harness", () => {
     expect(result.stopped).toBe("deadline");
     expect(f.run).not.toHaveBeenCalled();
   });
+
+  it("uses the latest amendment's deadline for starting runs", async () => {
+    const f = setup();
+    const amended: OwnerApproval = {
+      ...approval,
+      amendments: [{
+        date: "2026-12-09", approvedBy: "Owner", quotes: ["approved again"], mergeGateDeadline: "2026-12-09T16:30:00Z",
+        codingAgent: { name: "codex", version: "0.172.0" }, model: "test-model", reasoningEffort: "high",
+        spendingCap: approval.spendingCap,
+      }],
+    };
+    const late = await runBenchmark({ ...f.options, approval: amended, now: () => new Date("2026-12-09T08:00:00Z") });
+    expect(late.stopped).toBeUndefined();
+    expect(f.run).toHaveBeenCalledTimes(4);
+    const after = setup();
+    const stopped = await runBenchmark({ ...after.options, approval: amended, now: () => new Date("2026-12-09T16:30:00Z") });
+    expect(stopped.stopped).toBe("deadline");
+    expect(after.run).not.toHaveBeenCalled();
+  });
 });

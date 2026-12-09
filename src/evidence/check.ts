@@ -33,6 +33,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { AuditLog } from "../audit.js";
+import { checkLoopEvidence } from "./loop-check.js";
 import {
   type Anchor,
   type EvidenceEntry,
@@ -353,6 +354,11 @@ export function runEvidenceCheck(opts: CheckOptions): CheckResult {
       );
     }
   }
+
+  // --- Pass 3: Improvement_Loop evidence -----------------------------------
+  const loop = checkLoopEvidence(evidenceDir);
+  problems.push(...loop.problems);
+  info.push(...loop.info);
 
   return result(entries.length, anchors.length, logs.length);
 }

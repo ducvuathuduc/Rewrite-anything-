@@ -22,9 +22,12 @@ export function armDifferences(
   const expected = new Map([...baseline, ...additions].map((entry) => [entryKey(entry), entry]));
   const actual = new Map(toolkit.map((entry) => [entryKey(entry), entry]));
   const additionsNames = new Set(additions.map((entry) => entry.name));
+  const digestOf = (fingerprint: string | undefined) => fingerprint?.split(":").at(-1) ?? "";
+  const toolkitSkillDigests = new Set(toolkitSkills.map((skill) => digestOf(skill.fingerprint)).filter((d) => d !== ""));
   return [
-    ...baseline.filter((e) => additionsNames.has(e.name) || e.name.startsWith("twinport@")
-      || (e.kind === "skill" && toolkitSkills.some((skill) => skill.name === e.name && skill.fingerprint === e.fingerprint)))
+    ...baseline.filter((e) => additionsNames.has(e.name) || e.name.startsWith("twinport@") || e.name.startsWith("twinport:")
+      || (e.kind === "skill" && (toolkitSkills.some((skill) => skill.name === e.name && skill.fingerprint === e.fingerprint)
+        || toolkitSkillDigests.has(digestOf(e.fingerprint)))))
       .map((e) => `Baseline loads Toolkit component: ${describe(e)}`),
     ...[...expected].filter(([key]) => !actual.has(key)).map(([, e]) => `Toolkit missing ${describe(e)}`),
     ...[...actual].filter(([key]) => !expected.has(key)).map(([, e]) => `Toolkit adds ${describe(e)}`),

@@ -27,9 +27,10 @@ const samples = fc.array(fc.record({
 }), { minLength: 1, maxLength: 30 });
 
 function makeRuns(input: fc.ArbitraryValue<typeof samples>): BenchmarkTableRun[] {
-  return input.map((sample, index) => {
-    const [arm, pair] = combinations[sample.group]!;
-    const runId = `run-${index}`;
+  // Each sample is one task run once in both arms, so every task is paired (Requirement 20.9).
+  return input.flatMap((sample, index) => (["baseline", "toolkit"] as const).map((arm) => {
+    const pair = combinations[sample.group]![1];
+    const runId = `run-${index}-${arm}`;
     const taskId = `task-${index}`;
     const atParity = sample.outcome === "parity";
     const status = sample.outcome === "failed" ? "failed" : "completed";
@@ -52,7 +53,7 @@ function makeRuns(input: fc.ArbitraryValue<typeof samples>): BenchmarkTableRun[]
         escapedDivergences: sample.outcome === "different" ? 1 : 0,
       },
     };
-  });
+  }));
 }
 
 // Feature: polyglot-parity-toolkit, 14 - Benchmark_Table generation
@@ -168,7 +169,7 @@ it("uses committed input and leaves existing output intact when a cited file is 
     const io = { out: vi.fn(), err: vi.fn() };
     const args: string[] = [];
     expect(runBenchTable(args, root, io)).toBe(1);
-    expect(io.err).toHaveBeenCalledWith(expect.stringContaining("iteration both All pairs run-0, run-1"));
+    expect(io.err).toHaveBeenCalledWith(expect.stringContaining("iteration both All pairs run-0-baseline, run-0-toolkit, run-1-baseline, run-1-toolkit"));
     expect(readFileSync(output, "utf8")).toBe("Existing table\n");
 
     blobs.set("docs/evidence/summary.json", JSON.stringify({ numbers: index.map((entry) => entry.number) }));

@@ -128,6 +128,8 @@ export interface ScoreOptions {
   registry?: DefaultRegistry;
   /** Vault options (paths, key, process lister); `expectedDigest` comes from the input. */
   vault?: Omit<HeldOutOptions, "expectedDigest">;
+  /** Receives the Held_Out_Trace Divergences of the final port (kept in private storage by the harness, never in the run record). */
+  onDivergences?: (divergences: readonly Divergence[]) => void;
 }
 
 /** Differ options of the scorer policy for a pair (see the header). */
@@ -266,6 +268,7 @@ export async function scoreRun(input: ScoreInput, opts: ScoreOptions = {}): Prom
       divergences: rr.divergences.length,
       nondeterminism: rr.nondeterminism.length,
     });
+    opts.onDivergences?.(rr.divergences);
     const caught = notApplicable ?? (await caughtCount(input.toolkitGateReports ?? [], target, portDir, signature, differ));
     return {
       ...base,

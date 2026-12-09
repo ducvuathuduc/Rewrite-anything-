@@ -25,6 +25,10 @@ export interface RunRecord extends Omit<CodexRunResult, "reason"> {
   differences?: string[];
   scorerVersion: string;
   score?: ScoreRecord;
+  /** Why scoring failed after its retries; the run then has no score. */
+  scoreError?: string;
+  /** Operator note on the record (for example why a smoke run was relabelled). */
+  note?: string;
   cost: RunCost;
 }
 
