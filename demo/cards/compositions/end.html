@@ -1,0 +1,48 @@
+<template>
+  <style>
+    @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-var.woff2") format("woff2"); font-weight: 100 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #ece9f3; }
+    #end-ground { position: absolute; inset: 0; background: radial-gradient(1000px 600px at 50% 40%, rgba(187, 156, 255, 0.12), transparent 65%), #16151c; }
+    #end-lock { position: absolute; left: 0; width: 1920px; top: 250px; height: 150px; display: flex; align-items: center; justify-content: center; gap: 36px; }
+    #end-logo { width: 150px; height: 150px; image-rendering: pixelated; }
+    #end-word { width: 448px; height: 56px; image-rendering: pixelated; }
+    #end-line { position: absolute; left: 0; width: 1920px; top: 452px; text-align: center; font: 700 46px "Inter", sans-serif; letter-spacing: -0.02em; }
+    #end-cmd { position: absolute; left: 560px; top: 580px; width: 800px; height: 100px; border-radius: 16px; background: #1d1b25; border: 2px solid #3d3a4a; font: 700 40px/96px "JetBrains Mono", monospace; padding-left: 44px; white-space: pre; }
+    #end-cmd .p { color: #ff80d9; }
+    #end-cmd .c { display: inline-block; }
+    #end-caret { display: inline-block; width: 22px; height: 44px; background: #bb9cff; vertical-align: -6px; margin-left: 6px; }
+    #end-url { position: absolute; left: 0; width: 1920px; top: 740px; text-align: center; font: 600 36px "JetBrains Mono", monospace; color: #bb9cff; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div id="end-ground"></div>
+    <div id="end-card" class="clip" data-start="0" data-duration="7" data-track-index="0">
+      <div id="end-lock"><img id="end-logo" src="assets/brand/logo-dark.svg" alt="Twinport logo" /><img id="end-word" src="assets/brand/wordmark-dark.svg" alt="Twinport" /></div>
+      <div id="end-line">A port lands only when it behaves like the original code.</div>
+      <div id="end-cmd"><span class="p">$</span> <span class="c" id="end-typed">npm install -g twinport</span><span id="end-caret"></span></div>
+      <div id="end-url">github.com/ducvuathuduc/inferathon-migration-agent</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      // the mark fills from the bottom, then the wordmark wipes in beside it
+      tl.fromTo("#end-logo", { clipPath: "inset(100% 0 0 0)", scale: 0.86 }, { clipPath: "inset(0% 0 0 0)", scale: 1, duration: 0.6, ease: "power3.out" }, 0.25);
+      tl.fromTo("#end-word", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "power3.inOut" }, 0.8);
+      tl.fromTo("#end-line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 1.5);
+      tl.fromTo("#end-cmd", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 2.1);
+      // type the command, one character per frame step
+      var text = "npm install -g twinport";
+      var el = document.getElementById("end-typed");
+      tl.set(el, { textContent: "" }, 0);
+      for (var i = 1; i <= text.length; i++) tl.set(el, { textContent: text.slice(0, i) }, 2.9 + i * 0.045);
+      // caret blinks on fixed times (no repeat)
+      for (var t = 4.2; t < 6.9; t += 0.5) {
+        tl.set("#end-caret", { opacity: 0 }, t);
+        tl.set("#end-caret", { opacity: 1 }, t + 0.25);
+      }
+      tl.fromTo("#end-url", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 4.1);
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

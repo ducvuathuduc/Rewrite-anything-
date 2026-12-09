@@ -1,34 +1,38 @@
 {
   "status": "rendered",
   "video": "docs/assets/demo-video.mp4",
-  "note": "On-screen text of the Demo_Video, shot by shot, with the run each line comes from. The same text is in demo/cards/*.html, which HyperFrames renders. Times are seconds from the start of each shot's clip.",
+  "note": "On-screen text of the Demo_Video, scene by scene, with the run each line comes from. The same text is in demo/cards/compositions/*.html, which HyperFrames renders. Scene times are seconds from the start of the film; line and speed times are seconds from the start of the scene. Terminal rows are the casts demo/video-*.cast, rebuilt as HTML by demo/tools/build-film.mjs; demo/film-speed.json lists each terminal segment with its speed.",
   "shots": [
     {
       "id": "a",
-      "card": "demo/cards/title.html",
-      "duration": 7,
-      "title": "twinport",
+      "scene": "demo/cards/compositions/hook.html",
+      "start": 0,
+      "duration": 6.5,
+      "title": "Hook",
+      "runIds": [],
       "lines": [
-        { "start": 0, "end": 7, "text": "A port lands only when it behaves like the original code." },
-        { "start": 0, "end": 7, "text": "Twinport records what the source returns, adds fuzzed inputs, and replays every Case against the port before the parity gate lets it through." }
-      ],
-      "runIds": []
+        { "start": 0, "end": 5, "text": "Your agent ported the code." },
+        { "start": 2.15, "end": 5, "text": "Did it keep the behaviour?" },
+        { "start": 4.65, "end": 5.65, "text": "Codex + Twinport plugin" }
+      ]
     },
     {
       "id": "b",
-      "card": "demo/cards/shot-b.html",
+      "scene": "demo/cards/compositions/agent.html",
       "cast": "demo/video-b.cast",
-      "duration": 36.133,
-      "title": "(b) An agent ports a Unit with Twinport",
-      "runIds": [{ "runId": "cli-20261209-103206-0723bd", "start": 0, "end": 36.133 }],
-      "speed": [{ "start": 2.5, "end": 23.06, "label": "4x" }],
+      "start": 6.5,
+      "duration": 25,
+      "title": "Codex ports isValid with Twinport",
+      "runIds": [{ "runId": "cli-20261209-103206-0723bd", "start": 0.4, "end": 24.9 }],
+      "speed": [{ "start": 5, "end": 15.279, "label": "8× speed" }],
       "trimmed": [],
       "handWrittenPort": false,
       "lines": [
-        { "start": 0, "end": 28.06, "text": "Codex CLI 0.172.0 with the Twinport plugin. Its --json events are shown one per line." },
-        { "start": 0, "end": 28.06, "text": "Codex is asked to port date-fns isValid to Go. It runs twinport port, and the gate reports parity on 124<!--@video-b-port-replayed--> Case runs." },
-        { "start": 28.06, "end": 36.133, "text": "The same run's audit log, filtered to SIE and LLM calls." },
-        { "start": 28.06, "end": 36.133, "text": "SIE reranked and extracted the context, then StepFun step-5 wrote the port: 2468<!--@video-b-input-tokens--> input and 309<!--@video-b-output-tokens--> output tokens." }
+        { "start": 0.4, "end": 4.6, "text": "Codex, with the Twinport plugin installed, is asked to port date-fns isValid to Go." },
+        { "start": 4.6, "end": 14.3, "text": "Codex runs twinport port, which writes the Go port and replays the TypeScript source's recorded cases on it." },
+        { "start": 14.3, "end": 17.88, "text": "Verdict parity: 124<!--@video-b-port-replayed--> case runs, no divergences." },
+        { "start": 17.88, "end": 24.96, "text": "The same run's audit log: SIE ranked and extracted the context, then StepFun step-5 wrote the port." },
+        { "start": 19.3, "end": 24.96, "text": "Callouts: SIE rerank Qwen/Qwen3-Reranker-4B; SIE extract fastino/gliner2-large-v1; LLM port StepFun step-5, 2468<!--@video-b-input-tokens--> in, 309<!--@video-b-output-tokens--> out tokens; each call success." }
       ],
       "sources": [
         "docs/evidence/demo-video/recordings/b-agent.jsonl",
@@ -38,19 +42,22 @@
     },
     {
       "id": "c",
-      "card": "demo/cards/shot-c.html",
+      "scene": "demo/cards/compositions/record.html",
       "cast": "demo/video-c.cast",
-      "duration": 21.633,
-      "title": "(c) Record the source, then fuzz the port",
+      "start": 31.5,
+      "duration": 15.5,
+      "title": "Record the source, then fuzz the port",
       "runIds": [
-        { "runId": "cli-20261209-103332-9b4ebb", "start": 0, "end": 10.21 },
-        { "runId": "cli-20261209-103409-74c5d2", "start": 10.21, "end": 21.633 }
+        { "runId": "cli-20261209-103332-9b4ebb", "start": 0.4, "end": 7.4 },
+        { "runId": "cli-20261209-103409-74c5d2", "start": 7.4, "end": 15.4 }
       ],
-      "speed": [{ "start": 1.5, "end": 5.21, "label": "8x" }, { "start": 11.71, "end": 16.63, "label": "8x" }],
+      "speed": [{ "start": 1.6, "end": 3.457, "label": "16× speed" }, { "start": 8.657, "end": 11.113, "label": "16× speed" }],
       "trimmed": [],
       "lines": [
-        { "start": 0, "end": 10.21, "text": "twinport record runs the TypeScript source and saves what it returns: 4<!--@video-c-record-real--> Real_Inputs from the date-fns test file and 122<!--@video-c-record-generated--> generated Cases." },
-        { "start": 10.21, "end": 21.633, "text": "twinport fuzz records seeded Cases again and replays them on the Go port from shot (b): 124<!--@video-c-fuzz-replayed--> Case runs, 0<!--@video-c-fuzz-divergences--> Divergences." }
+        { "start": 0.4, "end": 7.4, "text": "twinport record runs the TypeScript source and saves what it returns: 4<!--@video-c-record-real--> real inputs from the date-fns tests and 122<!--@video-c-record-generated--> generated ones." },
+        { "start": 4.5, "end": 7.2, "text": "Counters: 4<!--@video-c-record-real--> real inputs, 122<!--@video-c-record-generated--> generated inputs." },
+        { "start": 7.4, "end": 15.4, "text": "twinport fuzz replays seeded cases on the Go port Codex made: 124<!--@video-c-fuzz-replayed--> case runs, 0<!--@video-c-fuzz-divergences--> divergences." },
+        { "start": 12.1, "end": 15.4, "text": "Counters: 124<!--@video-c-fuzz-replayed--> case runs on the Go port, 0<!--@video-c-fuzz-divergences--> divergences." }
       ],
       "sources": [
         "docs/evidence/demo-video/cli-20261209-103332-9b4ebb/audit.jsonl",
@@ -59,21 +66,24 @@
     },
     {
       "id": "d",
-      "card": "demo/cards/shot-d.html",
+      "scene": "demo/cards/compositions/catch.html",
       "cast": "demo/video-d.cast",
-      "duration": 17.467,
-      "title": "(d) The gate catches a legacy port",
+      "start": 47,
+      "duration": 19.5,
+      "title": "The gate catches an older port",
       "runIds": [
-        { "runId": "cli-20261209-103525-9968ae", "start": 0, "end": 17.467 },
-        { "runId": "run-mxendsfx-d594f5", "start": 0, "end": 17.467 }
+        { "runId": "run-mxendsfx-d594f5", "start": 0.2, "end": 4.3 },
+        { "runId": "cli-20261209-103525-9968ae", "start": 4.5, "end": 19.5 }
       ],
-      "speed": [{ "start": 1.5, "end": 4.09, "label": "4x" }],
+      "speed": [{ "start": 5.7, "end": 8.285, "label": "4× speed" }],
       "trimmed": [],
       "handWrittenPort": false,
       "lines": [
-        { "start": 0, "end": 17.467, "text": "StepFun step-5 wrote this Go code in run run-mxendsfx-d594f5. The go.mod build file was written by hand." },
-        { "start": 0, "end": 9.09, "text": "This port passed its 5<!--@gif-run-mxendsfx-d594f5-tests-passed--> Go tests. The Parity_Gate fails it with 10<!--@video-d-divergences--> Divergences in 118<!--@video-d-replayed--> Cases." },
-        { "start": 9.09, "end": 17.467, "text": "For the input 1e21, TypeScript isValid returns false and the Go port returns true. JavaScript dates end at 8.64e15 ms." }
+        { "start": 0.2, "end": 4.3, "text": "An older Go port of isValid. StepFun step-5 wrote it in run run-mxendsfx-d594f5. Its go.mod was written by hand." },
+        { "start": 0.8, "end": 4.3, "text": "Its own Go tests, from the run's test log: five --- PASS lines, ok datefns-port 0.535s, 5<!--@gif-run-mxendsfx-d594f5-tests-passed-->/5<!--@gif-run-mxendsfx-d594f5-tests-total--> passed." },
+        { "start": 0.2, "end": 4.3, "text": "This older Go port of isValid passed all 5<!--@gif-run-mxendsfx-d594f5-tests-passed--> of its own Go tests." },
+        { "start": 4.5, "end": 12.45, "text": "The parity gate replays 118<!--@video-d-replayed--> recorded cases on it and fails it: 10<!--@video-d-divergences--> divergences." },
+        { "start": 12.45, "end": 19.5, "text": "For the input 1e21, TypeScript isValid returns false and the Go port returns true. JavaScript dates end at 8.64e15 ms." }
       ],
       "sources": [
         "docs/evidence/demo-video/cli-20261209-103525-9968ae/output/reports/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
@@ -83,15 +93,18 @@
     },
     {
       "id": "e",
-      "card": "demo/cards/shot-e.html",
+      "scene": "demo/cards/compositions/fix.html",
       "cast": "demo/video-e.cast",
-      "duration": 11.033,
-      "title": "(e) The step-5 port reaches parity",
-      "runIds": [{ "runId": "cli-20261209-103535-1c5aee", "start": 0, "end": 11.033 }],
-      "speed": [{ "start": 1.5, "end": 4.03, "label": "4x" }],
+      "start": 66.5,
+      "duration": 11,
+      "title": "The Codex port reaches parity",
+      "runIds": [{ "runId": "cli-20261209-103535-1c5aee", "start": 0.2, "end": 10.5 }],
+      "speed": [{ "start": 1.6, "end": 4.129, "label": "4× speed" }],
       "trimmed": [],
       "lines": [
-        { "start": 0, "end": 11.033, "text": "The same 118<!--@video-e-replayed--> Cases on the Go port Codex made in shot (b): verdict parity, 0<!--@video-e-divergences--> Divergences." }
+        { "start": 0.2, "end": 4.1, "text": "Back to the Go port Codex made. The gate replays the same recorded cases on it." },
+        { "start": 4.1, "end": 10.5, "text": "The same 118<!--@video-e-replayed--> cases give verdict parity, 0<!--@video-e-divergences--> divergences." },
+        { "start": 7.0, "end": 9.55, "text": "run id cli-20261209-103535-1c5aee, report and audit log in docs/evidence/demo-video/" }
       ],
       "sources": [
         "docs/evidence/demo-video/cli-20261209-103535-1c5aee/output/reports/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json"
@@ -99,17 +112,35 @@
     },
     {
       "id": "f",
-      "card": "demo/cards/results.html",
-      "duration": 11,
-      "title": "(f) Live ports, one Unit at a time",
+      "scene": "demo/cards/compositions/results.html",
+      "start": 77.5,
+      "duration": 16,
+      "title": "Results",
       "runIds": [],
       "lines": [
-        { "start": 0, "end": 11, "text": "13<!--@live-pairs-total-parity--> of 14<!--@live-pairs-total-attempted--> live ports reached parity on 4<!--@homepage-catalog-pairs--> language pairs." },
-        { "start": 0, "end": 11, "text": "typescript->go 4<!--@live-pairs-ts-go-parity--> / 4<!--@live-pairs-ts-go-attempted-->; python->go 3<!--@live-pairs-py-go-parity--> / 3<!--@live-pairs-py-go-attempted-->; javascript->typescript 3<!--@live-pairs-js-ts-parity--> / 3<!--@live-pairs-js-ts-attempted-->; python->typescript 3<!--@live-pairs-py-ts-parity--> / 4<!--@live-pairs-py-ts-attempted--> (ordinal failed: int Cases outside the number range)." },
-        { "start": 0, "end": 11, "text": "Every port came from twinport port with StepFun step-5 and has no hand edits. Each Unit's commands, verdicts and token counts are in docs/evidence/pairs/README.md." }
+        { "start": 0.3, "end": 8.3, "text": "Benchmark Iteration 1 · 12<!--@benchmark.toolkit.total.n--> held-out tasks · one run per task in each arm" },
+        { "start": 0.45, "end": 8.3, "text": "Ports at parity, higher is better: Codex + Twinport 7<!--@benchmark.toolkit.total.parity-count-->/12<!--@benchmark.toolkit.total.parity-n-->, Codex alone 4<!--@benchmark.baseline.total.parity-count-->/12<!--@benchmark.baseline.total.parity-n-->." },
+        { "start": 2.3, "end": 8.3, "text": "Held-out cases still wrong in the final ports, lower is better: Codex + Twinport 610<!--@benchmark.toolkit.total.escaped-divergences-->, Codex alone 1191<!--@benchmark.baseline.total.escaped-divergences-->." },
+        { "start": 4.2, "end": 8.3, "text": "Codex 0.172.0 with gpt-6.2-sol in both arms, same prompt and time limit. Source: docs/evidence/bench/benchmark-table.md" },
+        { "start": 8.2, "end": 15.9, "text": "Live ports · StepFun step-5 · no hand edits. 13<!--@live-pairs-total-parity-->/14<!--@live-pairs-total-attempted--> live ports reached parity across 4<!--@homepage-catalog-pairs--> language pairs. Each port came from twinport port, one Unit at a time." },
+        { "start": 8.6, "end": 15.9, "text": "TypeScript → Go 4<!--@live-pairs-ts-go-parity-->/4<!--@live-pairs-ts-go-attempted-->; Python → Go 3<!--@live-pairs-py-go-parity-->/3<!--@live-pairs-py-go-attempted-->; JavaScript → TypeScript 3<!--@live-pairs-js-ts-parity-->/3<!--@live-pairs-js-ts-attempted-->; Python → TypeScript 3<!--@live-pairs-py-ts-parity-->/4<!--@live-pairs-py-ts-attempted-->." },
+        { "start": 10.4, "end": 15.9, "text": "The failed one is Python → TypeScript ordinal: its int cases fall outside the number range. Source: docs/evidence/pairs/README.md" }
       ],
-      "sources": ["docs/evidence/pairs/verdict-counts.json", "docs/evidence/pairs/README.md"],
-      "benchmark": "docs/evidence/bench/benchmark-table.md did not exist at render time, so the video shows no benchmark number."
+      "sources": ["docs/evidence/bench/benchmark-table.md", "docs/evidence/pairs/verdict-counts.json", "docs/evidence/pairs/README.md"]
+    },
+    {
+      "id": "g",
+      "scene": "demo/cards/compositions/end.html",
+      "start": 93.5,
+      "duration": 7,
+      "title": "End card",
+      "runIds": [],
+      "lines": [
+        { "start": 0.25, "end": 7, "text": "Twinport logo and wordmark" },
+        { "start": 1.5, "end": 7, "text": "A port lands only when it behaves like the original code." },
+        { "start": 2.1, "end": 7, "text": "$ npm install -g twinport" },
+        { "start": 4.1, "end": 7, "text": "github.com/ducvuathuduc/inferathon-migration-agent" }
+      ]
     }
   ]
 }
