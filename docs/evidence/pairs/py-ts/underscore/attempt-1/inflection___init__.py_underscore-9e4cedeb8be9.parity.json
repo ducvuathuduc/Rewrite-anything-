@@ -1,0 +1,50 @@
+{
+  "unit": "inflection/__init__.py#underscore",
+  "pair": "python->typescript",
+  "verdict": "parity",
+  "reason": "106 Case runs replayed with zero Divergences",
+  "counts": {
+    "real": 0,
+    "generated": 106,
+    "unrecordable": 0,
+    "replayed": 106,
+    "notReplayed": 0
+  },
+  "replayedByOrigin": {
+    "real": 0,
+    "generated": 106
+  },
+  "byCombo": [
+    {
+      "zone": "UTC",
+      "locale": "en-US",
+      "real": 0,
+      "generated": 106,
+      "replayed": 106
+    }
+  ],
+  "numericPolicy": {
+    "kind": "exact"
+  },
+  "numericPolicyText": "exact",
+  "seed": 1,
+  "fuzz": {
+    "seed": 1,
+    "edgeCases": 6,
+    "tupleCases": 0,
+    "randomCases": 100,
+    "unrepresentable": 0
+  },
+  "traceDigest": "bca321b0e0f28eec9ca3e976f1131b6df568e0c45a7d8c38b46f0291258875c6",
+  "skippedRealInputs": 2,
+  "duplicateRealInputs": 0,
+  "unrecordable": [],
+  "notReplayed": [],
+  "nondeterminism": [],
+  "stubHits": [],
+  "divergences": [],
+  "divergenceCount": 0,
+  "buildExitCode": 0,
+  "context": "no SIE",
+  "notes": []
+}

@@ -1,0 +1,42 @@
+{
+  "runId": "cli-20261209-024440-2b82f4",
+  "context": "SIE",
+  "costLabel": "estimated",
+  "units": [
+    {
+      "unit": "pkgs/core/src/hoursToMinutes/index.ts#hoursToMinutes",
+      "llm": [
+        {
+          "model": "step-5",
+          "calls": 1,
+          "inputTokens": 2099,
+          "outputTokens": 37
+        }
+      ],
+      "llmInputTokens": 2099,
+      "llmOutputTokens": 37,
+      "sieCalls": {
+        "encode": 0,
+        "rerank": 1,
+        "classify": 0,
+        "extract": 1,
+        "guard": 0
+      },
+      "costUsd": "0.002199",
+      "incomplete": true
+    }
+  ],
+  "run": {
+    "llmInputTokens": 2099,
+    "llmOutputTokens": 37,
+    "sieCalls": {
+      "encode": 0,
+      "rerank": 1,
+      "classify": 0,
+      "extract": 1,
+      "guard": 0
+    },
+    "costUsd": "0.002199",
+    "incomplete": true
+  }
+}

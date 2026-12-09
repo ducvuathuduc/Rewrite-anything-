@@ -1,0 +1,50 @@
+{
+  "unit": "index.js#parse",
+  "pair": "javascript->typescript",
+  "verdict": "parity",
+  "reason": "183 Case runs replayed with zero Divergences",
+  "counts": {
+    "real": 63,
+    "generated": 120,
+    "unrecordable": 0,
+    "replayed": 183,
+    "notReplayed": 0
+  },
+  "replayedByOrigin": {
+    "real": 63,
+    "generated": 120
+  },
+  "byCombo": [
+    {
+      "zone": "UTC",
+      "locale": "en-US",
+      "real": 63,
+      "generated": 120,
+      "replayed": 183
+    }
+  ],
+  "numericPolicy": {
+    "kind": "exact"
+  },
+  "numericPolicyText": "exact",
+  "seed": 1,
+  "fuzz": {
+    "seed": 1,
+    "edgeCases": 20,
+    "tupleCases": 0,
+    "randomCases": 100,
+    "unrepresentable": 0
+  },
+  "traceDigest": "d86ae3d46d676b66f2122e20f65632e4a0e581e1ec49a84a15d598c1e938efc0",
+  "skippedRealInputs": 2,
+  "duplicateRealInputs": 1,
+  "unrecordable": [],
+  "notReplayed": [],
+  "nondeterminism": [],
+  "stubHits": [],
+  "divergences": [],
+  "divergenceCount": 0,
+  "buildExitCode": 0,
+  "context": "SIE",
+  "notes": []
+}

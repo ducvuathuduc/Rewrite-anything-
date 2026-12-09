@@ -1,0 +1,50 @@
+{
+  "unit": "pkgs/core/src/minutesToHours/index.ts#minutesToHours",
+  "pair": "typescript->go",
+  "verdict": "parity",
+  "reason": "122 Case runs replayed with zero Divergences",
+  "counts": {
+    "real": 8,
+    "generated": 114,
+    "unrecordable": 0,
+    "replayed": 122,
+    "notReplayed": 0
+  },
+  "replayedByOrigin": {
+    "real": 8,
+    "generated": 114
+  },
+  "byCombo": [
+    {
+      "zone": "UTC",
+      "locale": "en-US",
+      "real": 8,
+      "generated": 114,
+      "replayed": 122
+    }
+  ],
+  "numericPolicy": {
+    "kind": "exact"
+  },
+  "numericPolicyText": "exact",
+  "seed": 1,
+  "fuzz": {
+    "seed": 1,
+    "edgeCases": 14,
+    "tupleCases": 0,
+    "randomCases": 100,
+    "unrepresentable": 0
+  },
+  "traceDigest": "503b8a31c87bbc54fd96388842b37faeb8276ece60a19004e9ceb86d9e708d04",
+  "skippedRealInputs": 0,
+  "duplicateRealInputs": 0,
+  "unrecordable": [],
+  "notReplayed": [],
+  "nondeterminism": [],
+  "stubHits": [],
+  "divergences": [],
+  "divergenceCount": 0,
+  "buildExitCode": 0,
+  "context": "SIE",
+  "notes": []
+}

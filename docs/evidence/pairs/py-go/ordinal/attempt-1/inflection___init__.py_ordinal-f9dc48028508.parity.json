@@ -1,0 +1,50 @@
+{
+  "unit": "inflection/__init__.py#ordinal",
+  "pair": "python->go",
+  "verdict": "parity",
+  "reason": "110 Case runs replayed with zero Divergences",
+  "counts": {
+    "real": 0,
+    "generated": 110,
+    "unrecordable": 0,
+    "replayed": 110,
+    "notReplayed": 0
+  },
+  "replayedByOrigin": {
+    "real": 0,
+    "generated": 110
+  },
+  "byCombo": [
+    {
+      "zone": "UTC",
+      "locale": "en-US",
+      "real": 0,
+      "generated": 110,
+      "replayed": 110
+    }
+  ],
+  "numericPolicy": {
+    "kind": "exact"
+  },
+  "numericPolicyText": "exact",
+  "seed": 1,
+  "fuzz": {
+    "seed": 1,
+    "edgeCases": 10,
+    "tupleCases": 0,
+    "randomCases": 100,
+    "unrepresentable": 0
+  },
+  "traceDigest": "acae518fadce50b87ce1139c7fd66f63aa3e4b904a01581be311dd0e2fa8bb68",
+  "skippedRealInputs": 1,
+  "duplicateRealInputs": 0,
+  "unrecordable": [],
+  "notReplayed": [],
+  "nondeterminism": [],
+  "stubHits": [],
+  "divergences": [],
+  "divergenceCount": 0,
+  "buildExitCode": 0,
+  "context": "no SIE",
+  "notes": []
+}

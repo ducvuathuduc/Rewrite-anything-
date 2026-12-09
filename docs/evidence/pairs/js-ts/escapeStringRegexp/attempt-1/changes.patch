@@ -1,0 +1,16 @@
+diff --git a/index.ts b/index.ts
+new file mode 100644
+--- /dev/null
++++ b/index.ts
+@@ -0,0 +1,11 @@
++export function _default(string: string): string {
++	if (typeof string !== 'string') {
++		throw new TypeError('Expected a string');
++	}
++
++	return string
++		.replace(/[|\\{}()[\]^$+*?.]/g, '\\$&')
++		.replace(/-/g, '\\x2d');
++}
++
++export { _default as default };
