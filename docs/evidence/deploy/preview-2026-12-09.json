@@ -1,5 +1,5 @@
 {
-    "commit":  "see git log: the tw/publish commit that adds this file (site built from tw/publish at 7e8618d plus the staged 27.7 changes)",
+    "commit":  "177a33c6578e7b335f83fccfc41e025d1b1e1a8c",
     "branch":  "tw/publish",
     "environment":  "preview",
     "pagesBranch":  "preview",
@@ -64,7 +64,7 @@
                       }
                   ],
     "previous":  {
-                     "commit":  "e45e65fe627d91187410c6be0566701f85f1d456",
+                     "commit":  "177a33c6578e7b335f83fccfc41e025d1b1e1a8c",
                      "branch":  "tw/site2",
                      "environment":  "preview",
                      "pagesBranch":  "preview",
