@@ -1,0 +1,52 @@
+{
+  "unit": "inflection/__init__.py#ordinal",
+  "pair": "python->typescript",
+  "verdict": "failed",
+  "failingCheck": "build",
+  "reason": "the target build exited with code 2",
+  "counts": {
+    "real": 0,
+    "generated": 106,
+    "unrecordable": 0,
+    "replayed": 0,
+    "notReplayed": 0
+  },
+  "replayedByOrigin": {
+    "real": 0,
+    "generated": 0
+  },
+  "byCombo": [
+    {
+      "zone": "UTC",
+      "locale": "en-US",
+      "real": 0,
+      "generated": 106,
+      "replayed": 0
+    }
+  ],
+  "numericPolicy": {
+    "kind": "exact"
+  },
+  "numericPolicyText": "exact",
+  "seed": 1,
+  "fuzz": {
+    "seed": 1,
+    "edgeCases": 10,
+    "tupleCases": 0,
+    "randomCases": 100,
+    "unrepresentable": 4
+  },
+  "traceDigest": "ba13f1435821a4018c4ca0be6ab0a1e6a3cd312e4d80f2c22170e556557f2392",
+  "skippedRealInputs": 1,
+  "duplicateRealInputs": 0,
+  "unrecordable": [],
+  "notReplayed": [],
+  "nondeterminism": [],
+  "stubHits": [],
+  "divergences": [],
+  "divergenceCount": 0,
+  "buildExitCode": 2,
+  "buildTail": "inflection/__init__.ts(20,29): error TS2339: Property 'trim' does not exist on type 'never'.",
+  "context": "no SIE",
+  "notes": []
+}

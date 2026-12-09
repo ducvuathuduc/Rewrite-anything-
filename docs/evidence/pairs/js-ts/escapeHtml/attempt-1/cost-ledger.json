@@ -1,0 +1,42 @@
+{
+  "runId": "cli-20261209-024440-ea46ed",
+  "context": "SIE",
+  "costLabel": "estimated",
+  "units": [
+    {
+      "unit": "index.js#escapeHtml",
+      "llm": [
+        {
+          "model": "step-5",
+          "calls": 1,
+          "inputTokens": 2638,
+          "outputTokens": 313
+        }
+      ],
+      "llmInputTokens": 2638,
+      "llmOutputTokens": 313,
+      "sieCalls": {
+        "encode": 0,
+        "rerank": 1,
+        "classify": 0,
+        "extract": 1,
+        "guard": 0
+      },
+      "costUsd": "0.003483",
+      "incomplete": true
+    }
+  ],
+  "run": {
+    "llmInputTokens": 2638,
+    "llmOutputTokens": 313,
+    "sieCalls": {
+      "encode": 0,
+      "rerank": 1,
+      "classify": 0,
+      "extract": 1,
+      "guard": 0
+    },
+    "costUsd": "0.003483",
+    "incomplete": true
+  }
+}

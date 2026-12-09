@@ -1,0 +1,21 @@
+diff --git a/dasherize.go b/dasherize.go
+new file mode 100644
+--- /dev/null
++++ b/dasherize.go
+@@ -0,0 +1,8 @@
++package port
++
++import "strings"
++
++// Dasherize replaces underscores with dashes in the string.
++func Dasherize(word string) string {
++	return strings.ReplaceAll(word, "_", "-")
++}
+diff --git a/go.mod b/go.mod
+new file mode 100644
+--- /dev/null
++++ b/go.mod
+@@ -0,0 +1,3 @@
++module twinport-port
++
++go 1.23

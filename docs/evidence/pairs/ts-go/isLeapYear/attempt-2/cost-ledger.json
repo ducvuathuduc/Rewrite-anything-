@@ -1,0 +1,42 @@
+{
+  "runId": "cli-20261209-024835-44bbac",
+  "context": "SIE",
+  "costLabel": "estimated",
+  "units": [
+    {
+      "unit": "pkgs/core/src/isLeapYear/index.ts#isLeapYear",
+      "llm": [
+        {
+          "model": "step-5",
+          "calls": 1,
+          "inputTokens": 3645,
+          "outputTokens": 693
+        }
+      ],
+      "llmInputTokens": 3645,
+      "llmOutputTokens": 693,
+      "sieCalls": {
+        "encode": 0,
+        "rerank": 1,
+        "classify": 0,
+        "extract": 1,
+        "guard": 0
+      },
+      "costUsd": "0.005516",
+      "incomplete": true
+    }
+  ],
+  "run": {
+    "llmInputTokens": 3645,
+    "llmOutputTokens": 693,
+    "sieCalls": {
+      "encode": 0,
+      "rerank": 1,
+      "classify": 0,
+      "extract": 1,
+      "guard": 0
+    },
+    "costUsd": "0.005516",
+    "incomplete": true
+  }
+}

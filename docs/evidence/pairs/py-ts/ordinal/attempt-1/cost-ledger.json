@@ -1,0 +1,42 @@
+{
+  "runId": "cli-20261209-025401-6e74b9",
+  "context": "no SIE",
+  "costLabel": "estimated",
+  "units": [
+    {
+      "unit": "inflection/__init__.py#ordinal",
+      "llm": [
+        {
+          "model": "step-5",
+          "calls": 1,
+          "inputTokens": 6408,
+          "outputTokens": 350
+        }
+      ],
+      "llmInputTokens": 6408,
+      "llmOutputTokens": 350,
+      "sieCalls": {
+        "encode": 0,
+        "rerank": 0,
+        "classify": 0,
+        "extract": 0,
+        "guard": 0
+      },
+      "costUsd": "0.007353",
+      "incomplete": false
+    }
+  ],
+  "run": {
+    "llmInputTokens": 6408,
+    "llmOutputTokens": 350,
+    "sieCalls": {
+      "encode": 0,
+      "rerank": 0,
+      "classify": 0,
+      "extract": 0,
+      "guard": 0
+    },
+    "costUsd": "0.007353",
+    "incomplete": false
+  }
+}
