@@ -17,7 +17,9 @@ tools/
 .kiro/skills/
 .claude/
 .codebuddy/
-.agents/
+.agents/*
+# The Codex repo marketplace for the Twinport plugin is committed (Requirement 15.4)
+!.agents/plugins/
 .cursor/
 .codex/
 skills-lock.json

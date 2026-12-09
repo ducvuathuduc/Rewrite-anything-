@@ -1,0 +1,14 @@
+{
+  "name": "twinport",
+  "description": "Twinport parity skills, subagents and MCP server for porting code between languages.",
+  "owner": {
+    "name": "Twinport contributors"
+  },
+  "plugins": [
+    {
+      "name": "twinport",
+      "source": "./plugins/claude",
+      "description": "Parity skills, subagents and MCP server for porting code between languages; a port lands only at parity gate verdict parity."
+    }
+  ]
+}
