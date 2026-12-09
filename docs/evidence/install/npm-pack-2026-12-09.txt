@@ -1,0 +1,93 @@
+Twinport npm package install check, 2026-12-09
+node v22.23.5, npm 10.9.9, Microsoft Windows NT 10.0.26300.0
+Tarball built with `npm pack` from branch tw/npm; installed with `npm install -g <tgz> --prefix <tmp>\prefix` (the real global prefix untouched).
+The js-ts fixture was copied from <repo>\tests\fixtures\pairs\js-ts to <tmp>\project, so nothing below reads the repository.
+Tarball: twinport-0.1.0.tgz, 375324 bytes, 275 files, sha256 7d34bddd6f30f17495fc155a44eee1bebf91eb32a595165475f9aa6009b03401 (built from tw/npm at base 1cc772b plus the package.json change).
+
+$ Get-Command twinport, twinport-mcp | Select-Object -ExpandProperty Source
+<tmp>\prefix\twinport.ps1
+<tmp>\prefix\twinport-mcp.ps1
+[exit 0]
+
+$ twinport --help
+Twinport: check that a port behaves like the original.
+
+Usage: twinport [--help] [--version] <command> [flags]
+
+Flags:
+  -h, --help     Print this help and exit.
+  -V, --version  Print the version and exit.
+
+Commands:
+  init          write the run configuration file with Pinned_Environment defaults
+  pairs         list the registered Language_Pairs, or print a pair's Type_Map and Error_Map
+  plan          list the Units of a source checkout for a Language_Pair, with their signatures
+  record        record what the source Unit returns, throws and prints into a Trace_File
+  replay        replay a Trace_File against the port and diff every Case
+  fuzz          record the source on Edge_Set and seeded random Cases, replay them and shrink each divergence
+  gate          run the Parity_Gate for a port; exits 0 only at verdict "parity"
+  port          port one Unit with the LLM and gate it: plan, record, port, replay, fuzz, gate
+  bench         run both approved benchmark arms on the selected tasks
+  report        print a Parity_Report JSON file
+  audit verify  verify the SHA-256 hash chain of an Audit_Log
+
+Run `twinport <command> --help` for a command's flags and examples.
+
+Examples:
+  twinport --help
+  twinport --version
+  twinport init --help
+[exit 0]
+
+$ twinport --version
+twinport 0.1.0
+[exit 0]
+
+$ twinport pairs
+typescript->go          typescript -> go          P0  toolchains: node, go
+python->go              python -> go              P0  toolchains: python, go
+javascript->typescript  javascript -> typescript  P0  toolchains: node, node, tsc
+python->typescript      python -> typescript      P0  toolchains: python, node, tsc
+[exit 0]
+
+$ twinport record --pair "javascript->typescript" --unit "src/pricing.js#lineTotal" --repo source --seed 1 --budget 200 --runs-dir <tmp>\runs --approve
+unit: src/pricing.js#lineTotal
+trace: <tmp>\runs\cli-20261209-161048-5266dc\output\traces\src_pricing.js_lineTotal-a2541c08fc44.trace
+digest: f2bbe068d14ab275427eafb48455baf281fa8a3738026838d17560c01580d2ac
+cases: real 3, generated 228, unrecordable 0
+audit log: <tmp>\runs\cli-20261209-161048-5266dc\audit.jsonl
+[exit 0]
+
+$ twinport gate --pair "javascript->typescript" --unit "src/pricing.js#lineTotal" --repo source --trace <recorded trace> --port-dir port-correct --seed 1 --budget 200 --runs-dir <tmp>\runs --approve
+unit: src/pricing.js#lineTotal
+verdict: parity
+reason: 231 Case runs replayed with zero Divergences
+divergences: 0
+report: <tmp>\runs\cli-20261209-161130-fb58ab\output\reports\src_pricing.js_lineTotal-a2541c08fc44.parity.json
+report (markdown): <tmp>\runs\cli-20261209-161130-fb58ab\output\reports\src_pricing.js_lineTotal-a2541c08fc44.parity.md
+trace: <tmp>\runs\cli-20261209-161048-5266dc\output\traces\src_pricing.js_lineTotal-a2541c08fc44.trace
+cost ledger: <tmp>\runs\cli-20261209-161130-fb58ab\output\cost-ledger.json
+audit log: <tmp>\runs\cli-20261209-161130-fb58ab\audit.jsonl
+patch: <tmp>\runs\cli-20261209-161130-fb58ab\output\patches\src_pricing.js_lineTotal-a2541c08fc44\changes.patch
+pull-request body: <tmp>\runs\cli-20261209-161130-fb58ab\output\patches\src_pricing.js_lineTotal-a2541c08fc44\pr-body.md
+[exit 0]
+
+$ twinport gate ... --port-dir port-mutant (same trace; expected to fail)
+unit: src/pricing.js#lineTotal
+verdict: failed (divergence)
+reason: 77 Divergences
+divergences: 77
+report: <tmp>\runs\cli-20261209-161209-00f7db\output\reports\src_pricing.js_lineTotal-a2541c08fc44.parity.json
+report (markdown): <tmp>\runs\cli-20261209-161209-00f7db\output\reports\src_pricing.js_lineTotal-a2541c08fc44.parity.md
+trace: <tmp>\runs\cli-20261209-161048-5266dc\output\traces\src_pricing.js_lineTotal-a2541c08fc44.trace
+cost ledger: <tmp>\runs\cli-20261209-161209-00f7db\output\cost-ledger.json
+audit log: <tmp>\runs\cli-20261209-161209-00f7db\audit.jsonl
+[exit 1]
+
+$ twinport-mcp --runs-dir <tmp>\runs   (driven over stdio by a small node client: initialize, notifications/initialized, tools/list)
+stderr: twinport-mcp: listening on stdio; session Audit_Log <tmp>\runs\mcp-mxgbu780-cc149a\audit.jsonl; write approval off
+initialize -> serverInfo twinport-mcp 0.1.0, protocolVersion 2025-06-18
+tools/list -> 9 tools: list_pairs, plan, record, replay, fuzz, gate, parity_report, audit_verify, evidence_check
+twinport-mcp exited 0
+[exit 0]
+
