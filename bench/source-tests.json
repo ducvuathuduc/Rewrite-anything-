@@ -12,14 +12,14 @@
           "assertions": [{ "args": [{ "t": "datetime", "v": { "ms": "1768478400000" } }], "expected": { "t": "bool", "v": true } }]
         },
         {
-          "line": 14,
+          "line": 15,
           "assertions": [
             { "args": [{ "t": "int", "v": "1392076800000" }], "expected": { "t": "bool", "v": true } },
             { "args": [{ "t": "float", "v": "nan" }], "expected": { "t": "bool", "v": false } }
           ]
         },
         {
-          "line": 19,
+          "line": 20,
           "assertions": [{ "args": [{ "t": "null" }], "expected": { "t": "bool", "v": false } }]
         }
       ]
