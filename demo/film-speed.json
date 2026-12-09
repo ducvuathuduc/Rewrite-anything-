@@ -1,0 +1,201 @@
+{
+  "b": {
+    "scene": "demo/cards/compositions/agent.html",
+    "terminalEnd": 24.964,
+    "segments": [
+      {
+        "kind": "typed",
+        "castStart": 0,
+        "castEnd": 2.5,
+        "start": 0.4,
+        "end": 5,
+        "speed": 1
+      },
+      {
+        "kind": "recorded",
+        "castStart": 2.5,
+        "castEnd": 23.057,
+        "start": 5,
+        "end": 15.279,
+        "speed": 8,
+        "recordedSeconds": 82.228
+      },
+      {
+        "kind": "hold",
+        "castStart": 23.057,
+        "castEnd": 28.057,
+        "start": 15.279,
+        "end": 17.879,
+        "speed": 1
+      },
+      {
+        "kind": "typed",
+        "castStart": 28.057,
+        "castEnd": 29.057,
+        "start": 17.879,
+        "end": 18.879,
+        "speed": 1
+      },
+      {
+        "kind": "recorded",
+        "castStart": 29.057,
+        "castEnd": 29.142,
+        "start": 18.879,
+        "end": 18.964,
+        "speed": 1,
+        "recordedSeconds": 0.085
+      },
+      {
+        "kind": "hold",
+        "castStart": 29.142,
+        "castEnd": 36.142,
+        "start": 18.964,
+        "end": 24.964,
+        "speed": 1
+      }
+    ]
+  },
+  "c": {
+    "scene": "demo/cards/compositions/record.html",
+    "terminalEnd": 15.414,
+    "segments": [
+      {
+        "kind": "typed",
+        "castStart": 0,
+        "castEnd": 1.5,
+        "start": 0.4,
+        "end": 1.6,
+        "speed": 1
+      },
+      {
+        "kind": "recorded",
+        "castStart": 1.5,
+        "castEnd": 5.213,
+        "start": 1.6,
+        "end": 3.457,
+        "speed": 16,
+        "recordedSeconds": 29.7
+      },
+      {
+        "kind": "hold",
+        "castStart": 5.213,
+        "castEnd": 10.213,
+        "start": 3.457,
+        "end": 7.457,
+        "speed": 1
+      },
+      {
+        "kind": "typed",
+        "castStart": 10.213,
+        "castEnd": 11.713,
+        "start": 7.457,
+        "end": 8.657,
+        "speed": 1
+      },
+      {
+        "kind": "recorded",
+        "castStart": 11.713,
+        "castEnd": 16.627,
+        "start": 8.657,
+        "end": 11.113,
+        "speed": 16,
+        "recordedSeconds": 39.315
+      },
+      {
+        "kind": "hold",
+        "castStart": 16.627,
+        "castEnd": 21.627,
+        "start": 11.113,
+        "end": 15.414,
+        "speed": 1
+      }
+    ]
+  },
+  "d": {
+    "scene": "demo/cards/compositions/catch.html",
+    "terminalEnd": 19.463,
+    "segments": [
+      {
+        "kind": "typed",
+        "castStart": 0,
+        "castEnd": 1.5,
+        "start": 4.5,
+        "end": 5.7,
+        "speed": 1
+      },
+      {
+        "kind": "recorded",
+        "castStart": 1.5,
+        "castEnd": 4.085,
+        "start": 5.7,
+        "end": 8.285,
+        "speed": 4,
+        "recordedSeconds": 10.341
+      },
+      {
+        "kind": "hold",
+        "castStart": 4.085,
+        "castEnd": 9.085,
+        "start": 8.285,
+        "end": 12.485,
+        "speed": 1
+      },
+      {
+        "kind": "typed",
+        "castStart": 9.085,
+        "castEnd": 10.085,
+        "start": 12.485,
+        "end": 13.485,
+        "speed": 1
+      },
+      {
+        "kind": "recorded",
+        "castStart": 10.085,
+        "castEnd": 10.463,
+        "start": 13.485,
+        "end": 13.863,
+        "speed": 1,
+        "recordedSeconds": 0.378
+      },
+      {
+        "kind": "hold",
+        "castStart": 10.463,
+        "castEnd": 17.463,
+        "start": 13.863,
+        "end": 19.463,
+        "speed": 1
+      }
+    ]
+  },
+  "e": {
+    "scene": "demo/cards/compositions/fix.html",
+    "terminalEnd": 10.929,
+    "segments": [
+      {
+        "kind": "typed",
+        "castStart": 0,
+        "castEnd": 1.5,
+        "start": 0.4,
+        "end": 1.6,
+        "speed": 1
+      },
+      {
+        "kind": "recorded",
+        "castStart": 1.5,
+        "castEnd": 4.029,
+        "start": 1.6,
+        "end": 4.129,
+        "speed": 4,
+        "recordedSeconds": 10.115
+      },
+      {
+        "kind": "hold",
+        "castStart": 4.029,
+        "castEnd": 11.029,
+        "start": 4.129,
+        "end": 10.929,
+        "speed": 1
+      }
+    ]
+  }
+}

@@ -16,7 +16,8 @@ The legacy Go code in (d) is `goArtifact.code` of run `run-mxendsfx-d594f5` (Ste
 
 - `<run id>/`: the run's Audit_Log, Parity_Report, Cost_Ledger, Trace_File, Patch_Artifact and port, copied from `runs/<run id>/`.
 - `recordings/`: each command's stdout and stderr lines with the second they arrived, as `[seconds, stream, text]`. `b-agent.jsonl` is the Codex `--json` event stream; `b-prompt.txt` is the prompt.
-- `demo/tools/build-casts.mjs` turns the recordings into `demo/video-*.cast`, and `demo/video-segments.json` lists each segment's speed. agg renders the casts, HyperFrames adds the title, run id, speed label and caption (`demo/cards/*.html`), and ffmpeg joins the six clips.
+- `demo/tools/build-casts.mjs` turns the recordings into `demo/video-*.cast`, and `demo/video-segments.json` lists each segment's speed in cast time.
+- `demo/tools/build-film.mjs` rebuilds each cast as HTML terminal rows inside the scenes of `demo/cards/` (one HyperFrames composition, one scene per file in `demo/cards/compositions/`) and writes `demo/film-speed.json` with every segment in film time. `demo/tools/film-assets.mjs` copies the fonts and logo from `site/`, copies the sound effects and synthesises the music bed into the gitignored `demo/cards/assets/`. HyperFrames renders the film in one pass.
 
 ## Edits to the copies
 
@@ -27,4 +28,6 @@ In each `audit.jsonl` the absolute worktree path is replaced with `<repo>` and t
 - `twinport` on screen is the PATH shim for `node dist/toolkit-cli.js`. The recorded commands for (c), (d) and (e) were run as `node dist/toolkit-cli.js ...`, with the arguments shown.
 - The Codex shot prints one line per `--json` event: agent messages, the start of each command and its exit code, and the full output of the `twinport port` command only. Codex's two stderr notices (PATH aliases in a temp folder, reading stdin) are left out.
 - Paths are shown relative to the repository root. Prompts, verdicts and run ids are coloured.
-- Waits play at 4x or 8x, with the multiplier on screen for the whole sped-up part. After each command line the frame holds 1 to 2.5 s before the output starts. Nothing is trimmed.
+- Waits play at 4x, 8x or 16x, with the multiplier on screen for the whole sped-up part. After each command line the frame holds 1 to 4.6 s before the output starts, and after each result it holds 2.6 to 6.8 s. Nothing is trimmed: every recorded line is on screen in its recorded order.
+- The camera zooms and pans over the terminal to the lines that matter, dims the other rows and marks the key text. Cards and counters repeat numbers that are in the terminal output or in the files named in `demo/captions.json`.
+- Shot (d) opens with the five `--- PASS` lines and the `ok` line of the older port's own Go test log (`docs/evidence/run-mxendsfx-d594f5/results.json`, `verdict.testLog`).

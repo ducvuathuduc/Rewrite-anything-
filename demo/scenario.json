@@ -1,20 +1,24 @@
 {
   "video": "docs/assets/demo-video.mp4",
+  "poster": "docs/assets/demo-video-poster.png",
+  "teaser": "docs/assets/demo-teaser.gif",
   "frame": { "width": 1920, "height": 1080, "fps": 30 },
-  "audio": "none",
+  "duration": 100.5,
+  "audio": "music bed synthesised by demo/tools/film-assets.mjs (no samples, no model) and sound effects from the HyperFrames media-use bundled library (Pixabay Content License)",
   "tools": {
-    "terminal": "demo/tools/build-casts.mjs (stamped recordings to asciicast v2), then agg with JetBrains Mono NL 26 px and the site's dark palette, then ffmpeg to H.264",
-    "cards": "HyperFrames 0.10.23, one render per clip: npx hyperframes@0.10.23 render -c <card> --quality looks",
-    "assembly": "ffmpeg concat of the six clips, stream copy"
+    "terminal": "demo/tools/build-film.mjs rebuilds demo/video-*.cast as HTML rows in JetBrains Mono, keeping every recorded line, its colours and its order",
+    "assets": "demo/tools/film-assets.mjs fills the gitignored demo/cards/assets/ (fonts and logo from site/, sound effects, music bed)",
+    "film": "HyperFrames 0.10.28, one composition: demo/cards/index.html with one scene per file in demo/cards/compositions/, rendered with npx hyperframes render --quality delivery"
   },
-  "clips": [
-    { "shot": "a", "composition": "demo/cards/title.html", "duration": 7 },
-    { "shot": "b", "composition": "demo/cards/shot-b.html", "terminal": "demo/video-b.cast", "duration": 36.133 },
-    { "shot": "c", "composition": "demo/cards/shot-c.html", "terminal": "demo/video-c.cast", "duration": 21.633 },
-    { "shot": "d", "composition": "demo/cards/shot-d.html", "terminal": "demo/video-d.cast", "duration": 17.467 },
-    { "shot": "e", "composition": "demo/cards/shot-e.html", "terminal": "demo/video-e.cast", "duration": 11.033 },
-    { "shot": "f", "composition": "demo/cards/results.html", "duration": 11 }
+  "scenes": [
+    { "shot": "a", "composition": "demo/cards/compositions/hook.html", "start": 0, "duration": 6.5 },
+    { "shot": "b", "composition": "demo/cards/compositions/agent.html", "terminal": "demo/video-b.cast", "start": 6.5, "duration": 25 },
+    { "shot": "c", "composition": "demo/cards/compositions/record.html", "terminal": "demo/video-c.cast", "start": 31.5, "duration": 15.5 },
+    { "shot": "d", "composition": "demo/cards/compositions/catch.html", "terminal": "demo/video-d.cast", "start": 47, "duration": 19.5 },
+    { "shot": "e", "composition": "demo/cards/compositions/fix.html", "terminal": "demo/video-e.cast", "start": 66.5, "duration": 11 },
+    { "shot": "f", "composition": "demo/cards/compositions/results.html", "start": 77.5, "duration": 16 },
+    { "shot": "g", "composition": "demo/cards/compositions/end.html", "start": 93.5, "duration": 7 }
   ],
-  "speedAndTrim": "demo/video-segments.json lists every segment of each terminal clip with its speed; the cards show the multiplier for every segment faster than 1x. No shot is trimmed.",
+  "speedAndTrim": "demo/film-speed.json lists every terminal segment in film time with its speed; every segment faster than 1x carries a speed label for its whole span. No recorded line is dropped. demo/video-segments.json is the cast-time input from demo/tools/build-casts.mjs.",
   "agentScreenplay": "agent-screenplay records browser pages; every shot here is a terminal run or a card, so it was not used for this render."
 }

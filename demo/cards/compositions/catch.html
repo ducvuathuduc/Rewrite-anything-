@@ -1,0 +1,310 @@
+<template>
+  <!-- @gen:style -->
+<style>
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-var.woff2") format("woff2"); font-weight: 100 800; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; overflow: hidden; color: #ece9f3; font-family: "Inter", sans-serif; }
+#root .ground { position: absolute; inset: 0; background: radial-gradient(1200px 700px at 78% 8%, rgba(187, 156, 255, 0.10), transparent 60%), radial-gradient(1000px 640px at 12% 100%, rgba(255, 128, 217, 0.08), transparent 60%), #16151c; }
+#root .stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#root .win { position: absolute; left: 110px; top: 96px; width: 1700px; height: 848px; border-radius: 16px; background: #1d1b25; border: 2px solid #34323f; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.45); overflow: hidden; }
+#root .chrome { position: absolute; left: 0; top: 0; right: 0; height: 46px; background: #23212c; border-bottom: 1px solid #34323f; display: flex; align-items: center; padding-left: 22px; gap: 10px; }
+#root .chrome i { width: 14px; height: 14px; border-radius: 50%; background: #3d3a4a; display: block; }
+#root .chrome .wt { position: absolute; left: 0; right: 0; text-align: center; font: 500 28px "JetBrains Mono", monospace; color: #a2a0ad; }
+#root .body { position: absolute; left: 40px; top: 64px; width: 1620px; height: 766px; overflow: hidden; }
+#root .page { position: absolute; left: 0; top: 0; width: 1620px; }
+#root .row { height: 37px; line-height: 37px; font: 400 26px/37px "JetBrains Mono", monospace; white-space: pre; color: #d9d6e2; }
+#root .row .b { font-weight: 700; }
+#root .c-pink { color: #ff80d9; }
+#root .c-purple { color: #bb9cff; }
+#root .c-ok { color: #5be0a4; }
+#root .c-bad { color: #ff7a96; }
+#root .c-muted { color: #8d8a99; }
+#root .hl { background-image: linear-gradient(var(--hl, rgba(255, 128, 217, 0.30)), var(--hl, rgba(255, 128, 217, 0.30))); background-repeat: no-repeat; background-position: 0 50%; background-size: 0% 86%; border-radius: 4px; }
+#root .hl-ok { --hl: rgba(91, 224, 164, 0.26); }
+#root .hl-bad { --hl: rgba(255, 92, 128, 0.42); }
+#root .speed { position: absolute; left: 110px; top: 28px; font: 700 28px "JetBrains Mono", monospace; color: #16151c; background: #ff80d9; padding: 5px 14px; border-radius: 8px; z-index: 20; }
+#root .runchip { position: absolute; right: 110px; top: 28px; font: 700 28px "JetBrains Mono", monospace; color: #bb9cff; padding: 4px 14px; border: 2px solid #bb9cff; border-radius: 8px; z-index: 20; background: #16151c; }
+#root .runchip span { color: #a2a0ad; font-weight: 400; margin-right: 10px; }
+#root .cap { position: absolute; left: 110px; top: 966px; width: 1700px; height: 90px; font: 500 31px/1.3 "Inter", sans-serif; color: #ece9f3; z-index: 20; }
+#root .cap b { color: #ff80d9; font-weight: 700; }
+#root .card { position: absolute; background: #23212c; border: 2px solid #3d3a4a; border-radius: 16px; padding: 22px 28px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); z-index: 15; }
+#root .card .k { font: 600 28px "JetBrains Mono", monospace; color: #a2a0ad; letter-spacing: 0.04em; text-transform: uppercase; }
+#root .card .v { font: 700 34px "JetBrains Mono", monospace; color: #ece9f3; margin-top: 8px; white-space: nowrap; }
+#root .num { font-variant-numeric: tabular-nums; }
+
+#root .scrim { position: absolute; left: 0; width: 1920px; z-index: 18; pointer-events: none; }
+#root .scrim-top { top: 0; height: 90px; background: linear-gradient(#16151c 40%, rgba(22, 21, 28, 0)); }
+#root .scrim-bot { top: 930px; height: 150px; background: linear-gradient(rgba(22, 21, 28, 0), #16151c 32%); }
+</style>
+<!-- @gen:end -->
+  <style>
+    #catch-intro { position: absolute; inset: 0; z-index: 10; }
+    #catch-title { position: absolute; left: 160px; top: 150px; font: 800 84px/1.05 "Inter", sans-serif; letter-spacing: -0.035em; white-space: nowrap; }
+    #catch-title .w { display: inline-block; margin-right: 0.22em; }
+    #catch-sub { position: absolute; left: 160px; top: 268px; font: 500 30px "Inter", sans-serif; color: #a2a0ad; }
+    #catch-sub code { font-family: "JetBrains Mono", monospace; color: #bb9cff; }
+    #catch-tests { position: absolute; left: 160px; top: 360px; width: 1600px; height: 520px; background: #1d1b25; border: 2px solid #34323f; border-radius: 16px; padding: 30px 40px; }
+    #catch-tests .h { font: 600 26px "JetBrains Mono", monospace; color: #8d8a99; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 20px; }
+    #catch-tests .t { font: 400 27px/50px "JetBrains Mono", monospace; color: #d9d6e2; white-space: pre; opacity: 0; }
+    #catch-tests .t b { color: #5be0a4; font-weight: 700; }
+    #catch-badge { position: absolute; right: 40px; top: 26px; font: 900 64px "Inter", sans-serif; color: #5be0a4; opacity: 0; }
+    #catch-badge span { font: 600 28px "Inter", sans-serif; color: #a2a0ad; margin-left: 10px; }
+    #catch-whip { position: absolute; inset: 0; }
+    #catch-flash { position: absolute; inset: 0; background: radial-gradient(1100px 700px at 50% 45%, rgba(255, 70, 110, 0.0), rgba(255, 70, 110, 0.32)); opacity: 0; z-index: 12; }
+    .ct-card { position: absolute; top: 590px; background: #23212c; border: 2px solid #3d3a4a; border-radius: 20px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); padding: 26px 36px; opacity: 0; z-index: 15; }
+    .ct-card .n { font: 900 136px/1 "Inter", sans-serif; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .ct-card .l { font: 700 34px "Inter", sans-serif; margin-top: 16px; }
+    #catch-div { left: 560px; width: 800px; }
+    #catch-div .n { color: #ff7a96; }
+    #catch-src, #catch-dst { width: 640px; }
+    #catch-src { left: 260px; }
+    #catch-dst { left: 1020px; border-color: #ff7a96; }
+    #catch-src .n { color: #ece9f3; font-family: "JetBrains Mono", monospace; font-size: 110px; }
+    #catch-dst .n { color: #ff7a96; font-family: "JetBrains Mono", monospace; font-size: 110px; }
+    #catch-src .k, #catch-dst .k { font: 600 28px "JetBrains Mono", monospace; color: #a2a0ad; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 14px; }
+  </style>
+  <div id="root" data-composition-id="catch" data-width="1920" data-height="1080">
+    <div class="ground"></div>
+    <div id="catch-cam" class="clip" data-start="0" data-duration="19.5" data-track-index="0">
+      <div id="catch-intro">
+        <div id="catch-title"><span class="w">An</span><span class="w">older</span><span class="w">Go</span><span class="w">port</span><span class="w">of</span><span class="w" style="color:#ff80d9">isValid</span></div>
+        <div id="catch-sub">StepFun step-5 wrote it in run <code>run-mxendsfx-d594f5</code>. Its go.mod was written by hand.</div>
+        <div id="catch-tests">
+          <div class="h">its own Go tests, from the run's test log</div>
+          <div id="catch-badge">5<!--@gif-run-mxendsfx-d594f5-tests-passed-->/5<!--@gif-run-mxendsfx-d594f5-tests-total--><span>passed</span></div>
+          <div class="t"><b>--- PASS:</b> TestIsValid/returns_true_if_the_given_date_is_valid</div>
+          <div class="t"><b>--- PASS:</b> TestIsValid/returns_false_if_the_given_date_is_invalid</div>
+          <div class="t"><b>--- PASS:</b> TestIsValid/accepts_a_timestamp</div>
+          <div class="t"><b>--- PASS:</b> TestIsValid/rejects_NaN_timestamp</div>
+          <div class="t"><b>--- PASS:</b> TestIsValid/treats_null_as_an_invalid_date</div>
+          <div class="t"><b>ok</b>      datefns-port    0.535s</div>
+        </div>
+      </div>
+      <div id="catch-whip">
+        <div class="stage" data-layout-allow-overflow>
+          <div class="win">
+            <div class="chrome"><i></i><i></i><i></i><span class="wt">twinport gate · the older Go port</span></div>
+            <div class="body">
+              <!-- @gen:term-d -->
+<div class="page" id="d-p0" data-page="0" data-t0="4.5">
+  <div class="row" data-t="4.5" data-row="0" data-cmd="0" data-key="gate-cmd" data-rows="4"><span class="ri"><span class="c-pink b">$</span> twinport gate --pair &quot;typescript-&gt;go&quot; --unit &quot;pkgs/core/src/isValid/index.ts#isValid&quot; --repo vendor/</span></div>
+  <div class="row" data-t="4.5" data-row="1" data-cmd="1"><span class="ri">date-fns --trace docs/evidence/pairs/ts-go/isValid/legacy-port-caught/pkgs_core_src_isValid_index.ts_i</span></div>
+  <div class="row" data-t="4.5" data-row="2" data-cmd="2"><span class="ri">sValid-1f7d665306b2.trace --port-dir docs/evidence/pairs/ts-go/isValid/legacy-port-caught/port --budge</span></div>
+  <div class="row" data-t="4.5" data-row="3" data-cmd="3"><span class="ri">t 100 --runs-dir runs --approve</span></div>
+  <div class="row" data-t="8.277" data-row="4"><span class="ri">unit: pkgs/core/src/isValid/index.ts#isValid</span></div>
+  <div class="row" data-t="8.277" data-row="5" data-key="verdict" data-rows="1"><span class="ri"><span class="c-bad b hl hl-bad" data-hl="failed">verdict: failed (divergence)</span></span></div>
+  <div class="row" data-t="8.277" data-row="6"><span class="ri">reason: 10 Divergences</span></div>
+  <div class="row" data-t="8.278" data-row="7" data-key="divs" data-rows="1"><span class="ri"><span class="c-bad b hl hl-bad" data-hl="ten">divergences: 10</span></span></div>
+  <div class="row" data-t="8.278" data-row="8"><span class="ri">report: runs\<span class="c-purple b">cli-20261209-103525-9968ae</span>\output\reports\pkgs_core_src_isValid_index.ts_isValid-1f7d6653</span></div>
+  <div class="row" data-t="8.278" data-row="9"><span class="ri">06b2.parity.json</span></div>
+  <div class="row" data-t="8.278" data-row="10"><span class="ri">report (markdown): runs\<span class="c-purple b">cli-20261209-103525-9968ae</span>\output\reports\pkgs_core_src_isValid_index.ts_isVal</span></div>
+  <div class="row" data-t="8.278" data-row="11"><span class="ri">id-1f7d665306b2.parity.md</span></div>
+  <div class="row" data-t="8.278" data-row="12"><span class="ri">trace: docs\evidence\pairs\ts-go\isValid\legacy-port-caught\pkgs_core_src_isValid_index.ts_isValid-1f7</span></div>
+  <div class="row" data-t="8.278" data-row="13"><span class="ri">d665306b2.trace</span></div>
+  <div class="row" data-t="8.278" data-row="14"><span class="ri">cost ledger: runs\<span class="c-purple b">cli-20261209-103525-9968ae</span>\output\cost-ledger.json</span></div>
+  <div class="row" data-t="8.278" data-row="15"><span class="ri">audit log: runs\<span class="c-purple b">cli-20261209-103525-9968ae</span>\audit.jsonl</span></div>
+</div>
+<div class="page" id="d-p1" data-page="1" data-t0="12.485">
+  <div class="row" data-t="12.485" data-row="0" data-cmd="0" data-key="grep-cmd" data-rows="2"><span class="ri"><span class="c-pink b">$</span> Get-Content runs/cli-20261209-103525-9968ae/output/reports/pkgs_core_src_isValid_index.ts_isValid-1f</span></div>
+  <div class="row" data-t="12.485" data-row="1" data-cmd="1"><span class="ri">7d665306b2.parity.md | Select-String -SimpleMatch 1e21 -Context 0,5</span></div>
+  <div class="row" data-t="13.845" data-row="2"><span class="ri"> </span></div>
+  <div class="row" data-t="13.846" data-row="3" data-key="input" data-rows="1"><span class="ri">&gt; - Input: `({&quot;t&quot;:&quot;float&quot;,&quot;v&quot;:<span class="hl hl-bad" data-hl="e21">&quot;1e21&quot;</span>})`</span></div>
+  <div class="row" data-t="13.846" data-row="4"><span class="ri">  - Origin: Generated_Input</span></div>
+  <div class="row" data-t="13.846" data-row="5"><span class="ri">  - Zone / locale: UTC / en-US</span></div>
+  <div class="row" data-t="13.846" data-row="6"><span class="ri">  - Fields that differ: value</span></div>
+  <div class="row" data-t="13.846" data-row="7" data-key="source" data-rows="1"><span class="ri">  - Source: `return {&quot;t&quot;:&quot;bool&quot;,<span class="hl hl-ok" data-hl="src-false">&quot;v&quot;:false</span>}`</span></div>
+  <div class="row" data-t="13.846" data-row="8" data-key="target" data-rows="1"><span class="ri">  - Target: `return {&quot;t&quot;:&quot;bool&quot;,<span class="hl hl-bad" data-hl="dst-true">&quot;v&quot;:true</span>}`</span></div>
+  <div class="row" data-t="13.847" data-row="9"><span class="ri"> </span></div>
+  <div class="row" data-t="13.847" data-row="10"><span class="ri"> </span></div>
+</div>
+<!-- @gen:end -->
+            </div>
+          </div>
+        </div>
+        <div id="catch-flash"></div>
+        <div id="catch-div" data-layout-allow-occlusion data-layout-allow-overlap class="ct-card"><div class="n" id="catch-n">10<!--@video-d-divergences--></div><div class="l">divergences in 118<!--@video-d-replayed--> recorded cases</div></div>
+        <div id="catch-src" data-layout-allow-occlusion data-layout-allow-overlap class="ct-card"><div class="k">TypeScript source</div><div class="n">false</div></div>
+        <div id="catch-dst" data-layout-allow-occlusion data-layout-allow-overlap class="ct-card"><div class="k">Go port</div><div class="n">true</div></div>
+      </div>
+    </div>
+    <div class="scrim scrim-top" data-layout-ignore></div>
+    <div class="scrim scrim-bot" data-layout-ignore></div>
+    <!-- @gen:speed-d -->
+<div id="d-speed-1" data-layout-allow-overlap class="speed clip" data-start="5.7" data-duration="2.585" data-track-index="3">4× speed</div>
+<!-- @gen:end -->
+    <div id="catch-run-1" data-layout-allow-overlap class="runchip clip" data-start="0.2" data-duration="4.1" data-track-index="4"><span>run</span>run-mxendsfx-d594f5</div>
+    <div id="catch-run-2" data-layout-allow-overlap class="runchip clip" data-start="4.5" data-duration="15" data-track-index="4"><span>run</span>cli-20261209-103525-9968ae</div>
+    <div id="catch-cap-1" data-layout-allow-overlap class="cap clip" data-start="0.2" data-duration="4.3" data-track-index="5">This older Go port of isValid passed all 5<!--@gif-run-mxendsfx-d594f5-tests-passed--> of its own Go tests.</div>
+    <div id="catch-cap-2" data-layout-allow-overlap class="cap clip" data-start="4.5" data-duration="7.95" data-track-index="5">The parity gate replays 118<!--@video-d-replayed--> recorded cases on it and fails it: <b>10<!--@video-d-divergences--> divergences</b>.</div>
+    <div id="catch-cap-3" data-layout-allow-overlap class="cap clip" data-start="12.45" data-duration="7.05" data-track-index="5">For the input <b>1e21</b>, TypeScript isValid returns false and the Go port returns true. JavaScript dates end at 8.64e15 ms.</div>
+  </div>
+  <!-- @gen:lib -->
+<script>
+// Shared terminal helpers for the film scenes (injected by demo/tools/build-film.mjs).
+// Everything is computed from data attributes and fixed geometry, never from
+// layout or clock time, so every frame renders the same on every seek.
+window.TwinTerm = function (root, opts) {
+  opts = opts || {};
+  var G = { x: 110, y: 96, chrome: 46, padX: 40, padTop: 18, LH: 37, CW: 15.6, visible: 20 };
+  var stage = root.querySelector(".stage");
+  var pages = Array.prototype.slice.call(root.querySelectorAll(".page"));
+  var freezes = opts.freezes || []; // [[start, end]] in which autoscroll waits
+  var scrolls = pages.map(function () { return [{ t: 0, y: 0 }]; });
+
+  function frozen(t) {
+    for (var i = 0; i < freezes.length; i++) if (t >= freezes[i][0] && t < freezes[i][1]) return freezes[i][1];
+    return null;
+  }
+
+  function scrollAt(pi, t) {
+    var y = 0;
+    scrolls[pi].forEach(function (s) { if (s.t <= t) y = s.y; });
+    return y;
+  }
+
+  function key(name) {
+    var el = root.querySelector('[data-key="' + name + '"]');
+    if (!el) throw new Error("no key row " + name);
+    var page = el.closest(".page");
+    return { el: el, page: +page.dataset.page, row: +el.dataset.row, rows: +el.dataset.rows, t: +el.dataset.t };
+  }
+
+  function rowsOf(pi, from, count) {
+    return Array.prototype.slice.call(pages[pi].querySelectorAll(".row")).filter(function (r) {
+      var n = +r.dataset.row;
+      return n >= from && n < from + count;
+    });
+  }
+
+  function build(tl) {
+    tl.set(stage, { x: 0, y: 0, scale: 1, transformOrigin: "0 0" }, 0);
+    pages.forEach(function (p, pi) {
+      var t0 = +p.dataset.t0;
+      var next = pages[pi + 1];
+      if (pi > 0) tl.fromTo(p, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, t0);
+      if (next) tl.to(p, { autoAlpha: 0, duration: 0.01 }, +next.dataset.t0 - 0.01);
+      tl.set(p, { y: 0 }, 0);
+      var rows = Array.prototype.slice.call(p.querySelectorAll(".row"));
+      rows.forEach(function (r) {
+        var t = +r.dataset.t;
+        if (r.dataset.cmd !== undefined) {
+          tl.fromTo(r, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.32, ease: "power2.out" }, t + 0.12 * +r.dataset.cmd);
+        } else {
+          tl.fromTo(r, { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, t);
+        }
+      });
+      // autoscroll: keep the newest row inside the window
+      var times = rows.map(function (r) { return +r.dataset.t; }).filter(function (t, i, a) { return a.indexOf(t) === i; }).sort(function (a, b) { return a - b; });
+      var cur = 0;
+      var pending = null;
+      function apply(at, need) {
+        if (need <= cur) return;
+        cur = need;
+        tl.to(p, { y: -need * G.LH, duration: 0.22, ease: "power2.out" }, at);
+        scrolls[pi].push({ t: at + 0.22, y: -need * G.LH });
+      }
+      times.forEach(function (t) {
+        var maxRow = 0;
+        rows.forEach(function (r) { if (+r.dataset.t <= t) maxRow = Math.max(maxRow, +r.dataset.row); });
+        var need = Math.max(0, maxRow + 1 - G.visible);
+        var f = frozen(t);
+        if (f !== null) pending = { at: f, need: Math.max(need, pending ? pending.need : 0) };
+        else {
+          if (pending && pending.at <= t) { apply(pending.at, pending.need); pending = null; }
+          apply(t, need);
+        }
+      });
+      if (pending) apply(pending.at, pending.need);
+    });
+  }
+
+  /** Camera move so that rows [row, row+rows) and columns [col0, col1) sit at (cx, cy) of the frame. */
+  function focus(tl, at, dur, o) {
+    var s = o.scale || 1;
+    var px = G.x + G.padX + ((o.col0 + o.col1) / 2) * G.CW;
+    var py = G.y + G.chrome + G.padTop + (o.row + (o.rows || 1) / 2) * G.LH + scrollAt(o.page || 0, at + dur);
+    var cx = o.cx === undefined ? 960 : o.cx;
+    var cy = o.cy === undefined ? 520 : o.cy;
+    tl.to(stage, { x: cx - s * px, y: cy - s * py, scale: s, duration: dur, ease: o.ease || "power2.inOut" }, at);
+  }
+
+  function wide(tl, at, dur, ease) {
+    tl.to(stage, { x: 0, y: 0, scale: 1, duration: dur, ease: ease || "power2.inOut" }, at);
+  }
+
+  /** Dim every row of a page except the kept ones, then restore. */
+  function dim(tl, at, until, pi, keep, amount) {
+    var others = Array.prototype.slice.call(pages[pi].querySelectorAll(".row")).filter(function (r) { return keep.indexOf(+r.dataset.row) < 0; }).map(function (r) { return r.firstElementChild; });
+    tl.fromTo(others, { opacity: 1 }, { opacity: amount === undefined ? 0.28 : amount, duration: 0.35, ease: "power2.out", immediateRender: false }, at);
+    tl.to(others, { opacity: 1, duration: 0.3, ease: "power2.inOut" }, until);
+  }
+
+  function mark(tl, at, selector, stagger) {
+    var els = root.querySelectorAll(selector);
+    tl.fromTo(els, { backgroundSize: "0% 86%" }, { backgroundSize: "100% 86%", duration: 0.4, ease: "power3.out", stagger: stagger || 0.2, immediateRender: false }, at);
+  }
+
+  /** Count-up rows, one text value per frame (deterministic on any seek). */
+  function count(tl, at, el, from, to, dur, fmt) {
+    fmt = fmt || function (v) { return String(Math.round(v)); };
+    var frames = Math.max(1, Math.round(dur * 30));
+    var ease = gsap.parseEase("power2.out");
+    tl.set(el, { textContent: fmt(from) }, 0);
+    for (var f = 0; f <= frames; f++) tl.set(el, { textContent: fmt(from + (to - from) * ease(f / frames)) }, at + (dur * f) / frames);
+  }
+
+  return { G: G, key: key, rowsOf: rowsOf, build: build, focus: focus, wide: wide, dim: dim, mark: mark, count: count, scrollAt: scrollAt };
+};
+</script>
+<!-- @gen:end -->
+  <script>
+    (function () {
+      var root = document.getElementById("catch-cam");
+      var T = window.TwinTerm(root, {});
+      var tl = gsap.timeline({ paused: true });
+      T.build(tl);
+
+      // the older port and its passing tests
+      tl.fromTo("#catch-title .w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power3.out", stagger: 0.08 }, 0.2);
+      tl.fromTo("#catch-sub", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.75);
+      tl.fromTo("#catch-tests", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.8);
+      tl.fromTo("#catch-tests .t", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.18, ease: "power3.out", stagger: 0.22 }, 1.2);
+      tl.fromTo("#catch-badge", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 2.6);
+      tl.to("#catch-intro", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.35, ease: "power3.in" }, 3.85);
+      tl.fromTo("#catch-whip", { opacity: 0, scale: 0.94, filter: "blur(10px)", transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 4.0);
+
+      // the gate fails it
+      var v = T.key("verdict");
+      tl.to("#catch-cam .win", { borderColor: "#ff7a96", boxShadow: "0 0 0 2px rgba(255,122,150,0.5), 0 40px 120px rgba(255,60,100,0.25)", duration: 0.25 }, v.t);
+      tl.fromTo("#catch-flash", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out" }, v.t);
+      tl.to("#catch-flash", { opacity: 0.35, duration: 0.8, ease: "power2.out" }, v.t + 0.15);
+      T.focus(tl, v.t + 0.15, 0.6, { row: v.row, rows: 3, col0: 0, col1: 40, scale: 1.8, cy: 330 });
+      T.mark(tl, v.t + 0.7, '#catch-cam [data-hl="failed"]');
+      T.mark(tl, v.t + 0.95, '#catch-cam [data-hl="ten"]');
+      T.dim(tl, v.t + 0.3, 11.95, 0, [v.row, v.row + 1, v.row + 2]);
+      tl.fromTo("#catch-div", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, v.t + 1.0);
+      T.count(tl, v.t + 1.1, document.getElementById("catch-n"), 0, 10, 0.9);
+      tl.to("#catch-div", { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, 11.9);
+      T.wide(tl, 11.95, 0.5);
+
+      // the input 1e21
+      var inp = T.key("input");
+      T.focus(tl, inp.t + 0.1, 0.6, { page: 1, row: inp.row, col0: 0, col1: 40, scale: 1.8, cy: 400 });
+      T.mark(tl, inp.t + 0.65, '#catch-cam [data-hl="e21"]');
+      var src = T.key("source");
+      T.focus(tl, 15.6, 0.7, { page: 1, row: src.row, rows: 2, col0: 0, col1: 40, scale: 1.8, cy: 330 });
+      T.mark(tl, 16.2, '#catch-cam [data-hl="src-false"]');
+      T.mark(tl, 16.55, '#catch-cam [data-hl="dst-true"]');
+      tl.fromTo("#catch-src", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 16.3);
+      tl.fromTo("#catch-dst", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 16.7);
+
+      // settle back to the window, then blur the content out (the window stays)
+      tl.to(["#catch-src", "#catch-dst"], { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, 18.55);
+      tl.to("#catch-flash", { opacity: 0, duration: 0.4 }, 18.55);
+      tl.to("#catch-cam .win", { borderColor: "#34323f", boxShadow: "0 40px 120px rgba(0,0,0,0.45)", duration: 0.4 }, 18.6);
+      T.wide(tl, 18.6, 0.55);
+      tl.to("#catch-cam .body", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 19.25);
+      window.__timelines["catch"] = tl;
+    })();
+  </script>
+</template>

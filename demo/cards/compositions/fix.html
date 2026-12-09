@@ -1,0 +1,238 @@
+<template>
+  <!-- @gen:style -->
+<style>
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-var.woff2") format("woff2"); font-weight: 100 800; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; overflow: hidden; color: #ece9f3; font-family: "Inter", sans-serif; }
+#root .ground { position: absolute; inset: 0; background: radial-gradient(1200px 700px at 78% 8%, rgba(187, 156, 255, 0.10), transparent 60%), radial-gradient(1000px 640px at 12% 100%, rgba(255, 128, 217, 0.08), transparent 60%), #16151c; }
+#root .stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#root .win { position: absolute; left: 110px; top: 96px; width: 1700px; height: 848px; border-radius: 16px; background: #1d1b25; border: 2px solid #34323f; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.45); overflow: hidden; }
+#root .chrome { position: absolute; left: 0; top: 0; right: 0; height: 46px; background: #23212c; border-bottom: 1px solid #34323f; display: flex; align-items: center; padding-left: 22px; gap: 10px; }
+#root .chrome i { width: 14px; height: 14px; border-radius: 50%; background: #3d3a4a; display: block; }
+#root .chrome .wt { position: absolute; left: 0; right: 0; text-align: center; font: 500 28px "JetBrains Mono", monospace; color: #a2a0ad; }
+#root .body { position: absolute; left: 40px; top: 64px; width: 1620px; height: 766px; overflow: hidden; }
+#root .page { position: absolute; left: 0; top: 0; width: 1620px; }
+#root .row { height: 37px; line-height: 37px; font: 400 26px/37px "JetBrains Mono", monospace; white-space: pre; color: #d9d6e2; }
+#root .row .b { font-weight: 700; }
+#root .c-pink { color: #ff80d9; }
+#root .c-purple { color: #bb9cff; }
+#root .c-ok { color: #5be0a4; }
+#root .c-bad { color: #ff7a96; }
+#root .c-muted { color: #8d8a99; }
+#root .hl { background-image: linear-gradient(var(--hl, rgba(255, 128, 217, 0.30)), var(--hl, rgba(255, 128, 217, 0.30))); background-repeat: no-repeat; background-position: 0 50%; background-size: 0% 86%; border-radius: 4px; }
+#root .hl-ok { --hl: rgba(91, 224, 164, 0.26); }
+#root .hl-bad { --hl: rgba(255, 92, 128, 0.42); }
+#root .speed { position: absolute; left: 110px; top: 28px; font: 700 28px "JetBrains Mono", monospace; color: #16151c; background: #ff80d9; padding: 5px 14px; border-radius: 8px; z-index: 20; }
+#root .runchip { position: absolute; right: 110px; top: 28px; font: 700 28px "JetBrains Mono", monospace; color: #bb9cff; padding: 4px 14px; border: 2px solid #bb9cff; border-radius: 8px; z-index: 20; background: #16151c; }
+#root .runchip span { color: #a2a0ad; font-weight: 400; margin-right: 10px; }
+#root .cap { position: absolute; left: 110px; top: 966px; width: 1700px; height: 90px; font: 500 31px/1.3 "Inter", sans-serif; color: #ece9f3; z-index: 20; }
+#root .cap b { color: #ff80d9; font-weight: 700; }
+#root .card { position: absolute; background: #23212c; border: 2px solid #3d3a4a; border-radius: 16px; padding: 22px 28px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); z-index: 15; }
+#root .card .k { font: 600 28px "JetBrains Mono", monospace; color: #a2a0ad; letter-spacing: 0.04em; text-transform: uppercase; }
+#root .card .v { font: 700 34px "JetBrains Mono", monospace; color: #ece9f3; margin-top: 8px; white-space: nowrap; }
+#root .num { font-variant-numeric: tabular-nums; }
+
+#root .scrim { position: absolute; left: 0; width: 1920px; z-index: 18; pointer-events: none; }
+#root .scrim-top { top: 0; height: 90px; background: linear-gradient(#16151c 40%, rgba(22, 21, 28, 0)); }
+#root .scrim-bot { top: 930px; height: 150px; background: linear-gradient(rgba(22, 21, 28, 0), #16151c 32%); }
+</style>
+<!-- @gen:end -->
+  <style>
+    #fix-flood { position: absolute; inset: 0; background: #1f3b33; opacity: 0; z-index: 30; }
+    #fix-runtag { position: absolute; left: 360px; width: 1200px; top: 790px; text-align: center; background: #23212c; border: 2px solid #3d3a4a; border-radius: 14px; padding: 18px 24px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); font: 600 28px "JetBrains Mono", monospace; color: #a2a0ad; opacity: 0; z-index: 15; }
+    #fix-runtag b { color: #bb9cff; }
+  </style>
+  <div id="root" data-composition-id="fix" data-width="1920" data-height="1080">
+    <div class="ground"></div>
+    <div id="fix-cam" class="clip" data-start="0" data-duration="11" data-track-index="0">
+      <div class="stage" data-layout-allow-overflow>
+        <div class="win">
+          <div class="chrome"><i></i><i></i><i></i><span class="wt">twinport gate · the Go port Codex made</span></div>
+          <div class="body">
+            <!-- @gen:term-e -->
+<div class="page" id="e-p0" data-page="0" data-t0="0.4">
+  <div class="row" data-t="0.4" data-row="0" data-cmd="0" data-key="gate-cmd" data-rows="4"><span class="ri"><span class="c-pink b">$</span> twinport gate --pair &quot;typescript-&gt;go&quot; --unit &quot;pkgs/core/src/isValid/index.ts#isValid&quot; --repo vendor/</span></div>
+  <div class="row" data-t="0.4" data-row="1" data-cmd="1"><span class="ri">date-fns --trace docs/evidence/pairs/ts-go/isValid/legacy-port-caught/pkgs_core_src_isValid_index.ts_i</span></div>
+  <div class="row" data-t="0.4" data-row="2" data-cmd="2"><span class="ri">sValid-1f7d665306b2.trace --port-dir runs/cli-20261209-103206-0723bd/output/port --budget 100 --runs-d</span></div>
+  <div class="row" data-t="0.4" data-row="3" data-cmd="3"><span class="ri">ir runs --approve</span></div>
+  <div class="row" data-t="4.116" data-row="4"><span class="ri">unit: pkgs/core/src/isValid/index.ts#isValid</span></div>
+  <div class="row" data-t="4.116" data-row="5" data-key="verdict" data-rows="1"><span class="ri"><span class="c-ok b hl hl-ok" data-hl="parity">verdict: parity</span></span></div>
+  <div class="row" data-t="4.116" data-row="6"><span class="ri">reason: 118 Case runs replayed with zero Divergences</span></div>
+  <div class="row" data-t="4.116" data-row="7"><span class="ri"><span class="c-ok b hl hl-ok" data-hl="zero">divergences: 0</span></span></div>
+  <div class="row" data-t="4.116" data-row="8" data-key="report" data-rows="2"><span class="ri">report: runs\<span class="c-purple b hl" data-hl="runid">cli-20261209-103535-1c5aee</span>\output\reports\pkgs_core_src_isValid_index.ts_isValid-1f7d6653</span></div>
+  <div class="row" data-t="4.116" data-row="9"><span class="ri">06b2.parity.json</span></div>
+  <div class="row" data-t="4.116" data-row="10"><span class="ri">report (markdown): runs\<span class="c-purple b hl" data-hl="runid">cli-20261209-103535-1c5aee</span>\output\reports\pkgs_core_src_isValid_index.ts_isVal</span></div>
+  <div class="row" data-t="4.116" data-row="11"><span class="ri">id-1f7d665306b2.parity.md</span></div>
+  <div class="row" data-t="4.116" data-row="12"><span class="ri">trace: docs\evidence\pairs\ts-go\isValid\legacy-port-caught\pkgs_core_src_isValid_index.ts_isValid-1f7</span></div>
+  <div class="row" data-t="4.116" data-row="13"><span class="ri">d665306b2.trace</span></div>
+  <div class="row" data-t="4.116" data-row="14"><span class="ri">cost ledger: runs\<span class="c-purple b hl" data-hl="runid">cli-20261209-103535-1c5aee</span>\output\cost-ledger.json</span></div>
+  <div class="row" data-t="4.116" data-row="15"><span class="ri">audit log: runs\<span class="c-purple b hl" data-hl="runid">cli-20261209-103535-1c5aee</span>\audit.jsonl</span></div>
+  <div class="row" data-t="4.116" data-row="16"><span class="ri">patch: runs\<span class="c-purple b hl" data-hl="runid">cli-20261209-103535-1c5aee</span>\output\patches\pkgs_core_src_isValid_index.ts_isValid-1f7d66530</span></div>
+  <div class="row" data-t="4.116" data-row="17"><span class="ri">6b2\changes.patch</span></div>
+  <div class="row" data-t="4.116" data-row="18"><span class="ri">pull-request body: runs\<span class="c-purple b hl" data-hl="runid">cli-20261209-103535-1c5aee</span>\output\patches\pkgs_core_src_isValid_index.ts_isVal</span></div>
+  <div class="row" data-t="4.116" data-row="19"><span class="ri">id-1f7d665306b2\pr-body.md</span></div>
+</div>
+<!-- @gen:end -->
+          </div>
+        </div>
+      </div>
+      <div id="fix-runtag" data-layout-allow-occlusion data-layout-allow-overlap>run id <b>cli-20261209-103535-1c5aee</b>, report and audit log in docs/evidence/demo-video/</div>
+      <div id="fix-flood"></div>
+    </div>
+    <div class="scrim scrim-top" data-layout-ignore></div>
+    <div class="scrim scrim-bot" data-layout-ignore></div>
+    <!-- @gen:speed-e -->
+<div id="e-speed-1" data-layout-allow-overlap class="speed clip" data-start="1.6" data-duration="2.529" data-track-index="3">4× speed</div>
+<!-- @gen:end -->
+    <div id="fix-run" data-layout-allow-overlap class="runchip clip" data-start="0.2" data-duration="10.3" data-track-index="4"><span>run</span>cli-20261209-103535-1c5aee</div>
+    <div id="fix-cap-1" data-layout-allow-overlap class="cap clip" data-start="0.2" data-duration="3.9" data-track-index="5">Back to the Go port Codex made. The gate replays the same recorded cases on it.</div>
+    <div id="fix-cap-2" data-layout-allow-overlap class="cap clip" data-start="4.1" data-duration="6.4" data-track-index="5">The same 118<!--@video-e-replayed--> cases give verdict <b>parity</b>, 0<!--@video-e-divergences--> divergences.</div>
+  </div>
+  <!-- @gen:lib -->
+<script>
+// Shared terminal helpers for the film scenes (injected by demo/tools/build-film.mjs).
+// Everything is computed from data attributes and fixed geometry, never from
+// layout or clock time, so every frame renders the same on every seek.
+window.TwinTerm = function (root, opts) {
+  opts = opts || {};
+  var G = { x: 110, y: 96, chrome: 46, padX: 40, padTop: 18, LH: 37, CW: 15.6, visible: 20 };
+  var stage = root.querySelector(".stage");
+  var pages = Array.prototype.slice.call(root.querySelectorAll(".page"));
+  var freezes = opts.freezes || []; // [[start, end]] in which autoscroll waits
+  var scrolls = pages.map(function () { return [{ t: 0, y: 0 }]; });
+
+  function frozen(t) {
+    for (var i = 0; i < freezes.length; i++) if (t >= freezes[i][0] && t < freezes[i][1]) return freezes[i][1];
+    return null;
+  }
+
+  function scrollAt(pi, t) {
+    var y = 0;
+    scrolls[pi].forEach(function (s) { if (s.t <= t) y = s.y; });
+    return y;
+  }
+
+  function key(name) {
+    var el = root.querySelector('[data-key="' + name + '"]');
+    if (!el) throw new Error("no key row " + name);
+    var page = el.closest(".page");
+    return { el: el, page: +page.dataset.page, row: +el.dataset.row, rows: +el.dataset.rows, t: +el.dataset.t };
+  }
+
+  function rowsOf(pi, from, count) {
+    return Array.prototype.slice.call(pages[pi].querySelectorAll(".row")).filter(function (r) {
+      var n = +r.dataset.row;
+      return n >= from && n < from + count;
+    });
+  }
+
+  function build(tl) {
+    tl.set(stage, { x: 0, y: 0, scale: 1, transformOrigin: "0 0" }, 0);
+    pages.forEach(function (p, pi) {
+      var t0 = +p.dataset.t0;
+      var next = pages[pi + 1];
+      if (pi > 0) tl.fromTo(p, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, t0);
+      if (next) tl.to(p, { autoAlpha: 0, duration: 0.01 }, +next.dataset.t0 - 0.01);
+      tl.set(p, { y: 0 }, 0);
+      var rows = Array.prototype.slice.call(p.querySelectorAll(".row"));
+      rows.forEach(function (r) {
+        var t = +r.dataset.t;
+        if (r.dataset.cmd !== undefined) {
+          tl.fromTo(r, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.32, ease: "power2.out" }, t + 0.12 * +r.dataset.cmd);
+        } else {
+          tl.fromTo(r, { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, t);
+        }
+      });
+      // autoscroll: keep the newest row inside the window
+      var times = rows.map(function (r) { return +r.dataset.t; }).filter(function (t, i, a) { return a.indexOf(t) === i; }).sort(function (a, b) { return a - b; });
+      var cur = 0;
+      var pending = null;
+      function apply(at, need) {
+        if (need <= cur) return;
+        cur = need;
+        tl.to(p, { y: -need * G.LH, duration: 0.22, ease: "power2.out" }, at);
+        scrolls[pi].push({ t: at + 0.22, y: -need * G.LH });
+      }
+      times.forEach(function (t) {
+        var maxRow = 0;
+        rows.forEach(function (r) { if (+r.dataset.t <= t) maxRow = Math.max(maxRow, +r.dataset.row); });
+        var need = Math.max(0, maxRow + 1 - G.visible);
+        var f = frozen(t);
+        if (f !== null) pending = { at: f, need: Math.max(need, pending ? pending.need : 0) };
+        else {
+          if (pending && pending.at <= t) { apply(pending.at, pending.need); pending = null; }
+          apply(t, need);
+        }
+      });
+      if (pending) apply(pending.at, pending.need);
+    });
+  }
+
+  /** Camera move so that rows [row, row+rows) and columns [col0, col1) sit at (cx, cy) of the frame. */
+  function focus(tl, at, dur, o) {
+    var s = o.scale || 1;
+    var px = G.x + G.padX + ((o.col0 + o.col1) / 2) * G.CW;
+    var py = G.y + G.chrome + G.padTop + (o.row + (o.rows || 1) / 2) * G.LH + scrollAt(o.page || 0, at + dur);
+    var cx = o.cx === undefined ? 960 : o.cx;
+    var cy = o.cy === undefined ? 520 : o.cy;
+    tl.to(stage, { x: cx - s * px, y: cy - s * py, scale: s, duration: dur, ease: o.ease || "power2.inOut" }, at);
+  }
+
+  function wide(tl, at, dur, ease) {
+    tl.to(stage, { x: 0, y: 0, scale: 1, duration: dur, ease: ease || "power2.inOut" }, at);
+  }
+
+  /** Dim every row of a page except the kept ones, then restore. */
+  function dim(tl, at, until, pi, keep, amount) {
+    var others = Array.prototype.slice.call(pages[pi].querySelectorAll(".row")).filter(function (r) { return keep.indexOf(+r.dataset.row) < 0; }).map(function (r) { return r.firstElementChild; });
+    tl.fromTo(others, { opacity: 1 }, { opacity: amount === undefined ? 0.28 : amount, duration: 0.35, ease: "power2.out", immediateRender: false }, at);
+    tl.to(others, { opacity: 1, duration: 0.3, ease: "power2.inOut" }, until);
+  }
+
+  function mark(tl, at, selector, stagger) {
+    var els = root.querySelectorAll(selector);
+    tl.fromTo(els, { backgroundSize: "0% 86%" }, { backgroundSize: "100% 86%", duration: 0.4, ease: "power3.out", stagger: stagger || 0.2, immediateRender: false }, at);
+  }
+
+  /** Count-up rows, one text value per frame (deterministic on any seek). */
+  function count(tl, at, el, from, to, dur, fmt) {
+    fmt = fmt || function (v) { return String(Math.round(v)); };
+    var frames = Math.max(1, Math.round(dur * 30));
+    var ease = gsap.parseEase("power2.out");
+    tl.set(el, { textContent: fmt(from) }, 0);
+    for (var f = 0; f <= frames; f++) tl.set(el, { textContent: fmt(from + (to - from) * ease(f / frames)) }, at + (dur * f) / frames);
+  }
+
+  return { G: G, key: key, rowsOf: rowsOf, build: build, focus: focus, wide: wide, dim: dim, mark: mark, count: count, scrollAt: scrollAt };
+};
+</script>
+<!-- @gen:end -->
+  <script>
+    (function () {
+      var root = document.getElementById("fix-cam");
+      var T = window.TwinTerm(root, {});
+      var tl = gsap.timeline({ paused: true });
+      T.build(tl);
+      tl.fromTo("#fix-cam .chrome .wt", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0.05);
+
+      var v = T.key("verdict");
+      tl.to("#fix-cam .win", { borderColor: "#5be0a4", boxShadow: "0 0 0 2px rgba(91,224,164,0.4), 0 40px 120px rgba(60,200,140,0.18)", duration: 0.3 }, v.t);
+      T.focus(tl, v.t + 0.15, 0.6, { row: v.row, rows: 3, col0: 0, col1: 54, scale: 1.9, cy: 470 });
+      T.mark(tl, v.t + 0.7, '#fix-cam [data-hl="parity"]');
+      T.mark(tl, v.t + 0.95, '#fix-cam [data-hl="zero"]');
+
+      // the run id, held on screen
+      var rep = T.key("report");
+      T.focus(tl, 6.3, 0.6, { row: rep.row, col0: 0, col1: 52, scale: 1.8, cy: 470 });
+      T.mark(tl, 6.85, '#fix-cam [data-key="report"] [data-hl="runid"]');
+      tl.fromTo("#fix-runtag", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 7.0);
+      tl.to("#fix-runtag", { opacity: 0, duration: 0.2 }, 9.35);
+
+      // back to "parity", then zoom through it into the results
+      T.focus(tl, 9.4, 0.6, { row: v.row, col0: 9, col1: 15, scale: 2.4, cy: 520 });
+      T.focus(tl, 10.2, 0.72, { row: v.row, col0: 11.5, col1: 13.5, scale: 30, cy: 540, ease: "power3.in" });
+      tl.fromTo("#fix-flood", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.in" }, 10.62);
+      window.__timelines["fix"] = tl;
+    })();
+  </script>
+</template>
