@@ -1,0 +1,59 @@
+{
+  "commit": "46c6b7d77193036e708ab672f61d8ece6c8438a9",
+  "environment": "preview",
+  "branch": "twinport-preview",
+  "wranglerUrl": "https://f9592fac.twinport.pages.dev",
+  "alias": "https://twinport-preview.twinport.pages.dev",
+  "headersBaseline": "9860492",
+  "initialTlsRetries": 3,
+  "responses": [
+    {
+      "url": "https://f9592fac.twinport.pages.dev/",
+      "status": 200,
+      "location": null,
+      "checkedAt": "2026-12-09T07:49:19Z",
+      "headers": {
+        "Content-Security-Policy": "default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+        "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "url": "https://f9592fac.twinport.pages.dev/docs/getting-started/",
+      "status": 200,
+      "location": null,
+      "checkedAt": "2026-12-09T07:49:19Z",
+      "headers": {
+        "Content-Security-Policy": "default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+        "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "url": "https://f9592fac.twinport.pages.dev/docs/benchmark/",
+      "status": 200,
+      "location": null,
+      "checkedAt": "2026-12-09T07:49:19Z",
+      "headers": {
+        "Content-Security-Policy": "default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+        "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "url": "https://verifiable-migration-agent.pages.dev/",
+      "status": 200,
+      "location": null,
+      "checkedAt": "2026-12-09T07:49:19Z",
+      "headers": {
+        "Content-Security-Policy": "default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+        "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Twinport layout comparison
 
-Captured on 2026-12-09 in Microsoft Edge 158.0.4370.61 using Playwright and a localhost build. The dark captures use a fresh browser context with a light system preference. The light captures use the theme button and keep that choice across navigation.
+Captured on 2026-12-09 in Microsoft Edge 158.0.4370.61 using Playwright and the Cloudflare preview at commit `46c6b7d`. The deployed content security policy matches the submission baseline. The browser requested no web fonts. The dark captures use a fresh browser context with a light system preference. The light captures use the theme button and keep that choice across navigation.
 
 | Viewport | Twinport homepage | Design reference homepage | Twinport docs | Design reference docs |
 | --- | --- | --- | --- | --- |

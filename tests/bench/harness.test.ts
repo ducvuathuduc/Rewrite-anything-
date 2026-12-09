@@ -5,7 +5,7 @@ import { join } from "node:path";
 import type { ModelPrice, OwnerApproval } from "../../src/bench/approval.js";
 import { armDifferences, inspectArm } from "../../src/bench/arm-check.js";
 import type { CodexRunResult, RunCodexOptions } from "../../src/bench/codex-driver.js";
-import { requireBenchmarkMeasurements, runApprovedBenchmark, runBenchmark, type HarnessOptions } from "../../src/bench/harness.js";
+import { assertNoLiveCodexForBenchmark, requireBenchmarkMeasurements, runApprovedBenchmark, runBenchmark, type HarnessOptions } from "../../src/bench/harness.js";
 import type { RunRecord } from "../../src/bench/run-record.js";
 import type { BenchmarkTask } from "../../src/bench/task-set.js";
 
@@ -58,6 +58,17 @@ function setup() {
 }
 
 describe("benchmark harness", () => {
+  it("refuses to reserve a run when the vault would detect another Codex process", async () => {
+    const f = setup();
+    const beforeStart = () => assertNoLiveCodexForBenchmark(() => [{
+      pid: process.pid + 1, name: "codex.exe", commandLine: "codex exec synthetic",
+    }]);
+    await expect(runBenchmark({ ...f.options, beforeStart })).rejects.toThrow(/scoring.*Codex CLI process/i);
+    expect(f.records.size).toBe(0);
+    expect(f.run).not.toHaveBeenCalled();
+    expect(() => assertNoLiveCodexForBenchmark(() => [{ pid: process.pid, name: "node", commandLine: "" }])).not.toThrow();
+  });
+
   it("requires runnable source tests for each selected task and a Toolkit report collector", () => {
     const tasks = [task("first"), task("second")];
     const run = async () => 1;

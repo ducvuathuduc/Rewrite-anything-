@@ -1,7 +1,8 @@
 import { spawnSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
-import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
+import { createDefaultRegistry } from "../adapters/index.js";
 import { approvalMatches, validateOwnerApproval, validatePriceTable, type DriverConfig, type ModelPrice, type OwnerApproval, type PriceTable } from "./approval.js";
 import { armDifferences, inspectArm, skillsAt, type ArmEntry } from "./arm-check.js";
 import {
@@ -9,7 +10,8 @@ import {
   type Arm, type ArmHome, type CodexRunResult, type RunCodexOptions,
 } from "./codex-driver.js";
 import { benchPaths, fileDigest, fixtureFile, heldOutSeedProblem, isInside, parseManifest, privateLocationProblems } from "./held-out.js";
-import { HELDOUT_KEY_ENV, openTrace, parseHeldOutKey, readEnvFileValue } from "./held-out-vault.js";
+import { HELDOUT_KEY_ENV, liveCodexProcesses, openTrace, parseHeldOutKey, readEnvFileValue, type ProcessLister } from "./held-out-vault.js";
+import { SOURCE_TESTS_PATH, collectToolkitGateReports, parseSourceTests, runPortedSourceTests } from "./measurements.js";
 import { estimatedCost, readRunRecords, saveRunRecord, type RunRecord } from "./run-record.js";
 import { SCORER_VERSION, portPresent, scoreRun, type ScoreRecord, type ToolkitGateReport } from "./scorer.js";
 import { formatError, isLicenceFileName, licenceMatches, symbolInSource, validateTaskSet, type BenchmarkTask, type SplitName } from "./task-set.js";
@@ -23,6 +25,7 @@ export interface PreparedArm {
   armHome: ArmHome;
   transcriptDir?: string;
   inventoryProblem?: string;
+  gateRunsDir?: string;
 }
 
 export interface HarnessOptions {
@@ -40,6 +43,7 @@ export interface HarnessOptions {
   toolkitSkills?: readonly ArmEntry[];
   prepare: (task: BenchmarkTask, arm: Arm, repetition: number) => Promise<PreparedArm> | PreparedArm;
   run?: typeof runCodex;
+  beforeStart?: () => void;
   hasPort?: (prepared: PreparedArm) => boolean;
   score?: (record: RunRecord, task: BenchmarkTask, prepared: PreparedArm) => Promise<ScoreRecord>;
   save: (record: RunRecord) => void;
@@ -145,6 +149,7 @@ export async function runBenchmark(o: HarnessOptions): Promise<HarnessResult> {
         const time = now();
         const stop = stopReason(approval, prior, time);
         if (stop) return result(stop);
+        if (differences.length === 0) o.beforeStart?.();
         const prepared = arm === "baseline" ? baseline : toolkit;
         const seed = notStarted(o, task, arm, time);
         const record: RunRecord = {
@@ -206,7 +211,7 @@ export interface BenchmarkMeasurements {
   }>>;
   /** Returns the verified intermediate Toolkit reports for this run. An empty list means the collector observed no reports. */
   toolkitGateReports: (
-    task: BenchmarkTask, runId: string, snapshot: string,
+    task: BenchmarkTask, runId: string, snapshot: string, gateRunsDir: string,
   ) => Promise<readonly ToolkitGateReport[]>;
 }
 
@@ -221,6 +226,13 @@ export function requireBenchmarkMeasurements(
   if (typeof measurements?.toolkitGateReports !== "function") problems.push("Toolkit Gate reports collector missing");
   if (!measurements || problems.length > 0) throw new Error(`benchmark measurement inputs unavailable: ${problems.join(", ")}`);
   return measurements;
+}
+
+export function assertNoLiveCodexForBenchmark(list?: ProcessLister): void {
+  const active = liveCodexProcesses(list);
+  if (active.length === 0) return;
+  const processes = active.map(({ name, pid }) => `${name} (PID ${pid})`).join(", ");
+  throw new Error(`benchmark scoring requires every external Codex CLI process to exit. Active: ${processes}`);
 }
 
 const toolkitEntries: readonly ArmEntry[] = [
@@ -315,6 +327,7 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
   const paths = benchPaths();
   const recordsPath = join(paths.runs, "run-records.jsonl");
   if (Date.now() >= Date.parse(approval.mergeGateDeadline)) return { records: [], unpaired: [], stopped: "deadline", recordsPath };
+  assertNoLiveCodexForBenchmark();
 
   const command = resolveCodexCommand();
   const version = spawnSync(command.command, [...command.prefixArgs, "--version"], { encoding: "utf-8", windowsHide: true, timeout: 20_000 });
@@ -337,7 +350,10 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
   const tasks = validated.taskSet.tasks;
   const selected = tasks.filter(select);
   if (selected.length === 0) throw new Error("no benchmark tasks match the requested task and split");
-  const measurements = requireBenchmarkMeasurements(selected, o.measurements);
+  const sourceSuites = o.measurements === undefined
+    ? parseSourceTests(committed(root, head, SOURCE_TESTS_PATH, "source-test manifest"), selected)
+    : undefined;
+  const suppliedMeasurements = o.measurements && requireBenchmarkMeasurements(selected, o.measurements);
   const manifest = parseManifest(committed(root, head, "bench/held-out-manifest.json", "held-out manifest"));
   const seedProblem = heldOutSeedProblem(manifest.seed);
   if (seedProblem) throw new Error(seedProblem);
@@ -386,14 +402,15 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
     const staging = workspace = mkdtempSync(join(workspaceParent, "bench-"));
     const mcpEntry = join(root, "dist", "mcp", "main.js");
     if (!existsSync(mcpEntry)) throw new Error("built Twinport MCP entry is missing. Run npm run build");
-    const homes = {
-      baseline: writeArmConfig({ arm: "baseline", codexHome: join(staging, "baseline-home"), forbiddenRoots: [root], heldOutPaths: [paths.private] }),
-      toolkit: writeArmConfig({
-        arm: "toolkit", codexHome: join(staging, "toolkit-home"), forbiddenRoots: [root],
-        heldOutPaths: [paths.private],
-        toolkit: { marketplaceRoot: root, pluginId: "twinport@twinport", mcpName: "twinport", mcpCommand: process.execPath, mcpArgs: [mcpEntry] },
-      }),
-    };
+    const baselineHome = writeArmConfig({
+      arm: "baseline", codexHome: join(staging, "baseline-home"), forbiddenRoots: [root], heldOutPaths: [paths.private],
+    });
+    const marketplaceRoot = join(staging, "marketplace");
+    cpSync(join(root, ".agents", "plugins"), join(marketplaceRoot, ".agents", "plugins"), { recursive: true });
+    const bundledPlugin = join(marketplaceRoot, "plugins", "codex");
+    cpSync(join(root, "plugins", "codex"), bundledPlugin, { recursive: true });
+    // The benchmark registers the same server once with a run-local audit destination.
+    writeFileSync(join(bundledPlugin, ".mcp.json"), JSON.stringify({ mcpServers: {} }));
     const checkouts = new Map<string, string>();
     const checkoutProblems: string[] = [];
     for (const task of selected) {
@@ -408,6 +425,13 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
         const checkoutRoot = checkout;
         const sourceFile = join(checkoutRoot, task.file);
         if (!existsSync(sourceFile) || !symbolInSource(task.symbol, readFileSync(sourceFile, "utf8"))) throw new Error("source file or symbol is missing");
+        const suite = sourceSuites?.get(task.id);
+        if (suite) {
+          const testFile = realpathSync(join(checkoutRoot, suite.sourceFile));
+          if (!isInside(realpathSync(checkoutRoot), testFile)) throw new Error("test file lies outside the pinned checkout");
+          const lines = readFileSync(testFile, "utf8").split(/\r?\n/);
+          if (suite.tests.some(({ line }) => !lines[line - 1]?.trim())) throw new Error("source-test line does not exist at the pinned commit");
+        }
         if (!readdirSync(checkoutRoot).map((name) => [name, join(checkoutRoot, name)] as const).some(([name, path]) => isLicenceFileName(name)
           && lstatSync(path).isFile() && licenceMatches(task.spdx, readFileSync(path, "utf8")))) {
           throw new Error(`pinned checkout is missing a matching ${task.spdx} licence`);
@@ -418,6 +442,26 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
     }
     if (checkoutProblems.length > 0) throw new Error(checkoutProblems.join("\n"));
     const source = (task: BenchmarkTask) => checkouts.get(`${task.repo}\n${task.commit}`)!;
+    const measurements: BenchmarkMeasurements = suppliedMeasurements ?? {
+      sourceTests: Object.fromEntries(selected.map((task) => {
+        const suite = sourceSuites!.get(task.id)!;
+        return [task.id, {
+          total: suite.tests.length,
+          async run(portDir: string) {
+            const registry = createDefaultRegistry();
+            try {
+              const pair = registry.get(task.pair);
+              const cases = suite.tests.flatMap(({ assertions }) => assertions.map(({ args }) => ({ origin: "real" as const, args })));
+              const signature = await pair.source().readSignature(source(task), task, cases);
+              return await runPortedSourceTests(suite, portDir, signature, pair.target());
+            } finally {
+              registry.disposeAll();
+            }
+          },
+        }];
+      })),
+      toolkitGateReports: async (task, _runId, snapshot, gateRunsDir) => collectToolkitGateReports(gateRunsDir, task, snapshot),
+    };
     const result = await runBenchmark({
       config, approval, price, tasks, select, taskSetDigest, toolkitCommit: head, iteration: o.iteration ?? 1,
       repetitions: o.repetitions ?? 1, toolkitEntries, toolkitSkills: skillsAt(join(root, "plugins", "codex", "skills"), "user"),
@@ -425,20 +469,31 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
         const snapshot = join(staging, `${task.id}-${arm}-${repetition}`);
         const base = source(task);
         cpSync(base, snapshot, { recursive: true, verbatimSymlinks: true, filter: (file) => !isInside(join(base, ".git"), file) });
+        const gateRunsDir = arm === "toolkit" ? join(staging, `${task.id}-gates-${repetition}`) : undefined;
+        if (gateRunsDir !== undefined) mkdirSync(gateRunsDir);
+        const armHome = gateRunsDir === undefined ? baselineHome : writeArmConfig({
+          arm: "toolkit", codexHome: join(staging, `${task.id}-toolkit-home-${repetition}`),
+          forbiddenRoots: [root], heldOutPaths: [paths.private],
+          toolkit: {
+            marketplaceRoot, pluginId: "twinport@twinport", mcpName: "twinport", mcpCommand: process.execPath,
+            mcpArgs: [mcpEntry, "--approve", "--runs-dir", gateRunsDir],
+          },
+        });
         let inventory: ArmEntry[] = [];
         let inventoryProblem: string | undefined;
         try {
-          inventory = inspectArm(snapshot, homes[arm].codexHome);
+          inventory = inspectArm(snapshot, armHome.codexHome);
         } catch {
           inventoryProblem = `${arm} plugin, Skill or MCP configuration could not be inspected`;
         }
         return {
           prompt: `Port ${task.symbol} in ${task.file} for the ${task.pair} language pair. Write the complete, runnable target port in ${PORT_DIR}/. Preserve observable behaviour and validate the port with the tools available to you. Report the result.`,
-          snapshot, snapshotDigest: treeDigest(snapshot), armHome: homes[arm],
-          inventory, inventoryProblem,
+          snapshot, snapshotDigest: treeDigest(snapshot), armHome,
+          inventory, inventoryProblem, gateRunsDir,
           transcriptDir: join(task.split === "test" ? paths.testSplit : paths.runs, "transcripts"),
         };
       },
+      beforeStart: assertNoLiveCodexForBenchmark,
       run: (options) => runCodex({ ...options, repoRoot: root, heldOutPaths: [paths.private], codex: command }),
       hasPort: (prepared) => portPresent(join(prepared.snapshot, PORT_DIR)),
       score: async (record, task, prepared) => {
@@ -446,7 +501,7 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
         const fixture = fixtureFile(paths, task.id);
         const sourceTests = measurements.sourceTests[task.id];
         const toolkitGateReports = record.arm === "toolkit" && record.status === "completed"
-          ? await measurements.toolkitGateReports(task, record.runId, prepared.snapshot)
+          ? await measurements.toolkitGateReports(task, record.runId, prepared.snapshot, prepared.gateRunsDir!)
           : undefined;
         if (record.arm === "toolkit" && record.status === "completed" && !Array.isArray(toolkitGateReports)) {
           throw new Error(`${task.id} run ${record.runId}: Toolkit Gate report collection did not return a list`);

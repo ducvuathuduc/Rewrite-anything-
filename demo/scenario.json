@@ -1,0 +1,29 @@
+{
+  "url": "http://127.0.0.1:4178/demo/cards/recording.html?shot=a",
+  "style": {
+    "background": "#101114",
+    "padding": 0,
+    "radius": 0,
+    "captions": false
+  },
+  "voice": {
+    "enabled": false
+  },
+  "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "gif": false
+  },
+  "steps": [
+    { "wait": "css=[data-shot='a'][data-ready='true']", "hold": 12, "zoom": false },
+    { "goto": "http://127.0.0.1:4178/demo/cards/recording.html?shot=b", "zoom": false },
+    { "wait": "css=[data-shot='b'][data-ready='true']", "hold": 14, "zoom": false },
+    { "goto": "http://127.0.0.1:4178/demo/cards/recording.html?shot=c", "zoom": false },
+    { "wait": "css=[data-shot='c'][data-ready='true']", "hold": 11, "zoom": false },
+    { "goto": "http://127.0.0.1:4178/demo/cards/recording.html?shot=d", "zoom": false },
+    { "wait": "css=[data-shot='d'][data-ready='true']", "hold": 9, "zoom": false },
+    { "goto": "http://127.0.0.1:4178/demo/cards/recording.html?shot=e", "zoom": false },
+    { "wait": "css=[data-shot='e'][data-ready='true']", "hold": 9, "zoom": false }
+  ]
+}

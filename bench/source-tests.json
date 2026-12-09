@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "tsgo-datefns-isvalid",
+      "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
+      "sourceFile": "src/isValid/test.ts",
+      "omitted": [{ "line": 10, "reason": "Invalid JavaScript Date objects have no datetime Canonical_Value representation." }],
+      "tests": [
+        {
+          "line": 5,
+          "assertions": [{ "args": [{ "t": "datetime", "v": { "ms": "1768478400000" } }], "expected": { "t": "bool", "v": true } }]
+        },
+        {
+          "line": 14,
+          "assertions": [
+            { "args": [{ "t": "int", "v": "1392076800000" }], "expected": { "t": "bool", "v": true } },
+            { "args": [{ "t": "float", "v": "nan" }], "expected": { "t": "bool", "v": false } }
+          ]
+        },
+        {
+          "line": 19,
+          "assertions": [{ "args": [{ "t": "null" }], "expected": { "t": "bool", "v": false } }]
+        }
+      ]
+    }
+  ]
+}
