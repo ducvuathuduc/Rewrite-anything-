@@ -1,0 +1,6 @@
+[29.67,"stdout","unit: pkgs/core/src/isValid/index.ts#isValid"]
+[29.67,"stdout","trace: <repo>\\runs\\cli-20261209-103332-9b4ebb\\output\\traces\\pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.trace"]
+[29.67,"stdout","digest: 6800af8c78d29b39b3948f2be996bf7cf26a61b1b6534a4d55950d4f0099b2f0"]
+[29.67,"stdout","cases: real 4, generated 122, unrecordable 0"]
+[29.67,"stdout","audit log: <repo>\\runs\\cli-20261209-103332-9b4ebb\\audit.jsonl"]
+[29.7,"exit","0"]
