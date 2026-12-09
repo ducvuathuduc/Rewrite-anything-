@@ -3,7 +3,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { createDefaultRegistry } from "../adapters/index.js";
-import { approvalMatches, validateOwnerApproval, validatePriceTable, type DriverConfig, type ModelPrice, type OwnerApproval, type PriceTable } from "./approval.js";
+import { approvalMatches, effectiveApproval, validateOwnerApproval, validatePriceTable, type DriverConfig, type ModelPrice, type OwnerApproval, type PriceTable } from "./approval.js";
 import { armDifferences, inspectArm, skillsAt, type ArmEntry } from "./arm-check.js";
 import {
   NOT_REPORTED, WALL_LIMIT_MS, resolveCodexCommand, runCodex, writeArmConfig,
@@ -62,7 +62,7 @@ export function requireApproval(o: Pick<HarnessOptions, "approval" | "config">):
   const errors = approvalMatches(o.approval, o.config);
   if (o.approval && o.approval.codingAgent.version !== o.config.version) errors.push("Codex CLI version differs");
   if (!o.approval || errors.length > 0) throw new Error(`missing approval: ${errors.join(", ")}`);
-  return o.approval;
+  return effectiveApproval(o.approval);
 }
 
 function notStarted(o: HarnessOptions, task: BenchmarkTask, arm: Arm, time: Date): CodexRunResult {
@@ -323,7 +323,7 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
   const raw: unknown = JSON.parse(committed(root, head, "bench/owner-approval.json", "missing approval: owner approval"));
   const approvalProblems = validateOwnerApproval(raw);
   if (approvalProblems.length > 0) throw new Error(`missing approval: ${approvalProblems.join(", ")}`);
-  const approval = raw as OwnerApproval;
+  const approval = effectiveApproval(raw as OwnerApproval);
   const paths = benchPaths();
   const recordsPath = join(paths.runs, "run-records.jsonl");
   if (Date.now() >= Date.parse(approval.mergeGateDeadline)) return { records: [], unpaired: [], stopped: "deadline", recordsPath };
