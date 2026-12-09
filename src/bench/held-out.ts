@@ -17,7 +17,10 @@
  *   %LOCALAPPDATA%\twinport-bench\
  *     cache\<repo>-<commit>\       pinned upstream checkouts (read only)
  *     private\
- *       traces\<task id>.trace     Held_Out_Traces (Trace_File format)
+ *       vault\<task id>.trace.enc  Held_Out_Traces sealed with AES-256-GCM
+ *                                  (src/bench/held-out-vault.ts, task 23.4)
+ *       traces\<task id>.trace     plaintext Held_Out_Traces before sealing;
+ *                                  empty after scripts/held-out-seal.ts
  *       inputs\<task id>.fixture.jsonl     Real_Inputs copied from upstream tests
  *                                          when the adapter cannot harvest them
  *       inputs\<task id>.provenance.json   upstream file and lines of those inputs
@@ -282,7 +285,26 @@ export interface VerifyReport {
  * digest. Checks the manifest seed, and that the manifest lists exactly the
  * given task ids when they are given.
  */
-export function verifyManifest(manifest: HeldOutManifest, paths: BenchPaths, taskIds?: readonly string[], armSeeds?: readonly number[]): VerifyReport {
+/**
+ * Gives the bytes of one task's trace, or undefined when there is none; may
+ * throw (a vault that does not open), which is reported as a problem.
+ * Default: the plaintext file under `paths.traces`.
+ */
+export type TraceReader = (taskId: string) => Uint8Array | undefined;
+
+export function verifyManifest(
+  manifest: HeldOutManifest,
+  paths: BenchPaths,
+  taskIds?: readonly string[],
+  armSeeds?: readonly number[],
+  readTrace?: TraceReader,
+): VerifyReport {
+  const read: TraceReader =
+    readTrace ??
+    ((id) => {
+      const file = traceFile(paths, id);
+      return existsSync(file) ? readFileSync(file) : undefined;
+    });
   const report: VerifyReport = { verified: [], missing: [], problems: [] };
   const seedProblem = heldOutSeedProblem(manifest.seed, armSeeds);
   if (seedProblem !== undefined) report.problems.push({ id: "<manifest>", problem: seedProblem });
@@ -297,12 +319,17 @@ export function verifyManifest(manifest: HeldOutManifest, paths: BenchPaths, tas
       report.missing.push(t.id);
       continue;
     }
-    const file = traceFile(paths, t.id);
-    if (!existsSync(file)) {
+    let bytes: Uint8Array | undefined;
+    try {
+      bytes = read(t.id);
+    } catch (e) {
+      report.problems.push({ id: t.id, problem: e instanceof Error ? e.message : String(e) });
+      continue;
+    }
+    if (bytes === undefined) {
       report.problems.push({ id: t.id, problem: "private trace file not found" });
       continue;
     }
-    const bytes = readFileSync(file);
     const actual = fileDigest(bytes);
     if (actual !== t.digest) {
       report.problems.push({ id: t.id, problem: `digest ${actual} differs from the manifest digest ${t.digest}` });

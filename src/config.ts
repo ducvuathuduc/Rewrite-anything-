@@ -14,6 +14,9 @@ export const RUNS_DIR = join(PROJECT_ROOT, "runs");
 export const SIE_JOBS_DIR = join(PROJECT_ROOT, "sie-jobs");
 export const GO_MODULE_NAME = "datefns-port";
 
+/** Name of the Held_Out_Trace vault key variable (src/bench/held-out-vault.ts); never loaded from .env here. */
+const HELDOUT_KEY_ENV_NAME = "TWINPORT_HELDOUT_KEY";
+
 /** Load `<root>/.env` into process.env without overriding set variables.
  *  `root` defaults to PROJECT_ROOT. Callers compiled outside `dist/` (the
  *  scripts build lands this file in `dist-scripts/src/`) pass the repo root. */
@@ -24,6 +27,9 @@ export function loadDotEnv(root: string = PROJECT_ROOT): void {
   // end of a key value (the value would then miss in currentKeyValues()).
   for (const line of readFileSync(p, "utf-8").split(/\r?\n/)) {
     const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
+    // The Held_Out_Trace vault key reaches the scorer process only (task 23.4):
+    // a process that loads .env must not pass it on to a Coding_Agent child.
+    if (m && m[1] === HELDOUT_KEY_ENV_NAME) continue;
     if (m && process.env[m[1]] === undefined) process.env[m[1]] = m[2].trim().replace(/^["']|["']$/g, "");
   }
 }
