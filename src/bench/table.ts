@@ -5,6 +5,7 @@ import type { BenchArm, ScoreRecord } from "./scorer.js";
 export interface BenchmarkTableRun extends Pick<CodexRunResult,
   "runId" | "taskId" | "arm" | "agent" | "requestedModel" | "returnedModel" |
   "reasoningEffort" | "status" | "startedAt" | "endedAt" | "usage"> {
+  reason?: string;
   pair: string;
   agentVersion: string;
   taskSetDigest: string;
@@ -152,6 +153,16 @@ export function collectBenchmarkTable(runs: readonly BenchmarkTableRun[]): Bench
   }
 
   const numbers: TableNumber[] = [];
+  // Requirement 20.9: a task with unequal run counts per arm is listed as unpaired and left out of both arms.
+  const unpaired: { taskId: string; baseline: number; toolkit: number }[] = [];
+  for (const taskId of [...new Set(sorted.map((run) => run.taskId))].sort()) {
+    const baseline = sorted.filter((run) => run.taskId === taskId && run.arm === "baseline").length;
+    const toolkit = sorted.filter((run) => run.taskId === taskId && run.arm === "toolkit").length;
+    if (baseline !== toolkit) unpaired.push({ taskId, baseline, toolkit });
+  }
+  const unpairedIds = new Set(unpaired.map((u) => u.taskId));
+  const paired = sorted.filter((run) => !unpairedIds.has(run.taskId));
+  if (paired.length === 0) throw new Error("No paired benchmark runs");
   const mark = (arm: TableNumber["arm"], pair: string, runIds: string[], metric: string, value: string | number) => {
     const scope = pair === TOTAL ? "total" : pair.replace("->", "-to-");
     const id = `benchmark.${arm}.${scope}.${metric}`;
@@ -159,20 +170,20 @@ export function collectBenchmarkTable(runs: readonly BenchmarkTableRun[]): Bench
     return `${value}<!--@${id}-->`;
   };
   const iteration = mark("both", TOTAL, allIds, "iteration", reference.iteration);
-  const models = [...new Set(sorted.map((run) => run.returnedModel).filter((model) => model !== "not reported"))].sort();
-  const firstDate = sorted.map((run) => run.startedAt).sort()[0]!.slice(0, 10);
-  const lastDate = sorted.map((run) => run.endedAt).sort().at(-1)!.slice(0, 10);
+  const models = [...new Set(paired.map((run) => run.returnedModel).filter((model) => model !== "not reported"))].sort();
+  const firstDate = paired.map((run) => run.startedAt).sort()[0]!.slice(0, 10);
+  const lastDate = paired.map((run) => run.endedAt).sort().at(-1)!.slice(0, 10);
   const rows: TableRow[] = [];
-  const pairs = [...new Set(sorted.map((run) => run.pair))].sort();
+  const pairs = [...new Set(paired.map((run) => run.pair))].sort();
   for (const pair of pairs) {
-    for (const arm of ARMS) rows.push(makeRow(arm, pair, sorted.filter((run) => run.arm === arm && run.pair === pair)));
+    for (const arm of ARMS) rows.push(makeRow(arm, pair, paired.filter((run) => run.arm === arm && run.pair === pair)));
   }
-  for (const arm of ARMS) rows.push(makeRow(arm, TOTAL, sorted.filter((run) => run.arm === arm)));
+  for (const arm of ARMS) rows.push(makeRow(arm, TOTAL, paired.filter((run) => run.arm === arm)));
 
   const lines = [
     "# Benchmark table", "",
     `Iteration ${iteration}. Toolkit commit \`${reference.toolkitCommit}\`. Task set SHA-256 \`${reference.taskSetDigest}\`.`,
-    `Agent ${reference.agent} ${reference.agentVersion}. Provider model ${models.join(", ") || "not reported"}.`,
+    `Agent ${reference.agent} ${reference.agentVersion}. Requested model ${reference.requestedModel}, reasoning effort ${reference.reasoningEffort}. Provider model ${models.join(", ") || "not reported"}. Scorer ${reference.scorerVersion}.`,
     `Run dates ${firstDate} to ${lastDate} UTC.`, "",
     "| Arm | Language pair | N | Parity rate | Compile rate | Tests passed / total | Divergences caught | Escaped divergences | Input tokens | Output tokens | Estimated cost (USD) | Wall time (s) |",
     "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -200,7 +211,7 @@ export function collectBenchmarkTable(runs: readonly BenchmarkTableRun[]): Bench
     lines.push(`| ${cells.join(" | ")} |`);
   }
   const omissions: string[] = [];
-  for (const run of sorted) {
+  for (const run of paired) {
     const missing = [];
     if (run.usage.input_tokens === "not reported") missing.push("input tokens");
     if (run.usage.output_tokens === "not reported") missing.push("output tokens");
@@ -208,6 +219,26 @@ export function collectBenchmarkTable(runs: readonly BenchmarkTableRun[]): Bench
     if (missing.length) omissions.push(`- \`${run.runId}\` (${run.arm}, ${run.pair}) has ${missing.join(", ")} marked not reported.`);
   }
   if (omissions.length) lines.push("", "### Provider omissions", "", ...omissions);
+  if (unpaired.length) {
+    lines.push("", "### Unpaired tasks", "", "Left out of the Parity rate and the totals of both arms (run counts per arm):", "");
+    for (const u of unpaired) lines.push(`- \`${u.taskId}\`: baseline ${u.baseline}, toolkit ${u.toolkit}`);
+  }
+  const mismatched = paired.filter((run) => run.returnedModel !== "not reported" && !run.returnedModel.includes(run.requestedModel));
+  const unreported = paired.filter((run) => run.returnedModel === "not reported");
+  if (mismatched.length || unreported.length) {
+    lines.push("", "### Model check", "");
+    for (const run of mismatched) lines.push(`- \`${run.runId}\` (${run.arm}, ${run.pair}): model mismatch, requested ${run.requestedModel}, returned ${run.returnedModel}.`);
+    if (unreported.length) lines.push(`- The provider returned no model name for ${unreported.length} of ${paired.length} runs; they are marked not reported.`);
+  }
+  const failed = paired.filter((run) => run.status === "failed");
+  if (failed.length) {
+    lines.push("", "### Failed runs", "", "Kept as failed, counted in N, not at parity and not compiled (Requirement 20.6):", "");
+    for (const run of failed) lines.push(`- \`${run.runId}\` (${run.arm}, ${run.pair}, ${run.taskId}): ${run.reason ?? "failed"}.`);
+  }
+  const noTests = [...new Set(paired.filter((run) => run.score!.tests.total === 0).map((run) => run.taskId))].sort();
+  if (noTests.length) {
+    lines.push("", "### Ported source tests", "", `${noTests.length} of ${new Set(paired.map((run) => run.taskId)).size} tasks have no committed source-test suite, so their tests total is 0 and the Tests column covers the other tasks only.`);
+  }
   return { rows, numbers, markdown: lines.join("\n") + "\n" };
 }
 

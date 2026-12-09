@@ -130,7 +130,8 @@ const sleep = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
 export async function runBenchmark(o: HarnessOptions): Promise<HarnessResult> {
   const approval = requireApproval(o);
   if (!Number.isSafeInteger(o.repetitions) || o.repetitions < 1) throw new Error("repetitions must be a positive integer");
-  if (!Number.isSafeInteger(o.iteration) || o.iteration < 1) throw new Error("iteration must be a positive integer");
+  // Iteration 0 is the smoke run of task 23.9, outside the Improvement_Loop.
+  if (!Number.isSafeInteger(o.iteration) || o.iteration < 0) throw new Error("iteration must be a whole number");
   const concurrency = o.concurrency ?? 1;
   if (!Number.isSafeInteger(concurrency) || concurrency < 1) throw new Error("concurrency must be a positive integer");
   const arms: readonly Arm[] = o.arms ?? ["baseline", "toolkit"];
@@ -564,6 +565,11 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
       || (commonDir ? readEnvFileValue(join(dirname(commonDir), ".env"), HELDOUT_KEY_ENV) : undefined);
     if (!rawKey) throw new Error(`held-out vault key ${HELDOUT_KEY_ENV} is unavailable`);
     const vaultKey = key = parseHeldOutKey(rawKey);
+    // Both arms and the scorer get the same Go toolchain: GO_BIN from the environment or a .env, first on PATH.
+    const goBinPath = process.env.GO_BIN?.trim() || readEnvFileValue(join(root, ".env"), "GO_BIN")
+      || (commonDir ? readEnvFileValue(join(dirname(commonDir), ".env"), "GO_BIN") : undefined);
+    if (goBinPath) process.env.GO_BIN = goBinPath;
+    const armEnv = goBinPath ? withPathFirst(process.env, dirname(goBinPath)) : process.env;
     const traceProblems: string[] = [];
     for (const task of selected) {
       const digest = digests.get(task.id)!;
@@ -674,7 +680,7 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
         const removed = removeUnitTests(snapshot, task, sourceSuites?.get(task.id) ? [sourceSuites.get(task.id)!.sourceFile] : []);
         if (arm === "baseline") log(`${task.id}: snapshot without ${removed.length} test or fixture file(s) naming the Unit`);
         const codexHome = join(armsHome, `h-${cell}`);
-        let env: NodeJS.ProcessEnv = process.env;
+        let env: NodeJS.ProcessEnv = armEnv;
         let gateRunsDir: string | undefined;
         let armHome: ArmHome;
         if (arm === "baseline") {
@@ -684,7 +690,7 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
           mkdirSync(gateRunsDir, { recursive: true });
           const shimDir = join(armsHome, `b-${cell}`);
           writeMcpShim(shimDir, mcpEntry, gateRunsDir);
-          env = withPathFirst(process.env, shimDir);
+          env = withPathFirst(armEnv, shimDir);
           armHome = writeArmConfig({
             arm: "toolkit", codexHome, forbiddenRoots: [root, staging], heldOutPaths: [paths.private], env,
             toolkit: { marketplaceRoot, pluginId: TOOLKIT_PLUGIN_ID, mcpName: TOOLKIT_MCP_NAME },

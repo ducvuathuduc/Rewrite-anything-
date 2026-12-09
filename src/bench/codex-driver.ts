@@ -337,7 +337,10 @@ export interface ArmConfigOptions {
   env?: NodeJS.ProcessEnv;
 }
 
-const CONFIG_HEADER = "# Written by Twinport's Benchmark_Harness (src/bench/codex-driver.ts). Per-arm Codex home.\n";
+const CONFIG_HEADER = "# Written by Twinport's Benchmark_Harness (src/bench/codex-driver.ts). Per-arm Codex home.\n"
+  // Same in both arms. Without a Windows sandbox mode codex-cli 0.172.0 blocks every shell command under
+  // workspace-write; "elevated" needs a per-home setup helper, "unelevated" uses a restricted token.
+  + (process.platform === "win32" ? "[windows]\nsandbox = \"unelevated\"\n" : "");
 
 /**
  * Create the arm's CODEX_HOME from scratch: the auth file copied from the

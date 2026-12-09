@@ -11,7 +11,7 @@ export const benchCommand: CommandSpec = {
     { name: "task", kind: "string", value: "<id>", description: "Run one task by its committed Task_Set id.", example: "--task tsgo-datefns-isvalid" },
     { name: "split", kind: "string", value: "<dev|test>", description: "Select the dev or test split.", example: "--split dev" },
     { name: "repetitions", kind: "int", value: "<N>", description: "Positive number of repetitions per task in each arm.", example: "--repetitions 1" },
-    { name: "iteration", kind: "int", value: "<n>", description: "Improvement_Loop Iteration number the runs belong to (default 1).", example: "--iteration 2" },
+    { name: "iteration", kind: "int", value: "<n>", description: "Improvement_Loop Iteration number the runs belong to (default 1; 0 is the smoke run).", example: "--iteration 2" },
     { name: "arms", kind: "string", value: "<both|toolkit|baseline>", description: "Arms to run (default both).", example: "--arms toolkit" },
     { name: "concurrency", kind: "int", value: "<n>", description: "Tasks run at the same time, 1 to 3 (default 1).", example: "--concurrency 3" },
   ],
@@ -26,7 +26,7 @@ export const benchCommand: CommandSpec = {
       throw new CliStop(EXIT_USAGE, "--repetitions must be positive", true);
     }
     const iteration = flags.iteration as number | undefined;
-    if (iteration !== undefined && iteration < 1) throw new CliStop(EXIT_USAGE, "--iteration must be positive", true);
+    if (iteration !== undefined && iteration < 0) throw new CliStop(EXIT_USAGE, "--iteration must be 0 (smoke) or more", true);
     const concurrency = flags.concurrency as number | undefined;
     if (concurrency !== undefined && (concurrency < 1 || concurrency > 3)) throw new CliStop(EXIT_USAGE, "--concurrency must be 1 to 3", true);
     const armsFlag = (flags.arms as string | undefined) ?? "both";
