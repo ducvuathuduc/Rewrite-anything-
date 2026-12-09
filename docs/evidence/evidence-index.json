@@ -1919,6 +1919,86 @@
       "runId": "live-pair-evidence",
       "file": "pairs/verdict-counts.json",
       "field": "totals.attempted"
+    },
+    {
+      "id": "video-b-port-replayed",
+      "number": "124",
+      "runId": "cli-20261209-103206-0723bd",
+      "file": "demo-video/cli-20261209-103206-0723bd/output/reports/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
+      "field": "counts.replayed",
+      "llmLabel": "live LLM"
+    },
+    {
+      "id": "video-b-input-tokens",
+      "number": "2468",
+      "runId": "cli-20261209-103206-0723bd",
+      "file": "demo-video/cli-20261209-103206-0723bd/audit.jsonl",
+      "field": "llm_call[0].detail.inputTokens",
+      "llmLabel": "live LLM"
+    },
+    {
+      "id": "video-b-output-tokens",
+      "number": "309",
+      "runId": "cli-20261209-103206-0723bd",
+      "file": "demo-video/cli-20261209-103206-0723bd/audit.jsonl",
+      "field": "llm_call[0].detail.outputTokens",
+      "llmLabel": "live LLM"
+    },
+    {
+      "id": "video-c-record-real",
+      "number": "4",
+      "runId": "cli-20261209-103332-9b4ebb",
+      "file": "demo-video/cli-20261209-103332-9b4ebb/audit.jsonl",
+      "field": "verdict[0].detail.counts.real"
+    },
+    {
+      "id": "video-c-record-generated",
+      "number": "122",
+      "runId": "cli-20261209-103332-9b4ebb",
+      "file": "demo-video/cli-20261209-103332-9b4ebb/audit.jsonl",
+      "field": "verdict[0].detail.counts.generated"
+    },
+    {
+      "id": "video-c-fuzz-replayed",
+      "number": "124",
+      "runId": "cli-20261209-103409-74c5d2",
+      "file": "demo-video/cli-20261209-103409-74c5d2/output/reports/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
+      "field": "counts.replayed"
+    },
+    {
+      "id": "video-c-fuzz-divergences",
+      "number": "0",
+      "runId": "cli-20261209-103409-74c5d2",
+      "file": "demo-video/cli-20261209-103409-74c5d2/output/reports/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
+      "field": "divergenceCount"
+    },
+    {
+      "id": "video-d-divergences",
+      "number": "10",
+      "runId": "cli-20261209-103525-9968ae",
+      "file": "demo-video/cli-20261209-103525-9968ae/output/reports/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
+      "field": "divergenceCount"
+    },
+    {
+      "id": "video-d-replayed",
+      "number": "118",
+      "runId": "cli-20261209-103525-9968ae",
+      "file": "demo-video/cli-20261209-103525-9968ae/output/reports/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
+      "field": "counts.replayed"
+    },
+    {
+      "id": "video-e-replayed",
+      "number": "118",
+      "runId": "cli-20261209-103535-1c5aee",
+      "file": "demo-video/cli-20261209-103535-1c5aee/output/reports/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
+      "field": "counts.replayed"
+    },
+    {
+      "id": "video-e-divergences",
+      "number": "0",
+      "runId": "cli-20261209-103535-1c5aee",
+      "file": "demo-video/cli-20261209-103535-1c5aee/output/reports/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
+      "field": "divergenceCount"
     }
   ]
 }
