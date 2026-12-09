@@ -91,10 +91,22 @@ export function pairedRuns(records: readonly RunRecord[], iteration: number, spl
   const toolkit = own.filter((r) => r.arm === "toolkit");
   if (toolkit.length === 0) return [];
   const ids = toolkit.map((r) => r.runId);
-  const runs = selectPublicationRuns(records.filter((r) => r.split === split && r.iteration >= 1) as BenchmarkTableRun[], {
-    iteration, toolkitCommit: toolkit[0]!.toolkitCommit, runIds: ids,
-  });
-  return runs;
+  if (split === "test") {
+    return selectPublicationRuns(records.filter((r) => r.split === split && r.iteration >= 1) as BenchmarkTableRun[], {
+      iteration, toolkitCommit: toolkit[0]!.toolkitCommit, runIds: ids,
+    });
+  }
+  // Dev_Split: selectPublicationRuns reads the Test_Split only. Pair each task's Toolkit runs with the
+  // latest earlier-or-equal Iteration's Baseline runs of that task under the same run configuration.
+  const ref = toolkit[0]!;
+  const same = (r: RunRecord) => r.taskSetDigest === ref.taskSetDigest && r.agent === ref.agent && r.agentVersion === ref.agentVersion
+    && r.requestedModel === ref.requestedModel && r.reasoningEffort === ref.reasoningEffort && r.scorerVersion === ref.scorerVersion;
+  const tasks = new Set(toolkit.map((r) => r.taskId));
+  const baseline = records.filter((r) => r.arm === "baseline" && r.split === split && r.iteration >= 1 && r.iteration <= iteration
+    && tasks.has(r.taskId) && same(r) && r.score) as BenchmarkTableRun[];
+  const latest = new Map<string, number>();
+  for (const r of baseline) latest.set(r.taskId, Math.max(latest.get(r.taskId) ?? 0, r.iteration));
+  return [...baseline.filter((r) => r.iteration === latest.get(r.taskId)), ...toolkit];
 }
 
 function rowsOf(runs: readonly BenchmarkTableRun[]): IterationEntry["results"]["dev"] {

@@ -2020,6 +2020,1174 @@
       "runId": "mcp-tools-list",
       "file": "mcp/tools-list-2026-12-09.json",
       "field": "toolCount"
+    },
+    {
+      "id": "benchmark.both.total.iteration",
+      "number": "1",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_both_total_iteration.value"
+    },
+    {
+      "id": "benchmark.baseline.javascript-to-typescript.n",
+      "number": "3",
+      "runId": "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_javascript-to-typescript_n.value"
+    },
+    {
+      "id": "benchmark.baseline.javascript-to-typescript.parity-count",
+      "number": "3",
+      "runId": "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_javascript-to-typescript_parity-count.value"
+    },
+    {
+      "id": "benchmark.baseline.javascript-to-typescript.parity-n",
+      "number": "3",
+      "runId": "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_javascript-to-typescript_parity-n.value"
+    },
+    {
+      "id": "benchmark.baseline.javascript-to-typescript.parity-rate",
+      "number": "1.00",
+      "runId": "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_javascript-to-typescript_parity-rate.value"
+    },
+    {
+      "id": "benchmark.baseline.javascript-to-typescript.compile-count",
+      "number": "3",
+      "runId": "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_javascript-to-typescript_compile-count.value"
+    },
+    {
+      "id": "benchmark.baseline.javascript-to-typescript.compile-n",
+      "number": "3",
+      "runId": "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_javascript-to-typescript_compile-n.value"
+    },
+    {
+      "id": "benchmark.baseline.javascript-to-typescript.compile-rate",
+      "number": "1.00",
+      "runId": "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_javascript-to-typescript_compile-rate.value"
+    },
+    {
+      "id": "benchmark.baseline.javascript-to-typescript.tests-passed",
+      "number": "0",
+      "runId": "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_javascript-to-typescript_tests-passed.value"
+    },
+    {
+      "id": "benchmark.baseline.javascript-to-typescript.tests-total",
+      "number": "0",
+      "runId": "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_javascript-to-typescript_tests-total.value"
+    },
+    {
+      "id": "benchmark.baseline.javascript-to-typescript.escaped-divergences",
+      "number": "0",
+      "runId": "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_javascript-to-typescript_escaped-divergences.value"
+    },
+    {
+      "id": "benchmark.baseline.javascript-to-typescript.input-tokens",
+      "number": "2986102",
+      "runId": "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_javascript-to-typescript_input-tokens.value"
+    },
+    {
+      "id": "benchmark.baseline.javascript-to-typescript.output-tokens",
+      "number": "19137",
+      "runId": "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_javascript-to-typescript_output-tokens.value"
+    },
+    {
+      "id": "benchmark.baseline.javascript-to-typescript.cost-usd",
+      "number": "0.7779",
+      "runId": "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_javascript-to-typescript_cost-usd.value"
+    },
+    {
+      "id": "benchmark.baseline.javascript-to-typescript.wall-seconds",
+      "number": "1331",
+      "runId": "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_javascript-to-typescript_wall-seconds.value"
+    },
+    {
+      "id": "benchmark.toolkit.javascript-to-typescript.n",
+      "number": "3",
+      "runId": "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_javascript-to-typescript_n.value"
+    },
+    {
+      "id": "benchmark.toolkit.javascript-to-typescript.parity-count",
+      "number": "3",
+      "runId": "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_javascript-to-typescript_parity-count.value"
+    },
+    {
+      "id": "benchmark.toolkit.javascript-to-typescript.parity-n",
+      "number": "3",
+      "runId": "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_javascript-to-typescript_parity-n.value"
+    },
+    {
+      "id": "benchmark.toolkit.javascript-to-typescript.parity-rate",
+      "number": "1.00",
+      "runId": "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_javascript-to-typescript_parity-rate.value"
+    },
+    {
+      "id": "benchmark.toolkit.javascript-to-typescript.compile-count",
+      "number": "3",
+      "runId": "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_javascript-to-typescript_compile-count.value"
+    },
+    {
+      "id": "benchmark.toolkit.javascript-to-typescript.compile-n",
+      "number": "3",
+      "runId": "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_javascript-to-typescript_compile-n.value"
+    },
+    {
+      "id": "benchmark.toolkit.javascript-to-typescript.compile-rate",
+      "number": "1.00",
+      "runId": "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_javascript-to-typescript_compile-rate.value"
+    },
+    {
+      "id": "benchmark.toolkit.javascript-to-typescript.tests-passed",
+      "number": "0",
+      "runId": "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_javascript-to-typescript_tests-passed.value"
+    },
+    {
+      "id": "benchmark.toolkit.javascript-to-typescript.tests-total",
+      "number": "0",
+      "runId": "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_javascript-to-typescript_tests-total.value"
+    },
+    {
+      "id": "benchmark.toolkit.javascript-to-typescript.divergences-caught",
+      "number": "0",
+      "runId": "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_javascript-to-typescript_divergences-caught.value"
+    },
+    {
+      "id": "benchmark.toolkit.javascript-to-typescript.escaped-divergences",
+      "number": "0",
+      "runId": "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_javascript-to-typescript_escaped-divergences.value"
+    },
+    {
+      "id": "benchmark.toolkit.javascript-to-typescript.input-tokens",
+      "number": "10138139",
+      "runId": "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_javascript-to-typescript_input-tokens.value"
+    },
+    {
+      "id": "benchmark.toolkit.javascript-to-typescript.output-tokens",
+      "number": "29513",
+      "runId": "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_javascript-to-typescript_output-tokens.value"
+    },
+    {
+      "id": "benchmark.toolkit.javascript-to-typescript.cost-usd",
+      "number": "1.8248",
+      "runId": "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_javascript-to-typescript_cost-usd.value"
+    },
+    {
+      "id": "benchmark.toolkit.javascript-to-typescript.wall-seconds",
+      "number": "1517",
+      "runId": "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_javascript-to-typescript_wall-seconds.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-go.n",
+      "number": "3",
+      "runId": "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-go_n.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-go.parity-count",
+      "number": "0",
+      "runId": "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-go_parity-count.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-go.parity-n",
+      "number": "3",
+      "runId": "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-go_parity-n.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-go.parity-rate",
+      "number": "0.00",
+      "runId": "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-go_parity-rate.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-go.compile-count",
+      "number": "3",
+      "runId": "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-go_compile-count.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-go.compile-n",
+      "number": "3",
+      "runId": "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-go_compile-n.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-go.compile-rate",
+      "number": "1.00",
+      "runId": "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-go_compile-rate.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-go.tests-passed",
+      "number": "0",
+      "runId": "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-go_tests-passed.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-go.tests-total",
+      "number": "0",
+      "runId": "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-go_tests-total.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-go.escaped-divergences",
+      "number": "772",
+      "runId": "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-go_escaped-divergences.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-go.input-tokens",
+      "number": "3701620",
+      "runId": "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-go_input-tokens.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-go.output-tokens",
+      "number": "21589",
+      "runId": "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-go_output-tokens.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-go.cost-usd",
+      "number": "0.8625",
+      "runId": "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-go_cost-usd.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-go.wall-seconds",
+      "number": "984",
+      "runId": "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-go_wall-seconds.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-go.n",
+      "number": "3",
+      "runId": "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-go_n.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-go.parity-count",
+      "number": "1",
+      "runId": "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-go_parity-count.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-go.parity-n",
+      "number": "3",
+      "runId": "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-go_parity-n.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-go.parity-rate",
+      "number": "0.33",
+      "runId": "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-go_parity-rate.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-go.compile-count",
+      "number": "3",
+      "runId": "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-go_compile-count.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-go.compile-n",
+      "number": "3",
+      "runId": "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-go_compile-n.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-go.compile-rate",
+      "number": "1.00",
+      "runId": "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-go_compile-rate.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-go.tests-passed",
+      "number": "0",
+      "runId": "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-go_tests-passed.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-go.tests-total",
+      "number": "0",
+      "runId": "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-go_tests-total.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-go.divergences-caught",
+      "number": "0",
+      "runId": "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-go_divergences-caught.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-go.escaped-divergences",
+      "number": "468",
+      "runId": "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-go_escaped-divergences.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-go.input-tokens",
+      "number": "12026557",
+      "runId": "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-go_input-tokens.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-go.output-tokens",
+      "number": "36020",
+      "runId": "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-go_output-tokens.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-go.cost-usd",
+      "number": "2.0187",
+      "runId": "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-go_cost-usd.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-go.wall-seconds",
+      "number": "2300",
+      "runId": "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-go_wall-seconds.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-typescript.n",
+      "number": "3",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-typescript_n.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-typescript.parity-count",
+      "number": "0",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-typescript_parity-count.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-typescript.parity-n",
+      "number": "3",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-typescript_parity-n.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-typescript.parity-rate",
+      "number": "0.00",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-typescript_parity-rate.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-typescript.compile-count",
+      "number": "3",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-typescript_compile-count.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-typescript.compile-n",
+      "number": "3",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-typescript_compile-n.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-typescript.compile-rate",
+      "number": "1.00",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-typescript_compile-rate.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-typescript.tests-passed",
+      "number": "0",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-typescript_tests-passed.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-typescript.tests-total",
+      "number": "0",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-typescript_tests-total.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-typescript.escaped-divergences",
+      "number": "144",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-typescript_escaped-divergences.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-typescript.input-tokens",
+      "number": "5815393",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-typescript_input-tokens.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-typescript.output-tokens",
+      "number": "28817",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-typescript_output-tokens.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-typescript.cost-usd",
+      "number": "1.1865",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-typescript_cost-usd.value"
+    },
+    {
+      "id": "benchmark.baseline.python-to-typescript.wall-seconds",
+      "number": "1689",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_python-to-typescript_wall-seconds.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-typescript.n",
+      "number": "3",
+      "runId": "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-typescript_n.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-typescript.parity-count",
+      "number": "0",
+      "runId": "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-typescript_parity-count.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-typescript.parity-n",
+      "number": "3",
+      "runId": "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-typescript_parity-n.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-typescript.parity-rate",
+      "number": "0.00",
+      "runId": "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-typescript_parity-rate.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-typescript.compile-count",
+      "number": "3",
+      "runId": "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-typescript_compile-count.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-typescript.compile-n",
+      "number": "3",
+      "runId": "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-typescript_compile-n.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-typescript.compile-rate",
+      "number": "1.00",
+      "runId": "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-typescript_compile-rate.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-typescript.tests-passed",
+      "number": "0",
+      "runId": "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-typescript_tests-passed.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-typescript.tests-total",
+      "number": "0",
+      "runId": "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-typescript_tests-total.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-typescript.divergences-caught",
+      "number": "0",
+      "runId": "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-typescript_divergences-caught.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-typescript.escaped-divergences",
+      "number": "142",
+      "runId": "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-typescript_escaped-divergences.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-typescript.input-tokens",
+      "number": "11299149",
+      "runId": "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-typescript_input-tokens.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-typescript.output-tokens",
+      "number": "35540",
+      "runId": "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-typescript_output-tokens.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-typescript.cost-usd",
+      "number": "2.0307",
+      "runId": "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-typescript_cost-usd.value"
+    },
+    {
+      "id": "benchmark.toolkit.python-to-typescript.wall-seconds",
+      "number": "1923",
+      "runId": "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_python-to-typescript_wall-seconds.value"
+    },
+    {
+      "id": "benchmark.baseline.typescript-to-go.n",
+      "number": "3",
+      "runId": "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_typescript-to-go_n.value"
+    },
+    {
+      "id": "benchmark.baseline.typescript-to-go.parity-count",
+      "number": "1",
+      "runId": "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_typescript-to-go_parity-count.value"
+    },
+    {
+      "id": "benchmark.baseline.typescript-to-go.parity-n",
+      "number": "3",
+      "runId": "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_typescript-to-go_parity-n.value"
+    },
+    {
+      "id": "benchmark.baseline.typescript-to-go.parity-rate",
+      "number": "0.33",
+      "runId": "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_typescript-to-go_parity-rate.value"
+    },
+    {
+      "id": "benchmark.baseline.typescript-to-go.compile-count",
+      "number": "3",
+      "runId": "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_typescript-to-go_compile-count.value"
+    },
+    {
+      "id": "benchmark.baseline.typescript-to-go.compile-n",
+      "number": "3",
+      "runId": "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_typescript-to-go_compile-n.value"
+    },
+    {
+      "id": "benchmark.baseline.typescript-to-go.compile-rate",
+      "number": "1.00",
+      "runId": "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_typescript-to-go_compile-rate.value"
+    },
+    {
+      "id": "benchmark.baseline.typescript-to-go.tests-passed",
+      "number": "0",
+      "runId": "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_typescript-to-go_tests-passed.value"
+    },
+    {
+      "id": "benchmark.baseline.typescript-to-go.tests-total",
+      "number": "0",
+      "runId": "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_typescript-to-go_tests-total.value"
+    },
+    {
+      "id": "benchmark.baseline.typescript-to-go.escaped-divergences",
+      "number": "275",
+      "runId": "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_typescript-to-go_escaped-divergences.value"
+    },
+    {
+      "id": "benchmark.baseline.typescript-to-go.input-tokens",
+      "number": "6006159",
+      "runId": "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_typescript-to-go_input-tokens.value"
+    },
+    {
+      "id": "benchmark.baseline.typescript-to-go.output-tokens",
+      "number": "60574",
+      "runId": "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_typescript-to-go_output-tokens.value"
+    },
+    {
+      "id": "benchmark.baseline.typescript-to-go.cost-usd",
+      "number": "1.6595",
+      "runId": "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_typescript-to-go_cost-usd.value"
+    },
+    {
+      "id": "benchmark.baseline.typescript-to-go.wall-seconds",
+      "number": "1840",
+      "runId": "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_typescript-to-go_wall-seconds.value"
+    },
+    {
+      "id": "benchmark.toolkit.typescript-to-go.n",
+      "number": "3",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_typescript-to-go_n.value"
+    },
+    {
+      "id": "benchmark.toolkit.typescript-to-go.parity-count",
+      "number": "3",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_typescript-to-go_parity-count.value"
+    },
+    {
+      "id": "benchmark.toolkit.typescript-to-go.parity-n",
+      "number": "3",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_typescript-to-go_parity-n.value"
+    },
+    {
+      "id": "benchmark.toolkit.typescript-to-go.parity-rate",
+      "number": "1.00",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_typescript-to-go_parity-rate.value"
+    },
+    {
+      "id": "benchmark.toolkit.typescript-to-go.compile-count",
+      "number": "3",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_typescript-to-go_compile-count.value"
+    },
+    {
+      "id": "benchmark.toolkit.typescript-to-go.compile-n",
+      "number": "3",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_typescript-to-go_compile-n.value"
+    },
+    {
+      "id": "benchmark.toolkit.typescript-to-go.compile-rate",
+      "number": "1.00",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_typescript-to-go_compile-rate.value"
+    },
+    {
+      "id": "benchmark.toolkit.typescript-to-go.tests-passed",
+      "number": "0",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_typescript-to-go_tests-passed.value"
+    },
+    {
+      "id": "benchmark.toolkit.typescript-to-go.tests-total",
+      "number": "0",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_typescript-to-go_tests-total.value"
+    },
+    {
+      "id": "benchmark.toolkit.typescript-to-go.divergences-caught",
+      "number": "0",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_typescript-to-go_divergences-caught.value"
+    },
+    {
+      "id": "benchmark.toolkit.typescript-to-go.escaped-divergences",
+      "number": "0",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_typescript-to-go_escaped-divergences.value"
+    },
+    {
+      "id": "benchmark.toolkit.typescript-to-go.input-tokens",
+      "number": "10189464",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_typescript-to-go_input-tokens.value"
+    },
+    {
+      "id": "benchmark.toolkit.typescript-to-go.output-tokens",
+      "number": "69103",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_typescript-to-go_output-tokens.value"
+    },
+    {
+      "id": "benchmark.toolkit.typescript-to-go.cost-usd",
+      "number": "2.1770",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_typescript-to-go_cost-usd.value"
+    },
+    {
+      "id": "benchmark.toolkit.typescript-to-go.wall-seconds",
+      "number": "2122",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_typescript-to-go_wall-seconds.value"
+    },
+    {
+      "id": "benchmark.baseline.total.n",
+      "number": "12",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_total_n.value"
+    },
+    {
+      "id": "benchmark.baseline.total.parity-count",
+      "number": "4",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_total_parity-count.value"
+    },
+    {
+      "id": "benchmark.baseline.total.parity-n",
+      "number": "12",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_total_parity-n.value"
+    },
+    {
+      "id": "benchmark.baseline.total.parity-rate",
+      "number": "0.33",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_total_parity-rate.value"
+    },
+    {
+      "id": "benchmark.baseline.total.compile-count",
+      "number": "12",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_total_compile-count.value"
+    },
+    {
+      "id": "benchmark.baseline.total.compile-n",
+      "number": "12",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_total_compile-n.value"
+    },
+    {
+      "id": "benchmark.baseline.total.compile-rate",
+      "number": "1.00",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_total_compile-rate.value"
+    },
+    {
+      "id": "benchmark.baseline.total.tests-passed",
+      "number": "0",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_total_tests-passed.value"
+    },
+    {
+      "id": "benchmark.baseline.total.tests-total",
+      "number": "0",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_total_tests-total.value"
+    },
+    {
+      "id": "benchmark.baseline.total.escaped-divergences",
+      "number": "1191",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_total_escaped-divergences.value"
+    },
+    {
+      "id": "benchmark.baseline.total.input-tokens",
+      "number": "18509274",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_total_input-tokens.value"
+    },
+    {
+      "id": "benchmark.baseline.total.output-tokens",
+      "number": "130117",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_total_output-tokens.value"
+    },
+    {
+      "id": "benchmark.baseline.total.cost-usd",
+      "number": "4.4865",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_total_cost-usd.value"
+    },
+    {
+      "id": "benchmark.baseline.total.wall-seconds",
+      "number": "5844",
+      "runId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_baseline_total_wall-seconds.value"
+    },
+    {
+      "id": "benchmark.toolkit.total.n",
+      "number": "12",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_total_n.value"
+    },
+    {
+      "id": "benchmark.toolkit.total.parity-count",
+      "number": "7",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_total_parity-count.value"
+    },
+    {
+      "id": "benchmark.toolkit.total.parity-n",
+      "number": "12",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_total_parity-n.value"
+    },
+    {
+      "id": "benchmark.toolkit.total.parity-rate",
+      "number": "0.58",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_total_parity-rate.value"
+    },
+    {
+      "id": "benchmark.toolkit.total.compile-count",
+      "number": "12",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_total_compile-count.value"
+    },
+    {
+      "id": "benchmark.toolkit.total.compile-n",
+      "number": "12",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_total_compile-n.value"
+    },
+    {
+      "id": "benchmark.toolkit.total.compile-rate",
+      "number": "1.00",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_total_compile-rate.value"
+    },
+    {
+      "id": "benchmark.toolkit.total.tests-passed",
+      "number": "0",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_total_tests-passed.value"
+    },
+    {
+      "id": "benchmark.toolkit.total.tests-total",
+      "number": "0",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_total_tests-total.value"
+    },
+    {
+      "id": "benchmark.toolkit.total.divergences-caught",
+      "number": "0",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_total_divergences-caught.value"
+    },
+    {
+      "id": "benchmark.toolkit.total.escaped-divergences",
+      "number": "610",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_total_escaped-divergences.value"
+    },
+    {
+      "id": "benchmark.toolkit.total.input-tokens",
+      "number": "43653309",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_total_input-tokens.value"
+    },
+    {
+      "id": "benchmark.toolkit.total.output-tokens",
+      "number": "170176",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_total_output-tokens.value"
+    },
+    {
+      "id": "benchmark.toolkit.total.cost-usd",
+      "number": "8.0512",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_total_cost-usd.value"
+    },
+    {
+      "id": "benchmark.toolkit.total.wall-seconds",
+      "number": "7862",
+      "runId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "llmLabel": "live LLM",
+      "file": "bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_total_wall-seconds.value"
     }
   ]
 }
