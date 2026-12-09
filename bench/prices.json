@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "label": "estimated",
+  "currency": "USD",
+  "unit": "per 1M tokens",
+  "source": {
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "fetchedAt": "2026-12-09",
+    "tier": "Standard, context under 272K tokens"
+  },
+  "note": "Benchmark runs go through the ChatGPT team plan, so these list prices estimate cost; they are not the amount billed. Reasoning output tokens are priced as output tokens.",
+  "models": {
+    "gpt-6.2-sol": {
+      "label": "estimated",
+      "inputPerMTok": 2.0,
+      "cachedInputPerMTok": 0.1,
+      "cacheWrite30mPerMTok": 2.5,
+      "outputPerMTok": 10.0
+    }
+  }
+}
