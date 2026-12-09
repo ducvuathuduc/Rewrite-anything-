@@ -55,7 +55,11 @@ export interface BuildResult {
 export interface SourceAdapter {
   /** Units in the source checkout; `UnitRef.file` is relative to `repoRoot`. */
   discoverUnits(repoRoot: string): Promise<UnitRef[]>;
-  readSignature(repoRoot: string, unit: UnitRef): Promise<UnitSignature>;
+  /**
+   * Real_Input Cases from outside the checkout (a fixture file); an adapter
+   * may use their values to infer an untyped parameter.
+   */
+  readSignature(repoRoot: string, unit: UnitRef, evidence?: readonly Case[]): Promise<UnitSignature>;
   harvestRealInputs(repoRoot: string, signature: UnitSignature): Promise<HarvestResult>;
   /**
    * Runs the Unit once on one Case in a child process with a 10 s wall-clock

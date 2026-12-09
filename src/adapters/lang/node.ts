@@ -7,16 +7,29 @@
 //   fit an arbitrary project, so only its approach is shared: AST, never regex).
 // - readSignature: parameter and return types from the type checker; in a
 //   JavaScript file the checker reads the JSDoc tags (`@param {number} x`,
-//   `@returns {string}`). A type with no Canonical_Value form (any, an object
+//   `@returns {string}`). A type with no Canonical_Value form (an object
 //   literal, a tuple, a class instance other than Date, Map, Set, Uint8Array)
-//   stops with SignatureError naming the parameter.
+//   stops with SignatureError naming the parameter, with two exceptions:
+//   * a parameter typed `any`/`unknown` (an untyped JavaScript parameter, JSDoc
+//     `{*}`, TS `unknown`) gets the union of the value types its Real_Inputs
+//     show (literal test calls plus the `evidence` Cases, a fixture file) and
+//     is listed in `inferred`;
+//   * the longest trailing run of optional parameters with no Canonical form
+//     (an `options?` object) is omitted: never passed, listed in `omitted`.
+//   The Unit may be a named export (ESM or CommonJS `exports.x =`), a default
+//   export named after it (or an anonymous one), the target of CommonJS
+//   `module.exports = name`, or a top-level function the file does not export
+//   (only when the Unit names it; the run exposes it from the emitted copy).
 // - harvestRealInputs: calls to the Unit in test files (`*.test.*`, `*.spec.*`,
 //   `test.ts`, files under `test/`, `tests/`, `__tests__/`) whose arguments are
-//   all literals; any other call is counted as skipped.
-// - runCase: the Unit's import closure is transpiled with the `typescript`
-//   package to `.mjs` files in a temporary directory (relative specifiers are
-//   rewritten to the emitted files), then harness/node/runner.mjs runs the Case
-//   through runCaseInChild. The source checkout is never written.
+//   all literals; any other call is counted as skipped. Calls through
+//   `require(...)` bindings and default imports are read too.
+// - runCase: the Unit's import closure is emitted to a temporary directory
+//   (relative specifiers are rewritten to the emitted files), then
+//   harness/node/runner.mjs runs the Case through runCaseInChild. ESM files
+//   are transpiled to `.mjs`; a JavaScript file with CommonJS markers is
+//   emitted as `.cjs` with its text unchanged except the `require` paths. The
+//   source checkout is never written.
 //
 // Target side (TypeScript): build runs `tsc --noEmit` on the port directory
 // (its own tsconfig.json when present); runCase transpiles the port the same way.
@@ -27,7 +40,7 @@
 // becomes float; a value declared int only (TS `bigint`, or an int parameter of
 // another source language) that arrived as an integral float becomes int.
 
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -262,31 +275,291 @@ function callSignatures(checker: ts.TypeChecker, sym: ts.Symbol, decl: ts.Declar
   return checker.getTypeOfSymbolAtLocation(sym, decl).getCallSignatures();
 }
 
+/** How a Unit is reached from its file (the export the call shim must read). */
+export type UnitAccess = { kind: "named"; name: string } | { kind: "default" } | { kind: "module" } | { kind: "hidden"; name: string };
+
+interface ResolvedUnit {
+  decl: ts.SignatureDeclaration;
+  access: UnitAccess;
+}
+
+/** The function declaration a symbol names, when it has one. */
+function signatureDeclOf(decl: ts.Declaration | undefined): ts.SignatureDeclaration | undefined {
+  if (decl === undefined) return undefined;
+  // CommonJS `exports.x = function ...`: the export's declaration is the assignment target.
+  if ((ts.isPropertyAccessExpression(decl) || ts.isElementAccessExpression(decl)) && ts.isBinaryExpression(decl.parent) && decl.parent.left === decl) {
+    return signatureDeclOf(decl.parent);
+  }
+  if (ts.isFunctionDeclaration(decl) || ts.isFunctionExpression(decl) || ts.isArrowFunction(decl) || ts.isMethodDeclaration(decl)) return decl;
+  if (ts.isVariableDeclaration(decl) && decl.initializer !== undefined) {
+    const init = unwrap(decl.initializer);
+    if (ts.isFunctionExpression(init) || ts.isArrowFunction(init)) return init;
+  }
+  if (ts.isBinaryExpression(decl) && decl.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
+    const init = unwrap(decl.right);
+    if (ts.isFunctionExpression(init) || ts.isArrowFunction(init)) return init;
+  }
+  return undefined;
+}
+
+/** True for `module.exports` on the left of `=`. */
+function isModuleExports(e: ts.Expression): boolean {
+  return ts.isPropertyAccessExpression(e) && ts.isIdentifier(e.expression) && e.expression.text === "module" && e.name.text === "exports";
+}
+
+/** True for an assignment target `module.exports`, `module.exports.x` or `exports.x`. */
+function isCjsAssignTarget(e: ts.Expression): boolean {
+  if (!ts.isPropertyAccessExpression(e)) return false;
+  if (ts.isIdentifier(e.expression) && (e.expression.text === "exports" || (e.expression.text === "module" && e.name.text === "exports"))) return true;
+  return isCjsAssignTarget(e.expression);
+}
+
+/** The `<identifier>` of a top-level `module.exports = <identifier>` or `export = <identifier>`, or undefined. */
+function moduleExportsIdentifier(sf: ts.SourceFile): string | undefined {
+  for (const stmt of sf.statements) {
+    if (ts.isExportAssignment(stmt) && stmt.isExportEquals) {
+      const e = unwrap(stmt.expression);
+      if (ts.isIdentifier(e)) return e.text;
+      continue;
+    }
+    if (ts.isExpressionStatement(stmt) && ts.isBinaryExpression(stmt.expression) && stmt.expression.operatorToken.kind === ts.SyntaxKind.EqualsToken && isModuleExports(stmt.expression.left)) {
+      const e = unwrap(stmt.expression.right);
+      if (ts.isIdentifier(e)) return e.text;
+    }
+  }
+  return undefined;
+}
+
+/** A top-level `function name` declaration of the file. */
+function topLevelFunctionDeclaration(sf: ts.SourceFile, name: string): ts.FunctionDeclaration | undefined {
+  for (const stmt of sf.statements) if (ts.isFunctionDeclaration(stmt) && stmt.name?.text === name) return stmt;
+  return undefined;
+}
+
+/** A top-level function declaration, or `const/let/var name = function/arrow`, of the file. */
+function topLevelFunction(sf: ts.SourceFile, name: string): ts.SignatureDeclaration | undefined {
+  const decl = topLevelFunctionDeclaration(sf, name);
+  if (decl !== undefined) return decl;
+  for (const stmt of sf.statements) {
+    if (!ts.isVariableStatement(stmt)) continue;
+    for (const d of stmt.declarationList.declarations) {
+      if (!ts.isIdentifier(d.name) || d.name.text !== name || d.initializer === undefined) continue;
+      const init = unwrap(d.initializer);
+      if (ts.isFunctionExpression(init) || ts.isArrowFunction(init)) return init;
+    }
+  }
+  return undefined;
+}
+
+/**
+ * The declaration a Unit names and how it is reached: a named export, a default
+ * export named `symbol`, a CommonJS/`export =` module target, a hidden
+ * top-level function, or an anonymous default export.
+ */
+function resolveUnit(checker: ts.TypeChecker, sf: ts.SourceFile, symbol: string): ResolvedUnit | undefined {
+  const mod = checker.getSymbolAtLocation(sf);
+  const exports = mod === undefined ? [] : checker.getExportsOfModule(mod);
+  const alias = (s: ts.Symbol): ts.Symbol => (s.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(s) : s);
+  const valueDecl = (s: ts.Symbol): ts.Declaration | undefined => s.valueDeclaration ?? s.declarations?.[0];
+  const def = exports.find((s) => s.getName() === "default");
+
+  // 1. A named export with a call signature.
+  const named = exports.find((s) => s.getName() === symbol);
+  if (named !== undefined) {
+    const sym = alias(named);
+    const vd = valueDecl(sym);
+    const decl = signatureDeclOf(vd);
+    if (vd !== undefined && decl !== undefined && callSignatures(checker, sym, vd).length > 0) {
+      return { decl, access: { kind: "named", name: symbol } };
+    }
+  }
+
+  // 1b. CommonJS `exports.symbol = function ...` / `module.exports.symbol = ...` (also when the checker does not bind the file as a module).
+  for (const stmt of sf.statements) {
+    if (!ts.isExpressionStatement(stmt) || !ts.isBinaryExpression(stmt.expression) || stmt.expression.operatorToken.kind !== ts.SyntaxKind.EqualsToken) continue;
+    const left = stmt.expression.left;
+    if (!ts.isPropertyAccessExpression(left) || left.name.text !== symbol) continue;
+    const owner = left.expression;
+    const isExportsObject = (ts.isIdentifier(owner) && owner.text === "exports") || isModuleExports(owner);
+    if (!isExportsObject) continue;
+    const right = unwrap(stmt.expression.right);
+    if (ts.isFunctionExpression(right) || ts.isArrowFunction(right)) return { decl: right, access: { kind: "named", name: symbol } };
+    if (ts.isIdentifier(right)) {
+      const target = topLevelFunction(sf, right.text);
+      if (target !== undefined) return { decl: target, access: { kind: "named", name: symbol } };
+    }
+  }
+
+  // 2. The default export is a function named `symbol`.
+  if (def !== undefined) {
+    const sym = alias(def);
+    const vd = valueDecl(sym);
+    const decl = signatureDeclOf(vd);
+    if (decl !== undefined && (ts.isFunctionDeclaration(decl) || ts.isFunctionExpression(decl)) && decl.name?.text === symbol) {
+      return { decl, access: { kind: "default" } };
+    }
+    if (vd !== undefined && decl !== undefined && ts.isVariableDeclaration(vd) && ts.isIdentifier(vd.name) && vd.name.text === symbol) {
+      return { decl, access: { kind: "default" } };
+    }
+  }
+  for (const stmt of sf.statements) {
+    if (ts.isExportAssignment(stmt) && !stmt.isExportEquals) {
+      const e = unwrap(stmt.expression);
+      if (ts.isFunctionExpression(e) && e.name?.text === symbol) return { decl: e, access: { kind: "default" } };
+    }
+  }
+
+  // 3. CommonJS `module.exports = symbol` (or TS `export = symbol`).
+  if (moduleExportsIdentifier(sf) === symbol) {
+    const decl = topLevelFunction(sf, symbol);
+    if (decl !== undefined) return { decl, access: { kind: "module" } };
+  }
+
+  // 4. A top-level function the file does not export.
+  const hidden = topLevelFunctionDeclaration(sf, symbol);
+  if (hidden !== undefined) return { decl: hidden, access: { kind: "hidden", name: symbol } };
+
+  // 5. An anonymous default export.
+  if (def !== undefined) {
+    const sym = alias(def);
+    const vd = valueDecl(sym);
+    if (vd !== undefined && (ts.isFunctionDeclaration(vd) || ts.isFunctionExpression(vd)) && vd.name === undefined) {
+      return { decl: vd, access: { kind: "default" } };
+    }
+  }
+  for (const stmt of sf.statements) {
+    if (ts.isExportAssignment(stmt) && !stmt.isExportEquals) {
+      const e = unwrap(stmt.expression);
+      if (ts.isFunctionExpression(e) || ts.isArrowFunction(e)) return { decl: e, access: { kind: "default" } };
+    }
+    if (ts.isExpressionStatement(stmt) && ts.isBinaryExpression(stmt.expression) && stmt.expression.operatorToken.kind === ts.SyntaxKind.EqualsToken && isModuleExports(stmt.expression.left)) {
+      const e = unwrap(stmt.expression.right);
+      if (ts.isFunctionExpression(e) || ts.isArrowFunction(e)) return { decl: e, access: { kind: "default" } };
+    }
+  }
+  return undefined;
+}
+
+/** Extra inputs to `signatureFromProgram`: the checkout root (for test calls) and fixture Cases. */
+export interface SignatureContext {
+  repoRoot?: string;
+  evidence?: readonly Case[];
+}
+
+/** The Canonical types the evidence shows at each parameter position, when any value was seen. */
+function evidenceTypes(absFile: string, unit: UnitRef, access: UnitAccess, ctx: SignatureContext): Array<CanonicalType | undefined> {
+  const positions: Canonical[][] = [];
+  const add = (args: readonly (Canonical | undefined)[]): void => {
+    args.forEach((v, i) => {
+      if (v !== undefined) (positions[i] ??= []).push(v);
+    });
+  };
+  for (const c of ctx.evidence ?? []) add(c.args);
+  if (ctx.repoRoot !== undefined) {
+    const root = resolve(ctx.repoRoot);
+    for (const file of walk(root)) {
+      if (!isTestPath(relative(root, file)) || resolve(file) === resolve(absFile)) continue;
+      for (const args of callArguments(file, readFileSync(file, "utf-8"), absFile, access)) add(args);
+    }
+  }
+  return positions.map((values) => {
+    const types: CanonicalType[] = [];
+    for (const v of values) {
+      if (v.t === "list" || v.t === "set" || v.t === "map") continue;
+      types.push({ t: v.t });
+    }
+    return types.length === 0 ? undefined : unionOf(types);
+  });
+}
+
 /** Reads a Unit_Signature from a program; `absFile` must be one of its root files. */
-export function signatureFromProgram(program: ts.Program, absFile: string, unit: UnitRef): UnitSignature {
+export function signatureFromProgram(program: ts.Program, absFile: string, unit: UnitRef, ctx: SignatureContext = {}): UnitSignature {
   const checker = program.getTypeChecker();
   const sf = program.getSourceFile(absFile);
   if (sf === undefined) throw new SignatureError(`${unit.file}: file not found`);
-  const found = exportedFunction(checker, sf, unit.symbol);
-  if (found === undefined) throw new SignatureError(`${unit.file} exports no function ${unit.symbol}`);
-  const sigs = callSignatures(checker, found.sym, found.decl);
-  if (sigs.length === 0) throw new SignatureError(`${unit.file}#${unit.symbol} is not a function`);
-  if (sigs.length > 1) throw new SignatureError(`${unit.file}#${unit.symbol} has ${sigs.length} overloads; one call signature is needed`);
-  const sig = sigs[0];
   const where = `${unit.file}#${unit.symbol}`;
-  const params: ParamSignature[] = sig.getParameters().map((p) => {
+  let sig: ts.Signature;
+  let location: ts.Node = sf;
+  let access: UnitAccess | undefined;
+  if (unit.symbol.includes(".")) {
+    const found = exportedFunction(checker, sf, unit.symbol);
+    if (found === undefined) throw new SignatureError(`${unit.file} exports no function ${unit.symbol}`);
+    const sigs = callSignatures(checker, found.sym, found.decl);
+    if (sigs.length === 0) throw new SignatureError(`${where} is not a function`);
+    if (sigs.length > 1) throw new SignatureError(`${where} has ${sigs.length} overloads; one call signature is needed`);
+    sig = sigs[0];
+    location = found.decl;
+  } else {
+    const resolved = resolveUnit(checker, sf, unit.symbol);
+    if (resolved === undefined) throw new SignatureError(`${unit.file} exports no function ${unit.symbol} (no named, default, module.exports or top-level function of that name)`);
+    access = resolved.access;
+    location = resolved.decl;
+    const sigs = checker.getTypeAtLocation(resolved.decl).getCallSignatures();
+    if (sigs.length === 0) throw new SignatureError(`${where} is not a function`);
+    if (sigs.length > 1) throw new SignatureError(`${where} has ${sigs.length} overloads; one call signature is needed`);
+    sig = checker.getSignatureFromDeclaration(resolved.decl) ?? sigs[0];
+  }
+
+  const infos = sig.getParameters().map((p) => {
     const decl = p.valueDeclaration;
     if (decl !== undefined && ts.isParameter(decl) && decl.dotDotDotToken !== undefined) {
       throw new SignatureError(`${where} parameter ${p.getName()}: a rest parameter has no fixed arity`);
     }
-    const t = checker.getTypeOfSymbolAtLocation(p, decl ?? found.decl);
-    let ct = canonicalTypeOf(checker, t, `${where} parameter ${p.getName()}`);
-    if (decl !== undefined && ts.isParameter(decl) && checker.isOptionalParameter(decl)) ct = unionOf([ct, { t: "undefined" }]);
-    return { name: p.getName(), type: ct };
+    const type = checker.getTypeOfSymbolAtLocation(p, decl ?? location);
+    // In a JavaScript file a call may leave out any argument the JSDoc does not type, so such a parameter is optional too.
+    const untypedJs = decl !== undefined && ts.isParameter(decl) && /\.[cm]?jsx?$/i.test(decl.getSourceFile().fileName) && decl.type === undefined && ts.getJSDocType(decl) === undefined;
+    const optional =
+      decl !== undefined && ts.isParameter(decl) && (untypedJs || checker.isOptionalParameter(decl) || decl.questionToken !== undefined || decl.initializer !== undefined);
+    const anyUnknown: "any" | "unknown" | undefined = type.flags & ts.TypeFlags.Any ? "any" : type.flags & ts.TypeFlags.Unknown ? "unknown" : undefined;
+    return { name: p.getName(), type, optional, anyUnknown };
   });
+  const evidence = infos.some((i) => i.anyUnknown !== undefined) ? evidenceTypes(absFile, unit, access ?? { kind: "named", name: unit.symbol }, ctx) : [];
+
+  const computed = infos.map((p, i) => {
+    let canonical: CanonicalType | undefined;
+    let failure: SignatureError | undefined;
+    if (p.anyUnknown !== undefined) {
+      const shown = evidence[i];
+      if (shown !== undefined) canonical = shown;
+      else failure = new SignatureError(`${where} parameter ${p.name}: type ${p.anyUnknown} has no Canonical_Value form (declare a type or a JSDoc @param type) and no Real_Input value shows one`);
+    } else {
+      try {
+        canonical = canonicalTypeOf(checker, p.type, `${where} parameter ${p.name}`);
+      } catch (e) {
+        if (!(e instanceof SignatureError)) throw e;
+        failure = e;
+      }
+    }
+    // A declared optional parameter also takes `undefined`; an inferred type is what the values show
+    // (an untyped JavaScript parameter counts as optional to the checker, which says nothing about its values).
+    if (canonical !== undefined && p.optional && p.anyUnknown === undefined) canonical = unionOf([canonical, { t: "undefined" }]);
+    return { ...p, canonical, failure };
+  });
+
+  // The longest trailing run of optional parameters with no Canonical form is omitted.
+  let trailing = computed.length;
+  while (trailing > 0 && computed[trailing - 1].optional && computed[trailing - 1].failure !== undefined) trailing--;
+
+  const params: ParamSignature[] = [];
+  const omitted: string[] = [];
+  const inferred: string[] = [];
+  for (let i = 0; i < computed.length; i++) {
+    const p = computed[i];
+    if (i >= trailing) {
+      omitted.push(p.name);
+      continue;
+    }
+    if (p.failure !== undefined) throw p.failure;
+    if (p.anyUnknown !== undefined) inferred.push(p.name);
+    params.push({ name: p.name, type: p.canonical! });
+  }
+
   const ret = sig.getReturnType();
   const returns = canonicalTypeOf(checker, checker.getAwaitedType(ret) ?? ret, `${where} return`);
-  return { unit: { file: unit.file, symbol: unit.symbol }, params, returns };
+  const signature: UnitSignature = { unit: { file: unit.file, symbol: unit.symbol }, params, returns };
+  if (omitted.length > 0) signature.omitted = omitted;
+  if (inferred.length > 0) signature.inferred = inferred;
+  return signature;
 }
 
 // ---------------------------------------------------------------------------
@@ -457,53 +730,116 @@ export function literalCanonical(expr: ts.Expression, expected?: CanonicalType):
   return undefined;
 }
 
-/** Real_Inputs from the calls to the Unit in one test file. */
-export function harvestFile(testFile: string, text: string, unitAbsFile: string, signature: UnitSignature): HarvestResult {
-  const sf = ts.createSourceFile(testFile, text, ts.ScriptTarget.Latest, true);
-  const symbol = signature.unit.symbol;
+interface CallBindings {
+  /** Identifiers that are the Unit itself. */
+  direct: Set<string>;
+  /** Identifiers whose property `property` is the Unit. */
+  namespaces: Set<string>;
+  property: string;
+}
+
+/** The bindings in one test file that reach the Unit. */
+function unitCallBindings(sf: ts.SourceFile, testFile: string, unitAbsFile: string, access: UnitAccess): CallBindings {
   const direct = new Set<string>();
   const namespaces = new Set<string>();
+  const named = access.kind === "named" ? access.name : undefined;
+  const property = access.kind === "named" ? access.name : "default";
+  const defaultDirect = access.kind === "default" || access.kind === "module" || named === "default";
+  const namespaceDirect = access.kind === "named" || access.kind === "default";
+  const reaches = (spec: string): boolean => {
+    const target = resolveRelative(testFile, spec);
+    return target !== undefined && resolve(target) === resolve(unitAbsFile);
+  };
   for (const stmt of sf.statements) {
-    if (!ts.isImportDeclaration(stmt) || !ts.isStringLiteral(stmt.moduleSpecifier)) continue;
-    const target = resolveRelative(testFile, stmt.moduleSpecifier.text);
-    if (target === undefined || resolve(target) !== resolve(unitAbsFile)) continue;
-    const clause = stmt.importClause;
-    if (clause === undefined || clause.isTypeOnly) continue;
-    if (clause.name !== undefined && symbol === "default") direct.add(clause.name.text);
-    const nb = clause.namedBindings;
-    if (nb !== undefined && ts.isNamespaceImport(nb)) namespaces.add(nb.name.text);
-    else if (nb !== undefined) {
-      for (const el of nb.elements) if (!el.isTypeOnly && (el.propertyName ?? el.name).text === symbol) direct.add(el.name.text);
+    if (ts.isImportDeclaration(stmt) && ts.isStringLiteral(stmt.moduleSpecifier)) {
+      if (!reaches(stmt.moduleSpecifier.text)) continue;
+      const clause = stmt.importClause;
+      if (clause === undefined || clause.isTypeOnly) continue;
+      if (clause.name !== undefined && defaultDirect) direct.add(clause.name.text);
+      const nb = clause.namedBindings;
+      if (nb === undefined) continue;
+      if (ts.isNamespaceImport(nb)) {
+        if (namespaceDirect) namespaces.add(nb.name.text);
+      } else if (named !== undefined) {
+        for (const el of nb.elements) if (!el.isTypeOnly && (el.propertyName ?? el.name).text === named) direct.add(el.name.text);
+      }
+      continue;
+    }
+    if (!ts.isVariableStatement(stmt)) continue;
+    for (const d of stmt.declarationList.declarations) {
+      if (d.initializer === undefined) continue;
+      const init = unwrap(d.initializer);
+      if (!ts.isCallExpression(init) || !ts.isIdentifier(init.expression) || init.expression.text !== "require") continue;
+      if (init.arguments.length !== 1 || !ts.isStringLiteral(init.arguments[0]) || !reaches(init.arguments[0].text)) continue;
+      if (ts.isIdentifier(d.name)) {
+        if (access.kind === "module") direct.add(d.name.text);
+        else if (access.kind === "named") namespaces.add(d.name.text);
+      } else if (ts.isObjectBindingPattern(d.name) && named !== undefined) {
+        for (const el of d.name.elements) {
+          if (el.dotDotDotToken !== undefined || !ts.isIdentifier(el.name)) continue;
+          const key = el.propertyName ?? el.name;
+          if ((ts.isIdentifier(key) || ts.isStringLiteral(key)) && key.text === named) direct.add(el.name.text);
+        }
+      }
     }
   }
+  return { direct, namespaces, property };
+}
+
+/** True when a call expression reaches the Unit through `bindings`. */
+function isUnitCall(node: ts.CallExpression, bindings: CallBindings): boolean {
+  const callee = unwrap(node.expression);
+  return (
+    (ts.isIdentifier(callee) && bindings.direct.has(callee.text)) ||
+    (ts.isPropertyAccessExpression(callee) && ts.isIdentifier(callee.expression) && bindings.namespaces.has(callee.expression.text) && callee.name.text === bindings.property)
+  );
+}
+
+/** The literal arguments of every call to the Unit in one test file, `undefined` where an argument is not literal. */
+function callArguments(testFile: string, text: string, unitAbsFile: string, access: UnitAccess): Array<Array<Canonical | undefined>> {
+  const sf = ts.createSourceFile(testFile, text, ts.ScriptTarget.Latest, true);
+  const bindings = unitCallBindings(sf, testFile, unitAbsFile, access);
+  const out: Array<Array<Canonical | undefined>> = [];
+  if (bindings.direct.size === 0 && bindings.namespaces.size === 0) return out;
+  const visit = (node: ts.Node): void => {
+    if (ts.isCallExpression(node) && isUnitCall(node, bindings)) {
+      out.push(node.arguments.map((a) => (ts.isSpreadElement(a) ? undefined : literalCanonical(a, undefined))));
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+  return out;
+}
+
+/** Real_Inputs from the calls to the Unit in one test file. */
+export function harvestFile(testFile: string, text: string, unitAbsFile: string, signature: UnitSignature, access?: UnitAccess): HarvestResult {
+  const sf = ts.createSourceFile(testFile, text, ts.ScriptTarget.Latest, true);
+  const symbol = signature.unit.symbol;
+  const acc: UnitAccess = access ?? (symbol === "default" ? { kind: "default" } : { kind: "named", name: symbol });
   const cases: Case[] = [];
   let skipped = 0;
-  if (direct.size === 0 && namespaces.size === 0) return { cases, skipped };
+  if (acc.kind === "hidden") return { cases, skipped };
+  const bindings = unitCallBindings(sf, testFile, unitAbsFile, acc);
+  if (bindings.direct.size === 0 && bindings.namespaces.size === 0) return { cases, skipped };
   const params = signature.params;
   const visit = (node: ts.Node): void => {
-    if (ts.isCallExpression(node)) {
-      const callee = unwrap(node.expression);
-      const hit =
-        (ts.isIdentifier(callee) && direct.has(callee.text)) ||
-        (ts.isPropertyAccessExpression(callee) && ts.isIdentifier(callee.expression) && namespaces.has(callee.expression.text) && callee.name.text === symbol);
-      if (hit) {
-        const args: Canonical[] = [];
-        let ok = node.arguments.length <= params.length;
-        for (let i = 0; ok && i < params.length; i++) {
-          const a = node.arguments[i];
-          if (a === undefined) {
-            // A missing trailing argument is `undefined` in JavaScript; keep the Case only when the type allows it.
-            if (acceptedTags(params[i].type).has("undefined")) args.push({ t: "undefined" });
-            else ok = false;
-            continue;
-          }
-          const c = ts.isSpreadElement(a) ? undefined : literalCanonical(a, params[i].type);
-          if (c === undefined) ok = false;
-          else args.push(c);
+    if (ts.isCallExpression(node) && isUnitCall(node, bindings)) {
+      const args: Canonical[] = [];
+      let ok = node.arguments.length <= params.length;
+      for (let i = 0; ok && i < params.length; i++) {
+        const a = node.arguments[i];
+        if (a === undefined) {
+          // A missing trailing argument is `undefined` in JavaScript; keep the Case only when the type allows it.
+          if (acceptedTags(params[i].type).has("undefined")) args.push({ t: "undefined" });
+          else ok = false;
+          continue;
         }
-        if (ok) cases.push({ origin: "real", args });
-        else skipped++;
+        const c = ts.isSpreadElement(a) ? undefined : literalCanonical(a, params[i].type);
+        if (c === undefined) ok = false;
+        else args.push(c);
       }
+      if (ok) cases.push({ origin: "real", args });
+      else skipped++;
     }
     ts.forEachChild(node, visit);
   };
@@ -512,17 +848,21 @@ export function harvestFile(testFile: string, text: string, unitAbsFile: string,
 }
 
 // ---------------------------------------------------------------------------
-// Transpiling a module closure to .mjs
+// Emitting a module closure (.mjs for ESM, .cjs for CommonJS)
 
 interface EmitTree {
   root: string;
   outDir: string;
   /** Absolute source file -> emitted path relative to outDir, "/" separated. */
   emitted: Map<string, string>;
+  /** Absolute source file -> hidden names the emitted file must expose. */
+  hidden: Map<string, Set<string>>;
 }
 
-function emittedRel(tree: EmitTree, abs: string): string {
-  return `${toPosix(relative(tree.root, abs))}.mjs`;
+const CJS_EXTS = new Set([".js", ".cjs", ".jsx"]);
+
+function emittedRel(tree: EmitTree, abs: string, cjs: boolean): string {
+  return `${toPosix(relative(tree.root, abs))}${cjs ? ".cjs" : ".mjs"}`;
 }
 
 function relSpec(fromRel: string, toRel: string): string {
@@ -530,34 +870,94 @@ function relSpec(fromRel: string, toRel: string): string {
   return r.startsWith(".") ? r : `./${r}`;
 }
 
-/** Transpiles `abs` and every relative import it reaches into the tree; returns its emitted path. */
+/** True for a JavaScript file Node runs as CommonJS: `.cjs`, or no ESM syntax and a require/exports assignment. */
+function isCommonJsFile(abs: string, sf: ts.SourceFile): boolean {
+  if (extname(abs) === ".cjs") return true;
+  if (!CJS_EXTS.has(extname(abs))) return false;
+  let esm = false;
+  let cjs = false;
+  const visit = (node: ts.Node): void => {
+    if (esm) return;
+    if (ts.isImportDeclaration(node) || ts.isImportEqualsDeclaration(node) || ts.isExportDeclaration(node) || ts.isExportAssignment(node)) {
+      esm = true;
+      return;
+    }
+    if (ts.canHaveModifiers(node) && ts.getModifiers(node)?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) {
+      esm = true;
+      return;
+    }
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "require") {
+      if (node.arguments.length === 1 && ts.isStringLiteral(node.arguments[0])) cjs = true;
+    } else if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && isCjsAssignTarget(node.left)) {
+      cjs = true;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+  return !esm && cjs;
+}
+
+/** The lines that expose hidden names at the end of an emitted file. */
+function hiddenLines(tree: EmitTree, abs: string, cjs: boolean): string {
+  const names = tree.hidden.get(abs);
+  if (names === undefined || names.size === 0) return "";
+  return [...names].map((n) => (cjs ? `\nmodule.exports.__twinport_hidden_${n} = ${n};\n` : `\nexport { ${n} as __twinport_hidden_${n} };\n`)).join("");
+}
+
+/** Makes the emitted file expose the hidden function `name`; a file already emitted is extended in place. */
+function exposeHidden(tree: EmitTree, abs: string, name: string): void {
+  let names = tree.hidden.get(abs);
+  if (names === undefined) {
+    names = new Set();
+    tree.hidden.set(abs, names);
+  }
+  if (names.has(name)) return;
+  names.add(name);
+  const rel = tree.emitted.get(abs);
+  if (rel === undefined) return;
+  const cjs = rel.endsWith(".cjs");
+  appendFileSync(join(tree.outDir, ...rel.split("/")), cjs ? `\nmodule.exports.__twinport_hidden_${name} = ${name};\n` : `\nexport { ${name} as __twinport_hidden_${name} };\n`, "utf-8");
+}
+
+/** Emits `abs` and every relative import it reaches into the tree; returns its emitted path. */
 function emitClosure(tree: EmitTree, abs: string): string {
   const done = tree.emitted.get(abs);
   if (done !== undefined) return done;
-  const rel = emittedRel(tree, abs);
-  tree.emitted.set(abs, rel);
   const text = readFileSync(abs, "utf-8");
   const sf = ts.createSourceFile(abs, text, ts.ScriptTarget.Latest, true);
+  const cjs = isCommonJsFile(abs, sf);
+  const rel = emittedRel(tree, abs, cjs);
+  tree.emitted.set(abs, rel);
   const edits: Array<{ start: number; end: number; text: string }> = [];
+  const rewriteSpec = (spec: ts.Expression): void => {
+    if (!ts.isStringLiteral(spec) || !spec.text.startsWith(".")) return;
+    const target = resolveRelative(abs, spec.text);
+    if (target !== undefined && isSourceFile(target)) {
+      const targetRel = emitClosure(tree, target);
+      edits.push({ start: spec.getStart(sf), end: spec.getEnd(), text: JSON.stringify(relSpec(rel, targetRel)) });
+      return;
+    }
+    // A data file (JSON and the like): copy it next to the emitted module under its own name.
+    const dataFile = resolve(dirname(abs), spec.text);
+    if (isFile(dataFile) && !relative(tree.root, dataFile).startsWith("..")) {
+      const dst = join(tree.outDir, relative(tree.root, dataFile));
+      mkdirSync(dirname(dst), { recursive: true });
+      copyFileSync(dataFile, dst);
+      const dstRel = toPosix(relative(tree.root, dataFile));
+      edits.push({ start: spec.getStart(sf), end: spec.getEnd(), text: JSON.stringify(relSpec(rel, dstRel)) });
+    }
+  };
   const visit = (node: ts.Node): void => {
-    let spec: ts.Expression | undefined;
-    if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier !== undefined) spec = node.moduleSpecifier;
-    else if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword && node.arguments.length > 0) spec = node.arguments[0];
-    if (spec !== undefined && ts.isStringLiteral(spec) && spec.text.startsWith(".")) {
-      const target = resolveRelative(abs, spec.text);
-      if (target !== undefined && isSourceFile(target)) {
-        const targetRel = emitClosure(tree, target);
-        edits.push({ start: spec.getStart(sf), end: spec.getEnd(), text: JSON.stringify(relSpec(rel, targetRel)) });
-      } else {
-        // A data file (JSON and the like): copy it next to the emitted module under its own name.
-        const dataFile = resolve(dirname(abs), spec.text);
-        if (isFile(dataFile) && !relative(tree.root, dataFile).startsWith("..")) {
-          const dst = join(tree.outDir, relative(tree.root, dataFile));
-          mkdirSync(dirname(dst), { recursive: true });
-          copyFileSync(dataFile, dst);
-          const dstRel = toPosix(relative(tree.root, dataFile));
-          edits.push({ start: spec.getStart(sf), end: spec.getEnd(), text: JSON.stringify(relSpec(rel, dstRel)) });
-        }
+    if (cjs) {
+      if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "require" && node.arguments.length === 1) rewriteSpec(node.arguments[0]);
+    } else {
+      let spec: ts.Expression | undefined;
+      if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier !== undefined) spec = node.moduleSpecifier;
+      else if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword && node.arguments.length > 0) spec = node.arguments[0];
+      if (spec !== undefined) rewriteSpec(spec);
+      if (ts.isExportAssignment(node) && node.isExportEquals) {
+        // `export = x` has no ESM form: emit the default export Node can import.
+        edits.push({ start: node.getStart(sf), end: node.expression.getStart(sf), text: "export default " });
       }
     }
     ts.forEachChild(node, visit);
@@ -565,19 +965,25 @@ function emitClosure(tree: EmitTree, abs: string): string {
   visit(sf);
   let rewritten = text;
   for (const e of edits.sort((a, b) => b.start - a.start)) rewritten = rewritten.slice(0, e.start) + e.text + rewritten.slice(e.end);
-  const out = ts.transpileModule(rewritten, {
-    fileName: abs,
-    compilerOptions: {
-      module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ES2022,
-      jsx: ts.JsxEmit.ReactJSX,
-      esModuleInterop: true,
-      sourceMap: false,
-    },
-  });
+  let outText: string;
+  if (cjs) {
+    outText = rewritten + hiddenLines(tree, abs, true);
+  } else {
+    const out = ts.transpileModule(rewritten, {
+      fileName: abs,
+      compilerOptions: {
+        module: ts.ModuleKind.ESNext,
+        target: ts.ScriptTarget.ES2022,
+        jsx: ts.JsxEmit.ReactJSX,
+        esModuleInterop: true,
+        sourceMap: false,
+      },
+    });
+    outText = out.outputText + hiddenLines(tree, abs, false);
+  }
   const dst = join(tree.outDir, ...rel.split("/"));
   mkdirSync(dirname(dst), { recursive: true });
-  writeFileSync(dst, out.outputText, "utf-8");
+  writeFileSync(dst, outText, "utf-8");
   return rel;
 }
 
@@ -602,7 +1008,7 @@ class EmitCache {
           // Without the link only relative imports resolve.
         }
       }
-      t = { root: key, outDir, emitted: new Map() };
+      t = { root: key, outDir, emitted: new Map(), hidden: new Map() };
       this.trees.set(key, t);
     }
     return t;
@@ -637,9 +1043,10 @@ export interface NodeAdapterOptions {
   parentEnv?: NodeJS.ProcessEnv;
 }
 
-/** Unit_Signatures read from the files that run, keyed by absolute file and symbol; null when unreadable. */
+/** Unit_Signatures read from the files that run, keyed by absolute file, symbol and evidence; null when unreadable. */
 class SignatureCache {
   private readonly programs = new Map<string, ts.Program>();
+  private readonly reads = new Map<string, UnitSignature>();
   private readonly sigs = new Map<string, UnitSignature | null>();
 
   program(abs: string): ts.Program {
@@ -651,8 +1058,22 @@ class SignatureCache {
     return p;
   }
 
-  read(abs: string, unit: UnitRef): UnitSignature {
-    return signatureFromProgram(this.program(abs), abs, unit);
+  read(abs: string, unit: UnitRef, ctx: SignatureContext = {}): UnitSignature {
+    const key = `${abs}#${unit.symbol}#${ctx.evidence === undefined ? "" : JSON.stringify(ctx.evidence)}`;
+    let s = this.reads.get(key);
+    if (s === undefined) {
+      s = signatureFromProgram(this.program(abs), abs, unit, ctx);
+      this.reads.set(key, s);
+    }
+    return s;
+  }
+
+  /** How the file reaches `symbol`, or undefined when it does not name a function. */
+  access(abs: string, symbol: string): UnitAccess | undefined {
+    if (symbol.includes(".")) return { kind: "named", name: symbol };
+    const sf = this.program(abs).getSourceFile(abs);
+    if (sf === undefined) return undefined;
+    return resolveUnit(this.program(abs).getTypeChecker(), sf, symbol)?.access;
   }
 
   /** The signature as the file itself declares it, or null when it has no Canonical form. */
@@ -672,7 +1093,28 @@ class SignatureCache {
 
   clear(): void {
     this.programs.clear();
+    this.reads.clear();
     this.sigs.clear();
+  }
+}
+
+/** The prefix under which an emitted file exposes a hidden top-level function. */
+const HIDDEN_PREFIX = "__twinport_hidden_";
+
+/** Shim expression that reads the Unit from the imported namespace `m` (a CommonJS file's `module.exports` is `m.default`). */
+function accessExpression(access: UnitAccess): string {
+  switch (access.kind) {
+    case "named": {
+      const k = JSON.stringify(access.name);
+      return `(${k} in m ? m[${k}] : m.default?.[${k}])`;
+    }
+    case "default":
+    case "module":
+      return "m.default";
+    case "hidden": {
+      const k = JSON.stringify(`${HIDDEN_PREFIX}${access.name}`);
+      return `(${k} in m ? m[${k}] : m.default?.[${k}])`;
+    }
   }
 }
 
@@ -682,10 +1124,15 @@ class SignatureCache {
  * number kind the Unit declares (number -> bigint where only bigint is declared,
  * bigint -> number where only number is declared) and returns collections
  * unchanged when nothing in them needs converting, so mutations stay visible.
+ * A top-level parameter that takes both int and float gets the kind of the raw
+ * Case value (the runner publishes the Case's Canonical args under
+ * `Symbol.for("twinport.caseArgs")`): in JavaScript an int only comes from a
+ * bigint. Omitted parameters are not passed.
  */
-function shimSource(spec: string, symbol: string, params: CanonicalType[]): string {
+function shimSource(spec: string, access: UnitAccess, params: CanonicalType[]): string {
   return `import * as m from ${JSON.stringify(spec)};
 const PLAN = ${JSON.stringify(params)};
+const RAW = Symbol.for("twinport.caseArgs");
 function tags(t) { return t.t === "union" ? t.of.flatMap(tags) : [t.t]; }
 function member(t, tag) {
   if (t.t === "union") { for (const x of t.of) { const h = member(x, tag); if (h) return h; } return undefined; }
@@ -716,17 +1163,28 @@ function conv(v, t) {
   }
   return v;
 }
+function top(v, t, raw) {
+  const ts = tags(t);
+  if (raw && ts.includes("int") && ts.includes("float")) {
+    if (raw.t === "int") return BigInt(raw.v);
+    if (raw.t === "float") return typeof v === "bigint" ? Number(v) : v;
+  }
+  return conv(v, t);
+}
 export function call(...args) {
-  return m[${JSON.stringify(symbol)}](...args.map((a, i) => (i < PLAN.length ? conv(a, PLAN[i]) : a)));
+  const raw = Array.isArray(globalThis[RAW]) ? globalThis[RAW] : [];
+  const fn = ${accessExpression(access)};
+  if (typeof fn !== "function") throw new TypeError("twinport shim: the Unit is not a function");
+  return fn(...args.map((a, i) => (i < PLAN.length ? top(a, PLAN[i], raw[i]) : a)));
 }
 `;
 }
 
 /** Writes the call shim for a Unit next to the tree root; returns its path relative to the tree. */
-function emitShim(tree: EmitTree, unitRel: string, symbol: string, params: CanonicalType[]): string {
-  const name = `__twinport_shim_${createHash("sha256").update(`${unitRel}\0${symbol}\0${JSON.stringify(params)}`).digest("hex").slice(0, 16)}.mjs`;
+function emitShim(tree: EmitTree, unitRel: string, access: UnitAccess, params: CanonicalType[]): string {
+  const name = `__twinport_shim_${createHash("sha256").update(`${unitRel}\0${JSON.stringify(access)}\0${JSON.stringify(params)}`).digest("hex").slice(0, 16)}.mjs`;
   const dst = join(tree.outDir, name);
-  if (!existsSync(dst)) writeFileSync(dst, shimSource(relSpec(name, unitRel), symbol, params), "utf-8");
+  if (!existsSync(dst)) writeFileSync(dst, shimSource(relSpec(name, unitRel), access, params), "utf-8");
   return name;
 }
 
@@ -739,19 +1197,24 @@ async function runInTree(
   signature: UnitSignature,
   cs: Case,
   env: CaseEnv,
+  side: "source" | "target",
 ): Promise<CaseResult> {
   let tree: EmitTree;
   let rel: string;
   let symbol = signature.unit.symbol;
   try {
     tree = cache.tree(root);
-    rel = emitClosure(tree, absFile);
-    // Convert number kinds to what the file being run declares, when it declares a Canonical signature.
-    const own = symbol.includes(".") ? null : sigs.tryRead(absFile, symbol);
-    if (own !== null) {
-      rel = emitShim(tree, rel, symbol, own.params.map((p) => p.type));
-      symbol = "call";
-    }
+    if (!symbol.includes(".")) {
+      // Source: the given signature was read from this very file (inferred and omitted parameters included).
+      // Target: convert number kinds to what the port declares, when it declares a Canonical signature.
+      const access = sigs.access(absFile, symbol);
+      const own = side === "source" ? signature : access === undefined ? null : sigs.tryRead(absFile, symbol);
+      if (access !== undefined && own !== null) {
+        if (access.kind === "hidden") exposeHidden(tree, absFile, access.name);
+        rel = emitShim(tree, emitClosure(tree, absFile), access, own.params.map((p) => p.type));
+        symbol = "call";
+      } else rel = emitClosure(tree, absFile);
+    } else rel = emitClosure(tree, absFile);
   } catch (e) {
     return { kind: "missing", reason: `cannot transpile ${signature.unit.file}: ${e instanceof Error ? e.message : String(e)}` };
   }
@@ -808,18 +1271,20 @@ export class NodeSourceAdapter implements SourceAdapter {
     return units;
   }
 
-  async readSignature(repoRoot: string, unit: UnitRef): Promise<UnitSignature> {
-    return this.sigs.read(absUnitFile(resolve(repoRoot), unit.file), unit);
+  async readSignature(repoRoot: string, unit: UnitRef, evidence?: readonly Case[]): Promise<UnitSignature> {
+    const root = resolve(repoRoot);
+    return this.sigs.read(absUnitFile(root, unit.file), unit, { repoRoot: root, ...(evidence === undefined ? {} : { evidence }) });
   }
 
   async harvestRealInputs(repoRoot: string, signature: UnitSignature): Promise<HarvestResult> {
     const root = resolve(repoRoot);
     const unitAbs = absUnitFile(root, signature.unit.file);
+    const access = signature.unit.symbol.includes(".") ? undefined : this.sigs.access(unitAbs, signature.unit.symbol);
     const cases: Case[] = [];
     let skipped = 0;
     for (const file of walk(root)) {
       if (!isTestPath(relative(root, file)) || resolve(file) === resolve(unitAbs)) continue;
-      const r = harvestFile(file, readFileSync(file, "utf-8"), unitAbs, signature);
+      const r = harvestFile(file, readFileSync(file, "utf-8"), unitAbs, signature, access);
       cases.push(...r.cases);
       skipped += r.skipped;
     }
@@ -827,7 +1292,7 @@ export class NodeSourceAdapter implements SourceAdapter {
   }
 
   runCase(repoRoot: string, signature: UnitSignature, cs: Case, env: CaseEnv): Promise<CaseResult> {
-    return runInTree(this.cache, this.sigs, this.opts, repoRoot, absUnitFile(resolve(repoRoot), signature.unit.file), signature, cs, env);
+    return runInTree(this.cache, this.sigs, this.opts, repoRoot, absUnitFile(resolve(repoRoot), signature.unit.file), signature, cs, env, "source");
   }
 
   /** Removes the temporary transpile trees. */
@@ -920,7 +1385,7 @@ export class NodeTargetAdapter implements TargetAdapter {
     const dir = resolve(portDir);
     const file = portFileFor(dir, signature.unit);
     if (file === undefined) return { kind: "missing", reason: `no port file for ${signature.unit.file} in ${dir}` };
-    return runInTree(this.cache, this.sigs, this.opts, dir, file, signature, cs, env);
+    return runInTree(this.cache, this.sigs, this.opts, dir, file, signature, cs, env, "target");
   }
 
   /** Removes the temporary transpile trees. */

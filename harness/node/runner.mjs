@@ -29,6 +29,9 @@
 //           bigint -> int; Uint8Array -> bytes; Array -> list; Map -> map;
 //           Set -> set; Date -> datetime (ms only). The adapter retags int/float by
 //           the Unit_Signature where the declared type says otherwise.
+//   The raw Case args are published as globalThis[Symbol.for("twinport.caseArgs")]
+//   right before the call, so the adapter's call shim can pass a bigint for an int
+//   where the parameter takes both int and float.
 
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -258,6 +261,8 @@ async function main() {
 
   // Reapply so the random sequence starts at the seed for the call itself.
   applyPinned(c.env);
+  // The Case's Canonical args, for a call shim that must tell an int (a bigint in JavaScript) from a float.
+  globalThis[Symbol.for("twinport.caseArgs")] = c.args;
   capture.mode = "capture";
   let result;
   try {

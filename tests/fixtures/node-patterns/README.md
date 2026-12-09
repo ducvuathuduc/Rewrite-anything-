@@ -1,0 +1,1 @@
+Synthetic source projects for tests/adapters/node-adapter.test.ts (task 22.5 follow-up): one directory per Unit shape the Node source adapter reads and runs. Test calls live under `test/` so the harvest finds them and vitest does not run them.

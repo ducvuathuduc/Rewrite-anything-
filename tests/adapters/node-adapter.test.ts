@@ -8,6 +8,7 @@
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import fc from "fast-check";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -329,5 +330,153 @@ describe("toolchains and helpers", () => {
     );
     expect(retag(float(0.5), { t: "int" })).toEqual(float(0.5));
     expect(retag(float(NaN), { t: "int" })).toEqual(float(NaN));
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Unit shapes of real-world sources (task 22.5 follow-up; Requirements 2.1, 3.3, 3.4).
+// Synthetic projects under tests/fixtures/node-patterns/, one per shape.
+
+const PATTERNS = join(dirname(fileURLToPath(import.meta.url)), "..", "fixtures", "node-patterns");
+const pattern = (name: string): string => join(PATTERNS, name);
+const memberTags = (t: CanonicalType): string[] => (t.t === "union" ? t.of.map((m) => m.t) : [t.t]).sort();
+
+describe("Node source: Unit shapes", () => {
+  let patternWork: string;
+  beforeAll(() => {
+    patternWork = mkdtempSync(join(tmpdir(), "twinport-node-patterns-"));
+  });
+  afterAll(() => {
+    rmSync(patternWork, { recursive: true, force: true });
+  });
+  const adapter = (): NodeSourceAdapter => new NodeSourceAdapter({ workDir: patternWork });
+
+  it("omits a trailing optional parameter with no Canonical form and never passes it", async () => {
+    const root = pattern("ts-options");
+    const before = snapshot(root);
+    const a = adapter();
+    try {
+      const sig = await a.readSignature(root, { file: "src/pad.ts", symbol: "pad" });
+      expect(sig.params).toEqual([{ name: "s", type: { t: "str" } }]);
+      expect(sig.omitted).toEqual(["options"]);
+      expect(sig.inferred).toBeUndefined();
+      const h = await a.harvestRealInputs(root, sig);
+      expect(h.cases).toEqual([{ origin: "real", args: [str("a")] }]);
+      expect(h.skipped).toBe(1);
+      const obs = await a.runCase(root, sig, { origin: "real", args: [str("a")] }, ENV);
+      expect(obs).toMatchObject({ kind: "return", value: str("...a") });
+      // A non-Canonical parameter followed by a required one is not trailing: still an error.
+      await expect(a.readSignature(root, { file: "src/bad.ts", symbol: "mid" })).rejects.toThrow(SignatureError);
+    } finally {
+      a.dispose();
+    }
+    expect(snapshot(root)).toEqual(before);
+  });
+
+  it("omits an untyped trailing JavaScript parameter that no Real_Input value shows", async () => {
+    const root = pattern("js-options");
+    const a = adapter();
+    try {
+      const sig = await a.readSignature(root, { file: "index.js", symbol: "label" });
+      expect(sig.params).toEqual([{ name: "n", type: { t: "float" } }]);
+      expect(sig.omitted).toEqual(["options"]);
+      expect(sig.inferred).toEqual(["n"]);
+      const h = await a.harvestRealInputs(root, sig);
+      expect(h.cases).toEqual([{ origin: "real", args: [float(1)] }]);
+      expect(h.skipped).toBe(1);
+      expect(await a.runCase(root, sig, h.cases[0], ENV)).toMatchObject({ kind: "return", value: str("1") });
+    } finally {
+      a.dispose();
+    }
+  });
+
+  it("infers an unknown parameter from test-call values and fixture evidence", async () => {
+    const root = pattern("ts-unknown");
+    const a = adapter();
+    try {
+      const sig = await a.readSignature(root, { file: "src/check.ts", symbol: "isNumberLike" });
+      expect(memberTags(sig.params[0].type)).toEqual(["float", "null", "str"]);
+      expect(sig.inferred).toEqual(["v"]);
+      const withDate = await a.readSignature(root, { file: "src/check.ts", symbol: "isNumberLike" }, [
+        { origin: "real", args: [{ t: "datetime", v: { ms: "0" } }] },
+      ]);
+      expect(memberTags(withDate.params[0].type)).toEqual(["datetime", "float", "null", "str"]);
+      const obs = await a.runCase(root, withDate, { origin: "real", args: [{ t: "datetime", v: { ms: "0" } }] }, ENV);
+      expect(obs).toMatchObject({ kind: "return", value: { t: "bool", v: true } });
+      expect(await a.runCase(root, withDate, { origin: "real", args: [float(Number.NaN)] }, ENV)).toMatchObject({ kind: "return", value: { t: "bool", v: false } });
+      await expect(a.readSignature(root, { file: "src/check.ts", symbol: "untouched" })).rejects.toThrow(/no Real_Input value shows one/);
+    } finally {
+      a.dispose();
+    }
+  });
+
+  it("runs a top-level function a CommonJS module does not export, when the Unit names it", async () => {
+    const root = pattern("cjs-hidden");
+    const before = snapshot(root);
+    const a = adapter();
+    try {
+      const sig = await a.readSignature(root, { file: "index.js", symbol: "toLen" });
+      expect(sig.params).toEqual([{ name: "s", type: { t: "str" } }]);
+      expect(sig.returns).toEqual({ t: "float" });
+      expect(await a.runCase(root, sig, { origin: "real", args: [str("abcd")] }, ENV)).toMatchObject({ kind: "return", value: float(4) });
+    } finally {
+      a.dispose();
+    }
+    expect(snapshot(root)).toEqual(before);
+  });
+
+  it("resolves a default export by its function name and keeps a bigint an int", async () => {
+    const root = pattern("esm-default");
+    const a = adapter();
+    try {
+      const sig = await a.readSignature(root, { file: "index.js", symbol: "twice" });
+      expect(sig.params[0].type).toEqual({ t: "float" });
+      expect(sig.inferred).toEqual(["n"]);
+      // The checker reads the return as number | bigint, so an integral number comes back as an int.
+      expect(memberTags(sig.returns)).toEqual(["float", "int"]);
+      const h = await a.harvestRealInputs(root, sig);
+      expect(h.cases.map((c) => c.args)).toEqual([[float(3)], [float(-0.5)]]);
+      expect(await a.runCase(root, sig, { origin: "real", args: [float(3)] }, ENV)).toMatchObject({ kind: "return", value: int(6) });
+      expect(await a.runCase(root, sig, { origin: "real", args: [float(-0.5)] }, ENV)).toMatchObject({ kind: "return", value: int(-1) });
+      const both = await a.readSignature(root, { file: "index.js", symbol: "twice" }, [{ origin: "real", args: [int(5)] }]);
+      expect(memberTags(both.params[0].type)).toEqual(["float", "int"]);
+      expect(await a.runCase(root, both, { origin: "real", args: [int(5)] }, ENV)).toMatchObject({ kind: "return", value: int(10) });
+      expect(await a.runCase(root, both, { origin: "real", args: [float(5)] }, ENV)).toMatchObject({ kind: "return", value: { t: "int", v: "10" } });
+    } finally {
+      a.dispose();
+    }
+  });
+
+  it("resolves module.exports = name and exports.name = function in CommonJS files", async () => {
+    const root = pattern("cjs-module-exports");
+    const a = adapter();
+    try {
+      const sig = await a.readSignature(root, { file: "whole.js", symbol: "toWhole" }, [
+        { origin: "real", args: [str("5.6")] },
+        { origin: "real", args: [float(-5.6)] },
+      ]);
+      expect(memberTags(sig.params[0].type)).toEqual(["float", "str"]);
+      expect(await a.runCase(root, sig, { origin: "real", args: [str("5.6")] }, ENV)).toMatchObject({ kind: "return", value: float(5) });
+      expect(await a.runCase(root, sig, { origin: "real", args: [float(-5.6)] }, ENV)).toMatchObject({ kind: "return", value: float(-5) });
+      const half = await a.readSignature(root, { file: "named.js", symbol: "half" });
+      expect(half.params).toEqual([{ name: "n", type: { t: "float" } }]);
+      expect(await a.runCase(root, half, { origin: "real", args: [float(3)] }, ENV)).toMatchObject({ kind: "return", value: float(1.5) });
+    } finally {
+      a.dispose();
+    }
+  });
+
+  it("runs an ES module whose relative imports are extensionless or name a directory", async () => {
+    const root = pattern("esm-extensionless");
+    const a = adapter();
+    try {
+      const sig = await a.readSignature(root, { file: "lib/main.js", symbol: "sum" });
+      expect(sig.params.map((p) => p.type)).toEqual([{ t: "float" }, { t: "float" }]);
+      const h = await a.harvestRealInputs(root, sig);
+      expect(h.cases).toEqual([{ origin: "real", args: [float(1), float(2)] }]);
+      expect(await a.runCase(root, sig, h.cases[0], ENV)).toMatchObject({ kind: "return", value: float(13) });
+    } finally {
+      a.dispose();
+    }
   });
 });

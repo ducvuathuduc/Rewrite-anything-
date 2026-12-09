@@ -37,7 +37,7 @@ import { readFileSync } from "node:fs";
 import type { CaseEnv, SourceAdapter } from "../adapters/types.js";
 import { currentKeyValues } from "../config.js";
 import { type Canonical, canonicalEquals } from "./canonical.js";
-import { type FixtureFileError, parseFixtureFile } from "./fixture-file.js";
+import { type FixtureFileError, fixtureEvidence, parseFixtureFile } from "./fixture-file.js";
 import { combinations } from "./pinned-env.js";
 import { unitId } from "./run-config.js";
 import { GuardBlockedError, type Sandbox } from "./sandbox.js";
@@ -257,7 +257,8 @@ export async function record(opts: RecordOptions): Promise<RecordResult> {
     opts.sandbox.audit.append(RECORDER_ENGINE, type, { unit: id, ...detail });
   };
 
-  const signature = await opts.adapter.readSignature(opts.repoRoot, opts.unit);
+  const evidence = opts.fixture === undefined ? undefined : fixtureEvidence(opts.fixture.text);
+  const signature = await opts.adapter.readSignature(opts.repoRoot, opts.unit, evidence);
 
   // 1. Fixture file first: an error stops the run before any Case runs.
   let fixtureCases: Case[] = [];

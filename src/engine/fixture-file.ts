@@ -217,3 +217,48 @@ export function parseFixtureFile(input: string | Uint8Array, signature: UnitSign
   }
   return { ok: true, cases };
 }
+
+/**
+ * The Real_Input Cases a fixture file holds, read leniently for value evidence
+ * (an adapter may infer an untyped parameter from them): decode UTF-8 (no
+ * Cases when invalid), `JSON.parse` each non-blank line, take `args` when it is
+ * an array and decode each argument with the Trace_Codec. Any line that fails,
+ * and any line without an `args` array, is skipped; there is no signature check.
+ */
+export function fixtureEvidence(input: string | Uint8Array): Case[] {
+  let text: string;
+  if (typeof input === "string") {
+    text = input;
+  } else {
+    try {
+      text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: false }).decode(input);
+    } catch {
+      return [];
+    }
+  }
+  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+  const cases: Case[] = [];
+  for (const line of text.split("\n")) {
+    const raw = line.endsWith("\r") ? line.slice(0, -1) : line;
+    if (raw.trim() === "") continue;
+    let json: unknown;
+    try {
+      json = JSON.parse(raw);
+    } catch {
+      continue;
+    }
+    if (!isObj(json) || !Array.isArray(json.args)) continue;
+    const args: Canonical[] = [];
+    let ok = true;
+    for (const a of json.args) {
+      try {
+        args.push(decodeCanonical(JSON.stringify(a)));
+      } catch {
+        ok = false;
+        break;
+      }
+    }
+    if (ok) cases.push({ origin: "real", args });
+  }
+  return cases;
+}

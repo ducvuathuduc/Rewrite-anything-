@@ -34,6 +34,10 @@ export interface UnitSignature {
   unit: UnitRef;
   params: ParamSignature[];
   returns: CanonicalType;
+  /** Trailing optional parameters never passed: they have no Canonical_Value form. */
+  omitted?: string[];
+  /** Parameters typed `any`/`unknown` whose Canonical type was inferred from Real_Input values. */
+  inferred?: string[];
 }
 
 export type CaseOrigin = "real" | "generated";
