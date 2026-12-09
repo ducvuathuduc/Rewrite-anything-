@@ -1,0 +1,1055 @@
+# Evidence: Twinport CLI and MCP server install from the local package (Requirement 25.8, 26.7, 31.8; task 20.6)
+date: 2026-12-09
+ran-at: 2026-12-09T02:39:16Z
+platform: win32 (Windows), Node v22.23.5, npm 10.9.9
+claude-version: 2.1.326 (Claude Code)
+codex-version: codex-cli 0.172.0
+commit: c1dbec77a0f2cfb756c65397902c31a13379f542 (worktree after npm ci and npm run build)
+result: verified. Every install, run, MCP and uninstall command below exited 0. The two "npm ls -g" checks of the real global prefix (before and after) and the final "where twinport twinport-mcp" exited 1 as expected: the package is not in the real global npm and both commands are gone after the uninstall.
+install commands, as run (the package is "private": true and not on the npm registry, so it is installed from a packed tarball):
+  npm pack --pack-destination <sandbox>
+  npm install -g <sandbox>\inferathon-migration-agent-0.1.0.tgz --prefix <sandbox>\prefix
+  npm uninstall -g inferathon-migration-agent --prefix <sandbox>\prefix
+  A user without a sandbox runs the same "npm pack" in a clone, then "npm install -g ./inferathon-migration-agent-0.1.0.tgz". That form, without --prefix, was not run here, because it writes to the real global npm.
+not verified: "npm install -g inferathon-migration-agent" from the registry (the package is not published) and "npx twinport".
+isolation: the npm pack and the two real-prefix "npm ls -g" checks ran with the normal environment in <repo>. Every other command ran with PATH starting with <sandbox>\prefix, USERPROFILE and HOME set to <sandbox>\home, npm_config_cache set to <sandbox>\npm-cache, CLAUDE_CONFIG_DIR set to <sandbox>\claude-config and CODEX_HOME set to <sandbox>\codex-home. The real global npm prefix (<home>\tools\node-v22.23.5-win-x64) was never written. After the run, <home>\.claude.json and <home>\.codex\config.toml still had timestamps from before the run, and <home>\.twinport did not exist. <sandbox> was deleted after this file was written.
+side effect seen: each twinport-mcp start writes one session Audit_Log under ~/.twinport/runs/mcp-<id>/ (shown on its stderr in the probe output); here that was <sandbox>\home\.twinport.
+mcp probe: <sandbox>\mcp-probe.mjs is a 45-line JSON-RPC client. It starts "twinport-mcp" (the npm shim found on PATH) over stdio, sends initialize (protocolVersion 2025-06-18), notifications/initialized and tools/list, one JSON object per line, prints the server info and the tool names, and exits 0 only when tools/list returns nine tools.
+mcp client config, as run (the stdio server needs no args; no key is passed):
+  claude mcp add twinport -- twinport-mcp    (local scope, written to <sandbox>\claude-config\.claude.json for project <sandbox>\proj; "claude mcp list" started the server and reported Connected)
+  codex mcp add twinport -- twinport-mcp     (written to <sandbox>\codex-home\config.toml; "codex mcp list" only lists the entry, it does not start the server)
+  Both entries were removed again with "claude mcp remove twinport" and "codex mcp remove twinport". The codex warning about PATH aliases comes from CODEX_HOME sitting under the temp directory; it does not affect the MCP entry.
+packaging: package.json has no "files" field, so npm pack takes the repository tree minus .gitignore. The tarball (758 files, 1.9 MB) holds dist/ (88 files, the three bin targets dist/toolkit-cli.js, dist/mcp/main.js and dist/cli.js among them), harness/ (13 files) and templates/ (23 files), which is all the CLI and MCP server load at run time. It also holds tests/, docs/, site/, .kiro/ and plugins/, which a user does not need; that is size, not a runtime fault, and was left unchanged.
+redaction: the throwaway directory is shown as <sandbox>, the repository worktree as <repo>, the home directory as <home> and the Windows user name as <user>. No other edits. No key value appears in any output.
+
+--- commands ---
+$ node --version
+cwd: <repo>
+exit-code: 0
+elapsed-seconds: 0.1
+--- output ---
+v22.23.5
+--- end ---
+
+$ npm --version
+cwd: <repo>
+exit-code: 0
+elapsed-seconds: 1.7
+--- output ---
+10.9.9
+--- end ---
+
+$ git rev-parse HEAD
+cwd: <repo>
+exit-code: 0
+elapsed-seconds: 0.1
+--- output ---
+c1dbec77a0f2cfb756c65397902c31a13379f542
+--- end ---
+
+$ npm ls -g --depth=0 inferathon-migration-agent
+cwd: <repo>
+exit-code: 1
+elapsed-seconds: 9.9
+--- output ---
+<home>\tools\node-v22.23.5-win-x64
+`-- (empty)
+--- end ---
+
+$ npm pack --pack-destination "<sandbox>"
+cwd: <repo>
+exit-code: 0
+elapsed-seconds: 8.8
+--- output ---
+inferathon-migration-agent-0.1.0.tgz
+
+npm notice
+npm notice package: inferathon-migration-agent@0.1.0
+npm notice Tarball Contents
+npm notice 382B .agents/plugins/marketplace.json
+npm notice 440B .claude-plugin/marketplace.json
+npm notice 995B .env.example
+npm notice 591B .gitattributes
+npm notice 1.3kB .githooks/pre-commit
+npm notice 113B .kiro/specs/inferathon-submission-upgrade/.config.kiro
+npm notice 51.6kB .kiro/specs/inferathon-submission-upgrade/design.md
+npm notice 6.1kB .kiro/specs/inferathon-submission-upgrade/prompts/19.1.md
+npm notice 68.0kB .kiro/specs/inferathon-submission-upgrade/requirements.md
+npm notice 52.0kB .kiro/specs/inferathon-submission-upgrade/tasks.md
+npm notice 37.7kB .kiro/specs/inferathon-submission-upgrade/tasks.meta.json
+npm notice 113B .kiro/specs/polyglot-parity-toolkit/.config.kiro
+npm notice 81.9kB .kiro/specs/polyglot-parity-toolkit/design.md
+npm notice 163.7kB .kiro/specs/polyglot-parity-toolkit/requirements.md
+npm notice 79.4kB .kiro/specs/polyglot-parity-toolkit/tasks.md
+npm notice 35.6kB .kiro/specs/polyglot-parity-toolkit/tasks.meta.json
+npm notice 5.9kB CODE_OF_CONDUCT.md
+npm notice 4.1kB CONTRIBUTING.md
+npm notice 1.1kB LICENSE
+npm notice 40.3kB README.md
+npm notice 4.3kB SECURITY.md
+npm notice 4.3kB bench/held-out-manifest.json
+npm notice 19.0kB bench/task-set.json
+npm notice 27.9kB dist/ab.js
+npm notice 2.1kB dist/adapters/index.js
+npm notice 19.3kB dist/adapters/lang/go.js
+npm notice 63.3kB dist/adapters/lang/node.js
+npm notice 10.6kB dist/adapters/lang/python.js
+npm notice 2.4kB dist/adapters/pairs/js-ts.js
+npm notice 2.5kB dist/adapters/pairs/py-go.js
+npm notice 2.5kB dist/adapters/pairs/py-ts.js
+npm notice 1.6kB dist/adapters/pairs/shared.js
+npm notice 2.6kB dist/adapters/pairs/ts-go.js
+npm notice 12.4kB dist/adapters/registry.js
+npm notice 26.2kB dist/adapters/scan/node.js
+npm notice 3.7kB dist/adapters/scan/python.js
+npm notice 1.1kB dist/adapters/scan/signal.js
+npm notice 592B dist/adapters/types.js
+npm notice 58.6kB dist/analyst/fixtures.js
+npm notice 2.3kB dist/analyst/index.js
+npm notice 15.2kB dist/analyst/llm.js
+npm notice 11.9kB dist/analyst/prompts.js
+npm notice 3.7kB dist/audit.js
+npm notice 12.8kB dist/bench/held-out.js
+npm notice 4.9kB dist/bench/split.js
+npm notice 18.0kB dist/bench/task-set.js
+npm notice 16.0kB dist/catalog/build.js
+npm notice 12.0kB dist/catalog/generator.js
+npm notice 3.4kB dist/catalog/plugin-shells.js
+npm notice 6.0kB dist/catalog/task-kinds.js
+npm notice 35.4kB dist/cli.js
+npm notice 6.0kB dist/config.js
+npm notice 19.0kB dist/cost.js
+npm notice 11.7kB dist/demo.js
+npm notice 11.0kB dist/engine/canonical.js
+npm notice 11.1kB dist/engine/child-runner.js
+npm notice 7.7kB dist/engine/differ.js
+npm notice 3.5kB dist/engine/edge-set.js
+npm notice 23.4kB dist/engine/engine-run.js
+npm notice 10.1kB dist/engine/fixture-file.js
+npm notice 15.6kB dist/engine/fuzzer.js
+npm notice 11.1kB dist/engine/harness-protocol.js
+npm notice 10.5kB dist/engine/numeric-policy.js
+npm notice 3.8kB dist/engine/parity-gate.js
+npm notice 12.0kB dist/engine/parity-report.js
+npm notice 10.5kB dist/engine/pinned-env.js
+npm notice 16.9kB dist/engine/port.js
+npm notice 3.8kB dist/engine/prng.js
+npm notice 15.8kB dist/engine/recorder.js
+npm notice 3.2kB dist/engine/refuse.js
+npm notice 9.6kB dist/engine/replayer.js
+npm notice 8.5kB dist/engine/run-config.js
+npm notice 7.7kB dist/engine/sandbox.js
+npm notice 10.6kB dist/engine/shrinker.js
+npm notice 25.9kB dist/engine/trace-codec.js
+npm notice 193B dist/engine/types.js
+npm notice 12.3kB dist/evidence/check.js
+npm notice 9.2kB dist/evidence/numbers.js
+npm notice 17.3kB dist/guard.js
+npm notice 3.7kB dist/mcp/main.js
+npm notice 5.8kB dist/mcp/server.js
+npm notice 3.0kB dist/mcp/session-log.js
+npm notice 29.0kB dist/mcp/tools.js
+npm notice 10.4kB dist/patch.js
+npm notice 6.3kB dist/planner/index.js
+npm notice 97B dist/product.js
+npm notice 3.0kB dist/redact.js
+npm notice 2.7kB dist/researcher.js
+npm notice 15.5kB dist/run.js
+npm notice 3.9kB dist/sie/case3.js
+npm notice 4.2kB dist/sie/classify-job.js
+npm notice 18.0kB dist/sie/client.js
+npm notice 4.0kB dist/sie/composite.js
+npm notice 6.8kB dist/toolkit-cli.js
+npm notice 3.1kB dist/toolkit-cli/args.js
+npm notice 1.6kB dist/toolkit-cli/command.js
+npm notice 1.5kB dist/toolkit-cli/commands/audit-verify.js
+npm notice 5.2kB dist/toolkit-cli/commands/fuzz.js
+npm notice 5.3kB dist/toolkit-cli/commands/gate.js
+npm notice 3.0kB dist/toolkit-cli/commands/init.js
+npm notice 2.0kB dist/toolkit-cli/commands/pairs.js
+npm notice 3.4kB dist/toolkit-cli/commands/plan.js
+npm notice 6.9kB dist/toolkit-cli/commands/port.js
+npm notice 8.0kB dist/toolkit-cli/commands/record.js
+npm notice 5.0kB dist/toolkit-cli/commands/replay.js
+npm notice 3.4kB dist/toolkit-cli/commands/report.js
+npm notice 5.3kB dist/toolkit-cli/help.js
+npm notice 8.9kB dist/toolkit-cli/shared.js
+npm notice 1.4kB dist/types.js
+npm notice 5.6kB dist/verifier/index.js
+npm notice 15.9kB dist/verifier/stub-gate.js
+npm notice 1.5kB docs/assets/architecture.mmd
+npm notice 8.3kB docs/assets/architecture.svg
+npm notice 33.9kB docs/assets/demo.gif
+npm notice 2.4kB docs/assets/header-dark.svg
+npm notice 2.3kB docs/assets/header-light.svg
+npm notice 30.7kB docs/assets/results-chart.svg
+npm notice 894B docs/banned-words.txt
+npm notice 16B docs/claim-allowlist.json
+npm notice 215B docs/demo-recording/demo-session.timing
+npm notice 3.4kB docs/demo-recording/demo-session.typescript
+npm notice 202B docs/demo-recording/demo-session2.timing
+npm notice 4.0kB docs/demo-recording/demo-session2.typescript
+npm notice 55B docs/demo-recording/demo-session3.timing
+npm notice 866B docs/demo-recording/demo-session3.typescript
+npm notice 67B docs/demo-recording/demo-session4.timing
+npm notice 687B docs/demo-recording/demo-session4.typescript
+npm notice 927B docs/demo-recording/isvalid.cast
+npm notice 22.1kB docs/demo-recording/shot-1-ab-isvalid.png
+npm notice 20.5kB docs/demo-recording/shot-3-refusal.png
+npm notice 49.3kB docs/demo-recording/shot-4a-classify-subset.png
+npm notice 31.1kB docs/demo-recording/shot-5-demo.png
+npm notice 21.6kB docs/demo-video-script.md
+npm notice 1.5kB docs/evidence/ab-runs.json
+npm notice 10.2kB docs/evidence/ab-table.json
+npm notice 17.6kB docs/evidence/ab-table.md
+npm notice 2.3kB docs/evidence/commands/README.md
+npm notice 4.2kB docs/evidence/demo-tools/agent-screenplay.json
+npm notice 5.9kB docs/evidence/demo-tools/demo-video-skill.json
+npm notice 5.0kB docs/evidence/demo-tools/hyperframes.json
+npm notice 55.4kB docs/evidence/evidence-index.json
+npm notice 11.1kB docs/evidence/install/claude-2026-12-09.txt
+npm notice 9.7kB docs/evidence/install/codex-agents-skills-2026-12-09.txt
+npm notice 10.5kB docs/evidence/install/codex-plugin-2026-12-09.txt
+npm notice 4.6kB docs/evidence/install/cursor-2026-12-09.txt
+npm notice 8.5kB docs/evidence/pairs/ts-go/isValid/gate-run/audit.jsonl
+npm notice 682B docs/evidence/pairs/ts-go/isValid/gate-run/cost-ledger.json
+npm notice 1.0kB docs/evidence/pairs/ts-go/isValid/gate-run/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json
+npm notice 856B docs/evidence/pairs/ts-go/isValid/gate-run/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.md
+npm notice 682B docs/evidence/pairs/ts-go/isValid/legacy-port-caught/cost-ledger.json
+npm notice 6.8kB docs/evidence/pairs/ts-go/isValid/legacy-port-caught/gate-run/audit.jsonl
+npm notice 9.6kB docs/evidence/pairs/ts-go/isValid/legacy-port-caught/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json
+npm notice 4.2kB docs/evidence/pairs/ts-go/isValid/legacy-port-caught/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.md
+npm notice 21.0kB docs/evidence/pairs/ts-go/isValid/legacy-port-caught/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.trace
+npm notice 29B docs/evidence/pairs/ts-go/isValid/legacy-port-caught/port/go.mod
+npm notice 681B docs/evidence/pairs/ts-go/isValid/legacy-port-caught/port/isValid.go
+npm notice 2.8kB docs/evidence/pairs/ts-go/isValid/legacy-port-caught/README.md
+npm notice 3.0kB docs/evidence/pairs/ts-go/isValid/legacy-port-caught/record-run/audit.jsonl
+npm notice 13.2kB docs/evidence/pairs/ts-go/isValid/port-run/audit.jsonl
+npm notice 668B docs/evidence/pairs/ts-go/isValid/port-run/changes.patch
+npm notice 826B docs/evidence/pairs/ts-go/isValid/port-run/cost-ledger.json
+npm notice 1.0kB docs/evidence/pairs/ts-go/isValid/port-run/cost.jsonl
+npm notice 1.0kB docs/evidence/pairs/ts-go/isValid/port-run/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json
+npm notice 853B docs/evidence/pairs/ts-go/isValid/port-run/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.md
+npm notice 23.2kB docs/evidence/pairs/ts-go/isValid/port-run/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.trace
+npm notice 924B docs/evidence/pairs/ts-go/isValid/port-run/pr-body.md
+npm notice 30B docs/evidence/pairs/ts-go/isValid/port/go.mod
+npm notice 415B docs/evidence/pairs/ts-go/isValid/port/isvalid.go
+npm notice 3.2kB docs/evidence/pairs/ts-go/isValid/README.md
+npm notice 223B docs/evidence/pairs/ts-go/isValid/real-inputs.fixture.jsonl
+npm notice 3.0kB docs/evidence/pairs/ts-go/isValid/record-run/audit.jsonl
+npm notice 23.5kB docs/evidence/pairs/ts-go/isValid/record-run/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.trace
+npm notice 4.1kB docs/evidence/plugins/claude-validate-2026-12-09.txt
+npm notice 5.3kB docs/evidence/README.md
+npm notice 3.5kB docs/evidence/run-mxe8uy2h-f86710/audit.jsonl
+npm notice 798B docs/evidence/run-mxe8uy2h-f86710/report.md
+npm notice 5.1kB docs/evidence/run-mxe8uy2h-f86710/results.json
+npm notice 3.2kB docs/evidence/run-mxe8uy2i-2fe2de/audit.jsonl
+npm notice 708B docs/evidence/run-mxe8uy2i-2fe2de/report.md
+npm notice 3.2kB docs/evidence/run-mxe8uy2i-2fe2de/results.json
+npm notice 1.8kB docs/evidence/run-mxe8vvpm-516290/audit.jsonl
+npm notice 811B docs/evidence/run-mxe8vvpm-516290/report.md
+npm notice 1.4kB docs/evidence/run-mxe8vvpm-516290/results.json
+npm notice 1.5kB docs/evidence/run-mxe8vvpp-7fa80d/audit.jsonl
+npm notice 750B docs/evidence/run-mxe8vvpp-7fa80d/report.md
+npm notice 1.3kB docs/evidence/run-mxe8vvpp-7fa80d/results.json
+npm notice 3.5kB docs/evidence/run-mxegkwb4-416397/audit.jsonl
+npm notice 764B docs/evidence/run-mxegkwb4-416397/report.md
+npm notice 4.7kB docs/evidence/run-mxegkwb4-416397/results.json
+npm notice 3.5kB docs/evidence/run-mxegkwb6-4a8691/audit.jsonl
+npm notice 702B docs/evidence/run-mxegkwb6-4a8691/report.md
+npm notice 3.6kB docs/evidence/run-mxegkwb6-4a8691/results.json
+npm notice 42.6kB docs/evidence/run-mxegllvt-730b55/audit.jsonl
+npm notice 767B docs/evidence/run-mxegllvt-730b55/report.md
+npm notice 43.8kB docs/evidence/run-mxegllvt-730b55/results.json
+npm notice 49.1kB docs/evidence/run-mxegllvv-189acc/audit.jsonl
+npm notice 706B docs/evidence/run-mxegllvv-189acc/report.md
+npm notice 49.6kB docs/evidence/run-mxegllvv-189acc/results.json
+npm notice 3.5kB docs/evidence/run-mxeguc8g-f94318/audit.jsonl
+npm notice 764B docs/evidence/run-mxeguc8g-f94318/report.md
+npm notice 4.7kB docs/evidence/run-mxeguc8g-f94318/results.json
+npm notice 3.2kB docs/evidence/run-mxeguc8i-b041a6/audit.jsonl
+npm notice 702B docs/evidence/run-mxeguc8i-b041a6/report.md
+npm notice 4.7kB docs/evidence/run-mxeguc8i-b041a6/results.json
+npm notice 3.5kB docs/evidence/run-mxeguqaj-fb1834/audit.jsonl
+npm notice 764B docs/evidence/run-mxeguqaj-fb1834/report.md
+npm notice 4.1kB docs/evidence/run-mxeguqaj-fb1834/results.json
+npm notice 3.2kB docs/evidence/run-mxeguqal-1d5297/audit.jsonl
+npm notice 702B docs/evidence/run-mxeguqal-1d5297/report.md
+npm notice 4.9kB docs/evidence/run-mxeguqal-1d5297/results.json
+npm notice 49.4kB docs/evidence/run-mxehl0ij-45963a/audit.jsonl
+npm notice 769B docs/evidence/run-mxehl0ij-45963a/report.md
+npm notice 52.1kB docs/evidence/run-mxehl0ij-45963a/results.json
+npm notice 7.5kB docs/evidence/run-mxehl0in-76fed5/audit.jsonl
+npm notice 730B docs/evidence/run-mxehl0in-76fed5/report.md
+npm notice 1.0kB docs/evidence/run-mxehl0in-76fed5/results.json
+npm notice 51.1kB docs/evidence/run-mxehl2o1-3302c7/audit.jsonl
+npm notice 767B docs/evidence/run-mxehl2o1-3302c7/report.md
+npm notice 49.7kB docs/evidence/run-mxehl2o1-3302c7/results.json
+npm notice 45.1kB docs/evidence/run-mxehl2o4-5a9368/audit.jsonl
+npm notice 706B docs/evidence/run-mxehl2o4-5a9368/report.md
+npm notice 47.9kB docs/evidence/run-mxehl2o4-5a9368/results.json
+npm notice 42.7kB docs/evidence/run-mxehutth-2ea376/audit.jsonl
+npm notice 767B docs/evidence/run-mxehutth-2ea376/report.md
+npm notice 45.3kB docs/evidence/run-mxehutth-2ea376/results.json
+npm notice 47.2kB docs/evidence/run-mxehuttk-237e89/audit.jsonl
+npm notice 706B docs/evidence/run-mxehuttk-237e89/report.md
+npm notice 47.9kB docs/evidence/run-mxehuttk-237e89/results.json
+npm notice 49.7kB docs/evidence/run-mxelt85a-03dabe/audit.jsonl
+npm notice 906B docs/evidence/run-mxelt85a-03dabe/report.md
+npm notice 45.9kB docs/evidence/run-mxelt85a-03dabe/results.json
+npm notice 3.5kB docs/evidence/run-mxemseyy-81f949/audit.jsonl
+npm notice 659B docs/evidence/run-mxemseyy-81f949/report.md
+npm notice 3.5kB docs/evidence/run-mxemseyy-81f949/results.json
+npm notice 3.5kB docs/evidence/run-mxendsfx-d594f5/audit.jsonl
+npm notice 659B docs/evidence/run-mxendsfx-d594f5/report.md
+npm notice 3.2kB docs/evidence/run-mxendsfx-d594f5/results.json
+npm notice 27.7kB docs/improvement-plan-2026-12-08.md
+npm notice 208.4kB docs/pitch-deck.pdf
+npm notice 17.1kB docs/pitch-deck/slides.md
+npm notice 5.9kB docs/prices.json
+npm notice 16.3kB docs/README-freehand-style-DRAFT.md
+npm notice 387B docs/secret-scan-allowlist.json
+npm notice 5.2kB docs/sie-api-notes.md
+npm notice 8.5kB docs/style-guide.md
+npm notice 8.4kB docs/submission-checklist.md
+npm notice 3.9kB docs/usage.md
+npm notice 36B harness/go/go.mod
+npm notice 20.7kB harness/go/runner/main.go.tmpl
+npm notice 2.8kB harness/go/twinport/pin_test.go
+npm notice 5.9kB harness/go/twinport/pin.go
+npm notice 9.6kB harness/node/preamble.mjs
+npm notice 11.6kB harness/node/runner.mjs
+npm notice 1.4kB harness/node/selftest.mjs
+npm notice 2.0kB harness/python/selftest.py
+npm notice 10.3kB harness/python/twinport_harvest.py
+npm notice 15.3kB harness/python/twinport_preamble.py
+npm notice 12.6kB harness/python/twinport_runner.py
+npm notice 33.9kB harness/python/twinport_scan.py
+npm notice 14.4kB harness/python/twinport_signature.py
+npm notice 1.9kB package.json
+npm notice 110.8kB plan.json
+npm notice 536B plugins/claude/.claude-plugin/plugin.json
+npm notice 1.1kB plugins/claude/agents/numeric-auditor.md
+npm notice 1.2kB plugins/claude/agents/parity-reviewer.md
+npm notice 1.0kB plugins/claude/agents/planner.md
+npm notice 1.4kB plugins/claude/agents/porter.md
+npm notice 1.0kB plugins/claude/agents/recorder.md
+npm notice 1.1kB plugins/claude/agents/safety-reviewer.md
+npm notice 2.3kB plugins/claude/skills/javascript-to-typescript-fuzz-numeric/SKILL.md
+npm notice 2.3kB plugins/claude/skills/javascript-to-typescript-map-errors/SKILL.md
+npm notice 2.4kB plugins/claude/skills/javascript-to-typescript-pin-clock-locale/SKILL.md
+npm notice 1.9kB plugins/claude/skills/javascript-to-typescript-plan-module/SKILL.md
+npm notice 2.5kB plugins/claude/skills/javascript-to-typescript-port-unit/SKILL.md
+npm notice 1.8kB plugins/claude/skills/javascript-to-typescript-record-behavior/SKILL.md
+npm notice 2.4kB plugins/claude/skills/javascript-to-typescript-replay-fix/SKILL.md
+npm notice 1.7kB plugins/claude/skills/javascript-to-typescript-review-port/SKILL.md
+npm notice 2.2kB plugins/claude/skills/javascript-to-typescript-write-patch/SKILL.md
+npm notice 2.8kB plugins/claude/skills/port/SKILL.md
+npm notice 2.2kB plugins/claude/skills/python-to-go-fuzz-numeric/SKILL.md
+npm notice 2.2kB plugins/claude/skills/python-to-go-map-errors/SKILL.md
+npm notice 2.3kB plugins/claude/skills/python-to-go-pin-clock-locale/SKILL.md
+npm notice 1.8kB plugins/claude/skills/python-to-go-plan-module/SKILL.md
+npm notice 2.4kB plugins/claude/skills/python-to-go-port-unit/SKILL.md
+npm notice 1.7kB plugins/claude/skills/python-to-go-record-behavior/SKILL.md
+npm notice 2.3kB plugins/claude/skills/python-to-go-replay-fix/SKILL.md
+npm notice 1.6kB plugins/claude/skills/python-to-go-review-port/SKILL.md
+npm notice 2.2kB plugins/claude/skills/python-to-go-write-patch/SKILL.md
+npm notice 2.3kB plugins/claude/skills/python-to-typescript-fuzz-numeric/SKILL.md
+npm notice 2.2kB plugins/claude/skills/python-to-typescript-map-errors/SKILL.md
+npm notice 2.3kB plugins/claude/skills/python-to-typescript-pin-clock-locale/SKILL.md
+npm notice 1.8kB plugins/claude/skills/python-to-typescript-plan-module/SKILL.md
+npm notice 2.4kB plugins/claude/skills/python-to-typescript-port-unit/SKILL.md
+npm notice 1.8kB plugins/claude/skills/python-to-typescript-record-behavior/SKILL.md
+npm notice 2.4kB plugins/claude/skills/python-to-typescript-replay-fix/SKILL.md
+npm notice 1.7kB plugins/claude/skills/python-to-typescript-review-port/SKILL.md
+npm notice 2.2kB plugins/claude/skills/python-to-typescript-write-patch/SKILL.md
+npm notice 2.3kB plugins/claude/skills/typescript-to-go-fuzz-numeric/SKILL.md
+npm notice 2.2kB plugins/claude/skills/typescript-to-go-map-errors/SKILL.md
+npm notice 2.3kB plugins/claude/skills/typescript-to-go-pin-clock-locale/SKILL.md
+npm notice 1.8kB plugins/claude/skills/typescript-to-go-plan-module/SKILL.md
+npm notice 2.4kB plugins/claude/skills/typescript-to-go-port-unit/SKILL.md
+npm notice 1.7kB plugins/claude/skills/typescript-to-go-record-behavior/SKILL.md
+npm notice 2.3kB plugins/claude/skills/typescript-to-go-replay-fix/SKILL.md
+npm notice 1.7kB plugins/claude/skills/typescript-to-go-review-port/SKILL.md
+npm notice 2.2kB plugins/claude/skills/typescript-to-go-write-patch/SKILL.md
+npm notice 501B plugins/codex/.codex-plugin/plugin.json
+npm notice 151B plugins/codex/.mcp.json
+npm notice 1.3kB plugins/codex/AGENTS.md
+npm notice 2.3kB plugins/codex/skills/javascript-to-typescript-fuzz-numeric/SKILL.md
+npm notice 2.3kB plugins/codex/skills/javascript-to-typescript-map-errors/SKILL.md
+npm notice 2.4kB plugins/codex/skills/javascript-to-typescript-pin-clock-locale/SKILL.md
+npm notice 1.9kB plugins/codex/skills/javascript-to-typescript-plan-module/SKILL.md
+npm notice 2.5kB plugins/codex/skills/javascript-to-typescript-port-unit/SKILL.md
+npm notice 1.8kB plugins/codex/skills/javascript-to-typescript-record-behavior/SKILL.md
+npm notice 2.4kB plugins/codex/skills/javascript-to-typescript-replay-fix/SKILL.md
+npm notice 1.7kB plugins/codex/skills/javascript-to-typescript-review-port/SKILL.md
+npm notice 2.2kB plugins/codex/skills/javascript-to-typescript-write-patch/SKILL.md
+npm notice 2.8kB plugins/codex/skills/port/SKILL.md
+npm notice 2.2kB plugins/codex/skills/python-to-go-fuzz-numeric/SKILL.md
+npm notice 2.2kB plugins/codex/skills/python-to-go-map-errors/SKILL.md
+npm notice 2.2kB plugins/codex/skills/python-to-go-pin-clock-locale/SKILL.md
+npm notice 1.8kB plugins/codex/skills/python-to-go-plan-module/SKILL.md
+npm notice 2.4kB plugins/codex/skills/python-to-go-port-unit/SKILL.md
+npm notice 1.7kB plugins/codex/skills/python-to-go-record-behavior/SKILL.md
+npm notice 2.3kB plugins/codex/skills/python-to-go-replay-fix/SKILL.md
+npm notice 1.6kB plugins/codex/skills/python-to-go-review-port/SKILL.md
+npm notice 2.1kB plugins/codex/skills/python-to-go-write-patch/SKILL.md
+npm notice 2.3kB plugins/codex/skills/python-to-typescript-fuzz-numeric/SKILL.md
+npm notice 2.2kB plugins/codex/skills/python-to-typescript-map-errors/SKILL.md
+npm notice 2.3kB plugins/codex/skills/python-to-typescript-pin-clock-locale/SKILL.md
+npm notice 1.8kB plugins/codex/skills/python-to-typescript-plan-module/SKILL.md
+npm notice 2.4kB plugins/codex/skills/python-to-typescript-port-unit/SKILL.md
+npm notice 1.8kB plugins/codex/skills/python-to-typescript-record-behavior/SKILL.md
+npm notice 2.4kB plugins/codex/skills/python-to-typescript-replay-fix/SKILL.md
+npm notice 1.7kB plugins/codex/skills/python-to-typescript-review-port/SKILL.md
+npm notice 2.2kB plugins/codex/skills/python-to-typescript-write-patch/SKILL.md
+npm notice 2.2kB plugins/codex/skills/typescript-to-go-fuzz-numeric/SKILL.md
+npm notice 2.2kB plugins/codex/skills/typescript-to-go-map-errors/SKILL.md
+npm notice 2.3kB plugins/codex/skills/typescript-to-go-pin-clock-locale/SKILL.md
+npm notice 1.8kB plugins/codex/skills/typescript-to-go-plan-module/SKILL.md
+npm notice 2.4kB plugins/codex/skills/typescript-to-go-port-unit/SKILL.md
+npm notice 1.7kB plugins/codex/skills/typescript-to-go-record-behavior/SKILL.md
+npm notice 2.3kB plugins/codex/skills/typescript-to-go-replay-fix/SKILL.md
+npm notice 1.7kB plugins/codex/skills/typescript-to-go-review-port/SKILL.md
+npm notice 2.2kB plugins/codex/skills/typescript-to-go-write-patch/SKILL.md
+npm notice 373B plugins/cursor/.cursor-plugin/plugin.json
+npm notice 1.1kB plugins/cursor/agents/numeric-auditor.md
+npm notice 1.1kB plugins/cursor/agents/parity-reviewer.md
+npm notice 996B plugins/cursor/agents/planner.md
+npm notice 1.4kB plugins/cursor/agents/porter.md
+npm notice 1.0kB plugins/cursor/agents/recorder.md
+npm notice 1.1kB plugins/cursor/agents/safety-reviewer.md
+npm notice 168B plugins/cursor/mcp.json
+npm notice 1.1kB plugins/cursor/rules/twinport-parity.mdc
+npm notice 2.3kB plugins/cursor/skills/javascript-to-typescript-fuzz-numeric/SKILL.md
+npm notice 2.3kB plugins/cursor/skills/javascript-to-typescript-map-errors/SKILL.md
+npm notice 2.4kB plugins/cursor/skills/javascript-to-typescript-pin-clock-locale/SKILL.md
+npm notice 1.9kB plugins/cursor/skills/javascript-to-typescript-plan-module/SKILL.md
+npm notice 2.5kB plugins/cursor/skills/javascript-to-typescript-port-unit/SKILL.md
+npm notice 1.8kB plugins/cursor/skills/javascript-to-typescript-record-behavior/SKILL.md
+npm notice 2.4kB plugins/cursor/skills/javascript-to-typescript-replay-fix/SKILL.md
+npm notice 1.7kB plugins/cursor/skills/javascript-to-typescript-review-port/SKILL.md
+npm notice 2.2kB plugins/cursor/skills/javascript-to-typescript-write-patch/SKILL.md
+npm notice 2.8kB plugins/cursor/skills/port/SKILL.md
+npm notice 2.2kB plugins/cursor/skills/python-to-go-fuzz-numeric/SKILL.md
+npm notice 2.2kB plugins/cursor/skills/python-to-go-map-errors/SKILL.md
+npm notice 2.2kB plugins/cursor/skills/python-to-go-pin-clock-locale/SKILL.md
+npm notice 1.8kB plugins/cursor/skills/python-to-go-plan-module/SKILL.md
+npm notice 2.4kB plugins/cursor/skills/python-to-go-port-unit/SKILL.md
+npm notice 1.7kB plugins/cursor/skills/python-to-go-record-behavior/SKILL.md
+npm notice 2.3kB plugins/cursor/skills/python-to-go-replay-fix/SKILL.md
+npm notice 1.6kB plugins/cursor/skills/python-to-go-review-port/SKILL.md
+npm notice 2.1kB plugins/cursor/skills/python-to-go-write-patch/SKILL.md
+npm notice 2.3kB plugins/cursor/skills/python-to-typescript-fuzz-numeric/SKILL.md
+npm notice 2.2kB plugins/cursor/skills/python-to-typescript-map-errors/SKILL.md
+npm notice 2.3kB plugins/cursor/skills/python-to-typescript-pin-clock-locale/SKILL.md
+npm notice 1.8kB plugins/cursor/skills/python-to-typescript-plan-module/SKILL.md
+npm notice 2.4kB plugins/cursor/skills/python-to-typescript-port-unit/SKILL.md
+npm notice 1.8kB plugins/cursor/skills/python-to-typescript-record-behavior/SKILL.md
+npm notice 2.4kB plugins/cursor/skills/python-to-typescript-replay-fix/SKILL.md
+npm notice 1.7kB plugins/cursor/skills/python-to-typescript-review-port/SKILL.md
+npm notice 2.2kB plugins/cursor/skills/python-to-typescript-write-patch/SKILL.md
+npm notice 2.2kB plugins/cursor/skills/typescript-to-go-fuzz-numeric/SKILL.md
+npm notice 2.2kB plugins/cursor/skills/typescript-to-go-map-errors/SKILL.md
+npm notice 2.3kB plugins/cursor/skills/typescript-to-go-pin-clock-locale/SKILL.md
+npm notice 1.8kB plugins/cursor/skills/typescript-to-go-plan-module/SKILL.md
+npm notice 2.4kB plugins/cursor/skills/typescript-to-go-port-unit/SKILL.md
+npm notice 1.7kB plugins/cursor/skills/typescript-to-go-record-behavior/SKILL.md
+npm notice 2.3kB plugins/cursor/skills/typescript-to-go-replay-fix/SKILL.md
+npm notice 1.7kB plugins/cursor/skills/typescript-to-go-review-port/SKILL.md
+npm notice 2.2kB plugins/cursor/skills/typescript-to-go-write-patch/SKILL.md
+npm notice 20.4kB scripts/ab-table.ts
+npm notice 18.9kB scripts/bench-leak-check.ts
+npm notice 14.9kB scripts/catalog-check.ts
+npm notice 2.8kB scripts/catalog-gen.ts
+npm notice 26.7kB scripts/chart-gen.ts
+npm notice 8.7kB scripts/claim-check.ts
+npm notice 13.1kB scripts/evidence-add.ts
+npm notice 3.6kB scripts/evidence-check.ts
+npm notice 23.8kB scripts/held-out-record.ts
+npm notice 15.7kB scripts/legacy-baseline.ts
+npm notice 0B scripts/lib/.gitkeep
+npm notice 2.9kB scripts/lib/banned-words.ts
+npm notice 22.1kB scripts/lib/claims.ts
+npm notice 7.0kB scripts/lib/contrast.ts
+npm notice 2.6kB scripts/lib/key-source.ts
+npm notice 21.9kB scripts/lib/link-check.ts
+npm notice 22.8kB scripts/lib/markdown.ts
+npm notice 211B scripts/lib/numbers.ts
+npm notice 24.4kB scripts/lib/readme-structure.ts
+npm notice 182B scripts/lib/redact.ts
+npm notice 6.0kB scripts/lib/secret-allowlist.ts
+npm notice 24.0kB scripts/lib/style-check.ts
+npm notice 9.7kB scripts/merge-gate.ts
+npm notice 18.0kB scripts/readme-check.ts
+npm notice 11.9kB scripts/record-cast.ts
+npm notice 17.2kB scripts/secret-scan.ts
+npm notice 25.7kB scripts/site-build.ts
+npm notice 44.1kB scripts/site-check.ts
+npm notice 4.0kB scripts/task-set-split.ts
+npm notice 9.9kB scripts/task-set-verify.ts
+npm notice 14.8kB scripts/typescript-to-cast.ts
+npm notice 3.1kB scripts/wt.ps1
+npm notice 55.6kB sie-jobs/classify-253/difficulties-composite.json
+npm notice 4.9kB sie-jobs/classify-253/functions.json
+npm notice 2.5kB sie-jobs/classify-253/prompt.md
+npm notice 546B sie-jobs/classify-253/README.md
+npm notice 2.2kB sie-jobs/classify-253/results-subset-2026-12-08.jsonl
+npm notice 45.0kB sie-jobs/classify-253/results.jsonl
+npm notice 437B sie-jobs/classify-253/schema.json
+npm notice 368B site/_headers
+npm notice 8.3kB site/assets/architecture.svg
+npm notice 33.9kB site/assets/demo.gif
+npm notice 2.4kB site/assets/header-dark.svg
+npm notice 2.3kB site/assets/header-light.svg
+npm notice 1.7kB site/assets/icons.svg
+npm notice 946B site/assets/logo-dark.svg
+npm notice 950B site/assets/logo-light.svg
+npm notice 802B site/assets/mark.svg
+npm notice 1.6kB site/assets/wordmark-dark.svg
+npm notice 1.6kB site/assets/wordmark-light.svg
+npm notice 2.0kB site/copy.js
+npm notice 2.6kB site/CREDITS.md
+npm notice 17.3kB site/docs-src/skills-and-agents.md
+npm notice 57.5kB site/fonts/inter-latin-var.woff2
+npm notice 22.4kB site/fonts/jetbrains-mono-latin-var.woff2
+npm notice 4.5kB site/fonts/LICENSE-Inter.txt
+npm notice 4.5kB site/fonts/LICENSE-JetBrainsMono.txt
+npm notice 50.5kB site/index.html
+npm notice 31.9kB site/styles.css
+npm notice 3.2kB site/templates/docs.html
+npm notice 2.5kB site/theme.js
+npm notice 31.8kB src/ab.ts
+npm notice 2.6kB src/adapters/index.ts
+npm notice 20.7kB src/adapters/lang/go.ts
+npm notice 65.0kB src/adapters/lang/node.ts
+npm notice 12.7kB src/adapters/lang/python.ts
+npm notice 2.5kB src/adapters/pairs/js-ts.ts
+npm notice 2.6kB src/adapters/pairs/py-go.ts
+npm notice 2.7kB src/adapters/pairs/py-ts.ts
+npm notice 1.9kB src/adapters/pairs/shared.ts
+npm notice 2.7kB src/adapters/pairs/ts-go.ts
+npm notice 13.9kB src/adapters/registry.ts
+npm notice 26.1kB src/adapters/scan/node.ts
+npm notice 4.6kB src/adapters/scan/python.ts
+npm notice 2.3kB src/adapters/scan/signal.ts
+npm notice 6.1kB src/adapters/types.ts
+npm notice 59.5kB src/analyst/fixtures.ts
+npm notice 2.8kB src/analyst/index.ts
+npm notice 17.3kB src/analyst/llm.ts
+npm notice 15.1kB src/analyst/prompts.ts
+npm notice 4.2kB src/audit.ts
+npm notice 15.2kB src/bench/held-out.ts
+npm notice 5.4kB src/bench/split.ts
+npm notice 20.1kB src/bench/task-set.ts
+npm notice 17.1kB src/catalog/build.ts
+npm notice 13.9kB src/catalog/generator.ts
+npm notice 3.9kB src/catalog/plugin-shells.ts
+npm notice 7.4kB src/catalog/task-kinds.ts
+npm notice 35.2kB src/cli.ts
+npm notice 7.6kB src/config.ts
+npm notice 24.4kB src/cost.ts
+npm notice 14.2kB src/demo.ts
+npm notice 13.0kB src/engine/canonical.ts
+npm notice 13.4kB src/engine/child-runner.ts
+npm notice 8.9kB src/engine/differ.ts
+npm notice 3.8kB src/engine/edge-set.ts
+npm notice 27.8kB src/engine/engine-run.ts
+npm notice 10.6kB src/engine/fixture-file.ts
+npm notice 16.9kB src/engine/fuzzer.ts
+npm notice 11.7kB src/engine/harness-protocol.ts
+npm notice 12.1kB src/engine/numeric-policy.ts
+npm notice 4.9kB src/engine/parity-gate.ts
+npm notice 13.5kB src/engine/parity-report.ts
+npm notice 12.2kB src/engine/pinned-env.ts
+npm notice 19.4kB src/engine/port.ts
+npm notice 3.8kB src/engine/prng.ts
+npm notice 21.4kB src/engine/recorder.ts
+npm notice 4.3kB src/engine/refuse.ts
+npm notice 12.8kB src/engine/replayer.ts
+npm notice 10.1kB src/engine/run-config.ts
+npm notice 9.3kB src/engine/sandbox.ts
+npm notice 13.0kB src/engine/shrinker.ts
+npm notice 27.3kB src/engine/trace-codec.ts
+npm notice 11.6kB src/engine/types.ts
+npm notice 13.1kB src/evidence/check.ts
+npm notice 10.9kB src/evidence/numbers.ts
+npm notice 17.7kB src/guard.ts
+npm notice 3.8kB src/mcp/main.ts
+npm notice 6.7kB src/mcp/server.ts
+npm notice 4.0kB src/mcp/session-log.ts
+npm notice 31.7kB src/mcp/tools.ts
+npm notice 12.1kB src/patch.ts
+npm notice 6.1kB src/planner/index.ts
+npm notice 805B src/product.ts
+npm notice 3.1kB src/redact.ts
+npm notice 2.8kB src/researcher.ts
+npm notice 17.1kB src/run.ts
+npm notice 5.7kB src/sie/case3.ts
+npm notice 5.0kB src/sie/classify-job.ts
+npm notice 21.1kB src/sie/client.ts
+npm notice 4.6kB src/sie/composite.ts
+npm notice 7.5kB src/toolkit-cli.ts
+npm notice 3.1kB src/toolkit-cli/args.ts
+npm notice 4.0kB src/toolkit-cli/command.ts
+npm notice 1.5kB src/toolkit-cli/commands/audit-verify.ts
+npm notice 5.0kB src/toolkit-cli/commands/fuzz.ts
+npm notice 5.3kB src/toolkit-cli/commands/gate.ts
+npm notice 3.0kB src/toolkit-cli/commands/init.ts
+npm notice 2.1kB src/toolkit-cli/commands/pairs.ts
+npm notice 3.9kB src/toolkit-cli/commands/plan.ts
+npm notice 7.1kB src/toolkit-cli/commands/port.ts
+npm notice 7.5kB src/toolkit-cli/commands/record.ts
+npm notice 4.8kB src/toolkit-cli/commands/replay.ts
+npm notice 3.3kB src/toolkit-cli/commands/report.ts
+npm notice 5.4kB src/toolkit-cli/help.ts
+npm notice 9.5kB src/toolkit-cli/shared.ts
+npm notice 6.5kB src/types.ts
+npm notice 6.5kB src/verifier/index.ts
+npm notice 15.2kB src/verifier/stub-gate.ts
+npm notice 1.1kB templates/agents/numeric-auditor.md.tmpl
+npm notice 1.1kB templates/agents/parity-reviewer.md.tmpl
+npm notice 991B templates/agents/planner.md.tmpl
+npm notice 1.4kB templates/agents/porter.md.tmpl
+npm notice 1.0kB templates/agents/recorder.md.tmpl
+npm notice 1.1kB templates/agents/safety-reviewer.md.tmpl
+npm notice 557B templates/plugins/claude/.claude-plugin/plugin.json
+npm notice 515B templates/plugins/codex/.codex-plugin/plugin.json
+npm notice 158B templates/plugins/codex/.mcp.json
+npm notice 1.3kB templates/plugins/codex/AGENTS.md
+npm notice 387B templates/plugins/cursor/.cursor-plugin/plugin.json
+npm notice 175B templates/plugins/cursor/mcp.json
+npm notice 1.1kB templates/plugins/cursor/rules/parity.mdc
+npm notice 1.7kB templates/skills/fuzz-numeric.md.tmpl
+npm notice 1.7kB templates/skills/map-errors.md.tmpl
+npm notice 1.7kB templates/skills/pin-clock-locale.md.tmpl
+npm notice 1.5kB templates/skills/plan-module.md.tmpl
+npm notice 1.8kB templates/skills/port-unit.md.tmpl
+npm notice 2.4kB templates/skills/port.md.tmpl
+npm notice 1.5kB templates/skills/record-behavior.md.tmpl
+npm notice 1.7kB templates/skills/replay-fix.md.tmpl
+npm notice 1.6kB templates/skills/review-port.md.tmpl
+npm notice 1.7kB templates/skills/write-patch.md.tmpl
+npm notice 11.8kB tests/ab-table-gen.unit.test.ts
+npm notice 8.6kB tests/ab-table.unit.test.ts
+npm notice 3.4kB tests/ab.test.ts
+npm notice 7.0kB tests/adapters-registry.unit.test.ts
+npm notice 2.7kB tests/adapters/default-registry.test.ts
+npm notice 7.8kB tests/adapters/go-adapter.test.ts
+npm notice 23.6kB tests/adapters/node-adapter.test.ts
+npm notice 10.0kB tests/adapters/pair-tables.test.ts
+npm notice 8.0kB tests/adapters/python-adapter.test.ts
+npm notice 14.7kB tests/adapters/registry.test.ts
+npm notice 6.6kB tests/adapters/scan-sanity.test.ts
+npm notice 13.8kB tests/adapters/scan.test.ts
+npm notice 4.4kB tests/analyst.test.ts
+npm notice 6.0kB tests/audit-chain.prop.test.ts
+npm notice 3.6kB tests/audit.test.ts
+npm notice 2.5kB tests/banned-words.unit.test.ts
+npm notice 7.9kB tests/bench/held-out.test.ts
+npm notice 16.0kB tests/bench/leak-check.test.ts
+npm notice 10.5kB tests/bench/split.test.ts
+npm notice 13.9kB tests/bench/task-set.test.ts
+npm notice 6.3kB tests/case3.unit.test.ts
+npm notice 10.9kB tests/catalog/build.test.ts
+npm notice 8.0kB tests/catalog/catalog-check.test.ts
+npm notice 6.2kB tests/catalog/catalog.prop.test.ts
+npm notice 5.0kB tests/catalog/codex-mcp-entry.test.ts
+npm notice 8.0kB tests/catalog/cursor-plugin.test.ts
+npm notice 11.0kB tests/catalog/generator.test.ts
+npm notice 9.0kB tests/catalog/no-literal-keys.test.ts
+npm notice 8.8kB tests/chart-gen.unit.test.ts
+npm notice 9.0kB tests/claim-check.prop.test.ts
+npm notice 11.3kB tests/claim-check.test.ts
+npm notice 4.9kB tests/cli/errors.test.ts
+npm notice 6.0kB tests/cli/gate-exit.test.ts
+npm notice 8.3kB tests/cli/gate-port.test.ts
+npm notice 5.0kB tests/cli/help.test.ts
+npm notice 5.0kB tests/cli/init.test.ts
+npm notice 8.3kB tests/cli/no-llm.test.ts
+npm notice 3.8kB tests/cli/record-fixture.test.ts
+npm notice 4.3kB tests/composite.test.ts
+npm notice 9.1kB tests/cost.test.ts
+npm notice 6.4kB tests/demo-case3.unit.test.ts
+npm notice 5.6kB tests/demo-live.unit.test.ts
+npm notice 8.2kB tests/engine-canonical.test.ts
+npm notice 10.9kB tests/engine/child-runner.test.ts
+npm notice 5.4kB tests/engine/differ-core.test.ts
+npm notice 6.2kB tests/engine/differ-decimal.prop.test.ts
+npm notice 14.5kB tests/engine/differ-numeric.prop.test.ts
+npm notice 8.7kB tests/engine/differ-overflow.prop.test.ts
+npm notice 11.3kB tests/engine/differ-precedence.prop.test.ts
+npm notice 7.0kB tests/engine/differ-self-parity.prop.test.ts
+npm notice 9.3kB tests/engine/differ.test.ts
+npm notice 11.8kB tests/engine/engine-run.core.test.ts
+npm notice 22.9kB tests/engine/engine-run.test.ts
+npm notice 3.6kB tests/engine/fixture-file.test.ts
+npm notice 9.5kB tests/engine/fuzzer-coverage.prop.test.ts
+npm notice 3.5kB tests/engine/fuzzer-determinism.prop.test.ts
+npm notice 8.3kB tests/engine/fuzzer.core.test.ts
+npm notice 22.9kB tests/engine/fuzzer.test.ts
+npm notice 15.1kB tests/engine/no-language-branch.test.ts
+npm notice 5.2kB tests/engine/numeric-policy.test.ts
+npm notice 3.1kB tests/engine/parity-gate.core.test.ts
+npm notice 4.0kB tests/engine/parity-gate.prop.test.ts
+npm notice 8.7kB tests/engine/parity-gate.test.ts
+npm notice 9.9kB tests/engine/pinned-env.test.ts
+npm notice 14.4kB tests/engine/port.test.ts
+npm notice 6.9kB tests/engine/recorder-determinism.prop.test.ts
+npm notice 8.3kB tests/engine/recorder.core.test.ts
+npm notice 22.1kB tests/engine/recorder.test.ts
+npm notice 8.0kB tests/engine/replayer.core.test.ts
+npm notice 15.5kB tests/engine/replayer.test.ts
+npm notice 7.5kB tests/engine/run-config.test.ts
+npm notice 12.2kB tests/engine/sandbox.test.ts
+npm notice 7.1kB tests/engine/shrinker.core.test.ts
+npm notice 8.2kB tests/engine/shrinker.prop.test.ts
+npm notice 17.1kB tests/engine/trace-codec.test.ts
+npm notice 4.3kB tests/engine/trace-entry-roundtrip.prop.test.ts
+npm notice 5.5kB tests/engine/trace-file-roundtrip.prop.test.ts
+npm notice 6.3kB tests/evidence-check.unit.test.ts
+npm notice 205B tests/fixtures/adapters/go/broken/broken.go
+npm notice 42B tests/fixtures/adapters/go/broken/go.mod
+npm notice 40B tests/fixtures/adapters/go/correct/go.mod
+npm notice 1.7kB tests/fixtures/adapters/go/correct/tinyport.go
+npm notice 44.2kB tests/fixtures/fuzzer/golden-seed-1.json
+npm notice 9.3kB tests/fixtures/legacy-cli/baseline.json
+npm notice 93B tests/fixtures/mini-src/alpha/index.ts
+npm notice 180B tests/fixtures/mini-src/alpha/test.ts
+npm notice 114B tests/fixtures/mini-src/beta/index.ts
+npm notice 178B tests/fixtures/mini-src/beta/test.ts
+npm notice 200B tests/fixtures/mini-src/gamma/index.ts
+npm notice 181B tests/fixtures/mini-src/gamma/test.ts
+npm notice 56B tests/fixtures/node-patterns/cjs-hidden/dep.js
+npm notice 220B tests/fixtures/node-patterns/cjs-hidden/index.js
+npm notice 84B tests/fixtures/node-patterns/cjs-module-exports/dep.js
+npm notice 106B tests/fixtures/node-patterns/cjs-module-exports/named.js
+npm notice 167B tests/fixtures/node-patterns/cjs-module-exports/whole.js
+npm notice 89B tests/fixtures/node-patterns/esm-default/index.js
+npm notice 61B tests/fixtures/node-patterns/esm-default/test/twice.js
+npm notice 22B tests/fixtures/node-patterns/esm-extensionless/lib/consts/index.js
+npm notice 129B tests/fixtures/node-patterns/esm-extensionless/lib/main.js
+npm notice 49B tests/fixtures/node-patterns/esm-extensionless/lib/math.js
+npm notice 50B tests/fixtures/node-patterns/esm-extensionless/test/sum.js
+npm notice 132B tests/fixtures/node-patterns/js-options/index.js
+npm notice 74B tests/fixtures/node-patterns/js-options/test/label.js
+npm notice 245B tests/fixtures/node-patterns/README.md
+npm notice 142B tests/fixtures/node-patterns/ts-options/src/bad.ts
+npm notice 194B tests/fixtures/node-patterns/ts-options/src/pad.ts
+npm notice 76B tests/fixtures/node-patterns/ts-options/test/pad.ts
+npm notice 170B tests/fixtures/node-patterns/ts-unknown-date/src/valid.ts
+npm notice 138B tests/fixtures/node-patterns/ts-unknown-date/test/valid.ts
+npm notice 247B tests/fixtures/node-patterns/ts-unknown/src/check.ts
+npm notice 112B tests/fixtures/node-patterns/ts-unknown/test/check.ts
+npm notice 193B tests/fixtures/pairs/js-ts/port-correct/pricing.ts
+npm notice 212B tests/fixtures/pairs/js-ts/port-mutant/pricing.ts
+npm notice 411B tests/fixtures/pairs/js-ts/source/src/pricing.js
+npm notice 346B tests/fixtures/pairs/js-ts/source/test/pricing.test.js
+npm notice 720B tests/fixtures/pairs/py-go/mutant/bucket.go
+npm notice 40B tests/fixtures/pairs/py-go/mutant/go.mod
+npm notice 540B tests/fixtures/pairs/py-go/port/bucket.go
+npm notice 40B tests/fixtures/pairs/py-go/port/go.mod
+npm notice 74B tests/fixtures/pairs/py-go/source/pricing/__init__.py
+npm notice 390B tests/fixtures/pairs/py-go/source/pricing/buckets.py
+npm notice 421B tests/fixtures/pairs/py-go/source/tests/test_buckets.py
+npm notice 550B tests/fixtures/pairs/py-ts/correct/rounding.ts
+npm notice 422B tests/fixtures/pairs/py-ts/mutant/rounding.ts
+npm notice 440B tests/fixtures/pairs/py-ts/source/rounding.py
+npm notice 600B tests/fixtures/pairs/py-ts/source/test_rounding.py
+npm notice 40B tests/fixtures/pairs/ts-go/correct/go.mod
+npm notice 237B tests/fixtures/pairs/ts-go/correct/temperature.go
+npm notice 40B tests/fixtures/pairs/ts-go/mutant/go.mod
+npm notice 333B tests/fixtures/pairs/ts-go/mutant/temperature.go
+npm notice 167B tests/fixtures/pairs/ts-go/source/src/temperature.ts
+npm notice 203B tests/fixtures/pairs/ts-go/source/test/temperature.spec.ts
+npm notice 956B tests/fixtures/protocol/go/protounit/protounit.go
+npm notice 515B tests/fixtures/protocol/node/units.mjs
+npm notice 578B tests/fixtures/protocol/python/units.py
+npm notice 0B tests/fixtures/python-adapter/calc/__init__.py
+npm notice 753B tests/fixtures/python-adapter/calc/ops.py
+npm notice 371B tests/fixtures/python-adapter/tests/test_ops.py
+npm notice 412B tests/fixtures/python-adapter/tests/test_unit.py
+npm notice 964B tests/fixtures/runner/go/fixunit/fixunit.go
+npm notice 963B tests/fixtures/runner/node/units.mjs
+npm notice 458B tests/fixtures/runner/python/units.py
+npm notice 116B tests/fixtures/secret-scan/clean.txt
+npm notice 200B tests/fixtures/secret-scan/planted.txt
+npm notice 919B tests/fixtures/secret-scan/trace-clean.jsonl
+npm notice 942B tests/fixtures/secret-scan/trace-planted.jsonl
+npm notice 888B tests/gobin.unit.test.ts
+npm notice 14.4kB tests/guard-engine.test.ts
+npm notice 4.3kB tests/guard.test.ts
+npm notice 5.3kB tests/harness/preamble.test.ts
+npm notice 8.2kB tests/harness/protocol.test.ts
+npm notice 12.5kB tests/harness/runner.test.ts
+npm notice 6.2kB tests/helpers/arbitraries.test.ts
+npm notice 18.8kB tests/helpers/arbitraries.ts
+npm notice 13.9kB tests/helpers/fixture-adapters.ts
+npm notice 2.6kB tests/helpers/mcp-client.ts
+npm notice 3.6kB tests/helpers/toolchains.ts
+npm notice 5.3kB tests/legacy-cli-regression.test.ts
+npm notice 9.4kB tests/link-check.unit.test.ts
+npm notice 15.8kB tests/llm-empty.unit.test.ts
+npm notice 7.3kB tests/llm-model.unit.test.ts
+npm notice 5.5kB tests/mcp/mcp-client.test.ts
+npm notice 11.0kB tests/mcp/mcp-errors.test.ts
+npm notice 9.4kB tests/mcp/mcp-secrets.test.ts
+npm notice 6.6kB tests/mcp/server.test.ts
+npm notice 3.1kB tests/mcp/stdio-smoke.test.ts
+npm notice 8.0kB tests/merge-gate.test.ts
+npm notice 4.2kB tests/numbers.test.ts
+npm notice 6.9kB tests/pairs/js-ts.offline.test.ts
+npm notice 8.8kB tests/pairs/py-go.offline.test.ts
+npm notice 7.2kB tests/pairs/py-ts.offline.test.ts
+npm notice 7.1kB tests/pairs/ts-go.offline.test.ts
+npm notice 8.5kB tests/patch.unit.test.ts
+npm notice 3.0kB tests/planner.test.ts
+npm notice 3.2kB tests/product.test.ts
+npm notice 6.8kB tests/readme-check.unit.test.ts
+npm notice 6.2kB tests/readme-structure.unit.test.ts
+npm notice 4.1kB tests/record-cast.test.ts
+npm notice 2.5kB tests/redact.test.ts
+npm notice 7.0kB tests/run.test.ts
+npm notice 13.4kB tests/secret-scan.test.ts
+npm notice 5.7kB tests/sie.test.ts
+npm notice 14.2kB tests/site-build-docs.test.ts
+npm notice 17.7kB tests/site-check.test.ts
+npm notice 7.3kB tests/stepfun.unit.test.ts
+npm notice 7.5kB tests/stub-gate-languages.test.ts
+npm notice 8.5kB tests/stub-gate.test.ts
+npm notice 8.7kB tests/style-check.unit.test.ts
+npm notice 5.4kB tests/typescript-to-cast.test.ts
+npm notice 4.2kB tests/verifier-verdict.unit.test.ts
+npm notice 5.0kB tests/verifier.test.ts
+npm notice 363B tsconfig.json
+npm notice 219B tsconfig.scripts.json
+npm notice 193B vitest.config.ts
+npm notice Tarball Details
+npm notice name: inferathon-migration-agent
+npm notice version: 0.1.0
+npm notice filename: inferathon-migration-agent-0.1.0.tgz
+npm notice package size: 1.9 MB
+npm notice unpacked size: 6.7 MB
+npm notice shasum: 2bdc7a11f06b4606aeaa010642fa749286e1e867
+npm notice integrity: sha512-mcj/42Y4PVNnr[...]zV6GF8G2O/Evw==
+npm notice total files: 758
+npm notice
+--- end ---
+
+$ npm install -g "<sandbox>\inferathon-migration-agent-0.1.0.tgz" --prefix "<sandbox>\prefix"
+cwd: <sandbox>
+exit-code: 0
+elapsed-seconds: 27.4
+--- output ---
+
+added 97 packages in 27s
+
+37 packages are looking for funding
+  run `npm fund` for details
+
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+--- end ---
+
+$ where twinport twinport-mcp
+cwd: <sandbox>\proj
+exit-code: 0
+elapsed-seconds: 0.2
+--- output ---
+<sandbox>\prefix\twinport
+<sandbox>\prefix\twinport.cmd
+<sandbox>\prefix\twinport-mcp
+<sandbox>\prefix\twinport-mcp.cmd
+--- end ---
+
+$ twinport --help
+cwd: <sandbox>\proj
+exit-code: 0
+elapsed-seconds: 1.0
+--- output ---
+Twinport: check that a port behaves like the original.
+
+Usage: twinport [--help] [--version] <command> [flags]
+
+Flags:
+  -h, --help     Print this help and exit.
+  -V, --version  Print the version and exit.
+
+Commands:
+  init          write the run configuration file with Pinned_Environment defaults
+  pairs         list the registered Language_Pairs, or print a pair's Type_Map and Error_Map
+  plan          list the Units of a source checkout for a Language_Pair, with their signatures
+  record        record what the source Unit returns, throws and prints into a Trace_File
+  replay        replay a Trace_File against the port and diff every Case
+  fuzz          record the source on Edge_Set and seeded random Cases, replay them and shrink each divergence
+  gate          run the Parity_Gate for a port; exits 0 only at verdict "parity"
+  port          port one Unit with the LLM and gate it: plan, record, port, replay, fuzz, gate
+  report        print a Parity_Report JSON file
+  audit verify  verify the SHA-256 hash chain of an Audit_Log
+
+Run `twinport <command> --help` for a command's flags and examples.
+
+Examples:
+  twinport --help
+  twinport --version
+  twinport init --help
+--- end ---
+
+$ twinport --version
+cwd: <sandbox>\proj
+exit-code: 0
+elapsed-seconds: 0.9
+--- output ---
+twinport 0.1.0
+--- end ---
+
+$ twinport pairs
+cwd: <sandbox>\proj
+exit-code: 0
+elapsed-seconds: 0.9
+--- output ---
+typescript->go          typescript -> go          P0  toolchains: node, go
+python->go              python -> go              P0  toolchains: python, go
+javascript->typescript  javascript -> typescript  P0  toolchains: node, node, tsc
+python->typescript      python -> typescript      P0  toolchains: python, node, tsc
+--- end ---
+
+$ twinport init
+cwd: <sandbox>\proj
+exit-code: 0
+elapsed-seconds: 0.8
+--- output ---
+wrote <sandbox>\proj\twinport.config.json
+--- end ---
+
+$ type twinport.config.json
+cwd: <sandbox>\proj
+exit-code: 0
+elapsed-seconds: 0.0
+--- output ---
+{
+  "pinned": {
+    "instant": "2026-01-15T12:00:00.000Z",
+    "zones": [
+      "UTC"
+    ],
+    "locales": [
+      "en-US"
+    ],
+    "seed": 1,
+    "vars": {}
+  },
+  "caseBudget": 200,
+  "fuzzSeed": 1,
+  "floatTolerance": {},
+  "messageMatching": []
+}
+--- end ---
+
+$ node "<sandbox>\mcp-probe.mjs"
+cwd: <sandbox>\proj
+exit-code: 0
+elapsed-seconds: 1.3
+--- output ---
+initialize -> serverInfo {"name":"twinport-mcp","version":"0.1.0"}, protocolVersion 2025-06-18
+tools/list -> 9 tools
+- list_pairs
+- plan
+- record
+- replay
+- fuzz
+- gate
+- parity_report
+- audit_verify
+- evidence_check
+server stderr:
+twinport-mcp: listening on stdio; session Audit_Log <sandbox>\home\.twinport\runs\mcp-mxfit2xp-5353d6\audit.jsonl; write approval off
+--- end ---
+
+$ claude mcp add twinport -- twinport-mcp
+cwd: <sandbox>\proj
+exit-code: 0
+elapsed-seconds: 1.9
+--- output ---
+Added stdio MCP server twinport with command: twinport-mcp  to local config
+File modified: <sandbox>\claude-config\.claude.json [project: <sandbox>/proj]
+--- end ---
+
+$ claude mcp list
+cwd: <sandbox>\proj
+exit-code: 0
+elapsed-seconds: 2.5
+--- output ---
+Checking MCP server health…
+
+twinport: twinport-mcp  - √ Connected
+--- end ---
+
+$ claude mcp remove twinport
+cwd: <sandbox>\proj
+exit-code: 0
+elapsed-seconds: 0.9
+--- output ---
+Removed MCP server "twinport" from local config
+File modified: <sandbox>\claude-config\.claude.json [project: <sandbox>/proj]
+--- end ---
+
+$ codex mcp add twinport -- twinport-mcp
+cwd: <sandbox>\proj
+exit-code: 0
+elapsed-seconds: 0.5
+--- output ---
+Added global MCP server 'twinport'.
+
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "<home>\\AppData\\Local\\Temp\\" (codex_home: AbsolutePathBuf("<sandbox>\\codex-home"))
+--- end ---
+
+$ codex mcp list
+cwd: <sandbox>\proj
+exit-code: 0
+elapsed-seconds: 0.4
+--- output ---
+Name      Command       Args  Env  Cwd  Status   Auth       
+twinport  twinport-mcp  -     -    -    enabled  Unsupported
+
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "<home>\\AppData\\Local\\Temp\\" (codex_home: AbsolutePathBuf("<sandbox>\\codex-home"))
+--- end ---
+
+$ codex mcp remove twinport
+cwd: <sandbox>\proj
+exit-code: 0
+elapsed-seconds: 0.3
+--- output ---
+Removed global MCP server 'twinport'.
+
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "<home>\\AppData\\Local\\Temp\\" (codex_home: AbsolutePathBuf("<sandbox>\\codex-home"))
+--- end ---
+
+$ npm uninstall -g inferathon-migration-agent --prefix "<sandbox>\prefix"
+cwd: <sandbox>
+exit-code: 0
+elapsed-seconds: 2.1
+--- output ---
+
+removed 97 packages in 2s
+--- end ---
+
+$ where twinport twinport-mcp
+cwd: <sandbox>\proj
+exit-code: 1
+elapsed-seconds: 0.2
+--- output ---
+INFO: Could not find files for the given pattern(s).
+--- end ---
+
+$ npm ls -g --depth=0 inferathon-migration-agent
+cwd: <repo>
+exit-code: 1
+elapsed-seconds: 1.5
+--- output ---
+<home>\tools\node-v22.23.5-win-x64
+`-- (empty)
+--- end ---
