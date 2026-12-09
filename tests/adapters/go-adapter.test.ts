@@ -57,7 +57,7 @@ describe("scanning a Go port", () => {
     const scan = scanGoPort(correct);
     expect(scan.modulePath).toBe("example.com/tinyport");
     expect(scan.packageName).toBe("tinyport");
-    expect([...scan.functions.keys()]).toEqual(["Add", "Divide", "IsValid", "Stamp", "Greet"]);
+    expect([...scan.functions.keys()]).toEqual(["Add", "Divide", "IsValid", "Stamp", "Greet", "Sum", "Scale"]);
     expect(scan.functions.get("Add")).toBe("tinyport.go");
     expect([...scan.vars]).toEqual(expect.arrayContaining(["ErrDivZero", "ErrUnmapped", "Now", "Locale"]));
   });
@@ -137,6 +137,12 @@ describe("Go Target_Adapter against a built port", () => {
     expect(await real.runCase(correct, sig("greet", 1), { origin: "generated", seed: 1, args: [str("an")] }, env)).toEqual(
       returns(str("AN@vi-VN"), "xin chào an\n"),
     );
+
+    // A variadic function and an absent trailing pointer argument (scorer twinport-scorer/2).
+    expect(await real.runCase(correct, sig("sum", 1), { origin: "real", args: [int(4)] }, env)).toEqual(returns(int(4)));
+    expect(await real.runCase(correct, sig("sum", 3), { origin: "real", args: [int(4), int(5), int(6)] }, env)).toEqual(returns(int(15)));
+    expect(await real.runCase(correct, sig("scale", 1), { origin: "real", args: [int(7)] }, env)).toEqual(returns(int(7)));
+    expect((await real.runCase(correct, sig("add", 1), { origin: "real", args: [int(7)] }, env)).kind).toBe("missing");
 
     const missing = await real.runCase(correct, sig("max", 2), { origin: "generated", seed: 1, args: [int(1), int(2)] }, env);
     expect(missing).toEqual({ kind: "missing", reason: "the Go port has no exported function for max" });

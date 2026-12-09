@@ -194,6 +194,41 @@ const PROGRAM_OPTIONS: ts.CompilerOptions = {
   skipLibCheck: true,
 };
 
+/**
+ * Compiler host whose parsed source files are shared by every Program of the
+ * process, keyed by path, language version, size and modification time. The
+ * lib files and shared imports are parsed once instead of once per Unit file.
+ */
+function sharedHost(): ts.CompilerHost {
+  const host = ts.createCompilerHost(PROGRAM_OPTIONS, true);
+  const base = host.getSourceFile.bind(host);
+  host.getSourceFile = (fileName, languageVersion, onError, shouldCreate) => {
+    let stamp = "";
+    try {
+      const st = statSync(fileName);
+      stamp = `${st.size}:${st.mtimeMs}`;
+    } catch {
+      return base(fileName, languageVersion, onError, shouldCreate);
+    }
+    const version = typeof languageVersion === "object" ? languageVersion.languageVersion : languageVersion;
+    const key = `${fileName}\u0000${version}\u0000${stamp}`;
+    let sf = SOURCE_FILES.get(key);
+    if (sf === undefined) {
+      sf = base(fileName, languageVersion, onError, shouldCreate);
+      if (sf !== undefined) {
+        if (SOURCE_FILES.size >= SOURCE_FILE_CACHE_SIZE) SOURCE_FILES.delete(SOURCE_FILES.keys().next().value!);
+        SOURCE_FILES.set(key, sf);
+      }
+    }
+    return sf;
+  };
+  return host;
+}
+const SOURCE_FILES = new Map<string, ts.SourceFile>();
+const SOURCE_FILE_CACHE_SIZE = 4000;
+let HOST: ts.CompilerHost | undefined;
+const programHost = (): ts.CompilerHost => (HOST ??= sharedHost());
+
 function typeKey(t: CanonicalType): string {
   return JSON.stringify(t);
 }
@@ -1059,19 +1094,39 @@ export interface NodeAdapterOptions {
   parentEnv?: NodeJS.ProcessEnv;
 }
 
+/** Programs a SignatureCache keeps (one per Unit file). */
+const PROGRAM_CACHE_SIZE = 4;
+
 /** Unit_Signatures read from the files that run, keyed by absolute file, symbol and evidence; null when unreadable. */
 class SignatureCache {
   private readonly programs = new Map<string, ts.Program>();
   private readonly reads = new Map<string, UnitSignature>();
   private readonly sigs = new Map<string, UnitSignature | null>();
+  private last: ts.Program | undefined;
 
+  /**
+   * One Program per Unit file, at most PROGRAM_CACHE_SIZE kept (least recently
+   * used dropped). Each new Program reuses the source files of the previous one
+   * (`oldProgram`), so the lib files and shared imports are parsed once. Without
+   * the bound, planning a repository with hundreds of Unit files kept a full
+   * Program per file and ran out of heap.
+   */
   program(abs: string): ts.Program {
     let p = this.programs.get(abs);
     if (p === undefined) {
-      p = ts.createProgram([abs], PROGRAM_OPTIONS);
-      this.programs.set(abs, p);
+      p = ts.createProgram([abs], PROGRAM_OPTIONS, programHost(), this.last);
+      if (this.programs.size >= PROGRAM_CACHE_SIZE) this.programs.delete(this.programs.keys().next().value!);
+    } else {
+      this.programs.delete(abs);
     }
+    this.programs.set(abs, p);
+    this.last = p;
     return p;
+  }
+
+  /** Programs held now (for tests). */
+  get programCount(): number {
+    return this.programs.size;
   }
 
   read(abs: string, unit: UnitRef, ctx: SignatureContext = {}): UnitSignature {

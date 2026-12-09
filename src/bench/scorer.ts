@@ -47,8 +47,13 @@ import { unitId } from "../engine/run-config.js";
 import type { Divergence, PinnedEnv, UnitRef, UnitSignature } from "../engine/types.js";
 import { type HeldOutOptions, withHeldOutTrace } from "./held-out-vault.js";
 
-/** Scorer version, the same for both arms; bump it when the scoring rule or policy changes. */
-export const SCORER_VERSION = "twinport-scorer/1";
+/**
+ * Scorer version, the same for both arms; bump it when the scoring rule or policy changes.
+ * 2 (2026-12-09): the Go runner calls a variadic port with the Case's arguments and passes a nil
+ * zero value for an absent trailing pointer, interface, slice, map or func parameter; version 1
+ * scored such ports "input cannot be built". Every run of a table is scored with one version.
+ */
+export const SCORER_VERSION = "twinport-scorer/2";
 
 export type BenchArm = "baseline" | "toolkit";
 

@@ -500,3 +500,32 @@ describe("Node source: Unit shapes", () => {
     }
   });
 });
+
+describe("signature reading over many Unit files", () => {
+  it("reads the same signatures after the per-file Program cache evicts (bounded cache, shared parsed files)", async () => {
+    const root = mkdtempSync(join(tmpdir(), "twinport-many-units-"));
+    try {
+      const files: Record<string, string> = { "src/shared.ts": "export const base = 10;\n" };
+      for (let i = 0; i < 9; i++) files[`src/f${i}.ts`] = `import { base } from "./shared.ts";\nexport function f${i}(n: number, s: string): number { return n + base + s.length + ${i}; }\n`;
+      write(root, files);
+      const src = new NodeSourceAdapter();
+      try {
+        const units = await src.discoverUnits(root);
+        expect(units.map((u) => u.symbol).sort()).toEqual(Array.from({ length: 9 }, (_, i) => `f${i}`));
+        const first = await src.readSignature(root, { file: "src/f0.ts", symbol: "f0" });
+        for (const u of units) await src.readSignature(root, u);
+        const again = new NodeSourceAdapter();
+        try {
+          expect(await again.readSignature(root, { file: "src/f0.ts", symbol: "f0" })).toEqual(first);
+        } finally {
+          again.dispose();
+        }
+        expect(first.params.map((p) => p.type)).toEqual([{ t: "float" }, { t: "str" }]);
+      } finally {
+        src.dispose();
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
