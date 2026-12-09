@@ -23,16 +23,19 @@
  *      and file text, at least 1 Real_Input and 50 Generated_Inputs have an
  *      Observation, every parameter with an Edge_Set has Edge_Set Cases
  *      recorded, and an "error-path" task has a throw Observation. An accepted
- *      trace is written to the private traces directory; any other task is
+ *      trace is sealed into the vault (`private\vault`, AES-256-GCM, task
+ *      23.4) and the Recorder's plaintext copies are deleted; any other task is
  *      marked missing in the manifest with its reason printed.
  *   4. Rewrite bench/held-out-manifest.json (task id and digest, or missing)
  *      and the private record log (counts per task).
  *
  * --checkout-only: step 1 only (fill the cache); no recording, no manifest.
  *
- * --verify: recompute the SHA-256 of every private trace the manifest lists,
- * check it parses with an intact digest and the manifest seed, check the
- * manifest lists exactly the Task_Set ids, print missing tasks; exit 0 when
+ * --verify: decrypt every sealed trace the manifest lists in memory (vault key
+ * from TWINPORT_HELDOUT_KEY or the main checkout's .env), recompute its
+ * SHA-256, check it parses with an intact digest and the manifest seed, fail
+ * on any plaintext trace left outside the vault, check the manifest lists
+ * exactly the Task_Set ids, print missing tasks; exit 0 when
  * no problem is found (missing tasks are reported, not failures), 1 otherwise.
  *
  * Usage (from the repo root):
@@ -77,6 +80,8 @@ import { Sandbox } from "../src/engine/sandbox.js";
 import type { Toolchain } from "../src/engine/trace-codec.js";
 import type { PinnedEnv, TraceEntry } from "../src/engine/types.js";
 import { runGit } from "./task-set-verify.js";
+import { hasSealedTrace, openTrace, sealTrace, vaultFile } from "../src/bench/held-out-vault.js";
+import { findHeldOutKey } from "./lib/heldout-key.js";
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DEFAULT_TASK_SET = "bench/task-set.json";
@@ -217,7 +222,7 @@ function pinnedEnv(): PinnedEnv {
   return { ...HELD_OUT_PINNED, zones: [...HELD_OUT_PINNED.zones], locales: [...HELD_OUT_PINNED.locales], vars: {}, defaults: [] };
 }
 
-async function recordTask(paths: BenchPaths, task: BenchmarkTask, repoRoot: string, adapters: AdaptersModule): Promise<TaskOutcome> {
+async function recordTask(paths: BenchPaths, task: BenchmarkTask, repoRoot: string, adapters: AdaptersModule, key: Buffer): Promise<TaskOutcome> {
   const registry = adapters.createDefaultRegistry();
   try {
     const pair = registry.get(task.pair);
@@ -274,6 +279,9 @@ async function recordTask(paths: BenchPaths, task: BenchmarkTask, repoRoot: stri
     log(`${task.id}: recording (${plan.cases.length} Generated_Inputs planned, ${plan.summary.unrepresentable} unrepresentable)`);
     const first = await once("a");
     const second = first.status === "recorded" ? await once("b") : first;
+    // The Recorder wrote plaintext copies into the two sandboxes: the trace
+    // lives only in the vault (task 23.4), so they go now.
+    for (const run of ["a", "b"]) rmSync(join(paths.runs, `${task.id}-${run}`, "output", "held-out.trace"), { force: true });
 
     let traceFacts: TraceFacts | undefined;
     let counts: Record<string, number> | undefined;
@@ -317,10 +325,10 @@ async function recordTask(paths: BenchPaths, task: BenchmarkTask, repoRoot: stri
     const problems = acceptanceProblems(facts(first), facts(second), traceFacts);
     if (problems.length > 0 || first.status !== "recorded") return { id: task.id, status: "missing", problems, ...(counts === undefined ? {} : { counts }) };
 
-    mkdirSync(paths.traces, { recursive: true });
-    const out = traceFile(paths, task.id);
-    writeFileSync(out, first.text);
-    return { id: task.id, status: "recorded", digest: fileDigest(readFileSync(out)), problems: [], ...(counts === undefined ? {} : { counts }) };
+    const bytes = Buffer.from(first.text, "utf8");
+    sealTrace(paths, task.id, bytes, key);
+    rmSync(traceFile(paths, task.id), { force: true });
+    return { id: task.id, status: "recorded", digest: fileDigest(openTrace(paths, task.id, key)), problems: [], ...(counts === undefined ? {} : { counts }) };
   } finally {
     registry.disposeAll();
   }
@@ -378,7 +386,16 @@ function locationProblems(paths: BenchPaths, extra: readonly string[]): string[]
 function verify(args: Args, paths: BenchPaths): number {
   const ids = loadTasks(resolve(args.taskSet)).map((t) => t.id);
   const manifest = parseManifest(readFileSync(resolve(args.manifest), "utf8"));
-  const report = verifyManifest(manifest, paths, ids);
+  const found = findHeldOutKey(REPO_ROOT);
+  // Traces are read from the vault only, decrypted in memory (task 23.4).
+  const readSealed = (id: string): Uint8Array | undefined => {
+    if (existsSync(traceFile(paths, id))) throw new Error("a plaintext trace is present outside the vault; run held-out-seal");
+    if (!hasSealedTrace(paths, id)) return undefined;
+    if (found === undefined) throw new Error("no vault key: set TWINPORT_HELDOUT_KEY or add it to the main checkout's .env");
+    return openTrace(paths, id, found.key);
+  };
+  const report = verifyManifest(manifest, paths, ids, undefined, readSealed);
+  if (found !== undefined) log(`vault key from ${found.source}`);
   for (const p of locationProblems(paths, [])) report.problems.push({ id: "<private>", problem: p });
   for (const id of report.verified) log(`OK ${id}`);
   for (const id of report.missing) log(`MISSING ${id} (marked missing in the manifest)`);
@@ -400,7 +417,12 @@ async function recordAll(args: Args, paths: BenchPaths): Promise<number> {
     return 2;
   }
   const selected = args.tasks.length === 0 ? all : all.filter((t) => args.tasks.includes(t.id));
-  for (const d of [paths.traces, paths.inputs, paths.runs, paths.testSplit]) mkdirSync(d, { recursive: true });
+  const found = args.checkoutOnly ? undefined : findHeldOutKey(REPO_ROOT);
+  if (!args.checkoutOnly && found === undefined) {
+    console.error("held-out-record: no vault key: run held-out-seal once, or set TWINPORT_HELDOUT_KEY");
+    return 1;
+  }
+  for (const d of [paths.inputs, paths.runs, paths.testSplit]) mkdirSync(d, { recursive: true });
   pinPythonInterpreter();
 
   // Previous manifest digests stay for tasks not selected this time.
@@ -438,7 +460,7 @@ async function recordAll(args: Args, paths: BenchPaths): Promise<number> {
       if (root === undefined) outcome = { id: task.id, status: "missing", problems: [error ?? "no checkout"] };
       else {
         try {
-          outcome = await recordTask(paths, task, root, await loadAdapters());
+          outcome = await recordTask(paths, task, root, await loadAdapters(), (found as NonNullable<typeof found>).key);
         } catch (e) {
           outcome = { id: task.id, status: "missing", problems: [e instanceof Error ? e.message : String(e)] };
         }
@@ -449,6 +471,7 @@ async function recordAll(args: Args, paths: BenchPaths): Promise<number> {
       } else {
         digests.delete(task.id);
         rmSync(traceFile(paths, task.id), { force: true });
+        rmSync(vaultFile(paths, task.id), { force: true });
         failures++;
         console.error(`MISSING ${task.id}: ${outcome.problems.join("; ")}${outcome.counts === undefined ? "" : ` ${JSON.stringify(outcome.counts)}`}`);
       }
