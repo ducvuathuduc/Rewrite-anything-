@@ -11,68 +11,39 @@
 <link rel="stylesheet" href="../../styles.css">
 <script src="../../theme.js"></script>
 <script src="../../copy.js" defer></script>
+<script src="../../search.js" defer></script>
 </head>
-<body>
+<body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="brand" href="../../">
-      <img class="brand-logo only-dark" src="../../assets/logo-dark.svg" width="32" height="32" alt="">
-      <img class="brand-logo only-light" src="../../assets/logo-light.svg" width="32" height="32" alt="">
-      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" alt="Twinport">
-      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" alt="Twinport">
+  <div class="topbar-inner">
+    <a class="brand" href="../../" aria-label="Twinport docs home">
+      <img class="brand-logo only-dark" src="../../assets/logo-dark.svg" width="40" height="40" alt="">
+      <img class="brand-logo only-light" src="../../assets/logo-light.svg" width="40" height="40" alt="">
+      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" width="224" height="28" alt="Twinport">
+      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" width="224" height="28" alt="Twinport">
       <span class="brand-tag">Docs</span>
     </a>
-    <ul class="topnav">
-      <li><a href="../../docs/getting-started/" aria-current="page">Docs</a></li>
-      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a></li>
-    </ul>
-    <button class="icon-btn theme-toggle" type="button" data-theme-toggle hidden aria-label="Switch to light theme">
-      <svg class="icon-sun" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#sun"></use></svg>
-      <svg class="icon-moon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#moon"></use></svg>
-    </button>
-    <details class="menu">
-      <summary class="icon-btn" aria-label="Docs menu">
-        <svg class="icon-menu" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#menu"></use></svg>
-        <svg class="icon-close" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#close"></use></svg>
-      </summary>
-      <div class="menu-panel">
-        <nav aria-label="Docs pages (menu)">
-          <p class="nav-heading">Docs</p>
-          <ul class="nav-list">
-            <li><a href="../getting-started/">Getting started</a></li>
-            <li><a href="../install/">Install</a></li>
-            <li><a href="../catalog/">Skills and agents catalog</a></li>
-            <li><a href="../language-pairs/">Language pairs</a></li>
-            <li><a href="../parity-engine/">Parity engine</a></li>
-            <li><a href="../benchmark/">Benchmark</a></li>
-            <li><a href="../safety/" aria-current="page">Safety</a></li>
-          </ul>
-        </nav>
-      </div>
-    </details>
+    <div class="top-actions">
+      <a class="top-link" href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a>
+      <button class="icon-btn" type="button" data-search-toggle hidden aria-label="Find a page" aria-controls="search" aria-expanded="false">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#search"></use></svg>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle hidden aria-label="Switch to light theme">
+        <svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#sun"></use></svg>
+        <svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#moon"></use></svg>
+      </button>
+    </div>
   </div>
 </header>
 
-<div class="docs-shell">
-  <nav class="docs-nav" aria-label="Docs pages">
-    <p class="nav-heading">Docs</p>
-          <ul class="nav-list">
-            <li><a href="../getting-started/">Getting started</a></li>
-            <li><a href="../install/">Install</a></li>
-            <li><a href="../catalog/">Skills and agents catalog</a></li>
-            <li><a href="../language-pairs/">Language pairs</a></li>
-            <li><a href="../parity-engine/">Parity engine</a></li>
-            <li><a href="../benchmark/">Benchmark</a></li>
-            <li><a href="../safety/" aria-current="page">Safety</a></li>
-          </ul>
-  </nav>
-
-  <main id="main" class="docs-main">
+<div class="page">
+  <main id="main" class="main">
     <h1>Safety</h1>
+    <p class="lede">Review approval, sandboxing, refusals, audit logs and secret scanning before you run Twinport.</p>
     <div class="prose">
-<p>Review your run's scope before you allow Twinport to execute a harness or write a port.</p>
+<p>Before Twinport runs a test harness or writes a port, check what the run is allowed to touch.</p>
 <details class="toc-mobile">
 <summary>On this page</summary>
 <ul class="toc-list">
@@ -84,23 +55,54 @@
 </ul>
 </details>
 <h2 id="guard">Guard</h2>
-<p>The guard denies writes outside the sandbox, credential file reads and git pushes. See the <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/tests/guard-engine.test.ts">guard test</a> for the approval and denial cases.</p>
+<p>The guard denies writes outside the sandbox, reads of credential files and git pushes. The <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/tests/guard-engine.test.ts">guard test</a> covers the approved and the denied cases.</p>
 <h2 id="approval">Approval</h2>
-<p>Use <code>--approve</code> to allow the CLI to write in its run sandbox. Tool calls that need approval use the same guard.</p>
+<p>Pass <code>--approve</code> to let the CLI write in its run sandbox. Tool calls that need approval go through the same guard.</p>
 <h2 id="audit-log">Audit log</h2>
-<p>Read the audit log to see guard decisions, toolchain runs and the gate verdict. Each event links to its predecessor by hash.</p>
+<p>The audit log records guard decisions, toolchain runs and the gate verdict. Each event stores the hash of the event before it, so an edited line breaks the chain.</p>
 <h2 id="refuse-path">Refuse path</h2>
 <p>The refuse path stops a unit when source inspection finds a nondeterminism signal. It records the signal and skips port generation.</p>
-<p>See the <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/tests/engine/engine-run.test.ts">refusal integration test</a> for the report and audit entries.</p>
+<p>The <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/tests/engine/engine-run.test.ts">refusal integration test</a> checks the refusal report and its audit entries.</p>
 <h2 id="secret-scan">Secret scan</h2>
-<p>Keep keys in environment variables. Twinport redacts configured secret values from trace and log output before writing.</p>
-<p>Check the output of the repository's secret scan before you publish artifacts.</p>
+<p>Keep keys in environment variables. Twinport removes configured secret values from trace and log output before it writes them.</p>
+<p>Run the repository's secret scan and read its output before you publish any artifact.</p>
     </div>
     <nav class="pager" aria-label="Previous and next page">
-<a href="../benchmark/"><span class="pager-label">Previous</span><span class="pager-title">Benchmark</span></a>
+<a href="../benchmark/"><span class="pager-label">Previous</span><span class="pager-title">Benchmark</span><span class="pager-desc">Read the benchmark status and see how a scored comparison will be reproduced.</span></a>
     </nav>
   </main>
 
+  <aside class="side" aria-label="Site navigation">
+    <nav class="docs-nav" aria-label="Docs pages">
+          <ul class="nav-list">
+            <li><a href="../../">Twinport</a></li>
+            <li><a href="../getting-started/">Getting started</a></li>
+            <li><a href="../install/">Install</a></li>
+          </ul>
+          <details class="nav-group" open>
+            <summary>Reference</summary>
+            <ul class="nav-list">
+            <li><a href="../catalog/">Skills and agents catalog</a></li>
+            <li><a href="../language-pairs/">Language pairs</a></li>
+            <li><a href="../parity-engine/">Parity engine</a></li>
+            </ul>
+          </details>
+          <details class="nav-group" open>
+            <summary>Proof</summary>
+            <ul class="nav-list">
+            <li><a href="../benchmark/">Benchmark</a></li>
+            <li><a href="../safety/" aria-current="page">Safety</a>
+              <ul class="nav-toc">
+                <li class="toc-h2"><a href="#guard">Guard</a></li>
+                <li class="toc-h2"><a href="#approval">Approval</a></li>
+                <li class="toc-h2"><a href="#audit-log">Audit log</a></li>
+                <li class="toc-h2"><a href="#refuse-path">Refuse path</a></li>
+                <li class="toc-h2"><a href="#secret-scan">Secret scan</a></li>
+              </ul>
+            </li>
+            </ul>
+          </details>
+    </nav>
   <nav class="docs-toc" aria-label="On this page">
 <p class="toc-title">On this page</p>
 <ul class="toc-list">
@@ -111,16 +113,93 @@
 <li class="toc-h2"><a href="#secret-scan">Secret scan</a></li>
 </ul>
   </nav>
+  </aside>
+</div>
+
+<details class="menu">
+  <summary aria-label="Menu">
+    <svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#menu"></use></svg>
+    <svg class="icon icon-close" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#close"></use></svg>
+    <span aria-hidden="true">Menu</span>
+  </summary>
+  <div class="menu-panel">
+    <nav class="menu-nav" aria-label="Docs pages (menu)">
+          <ul class="nav-list">
+            <li><a href="../../">Twinport</a></li>
+            <li><a href="../getting-started/">Getting started</a></li>
+            <li><a href="../install/">Install</a></li>
+          </ul>
+          <details class="nav-group" open>
+            <summary>Reference</summary>
+            <ul class="nav-list">
+            <li><a href="../catalog/">Skills and agents catalog</a></li>
+            <li><a href="../language-pairs/">Language pairs</a></li>
+            <li><a href="../parity-engine/">Parity engine</a></li>
+            </ul>
+          </details>
+          <details class="nav-group" open>
+            <summary>Proof</summary>
+            <ul class="nav-list">
+            <li><a href="../benchmark/">Benchmark</a></li>
+            <li><a href="../safety/" aria-current="page">Safety</a>
+              <ul class="nav-toc">
+                <li class="toc-h2"><a href="#guard">Guard</a></li>
+                <li class="toc-h2"><a href="#approval">Approval</a></li>
+                <li class="toc-h2"><a href="#audit-log">Audit log</a></li>
+                <li class="toc-h2"><a href="#refuse-path">Refuse path</a></li>
+                <li class="toc-h2"><a href="#secret-scan">Secret scan</a></li>
+              </ul>
+            </li>
+            </ul>
+          </details>
+    </nav>
+  </div>
+</details>
+
+<div id="search" class="search" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Find a page">
+    <label for="search-input">Find a page or a section</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false">
+    <ul class="search-results"></ul>
+    <p class="search-empty" hidden>No page or section matches. Try a shorter word.</p>
+  </div>
 </div>
 
 <footer class="site-footer">
-  <div class="wrap site-footer-inner">
-    <p>Twinport docs. Open source under the MIT license.</p>
-    <ul class="footer-links">
-      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/LICENSE">MIT license</a></li>
-      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">Repository</a></li>
-      <li><a href="../../llms.txt">llms.txt</a></li>
-    </ul>
+  <div class="site-footer-inner">
+    <div class="footer-brand">
+      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" width="224" height="28" alt="Twinport">
+      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" width="224" height="28" alt="Twinport">
+      <p>Built for the <a href="https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked">Infer-a-thon</a> on <a href="https://superlinked.com/docs">Superlinked SIE</a>.</p>
+    </div>
+    <div class="footer-col">
+      <h2>Docs</h2>
+      <ul>
+        <li><a href="../../docs/getting-started/">Getting started</a></li>
+        <li><a href="../../docs/install/">Install</a></li>
+        <li><a href="../../docs/catalog/">Catalog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Proof</h2>
+      <ul>
+        <li><a href="../../docs/language-pairs/">Language pairs</a></li>
+        <li><a href="../../docs/benchmark/">Benchmark</a></li>
+        <li><a href="../../docs/safety/">Safety</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a></li>
+        <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/LICENSE">MIT license</a></li>
+        <li><a href="../../llms.txt">llms.txt</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer-bar">
+    <p>Twinport docs, open source under the MIT license.</p>
+    <a href="#top">Top</a>
   </div>
 </footer>
 <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>

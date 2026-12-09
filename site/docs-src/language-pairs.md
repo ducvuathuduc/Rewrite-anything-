@@ -5,7 +5,7 @@ summary: Select a language pair and review its verified toolchains, type maps, e
 
 # Language pairs
 
-Choose the source and target languages for your port. See the [committed evidence index for the pairs](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/README.md) for the public units and their gate results.
+Each pair below has a type map, an error map and live ports from public repositories. The [pairs evidence](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/README.md) lists every unit with its repository, commit and gate result.
 
 ## End-to-end evidence
 
@@ -18,11 +18,11 @@ Choose the source and target languages for your port. See the [committed evidenc
 | Python to C# | P1 | No, deferred |
 | Python to Rust | P1 | No, deferred |
 
-The site labels a shipped pair experimental when fewer than three distinct units reach parity.
+A shipped pair is labelled experimental when fewer than three distinct units reach parity on it.
 
 ## Live port results
 
-The parity gate passed 13<!--@live-pairs-total-parity--> of 14<!--@live-pairs-total-attempted--> public units. Each unit contributes its final recorded gate verdict.
+The parity gate passed 13<!--@live-pairs-total-parity--> of 14<!--@live-pairs-total-attempted--> public units. Each unit counts once, with its final recorded gate verdict.
 
 | Language pair | Attempted | At parity | Failed | Refused |
 | --- | --- | --- | --- | --- |
@@ -31,9 +31,9 @@ The parity gate passed 13<!--@live-pairs-total-parity--> of 14<!--@live-pairs-to
 | JavaScript to TypeScript | 3<!--@live-pairs-js-ts-attempted--> | 3<!--@live-pairs-js-ts-parity--> | 0<!--@live-pairs-js-ts-failed--> | 0<!--@live-pairs-js-ts-refused--> |
 | Python to TypeScript | 4<!--@live-pairs-py-ts-attempted--> | 3<!--@live-pairs-py-ts-parity--> | 1<!--@live-pairs-py-ts-failed--> | 0<!--@live-pairs-py-ts-refused--> |
 
-Python to TypeScript's `ordinal` failed on integer edge cases. See the [run history](#python-to-typescript) for the divergence and build failure.
+On Python to TypeScript, `ordinal` failed on integer edge cases. The [pair's known gaps](#python-to-typescript) explain the divergences and the build failure.
 
-The held-out benchmark uses its own [task set](../benchmark/).
+The held-out benchmark uses a separate [task set](../benchmark/).
 
 ## TypeScript to Go
 
@@ -69,7 +69,7 @@ Toolchains used in evidence runs are Node.js `v22.23.5` and Go `go version go1.2
 
 The table marks source decimals and target `undefined` as unsupported. The trace format has no representation for an invalid JavaScript date.
 
-The first `isLeapYear` port diverged. A later attempt reached parity, as did the current `isValid` port. The older `isValid` port failed replay.
+The first `isLeapYear` port diverged, and the second attempt reached parity. The current `isValid` port reaches parity; an older `isValid` port failed replay.
 
 [isLeapYear run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/ts-go/isLeapYear/README.md) and [isValid run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/ts-go/isValid/README.md).
 
@@ -108,7 +108,7 @@ Toolchains used in evidence runs are Python `Python 3.15.2` and Go `go version g
 
 The table marks `undefined` as unsupported on both sides.
 
-Failed or refused units in the final evidence are none. SIE extraction errors stopped earlier attempts for `ordinal` and `ordinalize` before those runs reached the gate.
+No unit failed or was refused in the final evidence. SIE extraction errors stopped earlier `ordinal` and `ordinalize` attempts before they reached the gate.
 
 [ordinal run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/py-go/ordinal/README.md) and [ordinalize run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/py-go/ordinalize/README.md).
 
@@ -146,7 +146,7 @@ Toolchains used in evidence runs are Node.js `v22.23.5` on both sides and TypeSc
 
 The table marks source decimals as unsupported.
 
-Failed or refused units are none.
+No unit failed or was refused.
 
 [escapeHtml run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/js-ts/escapeHtml/README.md), [parse run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/js-ts/parse/README.md) and [escapeStringRegexp run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/js-ts/escapeStringRegexp/README.md).
 
@@ -185,6 +185,6 @@ Toolchains used in evidence runs are Python `Python 3.15.2`, Node.js `v22.23.5` 
 
 The table marks `undefined` as unsupported on both sides. Integer edge cases outside the configured target range count as divergences.
 
-The `ordinal` port failed on unrepresentable integer inputs. Its retry failed the target build. Refused units are none.
+The `ordinal` port failed on integer inputs the target cannot represent, and its retry failed the target build. No unit was refused.
 
 [ordinal run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/py-ts/ordinal/README.md) and [humanize run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/py-ts/humanize/README.md).

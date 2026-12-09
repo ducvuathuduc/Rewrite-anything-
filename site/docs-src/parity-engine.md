@@ -5,36 +5,36 @@ summary: See what Twinport records, compares and requires before a port passes t
 
 # Parity engine
 
-The parity engine checks your port against the source on recorded and fuzzed cases.
+The parity engine runs your source and your port on the same cases and compares every answer. Each part below does one step.
 
 ## Scope
 
-Twinport checks single-process, deterministic units. Any nondeterminism signal sends the unit to the [refuse path](../safety/#refuse-path), which writes no files.
+Twinport checks single-process, deterministic units only. Any nondeterminism signal sends the unit to the [refuse path](../safety/#refuse-path), which writes no files.
 
-The engine keeps the refusal report and audit record in the run directory.
+The engine keeps the refusal report and its audit record in the run directory.
 
-Concurrency parity is outside the scope of the gate.
+The gate does not check concurrency parity.
 
 ## Recorder
 
-Record the source's inputs and observations into a trace. The trace stores returned values, errors and output with a content digest.
+The recorder runs your source function and saves each input with what came back: the return value, any error and any output. The trace file stores them with a content digest.
 
 ## Replayer
 
-Give the replayer your trace and port. It checks the digest, then runs the port under the same pinned environment.
+The replayer takes your trace and your port. It checks the digest first, then runs the port in the same pinned environment.
 
 ## Fuzzer
 
-Add generated cases from the unit signature and a seed. Keep the seed and case budget to repeat the same inputs.
+The fuzzer adds cases generated from the unit's signature and a seed. Keep the seed and the case budget to get the same inputs again.
 
 ## Parity gate
 
-The parity gate checks build status, stub markers and the observations from each replayed case. It reports `parity` only after a clean replay with at least one case.
+The parity gate checks that the port builds, that it has no stub markers, and that every replayed case gives the same answer. It reports `parity` only after a clean replay of at least one case.
 
-Read the [gate integration test](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/tests/engine/engine-run.test.ts) for a replay that finds changed observations.
+The [gate integration test](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/tests/engine/engine-run.test.ts) replays a port whose answers changed and checks that the gate fails it.
 
 ## Stub gate
 
-The stub gate fails a port if it finds a known stub marker, even when recorded outputs match. The report names the file and line.
+The stub gate fails a port that contains a known stub marker, even when every recorded answer matches. Its report names the file and the line.
 
-See the [stub gate test](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/tests/stub-gate-languages.test.ts) for marker checks by target language.
+The [stub gate test](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/tests/stub-gate-languages.test.ts) covers the markers for each target language.

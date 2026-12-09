@@ -24,9 +24,10 @@
  *
  * Docs pages (see `buildDocs`): each `site/docs-src/<slug>.md` (front matter
  * `title:` optional when the page has an H1, `summary:` required, at most 160
- * characters) is rendered with `site/templates/docs.html`: a left navigation of
- * all seven pages marking the current one, a right table of contents of every H2
- * and H3, and a collapsed "On this page" `<details>` above the first H2 that the
+ * characters) is rendered with `site/templates/docs.html`: a sidebar navigation
+ * of all seven pages (grouped as in NAV_GROUPS) marking the current one, with
+ * that page's H2 and H3 headings nested under it, a `nav.docs-toc` copy of the
+ * same headings, and a collapsed "On this page" `<details>` above the first H2 that the
  * stylesheet hides at 1024 px and wider. `llms.txt` lists each built page once
  * with its absolute URL and summary. Evidence_Index anchors in the sources are
  * checked like the homepage's. A missing docs-src folder only prints a message;
@@ -307,12 +308,44 @@ export function pageUrl(baseUrl: string, slug: string): string {
   return `${baseUrl}/docs/${slug}/`;
 }
 
-function navHtml(current: string): string {
-  const items = DOC_PAGES.map((p) => {
-    const cur = p.slug === current ? ' aria-current="page"' : "";
-    return `            <li><a href="../${p.slug}/"${cur}>${escHtml(p.nav)}</a></li>`;
-  });
-  return ["          <ul class=\"nav-list\">", ...items, "          </ul>"].join("\n");
+/**
+ * Sidebar groups, in the order the Crush-style right sidebar shows them: a link to the
+ * Homepage, the top-level pages, then collapsible groups. Every DOC_PAGES slug appears once.
+ */
+export const NAV_GROUPS: ReadonlyArray<{ label: string | null; slugs: readonly string[] }> = [
+  { label: null, slugs: ["getting-started", "install"] },
+  { label: "Reference", slugs: ["catalog", "language-pairs", "parity-engine"] },
+  { label: "Proof", slugs: ["benchmark", "safety"] },
+];
+
+function navItem(slug: string, current: string, toc: Heading[]): string {
+  const p = DOC_PAGES.find((d) => d.slug === slug)!;
+  if (p.slug !== current) return `            <li><a href="../${p.slug}/">${escHtml(p.nav)}</a></li>`;
+  const nested = toc.length
+    ? `\n              <ul class="nav-toc">\n${toc.map((h) => `                <li class="toc-h${h.level}"><a href="#${h.id}">${h.text}</a></li>`).join("\n")}\n              </ul>\n            `
+    : "";
+  return `            <li><a href="../${p.slug}/" aria-current="page">${escHtml(p.nav)}</a>${nested}</li>`;
+}
+
+/** Right sidebar: Homepage link, pages and groups; the current page's H2 and H3 nest under it. */
+function navHtml(current: string, toc: Heading[] = []): string {
+  const out: string[] = [];
+  for (const g of NAV_GROUPS) {
+    const items = g.slugs.map((s) => navItem(s, current, toc));
+    if (g.label === null) {
+      out.push('          <ul class="nav-list">', '            <li><a href="../../">Twinport</a></li>', ...items, "          </ul>");
+    } else {
+      out.push(
+        '          <details class="nav-group" open>',
+        `            <summary>${escHtml(g.label)}</summary>`,
+        '            <ul class="nav-list">',
+        ...items,
+        "            </ul>",
+        "          </details>",
+      );
+    }
+  }
+  return out.join("\n");
 }
 
 function tocList(toc: Heading[]): string {
@@ -323,13 +356,17 @@ function tocList(toc: Heading[]): string {
   ].join("\n");
 }
 
-function pagerHtml(slug: string): string {
+function pagerHtml(slug: string, summaries: ReadonlyMap<string, string> = new Map()): string {
   const at = DOC_PAGES.findIndex((p) => p.slug === slug);
   const prev = DOC_PAGES[at - 1];
   const next = DOC_PAGES[at + 1];
+  const desc = (s: string): string => {
+    const d = summaries.get(s);
+    return d ? `<span class="pager-desc">${escHtml(d)}</span>` : "";
+  };
   const links: string[] = [];
-  if (prev) links.push(`<a href="../${prev.slug}/"><span class="pager-label">Previous</span><span class="pager-title">${escHtml(prev.nav)}</span></a>`);
-  if (next) links.push(`<a class="pager-next" href="../${next.slug}/"><span class="pager-label">Next</span><span class="pager-title">${escHtml(next.nav)}</span></a>`);
+  if (prev) links.push(`<a href="../${prev.slug}/"><span class="pager-label">Previous</span><span class="pager-title">${escHtml(prev.nav)}</span>${desc(prev.slug)}</a>`);
+  if (next) links.push(`<a class="pager-next" href="../${next.slug}/"><span class="pager-label">Next</span><span class="pager-title">${escHtml(next.nav)}</span>${desc(next.slug)}</a>`);
   return `    <nav class="pager" aria-label="Previous and next page">\n${links.join("\n")}\n    </nav>`;
 }
 
@@ -403,6 +440,17 @@ export function buildDocs(
   }
   const missing = DOC_PAGES.filter((p) => !bySlug.has(p.slug)).map((p) => p.slug);
   const pages: BuiltDoc[] = [];
+  // One-line summaries for the Previous / Next cards; a page whose front matter does not
+  // parse is reported in the loop below and simply gets a card without a summary.
+  const summaries = new Map<string, string>();
+  for (const [slug, s] of bySlug) {
+    try {
+      const sum = (parseFrontMatter(s.markdown).data["summary"] ?? "").trim();
+      if (sum) summaries.set(slug, sum);
+    } catch {
+      // reported below
+    }
+  }
 
   for (const page of DOC_PAGES) {
     const src = bySlug.get(page.slug);
@@ -443,9 +491,9 @@ export function buildDocs(
         description: escHtml(summary),
         canonical: escHtml(url),
         root: "../../",
-        nav: navHtml(page.slug),
+        nav: navHtml(page.slug, r.toc),
         content: insertMobileToc(body, r.toc),
-        pager: pagerHtml(page.slug),
+        pager: pagerHtml(page.slug, summaries),
         toc,
       });
     } catch (e) {

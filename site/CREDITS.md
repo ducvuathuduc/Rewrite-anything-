@@ -22,7 +22,7 @@ Each licence file ships next to its font, as OFL 1.1 condition 2 requires.
 | `assets/logo-light.svg` | Twinport logo for light backgrounds | Twinport project | MIT, see `LICENSE` |
 | `assets/wordmark-dark.svg` | "TWINPORT" pixel wordmark for dark backgrounds | Twinport project | MIT, see `LICENSE` |
 | `assets/wordmark-light.svg` | "TWINPORT" pixel wordmark for light backgrounds | Twinport project | MIT, see `LICENSE` |
-| `assets/icons.svg` | Pixel icon sprite: sun, moon, menu, close, copy, check | Twinport project | MIT, see `LICENSE` |
+| `assets/icons.svg` | Pixel icon sprite: sun, moon, menu, close, copy, search, check | Twinport project | MIT, see `LICENSE` |
 | `assets/mark.svg` | Earlier project mark, used as the old favicon | Twinport project | MIT, see `LICENSE` |
 | `assets/header-dark.svg` | Earlier README header art, dark | Twinport project | MIT, see `LICENSE` |
 | `assets/header-light.svg` | Earlier README header art, light | Twinport project | MIT, see `LICENSE` |
