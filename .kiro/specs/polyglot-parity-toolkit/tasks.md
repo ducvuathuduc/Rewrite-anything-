@@ -492,18 +492,18 @@ Conventions used in every task:
     - Accept: Base
     - _Requirements: 19.5, 21.1, 21.2, 21.3, 21.4, 21.5, 21.6, 21.7, 21.8, 21.9, 38.10, 38.11_
 
-  - [~] 23.6 [Coder] Property test for Benchmark_Table generation
+  - [x] 23.6 [Coder] Property test for Benchmark_Table generation
     - **Property 14: Benchmark_Table generation**
     - **Validates: Requirements 21.1, 21.2, 21.8, 21.9**
     - File: `tests/bench/table.prop.test.ts`; at least 100 runs
     - Accept: Base; `npx vitest run tests/bench/table.prop.test.ts`
 
-  - [~] 23.7 [Coder] Tests for the harness, scorer and transcript redaction
+  - [x] 23.7 [Coder] Tests for the harness, scorer and transcript redaction
     - Files: `tests/bench/harness.test.ts` (no approval → zero runs and non-zero exit; caps; arm mismatch; order alternation; failed run kept; unpaired), `tests/bench/scorer.test.ts`, `tests/bench/transcript-redaction.test.ts` (planted fake key fixture reported with path and line, clean fixture passes)
     - Accept: Base; `npx vitest run tests/bench`
     - _Requirements: 20.2, 20.5, 20.6, 20.7, 20.8, 20.9, 32.3, 32.8, 32.9_
 
-  - [~] 23.8 [Coder] Wire the `bench` command
+  - [x] 23.8 [Coder] Wire the `bench` command
     - Files: `src/toolkit-cli/commands/bench.ts`, the registration line in `src/toolkit-cli.ts`, `tests/cli/help.test.ts` (assert all 11 commands in top-level `--help`)
     - Accept: Base; `npx vitest run tests/cli`
     - _Requirements: 18.1_
@@ -590,7 +590,7 @@ Conventions used in every task:
     - Accept: Base; `npm run site-build`; phone-size check at 390 × 844
     - _Requirements: 22.3, 22.4, 22.5, 22.7, 22.9, 25.1, 25.2, 25.3, 25.4, 25.6, 25.7, 25.9, 25.10_
 
-  - [-] 27.6 [Kiro] Write the Docs_Site pages
+  - [x] 27.6 [Kiro] Write the Docs_Site pages
     - Files: `site/docs-src/getting-started.md`, `install.md` (one section each for Claude Code, Codex, Cursor with `.cursor/mcp.json` and `~/.cursor/mcp.json` snippets, MCP and CLI; "not run" or "not verified" labels from task 18.2 and 20.6 evidence), `language-pairs.md` (priority, verified flag, toolchain versions, full tables, known gaps, evidence links, "experimental" label rule), `parity-engine.md` (the three scope limits), `benchmark.md` (no-run state with reproduce commands), `safety.md`
     - Accept: Base; `npm run site-build`; `node dist-scripts/scripts/catalog-check.js`
     - _Requirements: 11.5, 11.6, 14.8, 15.4, 15.7, 16.2, 16.6, 26.1, 26.4, 26.5, 26.7, 26.8_
@@ -623,12 +623,12 @@ Conventions used in every task:
     - Accept: Base; `npm run site-build`; `node dist-scripts/scripts/site-check.js` exits 0
     - _Requirements: 24.9, 25.5, 25.8, 25.13, 26.9, 27.4, 27.7_
 
-  - [~] 28.5 [Kiro] Run the overlap check
+  - [x] 28.5 [Kiro] Run the overlap check
     - Files: `scripts/overlap-check.ts`, `docs/evidence/site/overlap-<date>.json` (Style_Guide, README, Homepage and Docs text against every Style_Reference passage, case-insensitive, whitespace normalised; zero runs of 8 or more words)
     - Accept: `node dist-scripts/scripts/overlap-check.js` exits 0; `node dist-scripts/scripts/claim-check.js`
     - _Requirements: 24.3, 25.14_
 
-  - [~] 28.6 [Kiro] Take the 12 site screenshots and the side-by-side layout record
+  - [x] 28.6 [Kiro] Take the 12 site screenshots and the side-by-side layout record
     - Files: `docs/evidence/site/<page>-<width>-<theme>.png` (Homepage, Getting started, Benchmark at 390 × 844 and 1440 × 900, light and dark), `docs/evidence/site/layout-compare-<date>.md` (Homepage and one Docs page next to the Design_Reference shots, region order, no horizontal scroll at 390 px)
     - A screenshot with horizontal scroll, clipping or the wrong theme blocks "site done" and is recorded
     - Accept: each screenshot reviewed; `npm run secret-scan`
@@ -655,13 +655,13 @@ Conventions used in every task:
     - Accept: each record has an outcome; `npm run secret-scan`
     - _Requirements: 29.3, 29.6, 29.7_
 
-  - [-] 30.3 [Kiro] Record and render the Demo_GIF
+  - [x] 30.3 [Kiro] Record and render the Demo_GIF
     - Files: `demo/gif-cast.cast`, `docs/assets/demo.gif` (one real `twinport gate` run from typed command to verdict, run id on screen ≥ 2 s, ≤ 60 s, ≤ 10 MB, ≥ 900 px wide), Evidence_Index entries for shown numbers
     - Secret_Scan runs on every text input before the render; a finding stops the render
     - Accept: `npm run secret-scan`; `npm run evidence-check`; size and width checked
     - _Requirements: 30.4, 30.5, 30.6, 32.2_
 
-  - [~] 30.4 [Owner] Watch the Demo_GIF at 1x
+  - [x] 30.4 [Owner] Watch the Demo_GIF at 1x
     - [Owner] watches in full and gives pass or fail; Kiro records file name, SHA-256, review date and result in `docs/evidence/demo-review/demo-gif-<date>.json`; a visible key discards the recording and the shot is redone
     - Accept: review record says pass before the GIF is committed
     - _Requirements: 30.7, 30.8_
@@ -682,7 +682,7 @@ Conventions used in every task:
   - Kiro runs `npm run checks` and confirms both review records
 
 - [ ] 32. Evidence, secret hygiene and README
-  - [ ] 32.1 [Coder] Extend Secret_Scan to the new surfaces with fixtures (mandatory)
+  - [x] 32.1 [Coder] Extend Secret_Scan to the new surfaces with fixtures (mandatory)
     - Files: `scripts/secret-scan.ts` (Plugin_Packages, Catalog, MCP session logs, Trace_Files, both arms' transcripts, Demo_Tools inputs, `site/` build output), `tests/fixtures/secret-scan/{plugin-manifest,mcp-session-log,trace-file,bench-transcript,demo-input}/{planted,clean}.*` (fake key values only), `tests/secret-scan-surfaces.test.ts`
     - Accept: Base; `npx vitest run tests/secret-scan-surfaces.test.ts`; `npm run secret-scan`
     - _Requirements: 32.2, 32.9_
@@ -692,7 +692,7 @@ Conventions used in every task:
     - Accept: Base; `npm run site-build`; `npm run evidence-check`
     - _Requirements: 33.1, 33.2, 33.3, 33.4, 33.5, 33.6, 33.7_
 
-  - [~] 32.3 [Coder] Extend the README check for the Roadmap and install sections
+  - [x] 32.3 [Coder] Extend the README check for the Roadmap and install sections
     - Files: `scripts/readme-check.ts`, `scripts/lib/readme-structure.ts`, `tests/readme-check-roadmap.test.ts` (exactly one "Roadmap" section with the five items of Requirement 37.1; "Install in your agent" with Claude Code, Codex, Cursor, MCP and CLI subsections identical to the Docs Install page commands)
     - The current README has no Roadmap section, so Kiro commits this task together with task 32.4 to keep `npm run checks` green
     - Accept: Base; `npx vitest run tests/readme-check-roadmap.test.ts`

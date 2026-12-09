@@ -100,8 +100,8 @@ function tree(dir: string): string[] {
 const UNIT = ["--pair", JS_TS_PAIR, "--unit", "src/pricing.js#lineTotal", "--repo", "source", "--runs-dir", "runs"];
 
 describe("dispatch table", () => {
-  it("only port is marked as making LLM calls", () => {
-    expect(COMMANDS.filter((c) => c.usesLlm).map((c) => c.name)).toEqual(["port"]);
+  it("marks port and bench as making LLM calls", () => {
+    expect(COMMANDS.filter((c) => c.usesLlm).map((c) => c.name)).toEqual(["port", "bench"]);
     for (const name of NO_LLM_COMMANDS) expect(COMMANDS.find((c) => c.name === name)?.usesLlm, name).toBe(false);
   });
 });
