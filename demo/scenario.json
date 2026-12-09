@@ -1,29 +1,20 @@
 {
-  "url": "http://127.0.0.1:4178/demo/cards/recording.html?shot=a",
-  "style": {
-    "background": "#101114",
-    "padding": 0,
-    "radius": 0,
-    "captions": false
+  "video": "docs/assets/demo-video.mp4",
+  "frame": { "width": 1920, "height": 1080, "fps": 30 },
+  "audio": "none",
+  "tools": {
+    "terminal": "demo/tools/build-casts.mjs (stamped recordings to asciicast v2), then agg with JetBrains Mono NL 26 px and the site's dark palette, then ffmpeg to H.264",
+    "cards": "HyperFrames 0.10.23, one render per clip: npx hyperframes@0.10.23 render -c <card> --quality looks",
+    "assembly": "ffmpeg concat of the six clips, stream copy"
   },
-  "voice": {
-    "enabled": false
-  },
-  "output": {
-    "width": 1920,
-    "height": 1080,
-    "fps": 30,
-    "gif": false
-  },
-  "steps": [
-    { "wait": "css=[data-shot='a'][data-ready='true']", "hold": 12, "zoom": false },
-    { "goto": "http://127.0.0.1:4178/demo/cards/recording.html?shot=b", "zoom": false },
-    { "wait": "css=[data-shot='b'][data-ready='true']", "hold": 14, "zoom": false },
-    { "goto": "http://127.0.0.1:4178/demo/cards/recording.html?shot=c", "zoom": false },
-    { "wait": "css=[data-shot='c'][data-ready='true']", "hold": 11, "zoom": false },
-    { "goto": "http://127.0.0.1:4178/demo/cards/recording.html?shot=d", "zoom": false },
-    { "wait": "css=[data-shot='d'][data-ready='true']", "hold": 9, "zoom": false },
-    { "goto": "http://127.0.0.1:4178/demo/cards/recording.html?shot=e", "zoom": false },
-    { "wait": "css=[data-shot='e'][data-ready='true']", "hold": 9, "zoom": false }
-  ]
+  "clips": [
+    { "shot": "a", "composition": "demo/cards/title.html", "duration": 7 },
+    { "shot": "b", "composition": "demo/cards/shot-b.html", "terminal": "demo/video-b.cast", "duration": 36.133 },
+    { "shot": "c", "composition": "demo/cards/shot-c.html", "terminal": "demo/video-c.cast", "duration": 21.633 },
+    { "shot": "d", "composition": "demo/cards/shot-d.html", "terminal": "demo/video-d.cast", "duration": 17.467 },
+    { "shot": "e", "composition": "demo/cards/shot-e.html", "terminal": "demo/video-e.cast", "duration": 11.033 },
+    { "shot": "f", "composition": "demo/cards/results.html", "duration": 11 }
+  ],
+  "speedAndTrim": "demo/video-segments.json lists every segment of each terminal clip with its speed; the cards show the multiplier for every segment faster than 1x. No shot is trimmed.",
+  "agentScreenplay": "agent-screenplay records browser pages; every shot here is a terminal run or a card, so it was not used for this render."
 }

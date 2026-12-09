@@ -122,13 +122,13 @@
     },
     "divergences": {
       "value": 10,
-      "entry": "legacy-caught-isValid-divergences",
+      "entry": "legacy-port-caught-divergences",
       "file": "docs/evidence/pairs/ts-go/isValid/legacy-port-caught/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
       "field": "divergenceCount"
     },
     "replayed": {
       "value": 118,
-      "entry": "legacy-caught-isValid-replayed",
+      "entry": "legacy-port-caught-replayed",
       "file": "docs/evidence/pairs/ts-go/isValid/legacy-port-caught/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
       "field": "counts.replayed"
     },

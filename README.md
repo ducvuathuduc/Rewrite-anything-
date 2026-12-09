@@ -20,7 +20,7 @@
 
 **A port that changes one recorded or fuzzed answer does not land.**
 
-Twinport records what a function returns, throws and prints, has an LLM port it, then replays and fuzzes the port against the original. In live runs with StepFun step-5, 13<!--@live-pairs-total-parity-->/14<!--@live-pairs-total-attempted--> units across four language pairs reached verdict "parity" with zero hand edits. A Go port of date-fns `isValid` that passed 5<!--@gif-run-mxendsfx-d594f5-tests-passed-->/5<!--@gif-run-mxendsfx-d594f5-tests-total--> of its own Go tests was blocked with 10<!--@legacy-caught-isValid-divergences--> divergences.
+Twinport records what a function returns, throws and prints, has an LLM port it, then replays and fuzzes the port against the original. In live runs with StepFun step-5, 13<!--@live-pairs-total-parity-->/14<!--@live-pairs-total-attempted--> units across four language pairs reached verdict "parity" with zero hand edits. A Go port of date-fns `isValid` that passed 5<!--@gif-run-mxendsfx-d594f5-tests-passed-->/5<!--@gif-run-mxendsfx-d594f5-tests-total--> of its own Go tests was blocked with 10<!--@legacy-port-caught-divergences--> divergences.
 
 **Use it with a live LLM provider and the toolchain of each language you port.** SIE context is optional for `twinport`. The TypeScript-to-Go A/B numbers hold only with a live SIE key, a live LLM, Go 1.23 or later and date-fns at commit `a9739fb3e5384a810e90d7376446f6d84ecc5029` ([Results](#results)).
 
@@ -234,7 +234,7 @@ Every port below came from `twinport port` with StepFun step-5 and has zero hand
 
 ### A port that passed its own tests
 
-The legacy agent's Go port of `isValid` built and passed 5<!--@gif-run-mxendsfx-d594f5-tests-passed-->/5<!--@gif-run-mxendsfx-d594f5-tests-total--> of the Go tests it wrote. Twinport replayed 118<!--@legacy-caught-isValid-replayed--> cases against it and found 10<!--@legacy-caught-isValid-divergences--> divergences, so the gate blocked it. Every divergence is a float timestamp beyond the JavaScript date range: the original returns `false` and the port returns `true` ([evidence](docs/evidence/pairs/ts-go/isValid/legacy-port-caught/README.md)).
+The legacy agent's Go port of `isValid` built and passed 5<!--@gif-run-mxendsfx-d594f5-tests-passed-->/5<!--@gif-run-mxendsfx-d594f5-tests-total--> of the Go tests it wrote. Twinport replayed 118<!--@legacy-port-caught-replayed--> cases against it and found 10<!--@legacy-port-caught-divergences--> divergences, so the gate blocked it. Every divergence is a float timestamp beyond the JavaScript date range: the original returns `false` and the port returns `true` ([evidence](docs/evidence/pairs/ts-go/isValid/legacy-port-caught/README.md)).
 
 ### Benchmark
 

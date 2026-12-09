@@ -1,0 +1,1 @@
+Port the date-fns Unit pkgs/core/src/isValid/index.ts#isValid to Go with Twinport. The source checkout is vendor/date-fns. Use the twinport command on PATH: run twinport port for the typescript->go pair with --port-dir runs/video-port, --runs-dir runs, --budget 100 and --approve. Then tell me the verdict, the run id and the audit log path. Do not write the Go code yourself.

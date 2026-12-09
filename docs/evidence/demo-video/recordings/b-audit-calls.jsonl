@@ -1,0 +1,4 @@
+[0.078,"stdout","cli-20261209-103206-0723bd   sie_call  rerank   Qwen/Qwen3-Reranker-4B     success"]
+[0.079,"stdout","cli-20261209-103206-0723bd   sie_call  extract  fastino/gliner2-large-v1   success"]
+[0.079,"stdout","cli-20261209-103206-0723bd   llm_call  port     step-5 (2468 in, 309 out)  success"]
+[0.085,"exit","0"]

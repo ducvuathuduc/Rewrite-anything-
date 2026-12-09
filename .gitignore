@@ -36,3 +36,11 @@ media/smoke/
 
 # Python bytecode (harness self-tests and py_compile checks)
 __pycache__/
+
+# Demo_Video render inputs and outputs (task 30.5): terminal clips and HyperFrames caches
+demo/cards/assets/
+demo/cards/renders/
+demo/cards/.hyperframes/
+# Committed Demo_Video helpers and evidence (task 30.5); the broad tools/ and demo-video/ rules above do not apply here
+!demo/tools/
+!docs/evidence/demo-video/
