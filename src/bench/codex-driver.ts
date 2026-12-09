@@ -318,8 +318,9 @@ export interface ToolkitArmComponents {
   /** Plugin id as `<plugin>@<marketplace>`. */
   pluginId: string;
   mcpName: string;
-  mcpCommand: string;
-  mcpArgs: string[];
+  /** When omitted, the MCP server comes from the plugin's own `.mcp.json` (no `codex mcp add`). */
+  mcpCommand?: string;
+  mcpArgs?: string[];
 }
 
 export interface ArmConfigOptions {
@@ -369,8 +370,8 @@ export function writeArmConfig(o: ArmConfigOptions): ArmHome {
     const steps: [string, string[]][] = [
       ["marketplace add", ["plugin", "marketplace", "add", t.marketplaceRoot]],
       ["plugin add", ["plugin", "add", t.pluginId]],
-      ["mcp add", ["mcp", "add", t.mcpName, "--", t.mcpCommand, ...t.mcpArgs]],
     ];
+    if (t.mcpCommand !== undefined) steps.push(["mcp add", ["mcp", "add", t.mcpName, "--", t.mcpCommand, ...(t.mcpArgs ?? [])]]);
     for (const [label, args] of steps) {
       const r = cli(args, env);
       if (r.status !== 0) throw new Error(`codex ${label} failed in the Toolkit_Arm home (exit ${r.status})`);
@@ -427,6 +428,8 @@ export interface RunCodexOptions {
   /** Test hook passed to writeRedactedTranscripts. */
   redactFn?: (text: string, keys: readonly string[]) => string;
   now?: () => Date;
+  /** Called with the Codex process id right after it starts (the harness tracks its process tree). */
+  onSpawn?: (pid: number) => void;
 }
 
 export interface CodexRunResult {
@@ -457,6 +460,8 @@ export interface CodexRunResult {
   redactionFindings: TranscriptFinding[];
   authSync: AuthSync;
   args: string[];
+  /** The event stream or stderr reported a rate or usage limit (HTTP 429 or "rate limit"). */
+  rateLimited?: boolean;
 }
 
 const utcSecond = (d: Date) => d.toISOString().replace(/\.\d{3}Z$/, "Z");
@@ -523,6 +528,7 @@ export async function runCodex(o: RunCodexOptions): Promise<CodexRunResult> {
       return;
     }
     child.stdout?.on("data", (b: Buffer) => out.push(b));
+    if (child.pid !== undefined) o.onSpawn?.(child.pid);
     child.stderr?.on("data", (b: Buffer) => err.push(b));
     child.on("error", () => {
       spawnError = true;
@@ -619,5 +625,9 @@ export async function runCodex(o: RunCodexOptions): Promise<CodexRunResult> {
     redactionFindings,
     authSync,
     args,
+    rateLimited: RATE_LIMIT.test(stderr) || parsed.errorEvents > 0 && RATE_LIMIT.test(stdout),
   };
 }
+
+/** Text of a rate or usage limit in Codex output. */
+export const RATE_LIMIT = /\b429\b|rate[ _-]?limit|usage[ _-]?limit|too many requests/i;

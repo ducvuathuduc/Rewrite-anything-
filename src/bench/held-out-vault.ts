@@ -164,6 +164,8 @@ export interface ProcessInfo {
   name: string;
   /** Full command line when the platform gives it; "" otherwise. */
   commandLine: string;
+  /** Parent process id, when the platform gives it. */
+  ppid?: number;
 }
 
 /** Lists the processes of this machine; throws when the list cannot be read (the vault then refuses). */
@@ -179,25 +181,25 @@ export function isCodexProcess(p: ProcessInfo): boolean {
 /** The machine's processes: CIM on Windows (name and command line), `ps` elsewhere. */
 export const systemProcesses: ProcessLister = () => {
   if (process.platform === "win32") {
-    const script = "Get-CimInstance Win32_Process | ForEach-Object { [string]$_.ProcessId + [char]9 + $_.Name + [char]9 + $_.CommandLine }";
+    const script = "Get-CimInstance Win32_Process | ForEach-Object { [string]$_.ProcessId + [char]9 + [string]$_.ParentProcessId + [char]9 + $_.Name + [char]9 + $_.CommandLine }";
     const r = spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", script], { encoding: "utf8", timeout: 60_000, windowsHide: true, maxBuffer: 64 * 1024 * 1024 });
     if (r.status !== 0 || typeof r.stdout !== "string") throw new VaultError(`the process list could not be read: ${r.error?.message ?? `exit code ${r.status}`}`);
     return r.stdout
       .split(/\r?\n/)
       .filter((l) => l.trim() !== "")
       .map((l) => {
-        const [pid, name, ...rest] = l.split("\t");
-        return { pid: Number(pid), name: name ?? "", commandLine: rest.join("\t") };
+        const [pid, ppid, name, ...rest] = l.split("\t");
+        return { pid: Number(pid), ppid: Number(ppid), name: name ?? "", commandLine: rest.join("\t") };
       });
   }
-  const r = spawnSync("ps", ["-A", "-o", "pid=,comm=,args="], { encoding: "utf8", timeout: 60_000, maxBuffer: 64 * 1024 * 1024 });
+  const r = spawnSync("ps", ["-A", "-o", "pid=,ppid=,comm=,args="], { encoding: "utf8", timeout: 60_000, maxBuffer: 64 * 1024 * 1024 });
   if (r.status !== 0 || typeof r.stdout !== "string") throw new VaultError(`the process list could not be read: ${r.error?.message ?? `exit code ${r.status}`}`);
   return r.stdout
     .split(/\n/)
     .filter((l) => l.trim() !== "")
     .map((l) => {
-      const m = /^\s*(\d+)\s+(\S+)\s*(.*)$/.exec(l);
-      return m === null ? { pid: -1, name: l.trim(), commandLine: "" } : { pid: Number(m[1]), name: m[2], commandLine: m[3] };
+      const m = /^\s*(\d+)\s+(\d+)\s+(\S+)\s*(.*)$/.exec(l);
+      return m === null ? { pid: -1, name: l.trim(), commandLine: "" } : { pid: Number(m[1]), ppid: Number(m[2]), name: m[3], commandLine: m[4] };
     });
 };
 
@@ -212,6 +214,39 @@ export function liveCodexProcesses(list: ProcessLister = systemProcesses): Proce
   return all.filter((p) => p.pid !== process.pid && isCodexProcess(p));
 }
 
+/**
+ * Processes of `all` that are one of `roots` or descend from one of them by
+ * parent id. A root that has exited still roots its orphans: their parent id
+ * keeps naming it. Used so the vault considers only the Codex processes the
+ * Benchmark_Harness started (and everything they started), not a Codex
+ * desktop app or another session on the same machine.
+ */
+export function processTree(all: readonly ProcessInfo[], roots: Iterable<number>): ProcessInfo[] {
+  const inTree = new Set(roots);
+  if (inTree.size === 0) return [];
+  const children = new Map<number, ProcessInfo[]>();
+  for (const p of all) {
+    if (p.ppid === undefined || !Number.isFinite(p.ppid) || p.ppid === p.pid) continue;
+    const list = children.get(p.ppid) ?? [];
+    list.push(p);
+    children.set(p.ppid, list);
+  }
+  const out: ProcessInfo[] = [];
+  const seen = new Set<number>();
+  const queue = [...inTree];
+  for (const p of all) if (inTree.has(p.pid) && !seen.has(p.pid)) { seen.add(p.pid); out.push(p); }
+  while (queue.length > 0) {
+    const pid = queue.shift()!;
+    for (const child of children.get(pid) ?? []) {
+      if (seen.has(child.pid) || child.pid === process.pid) continue;
+      seen.add(child.pid);
+      out.push(child);
+      queue.push(child.pid);
+    }
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------------------
 // Scoring window
 
@@ -224,6 +259,12 @@ export interface HeldOutOptions {
   expectedDigest?: string;
   /** Default `systemProcesses`. */
   listProcesses?: ProcessLister;
+  /**
+   * The processes that must have exited before the trace opens. When given it
+   * replaces the machine-wide Codex check: the harness passes the process
+   * trees of the Codex runs it started for this task (`processTree`).
+   */
+  liveProcesses?: () => ProcessInfo[];
 }
 
 /**
@@ -233,7 +274,7 @@ export interface HeldOutOptions {
  */
 export async function withHeldOutTrace<T>(taskId: string, fn: (tracePath: string) => Promise<T> | T, opts: HeldOutOptions = {}): Promise<T> {
   const paths = opts.paths ?? benchPaths();
-  const live = liveCodexProcesses(opts.listProcesses ?? systemProcesses);
+  const live = opts.liveProcesses !== undefined ? opts.liveProcesses() : liveCodexProcesses(opts.listProcesses ?? systemProcesses);
   if (live.length > 0) {
     const names = live.map((p) => `${p.name} (pid ${p.pid})`).join(", ");
     throw new VaultError(`refusing to open the Held_Out_Trace of ${taskId}: ${live.length} Codex CLI process(es) alive: ${names}`);

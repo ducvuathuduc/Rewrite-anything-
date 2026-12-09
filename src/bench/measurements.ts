@@ -31,7 +31,7 @@ function object(value: unknown): Record<string, unknown> {
 }
 
 /** Bind fixed public test fixtures to the selected Task_Set commit. */
-export function parseSourceTests(text: string, selected: readonly TaskInput[]): Map<string, SourceTestSuite> {
+export function parseSourceTests(text: string, selected: readonly TaskInput[], opts: { optional?: boolean } = {}): Map<string, SourceTestSuite> {
   const header = object(JSON.parse(text));
   if (header.version !== 1 || !Array.isArray(header.tasks)) throw new Error("invalid source-test manifest");
   const entries = header.tasks.map(object);
@@ -39,6 +39,8 @@ export function parseSourceTests(text: string, selected: readonly TaskInput[]): 
   for (const task of selected) {
     try {
       const matches = entries.filter((entry) => entry.id === task.id);
+      // Optional: a task with no suite has no ported source tests (tests total 0), never a guessed one.
+      if (opts.optional && matches.length === 0) continue;
       if (matches.length !== 1) throw new Error("missing or duplicate source-test suite");
       const suite = matches[0];
       if (suite.commit !== task.commit) throw new Error("source-test commit differs from the task commit");
