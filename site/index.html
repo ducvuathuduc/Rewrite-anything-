@@ -4,197 +4,286 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Twinport · Verify code migrations</title>
-<meta name="description" content="Twinport checks your ports against recorded behavior and generated cases before they land.">
+<title>Twinport · Ports with proof</title>
+<meta name="description" content="Twinport replays recorded and fuzzed cases against your port and blocks it when one answer changes.">
 <link rel="icon" href="assets/logo-dark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script src="theme.js"></script>
 <script src="copy.js" defer></script>
+<script src="search.js" defer></script>
 </head>
-<body>
+<body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
+
 <header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="brand" href="#">
-      <img class="brand-logo only-dark" src="assets/logo-dark.svg" width="32" height="32" alt="">
-      <img class="brand-logo only-light" src="assets/logo-light.svg" width="32" height="32" alt="">
-      <img class="brand-wordmark only-dark" src="assets/wordmark-dark.svg" alt="Twinport">
-      <img class="brand-wordmark only-light" src="assets/wordmark-light.svg" alt="Twinport">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Twinport docs home">
+      <img class="brand-logo only-dark" src="assets/logo-dark.svg" width="40" height="40" alt="">
+      <img class="brand-logo only-light" src="assets/logo-light.svg" width="40" height="40" alt="">
+      <img class="brand-wordmark only-dark" src="assets/wordmark-dark.svg" width="224" height="28" alt="Twinport">
+      <img class="brand-wordmark only-light" src="assets/wordmark-light.svg" width="224" height="28" alt="Twinport">
+      <span class="brand-tag">Docs</span>
     </a>
-    <nav aria-label="Main">
-      <ul class="topnav">
-        <li><a href="docs/getting-started/">Docs</a></li>
-        <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a></li>
-      </ul>
-    </nav>
-    <button class="icon-btn theme-toggle" type="button" data-theme-toggle hidden aria-label="Switch to light theme">
-      <svg class="icon-sun" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sun"></use></svg>
-      <svg class="icon-moon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#moon"></use></svg>
-    </button>
+    <div class="top-actions">
+      <a class="top-link" href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a>
+      <button class="icon-btn" type="button" data-search-toggle hidden aria-label="Find a page" aria-controls="search" aria-expanded="false">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#search"></use></svg>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle hidden aria-label="Switch to light theme">
+        <svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sun"></use></svg>
+        <svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#moon"></use></svg>
+      </button>
+    </div>
   </div>
 </header>
 
-<main id="main" class="home" data-twinport-home>
-  <section class="wrap" aria-labelledby="hero-title">
-    <div class="hero home-hero">
-      <div>
-        <div class="hero-mark">
-          <img class="hero-logo only-dark" src="assets/logo-dark.svg" width="72" height="72" alt="">
-          <img class="hero-logo only-light" src="assets/logo-light.svg" width="72" height="72" alt="">
-          <img class="hero-wordmark only-dark" src="assets/wordmark-dark.svg" alt="Twinport">
-          <img class="hero-wordmark only-light" src="assets/wordmark-light.svg" alt="Twinport">
-        </div>
-        <h1 class="hero-title" id="hero-title">Port code with a parity gate.</h1>
-        <p class="hero-lede">The parity gate blocks ports that change answers for recorded and fuzzed cases.</p>
-        <div class="install">
-          <code id="install-hero" data-command>npm install -g .</code>
-          <button class="copy" type="button" data-copy="install-hero" hidden>Copy</button>
-        </div>
-        <p class="home-install-note">Run from your built clone. <span class="visually-hidden">Verified install exit code 0<!--@cmd-homepage-install.exit-->.</span></p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="docs/getting-started/">Getting started</a>
-          <a class="btn btn-ghost" href="#demo">Watch the gate</a>
-        </div>
-      </div>
-      <div class="home-flow">
-        <p class="home-flow-title">How the gate decides</p>
-        <ul>
-          <li><strong>Source function</strong><span>Record its behavior</span></li>
-          <li><strong>Target function</strong><span>Replay the cases</span></li>
-          <li><strong>Parity verdict</strong><span>Compare the answers</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
+<div class="page">
+  <main id="main" class="main" data-twinport-home>
+    <h1>Twinport: ports with proof</h1>
+    <p class="lede">The parity gate blocks any port that changes the answer to a recorded or fuzzed case.</p>
 
-  <section class="wrap home-section" id="how" aria-labelledby="how-title">
-    <div class="home-section-head">
-      <h2 id="how-title">How parity works</h2>
-      <a href="docs/parity-engine/">Parity engine</a>
+    <div class="install">
+      <code id="install-hero" data-command>npm install -g .</code>
+      <button class="copy" type="button" data-copy="install-hero" hidden>Copy</button>
     </div>
-    <ol class="cards home-steps">
-      <li class="card">
-        <h3 class="card-title">Record</h3>
-        <p class="card-text">The recorder saves your source function’s answers in a trace.</p>
-      </li>
-      <li class="card">
-        <h3 class="card-title">Replay</h3>
-        <p class="card-text">The replayer feeds the same inputs to your port.</p>
-      </li>
-      <li class="card">
-        <h3 class="card-title">Fuzz</h3>
-        <p class="card-text">The fuzzer adds seeded cases for boundaries such as numeric limits.</p>
-      </li>
-      <li class="card">
-        <h3 class="card-title">Gate</h3>
-        <p class="card-text">The parity gate checks your port for differences before you accept it.</p>
-      </li>
-    </ol>
-    <figure id="demo" class="terminal home-demo">
-      <div class="terminal-bar">
-        <span class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span>Parity gate recording</span>
+    <p class="install-note">Run it inside your clone after <code>npm ci</code> and <code>npm run build</code>. <span class="visually-hidden">Verified install exit code 0<!--@cmd-homepage-install.exit-->.</span></p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="docs/getting-started/">Getting started</a>
+      <a class="btn" href="#demo">See a gate run</a>
+    </div>
+
+    <figure id="demo" class="shot">
+      <div class="shot-frame">
+        <img src="assets/demo.gif" width="1122" height="620" alt="Terminal recording: Twinport replays recorded cases against the escapeHtml port and prints the parity verdict.">
       </div>
-      <img src="assets/demo.gif" alt="Terminal recording of the Twinport parity gate replaying the escapeHtml port and posting its verdict." loading="lazy">
       <figcaption>
-        <p>Run <code>cli-20261209-070857-6aaf7f</code>. The local gate used no model. StepFun <code>step-5</code> generated the port.</p>
-        <p><code>node dist/toolkit-cli.js gate --pair "javascript-&gt;typescript" --unit index.js#escapeHtml --repo ../../../AppData/Local/twinport-bench/public-cache/escape-html --trace docs/evidence/pairs/js-ts/escapeHtml/attempt-1/index.js_escapeHtml-ebc5ff98e839.trace --port-dir docs/evidence/pairs/js-ts/escapeHtml/port --budget 100 --runs-dir runs --approve</code></p>
+        <p>Run <code>cli-20261209-070857-6aaf7f</code>. StepFun <code>step-5</code> wrote the port, and the gate itself called no model.</p>
+        <p class="caption-command"><code>node dist/toolkit-cli.js gate --pair "javascript-&gt;typescript" --unit index.js#escapeHtml --repo ../../../AppData/Local/twinport-bench/public-cache/escape-html --trace docs/evidence/pairs/js-ts/escapeHtml/attempt-1/index.js_escapeHtml-ebc5ff98e839.trace --port-dir docs/evidence/pairs/js-ts/escapeHtml/port --budget 100 --runs-dir runs --approve</code></p>
       </figcaption>
     </figure>
-  </section>
 
-  <section class="wrap home-section" id="pairs" aria-labelledby="pairs-title">
-    <div class="home-section-head">
-      <h2 id="pairs-title">Language pairs</h2>
-      <a href="docs/language-pairs/">Toolchains and evidence</a>
-    </div>
-    <ul class="cards home-pairs">
-      <li class="card"><strong>TypeScript <span aria-label="to">→</span> Go</strong></li>
-      <li class="card"><strong>Python <span aria-label="to">→</span> Go</strong></li>
-      <li class="card"><strong>JavaScript <span aria-label="to">→</span> TypeScript</strong></li>
-      <li class="card"><strong>Python <span aria-label="to">→</span> TypeScript</strong></li>
-    </ul>
-  </section>
-
-  <section class="wrap home-section" id="agents" aria-labelledby="agents-title">
-    <div class="home-section-head">
-      <h2 id="agents-title">Agents and interfaces</h2>
-      <a href="docs/install/">Install options</a>
-    </div>
-    <ul class="home-link-list">
-      <li><a href="docs/install/#claude-code">Claude Code</a></li>
-      <li><a href="docs/install/#codex">Codex</a></li>
-      <li><a href="docs/install/#cursor">Cursor</a></li>
-      <li><a href="docs/install/#mcp">MCP</a></li>
-      <li><a href="docs/install/#cli">CLI</a></li>
-    </ul>
-  </section>
-
-  <section class="wrap home-section" id="catalog" aria-labelledby="catalog-title">
-    <div class="home-section-head">
-      <h2 id="catalog-title">Catalog</h2>
-      <a href="docs/catalog/">Browse the catalog</a>
-    </div>
-    <ul class="home-counts">
-      <li><span data-ev="homepage-catalog-skills">37</span><!--@homepage-catalog-skills--> skills</li>
-      <li><span data-ev="homepage-catalog-subagents">6</span><!--@homepage-catalog-subagents--> subagents</li>
-      <li><span data-ev="homepage-catalog-pairs">4</span><!--@homepage-catalog-pairs--> language pairs</li>
-    </ul>
-  </section>
-
-  <section class="wrap home-section" id="results" aria-labelledby="results-title">
-    <div class="home-section-head">
-      <h2 id="results-title">What Twinport checks</h2>
-      <a href="docs/benchmark/">Benchmark</a>
-    </div>
-    <ul class="home-checks">
-      <li><a href="docs/parity-engine/#parity-gate">The parity gate rejects ports with different results on recorded or fuzzed cases.</a></li>
-      <li><a href="docs/parity-engine/#stub-gate">The stub gate detects placeholder code and copied test answers.</a></li>
-      <li><a href="docs/safety/#guard">The guard blocks writes outside the allowed paths.</a></li>
-      <li><a href="docs/safety/#refuse-path">The refusal path stops units that depend on concurrency.</a></li>
-    </ul>
-    <p class="muted">
-      The catalog includes <span data-ev="homepage-catalog-skills">37</span><!--@homepage-catalog-skills--> skills,
-      <span data-ev="homepage-catalog-subagents">6</span><!--@homepage-catalog-subagents--> subagents, and
-      <span data-ev="homepage-catalog-pairs">4</span><!--@homepage-catalog-pairs--> language pairs.
-    </p>
-  </section>
-
-  <section class="wrap home-section" id="safety" aria-labelledby="safety-title">
-    <div class="home-section-head">
-      <h2 id="safety-title">Safety</h2>
-      <a href="docs/safety/">Safety checks</a>
-    </div>
-    <ul class="home-checks">
-      <li>The guard requires <code>--approve</code> before it accepts writes.</li>
-      <li>The audit log links each entry to the previous one in a hash chain.</li>
-      <li>The refusal path stops a port when the unit uses unsupported effects.</li>
-      <li>The secret scan flags key-like values in tracked evidence.</li>
-    </ul>
-  </section>
-
-  <section class="wrap home-section" id="install" aria-labelledby="install-title">
-    <div class="home-closing">
-      <h2 id="install-title">Install Twinport</h2>
-      <p>Build your clone and install the CLI from the project directory.</p>
-      <div class="install">
-        <code id="install-closing" data-command>npm install -g .</code>
-        <button class="copy" type="button" data-copy="install-closing" hidden>Copy</button>
+    <div class="prose">
+      <div class="callout" role="note">
+        <p class="callout-title">Note</p>
+        <p>Every number on this page has an entry in the <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/evidence-index.json">evidence index</a>. Agents can read these docs as plain text in <a href="llms.txt">llms.txt</a>.</p>
       </div>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="docs/getting-started/">Getting started</a>
+
+      <h2 id="how">How parity works</h2>
+      <p>Twinport runs your source and your port on the same inputs, then compares every answer.</p>
+      <ol>
+        <li>The <a href="docs/parity-engine/#recorder">recorder</a> saves each input, return value, error and output of your source function in a trace file.</li>
+        <li>The <a href="docs/parity-engine/#fuzzer">fuzzer</a> adds seeded cases at the edges, such as numeric limits and empty strings.</li>
+        <li>The <a href="docs/parity-engine/#replayer">replayer</a> runs your port on the same inputs in the same pinned environment.</li>
+        <li>The <a href="docs/parity-engine/#parity-gate">parity gate</a> compares the answers and lists every difference as a divergence.</li>
+      </ol>
+
+      <h3 id="sie">Where Superlinked SIE comes in</h3>
+      <p>When you set an SIE key, <code>twinport port</code> calls two SIE models before the coding model writes the port.</p>
+      <ul>
+        <li><code>Qwen/Qwen3-Reranker-4B</code> ranks chunks of your source file, and the top-ranked chunks go into the prompt.</li>
+        <li><code>fastino/gliner2-large-v1</code> extracts the function's purpose, its signature and its edge cases.</li>
+      </ul>
+      <p>Each SIE call lands in the audit log and the cost ledger. Without a key, Twinport labels the run "no SIE" and makes no SIE call.</p>
+
+      <h2 id="pairs">Language pairs</h2>
+      <p>Twinport ships <span data-ev="homepage-catalog-pairs">4</span><!--@homepage-catalog-pairs--> language pairs, each with a type map, an error map and live ports from public repositories.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Pair</th><th scope="col" class="num">Live ports at parity</th></tr></thead>
+          <tbody>
+            <tr><td><a href="docs/language-pairs/#typescript-to-go">TypeScript to Go</a></td><td class="num"><span data-ev="live-pairs-ts-go-parity">4</span><!--@live-pairs-ts-go-parity--> of <span data-ev="live-pairs-ts-go-attempted">4</span><!--@live-pairs-ts-go-attempted--></td></tr>
+            <tr><td><a href="docs/language-pairs/#python-to-go">Python to Go</a></td><td class="num"><span data-ev="live-pairs-py-go-parity">3</span><!--@live-pairs-py-go-parity--> of <span data-ev="live-pairs-py-go-attempted">3</span><!--@live-pairs-py-go-attempted--></td></tr>
+            <tr><td><a href="docs/language-pairs/#javascript-to-typescript">JavaScript to TypeScript</a></td><td class="num"><span data-ev="live-pairs-js-ts-parity">3</span><!--@live-pairs-js-ts-parity--> of <span data-ev="live-pairs-js-ts-attempted">3</span><!--@live-pairs-js-ts-attempted--></td></tr>
+            <tr><td><a href="docs/language-pairs/#python-to-typescript">Python to TypeScript</a></td><td class="num"><span data-ev="live-pairs-py-ts-parity">3</span><!--@live-pairs-py-ts-parity--> of <span data-ev="live-pairs-py-ts-attempted">4</span><!--@live-pairs-py-ts-attempted--></td></tr>
+          </tbody>
+        </table>
       </div>
+      <p>The <a href="docs/language-pairs/">Language pairs</a> page lists toolchain versions, type maps and known gaps.</p>
+
+      <h2 id="agents">Works with your agent</h2>
+      <p>Twinport plugs into the agent you already use. Each link opens its install steps.</p>
+      <ul>
+        <li><a href="docs/install/#claude-code">Claude Code</a>: a plugin with the port skill, the subagents and the MCP tools.</li>
+        <li><a href="docs/install/#codex">Codex</a>: the same plugin, or skills copied into your repository.</li>
+        <li><a href="docs/install/#cursor">Cursor</a>: an MCP entry in your project or user configuration.</li>
+        <li><a href="docs/install/#mcp">MCP</a>: the <code>twinport-mcp</code> stdio server for any MCP client.</li>
+        <li><a href="docs/install/#cli">CLI</a>: the <code>twinport</code> command for scripts and CI.</li>
+      </ul>
+
+      <h2 id="catalog">Catalog</h2>
+      <p>The catalog holds <span data-ev="homepage-catalog-skills">37</span><!--@homepage-catalog-skills--> skills and <span data-ev="homepage-catalog-subagents">6</span><!--@homepage-catalog-subagents--> subagents for <span data-ev="homepage-catalog-pairs">4</span><!--@homepage-catalog-pairs--> language pairs. The <a href="docs/catalog/">catalog page</a> lists each one with what it does.</p>
+
+      <h2 id="results">Measured results</h2>
+      <p>Twinport ported <span data-ev="live-pairs-total-attempted">14</span><!--@live-pairs-total-attempted--> functions from public repositories, and <span data-ev="live-pairs-total-parity">13</span><!--@live-pairs-total-parity--> reached parity with zero hand edits. The other one is a Python to TypeScript port whose integer inputs fall outside the TypeScript number range.</p>
+      <p>Each port has its repository, commit, command and gate report in the <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/README.md">pairs evidence</a>.</p>
+
+      <div class="callout callout-warn" role="note">
+        <p class="callout-title">Caught by the gate</p>
+        <p>A Go port of date-fns <code>isValid</code> passed its own <span data-ev="gif-run-mxendsfx-d594f5-tests-passed">5</span><!--@gif-run-mxendsfx-d594f5-tests-passed--> of <span data-ev="gif-run-mxendsfx-d594f5-tests-total">5</span><!--@gif-run-mxendsfx-d594f5-tests-total--> tests. The parity gate replayed <span data-ev="legacy-port-caught-replayed">118</span><!--@legacy-port-caught-replayed--> cases and found <span data-ev="legacy-port-caught-divergences">10</span><!--@legacy-port-caught-divergences--> divergences.</p>
+        <p>For timestamps outside the JavaScript date range, the source returns false and the port returns true. <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/tree/f6ea5af/docs/evidence/pairs/ts-go/isValid/legacy-port-caught">Read the report</a>.</p>
+      </div>
+
+      <h3 id="checks">What the gates check</h3>
+      <ul>
+        <li><a href="docs/parity-engine/#parity-gate">The parity gate replays every recorded and fuzzed case against your port before it lands.</a></li>
+        <li><a href="docs/parity-engine/#stub-gate">The stub gate fails a port that contains a known stub marker, even when every answer matches.</a></li>
+        <li><a href="docs/safety/#guard">The guard denies writes outside the sandbox, reads of credential files and git pushes.</a></li>
+        <li><a href="docs/safety/#refuse-path">The refuse path stops a unit with a nondeterminism signal before any port is written.</a></li>
+      </ul>
+      <!-- Benchmark slot (task 27.7): published Test_Split metrics go here, with both arm values, N and the task count. -->
+      <p>The <a href="docs/benchmark/">Benchmark</a> page shows how to reproduce the agent comparison from the committed task set.</p>
+
+      <h2 id="safety">Safety</h2>
+      <p>Twinport asks before it writes and keeps a record of what it did.</p>
+      <ul>
+        <li>The <a href="docs/safety/#guard">guard</a> checks each write and network call against the run's sandbox before it happens.</li>
+        <li>The CLI writes in its run sandbox only when you pass <a href="docs/safety/#approval"><code>--approve</code></a>.</li>
+        <li>Each <a href="docs/safety/#audit-log">audit log</a> entry stores the hash of the entry before it, so an edit breaks the chain.</li>
+        <li>The <a href="docs/safety/#refuse-path">refuse path</a> records why it stopped a unit and writes no port files.</li>
+        <li>The <a href="docs/safety/#secret-scan">secret scan</a> flags key values in evidence files before you commit them.</li>
+      </ul>
+
+      <h2 id="install">Install Twinport</h2>
+      <p>Build your clone, then install the CLI from the project folder.</p>
     </div>
-  </section>
-</main>
+
+    <div class="install">
+      <code id="install-closing" data-command>npm install -g .</code>
+      <button class="copy" type="button" data-copy="install-closing" hidden>Copy</button>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="docs/getting-started/">Getting started</a>
+      <a class="btn" href="docs/install/">All install options</a>
+    </div>
+
+    <nav class="pager" aria-label="Next page">
+      <a class="pager-next" href="docs/getting-started/"><span class="pager-label">Next</span><span class="pager-title">Getting started</span><span class="pager-desc">Replay a committed TypeScript-to-Go example and read the parity verdict.</span></a>
+    </nav>
+  </main>
+
+  <aside class="side" aria-label="Site navigation">
+    <nav aria-label="Docs pages">
+      <ul class="nav-list">
+        <li><a href="./" aria-current="page">Twinport</a>
+          <ul class="nav-toc">
+            <li class="toc-h2"><a href="#how">How parity works</a></li>
+            <li class="toc-h2"><a href="#pairs">Language pairs</a></li>
+            <li class="toc-h2"><a href="#agents">Works with your agent</a></li>
+            <li class="toc-h2"><a href="#catalog">Catalog</a></li>
+            <li class="toc-h2"><a href="#results">Measured results</a></li>
+            <li class="toc-h2"><a href="#safety">Safety</a></li>
+            <li class="toc-h2"><a href="#install">Install Twinport</a></li>
+          </ul>
+        </li>
+        <li><a href="docs/getting-started/">Getting started</a></li>
+        <li><a href="docs/install/">Install</a></li>
+      </ul>
+      <details class="nav-group" open>
+        <summary>Reference</summary>
+        <ul class="nav-list">
+          <li><a href="docs/catalog/">Skills and agents catalog</a></li>
+          <li><a href="docs/language-pairs/">Language pairs</a></li>
+          <li><a href="docs/parity-engine/">Parity engine</a></li>
+        </ul>
+      </details>
+      <details class="nav-group" open>
+        <summary>Proof</summary>
+        <ul class="nav-list">
+          <li><a href="docs/benchmark/">Benchmark</a></li>
+          <li><a href="docs/safety/">Safety</a></li>
+        </ul>
+      </details>
+    </nav>
+  </aside>
+</div>
+
+<details class="menu">
+  <summary aria-label="Menu">
+    <svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="assets/icons.svg#menu"></use></svg>
+    <svg class="icon icon-close" aria-hidden="true" focusable="false"><use href="assets/icons.svg#close"></use></svg>
+    <span aria-hidden="true">Menu</span>
+  </summary>
+  <div class="menu-panel">
+    <nav aria-label="Docs pages (menu)">
+      <ul class="nav-list">
+        <li><a href="./" aria-current="page">Twinport</a>
+          <ul class="nav-toc">
+            <li class="toc-h2"><a href="#how">How parity works</a></li>
+            <li class="toc-h2"><a href="#pairs">Language pairs</a></li>
+            <li class="toc-h2"><a href="#agents">Works with your agent</a></li>
+            <li class="toc-h2"><a href="#catalog">Catalog</a></li>
+            <li class="toc-h2"><a href="#results">Measured results</a></li>
+            <li class="toc-h2"><a href="#safety">Safety</a></li>
+            <li class="toc-h2"><a href="#install">Install Twinport</a></li>
+          </ul>
+        </li>
+        <li><a href="docs/getting-started/">Getting started</a></li>
+        <li><a href="docs/install/">Install</a></li>
+      </ul>
+      <details class="nav-group" open>
+        <summary>Reference</summary>
+        <ul class="nav-list">
+          <li><a href="docs/catalog/">Skills and agents catalog</a></li>
+          <li><a href="docs/language-pairs/">Language pairs</a></li>
+          <li><a href="docs/parity-engine/">Parity engine</a></li>
+        </ul>
+      </details>
+      <details class="nav-group" open>
+        <summary>Proof</summary>
+        <ul class="nav-list">
+          <li><a href="docs/benchmark/">Benchmark</a></li>
+          <li><a href="docs/safety/">Safety</a></li>
+        </ul>
+      </details>
+    </nav>
+  </div>
+</details>
+
+<div id="search" class="search" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Find a page">
+    <label for="search-input">Find a page or a section</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false">
+    <ul class="search-results"></ul>
+    <p class="search-empty" hidden>No page or section matches. Try a shorter word.</p>
+  </div>
+</div>
 
 <footer class="site-footer">
-  <div class="wrap site-footer-inner">
-    <p>Built for the <a href="https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked">Infer-a-thon</a> on <a href="https://superlinked.com/docs">Superlinked SIE</a>.</p>
-    <ul class="footer-links">
-      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a></li>
-      <li><a href="llms.txt">llms.txt</a></li>
-    </ul>
+  <div class="site-footer-inner">
+    <div class="footer-brand">
+      <img class="brand-wordmark only-dark" src="assets/wordmark-dark.svg" width="224" height="28" alt="Twinport">
+      <img class="brand-wordmark only-light" src="assets/wordmark-light.svg" width="224" height="28" alt="Twinport">
+      <p>Built for the <a href="https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked">Infer-a-thon</a> on <a href="https://superlinked.com/docs">Superlinked SIE</a>.</p>
+    </div>
+    <div class="footer-col">
+      <h2>Docs</h2>
+      <ul>
+        <li><a href="docs/getting-started/">Getting started</a></li>
+        <li><a href="docs/install/">Install</a></li>
+        <li><a href="docs/catalog/">Catalog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Proof</h2>
+      <ul>
+        <li><a href="docs/language-pairs/">Language pairs</a></li>
+        <li><a href="docs/benchmark/">Benchmark</a></li>
+        <li><a href="docs/safety/">Safety</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a></li>
+        <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/LICENSE">MIT license</a></li>
+        <li><a href="llms.txt">llms.txt</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer-bar">
+    <p>Twinport, open source under the MIT license.</p>
+    <a href="#top">Top</a>
   </div>
 </footer>
 <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>

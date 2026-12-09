@@ -11,68 +11,39 @@
 <link rel="stylesheet" href="../../styles.css">
 <script src="../../theme.js"></script>
 <script src="../../copy.js" defer></script>
+<script src="../../search.js" defer></script>
 </head>
-<body>
+<body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="brand" href="../../">
-      <img class="brand-logo only-dark" src="../../assets/logo-dark.svg" width="32" height="32" alt="">
-      <img class="brand-logo only-light" src="../../assets/logo-light.svg" width="32" height="32" alt="">
-      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" alt="Twinport">
-      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" alt="Twinport">
+  <div class="topbar-inner">
+    <a class="brand" href="../../" aria-label="Twinport docs home">
+      <img class="brand-logo only-dark" src="../../assets/logo-dark.svg" width="40" height="40" alt="">
+      <img class="brand-logo only-light" src="../../assets/logo-light.svg" width="40" height="40" alt="">
+      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" width="224" height="28" alt="Twinport">
+      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" width="224" height="28" alt="Twinport">
       <span class="brand-tag">Docs</span>
     </a>
-    <ul class="topnav">
-      <li><a href="../../docs/getting-started/" aria-current="page">Docs</a></li>
-      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a></li>
-    </ul>
-    <button class="icon-btn theme-toggle" type="button" data-theme-toggle hidden aria-label="Switch to light theme">
-      <svg class="icon-sun" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#sun"></use></svg>
-      <svg class="icon-moon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#moon"></use></svg>
-    </button>
-    <details class="menu">
-      <summary class="icon-btn" aria-label="Docs menu">
-        <svg class="icon-menu" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#menu"></use></svg>
-        <svg class="icon-close" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#close"></use></svg>
-      </summary>
-      <div class="menu-panel">
-        <nav aria-label="Docs pages (menu)">
-          <p class="nav-heading">Docs</p>
-          <ul class="nav-list">
-            <li><a href="../getting-started/">Getting started</a></li>
-            <li><a href="../install/" aria-current="page">Install</a></li>
-            <li><a href="../catalog/">Skills and agents catalog</a></li>
-            <li><a href="../language-pairs/">Language pairs</a></li>
-            <li><a href="../parity-engine/">Parity engine</a></li>
-            <li><a href="../benchmark/">Benchmark</a></li>
-            <li><a href="../safety/">Safety</a></li>
-          </ul>
-        </nav>
-      </div>
-    </details>
+    <div class="top-actions">
+      <a class="top-link" href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a>
+      <button class="icon-btn" type="button" data-search-toggle hidden aria-label="Find a page" aria-controls="search" aria-expanded="false">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#search"></use></svg>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle hidden aria-label="Switch to light theme">
+        <svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#sun"></use></svg>
+        <svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#moon"></use></svg>
+      </button>
+    </div>
   </div>
 </header>
 
-<div class="docs-shell">
-  <nav class="docs-nav" aria-label="Docs pages">
-    <p class="nav-heading">Docs</p>
-          <ul class="nav-list">
-            <li><a href="../getting-started/">Getting started</a></li>
-            <li><a href="../install/" aria-current="page">Install</a></li>
-            <li><a href="../catalog/">Skills and agents catalog</a></li>
-            <li><a href="../language-pairs/">Language pairs</a></li>
-            <li><a href="../parity-engine/">Parity engine</a></li>
-            <li><a href="../benchmark/">Benchmark</a></li>
-            <li><a href="../safety/">Safety</a></li>
-          </ul>
-  </nav>
-
-  <main id="main" class="docs-main">
+<div class="page">
+  <main id="main" class="main">
     <h1>Install</h1>
+    <p class="lede">Install Twinport from a local checkout and connect it to Claude Code, Codex, Cursor or an MCP client.</p>
     <div class="prose">
-<p>Start with the <a href="#cli">CLI setup</a> so your agent can find <code>twinport-mcp</code> on its path. Use an absolute path when a command refers to a local clone.</p>
+<p>Start with the <a href="#cli">CLI setup</a>, because every agent below finds <code>twinport-mcp</code> on your path. When a command points at a local clone, use an absolute path.</p>
 <details class="toc-mobile">
 <summary>On this page</summary>
 <ul class="toc-list">
@@ -88,29 +59,29 @@
 </ul>
 </details>
 <h2 id="claude-code">Claude Code</h2>
-<p>Add your Twinport clone as a marketplace, then install its plugin. Substitute your clone path for <code>&lt;repo&gt;</code>.</p>
-<p>The local install is verified in the <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/claude-2026-12-09.txt">Claude Code transcript</a>. The placeholder command block is <strong>not run</strong> as shown.</p>
+<p>Add your Twinport clone as a marketplace, then install the plugin. Replace <code>&lt;repo&gt;</code> with the path to your clone.</p>
+<p>The <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/claude-2026-12-09.txt">Claude Code transcript</a> verifies the local install. The command block below uses a placeholder, so it is <strong>not run</strong> as shown.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy" type="button" data-copy="docs-code-1" hidden>Copy</button></div><pre><code id="docs-code-1" class="language-bash">claude plugin marketplace add &quot;&lt;repo&gt;&quot;
 claude plugin install twinport@twinport</code></pre></div>
-<p>The GitHub marketplace form is <strong>not verified</strong>. Open a new Claude Code session and find the <code>port</code> skill and Twinport MCP tools.</p>
+<p>Installing from the GitHub marketplace is <strong>not verified</strong>. Open a new Claude Code session and check that the <code>port</code> skill and the Twinport MCP tools are listed.</p>
 <h2 id="codex">Codex</h2>
 <h3 id="plugin">Plugin</h3>
-<p>Add your Twinport clone as a marketplace, then install its plugin. Substitute your clone path for <code>&lt;repo&gt;</code>.</p>
-<p>The local install is verified in the <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/codex-plugin-2026-12-09.txt">Codex plugin transcript</a>. The placeholder command block is <strong>not run</strong> as shown.</p>
+<p>Add your Twinport clone as a marketplace, then install the plugin. Replace <code>&lt;repo&gt;</code> with the path to your clone.</p>
+<p>The <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/codex-plugin-2026-12-09.txt">Codex plugin transcript</a> verifies the local install. The command block below uses a placeholder, so it is <strong>not run</strong> as shown.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy" type="button" data-copy="docs-code-2" hidden>Copy</button></div><pre><code id="docs-code-2" class="language-bash">codex plugin marketplace add &quot;&lt;repo&gt;&quot;
 codex plugin add twinport@twinport</code></pre></div>
-<p>The GitHub marketplace form is <strong>not verified</strong>.</p>
+<p>Installing from the GitHub marketplace is <strong>not verified</strong>.</p>
 <h3 id="repo-local-skills">Repo-local skills</h3>
-<p>From your project root, create <code>.agents/skills</code> and copy the Twinport skill directories into it. Substitute your Twinport clone path for <code>&lt;repo&gt;</code>.</p>
-<p>The local setup is verified in the <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/codex-agents-skills-2026-12-09.txt">Codex repo-local transcript</a>. This portable command block is <strong>not run</strong> as shown.</p>
+<p>From your project root, create <code>.agents/skills</code> and copy the Twinport skill folders into it. Replace <code>&lt;repo&gt;</code> with the path to your Twinport clone.</p>
+<p>The <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/codex-agents-skills-2026-12-09.txt">Codex repo-local transcript</a> verifies this setup. The portable command block below is <strong>not run</strong> as shown.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">powershell</span><button class="copy" type="button" data-copy="docs-code-3" hidden>Copy</button></div><pre><code id="docs-code-3" class="language-powershell">New-Item -ItemType Directory -Force .agents/skills | Out-Null
 Copy-Item -Recurse &quot;&lt;repo&gt;/plugins/codex/skills/*&quot; .agents/skills/
 codex mcp add twinport -- twinport-mcp</code></pre></div>
-<p>Copy the Twinport parity block from <code>plugins/codex/AGENTS.md</code> into your own <code>AGENTS.md</code>. Keep the rest of your project instructions.</p>
+<p>Then copy the Twinport parity block from <code>plugins/codex/AGENTS.md</code> into your own <code>AGENTS.md</code>, and keep the rest of your project instructions.</p>
 <h2 id="cursor">Cursor</h2>
-<p>Add the Twinport entry to your project configuration or your user configuration. Set <code>SIE_API_KEY</code> in your environment if you use SIE.</p>
+<p>Add the Twinport entry to your project configuration or to your user configuration. If you use SIE, set <code>SIE_API_KEY</code> in your environment.</p>
 <h3 id="project-configuration">Project configuration</h3>
-<p>Merge this entry into <code>.cursor/mcp.json</code> in your project. See the <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/cursor-2026-12-09.txt">Cursor project transcript</a>.</p>
+<p>Merge this entry into <code>.cursor/mcp.json</code> in your project. The <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/cursor-2026-12-09.txt">Cursor project transcript</a> records the result.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">json</span><button class="copy" type="button" data-copy="docs-code-4" hidden>Copy</button></div><pre><code id="docs-code-4" class="language-json">{
   &quot;mcpServers&quot;: {
     &quot;twinport&quot;: {
@@ -122,11 +93,11 @@ codex mcp add twinport -- twinport-mcp</code></pre></div>
     }
   }
 }</code></pre></div>
-<p>Approve the server and list its tools. The transcript records both commands. This command block is <strong>not run</strong> in the site's command index.</p>
+<p>Approve the server and list its tools with the two commands below. The transcript records both, but the site's command index marks this block <strong>not run</strong>.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy" type="button" data-copy="docs-code-5" hidden>Copy</button></div><pre><code id="docs-code-5" class="language-bash">cursor-agent mcp enable twinport
 cursor-agent mcp list-tools twinport</code></pre></div>
 <h3 id="global-configuration">Global configuration</h3>
-<p>Merge this entry into <code>~/.cursor/mcp.json</code> to use the server across projects. Global configuration and Cursor plugin directory loading are <strong>not verified</strong>.</p>
+<p>To use the server in every project, merge this entry into <code>~/.cursor/mcp.json</code>. Global configuration and Cursor plugin folder loading are <strong>not verified</strong>.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">json</span><button class="copy" type="button" data-copy="docs-code-6" hidden>Copy</button></div><pre><code id="docs-code-6" class="language-json">{
   &quot;mcpServers&quot;: {
     &quot;twinport&quot;: {
@@ -140,24 +111,59 @@ cursor-agent mcp list-tools twinport</code></pre></div>
 }</code></pre></div>
 <h2 id="mcp">MCP</h2>
 <p>Add Twinport as a stdio server. The <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/cli-mcp-2026-12-09.txt">local install transcript</a> records Claude Code connecting to it.</p>
-<p>The command is <strong>not run</strong> in the site's command index.</p>
+<p>The site's command index marks this command <strong>not run</strong>.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy" type="button" data-copy="docs-code-7" hidden>Copy</button></div><pre><code id="docs-code-7" class="language-bash">claude mcp add twinport -- twinport-mcp</code></pre></div>
-<p>For another stdio client, set the command to <code>twinport-mcp</code> with no arguments. Pass keys through environment variables.</p>
+<p>In any other stdio client, set the command to <code>twinport-mcp</code> with no arguments. Pass keys through environment variables.</p>
 <h2 id="cli">CLI</h2>
-<p>From your Twinport clone, build and pack the local package. Install the tarball to put <code>twinport</code> and <code>twinport-mcp</code> on your path.</p>
-<p>The global install below was <strong>not run</strong>. The <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/cli-mcp-2026-12-09.txt">local package transcript</a> verifies a prefixed install.</p>
+<p>In your Twinport clone, build and pack the package, then install the tarball. That puts <code>twinport</code> and <code>twinport-mcp</code> on your path.</p>
+<p>The global install below is <strong>not run</strong>. The <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/cli-mcp-2026-12-09.txt">local package transcript</a> verifies an install into a separate prefix.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy" type="button" data-copy="docs-code-8" hidden>Copy</button></div><pre><code id="docs-code-8" class="language-bash">npm ci
 npm run build
 npm pack
 npm install -g ./inferathon-migration-agent-0.1.0.tgz</code></pre></div>
-<p>Registry installation and <code>npx twinport</code> are <strong>not verified</strong>.</p>
+<p>Installing from the npm registry and <code>npx twinport</code> are <strong>not verified</strong>.</p>
     </div>
     <nav class="pager" aria-label="Previous and next page">
-<a href="../getting-started/"><span class="pager-label">Previous</span><span class="pager-title">Getting started</span></a>
-<a class="pager-next" href="../catalog/"><span class="pager-label">Next</span><span class="pager-title">Skills and agents catalog</span></a>
+<a href="../getting-started/"><span class="pager-label">Previous</span><span class="pager-title">Getting started</span><span class="pager-desc">Replay a committed TypeScript-to-Go example and read the parity verdict.</span></a>
+<a class="pager-next" href="../catalog/"><span class="pager-label">Next</span><span class="pager-title">Skills and agents catalog</span><span class="pager-desc">Browse generated Twinport skills and subagents for your coding agent.</span></a>
     </nav>
   </main>
 
+  <aside class="side" aria-label="Site navigation">
+    <nav class="docs-nav" aria-label="Docs pages">
+          <ul class="nav-list">
+            <li><a href="../../">Twinport</a></li>
+            <li><a href="../getting-started/">Getting started</a></li>
+            <li><a href="../install/" aria-current="page">Install</a>
+              <ul class="nav-toc">
+                <li class="toc-h2"><a href="#claude-code">Claude Code</a></li>
+                <li class="toc-h2"><a href="#codex">Codex</a></li>
+                <li class="toc-h3"><a href="#plugin">Plugin</a></li>
+                <li class="toc-h3"><a href="#repo-local-skills">Repo-local skills</a></li>
+                <li class="toc-h2"><a href="#cursor">Cursor</a></li>
+                <li class="toc-h3"><a href="#project-configuration">Project configuration</a></li>
+                <li class="toc-h3"><a href="#global-configuration">Global configuration</a></li>
+                <li class="toc-h2"><a href="#mcp">MCP</a></li>
+                <li class="toc-h2"><a href="#cli">CLI</a></li>
+              </ul>
+            </li>
+          </ul>
+          <details class="nav-group" open>
+            <summary>Reference</summary>
+            <ul class="nav-list">
+            <li><a href="../catalog/">Skills and agents catalog</a></li>
+            <li><a href="../language-pairs/">Language pairs</a></li>
+            <li><a href="../parity-engine/">Parity engine</a></li>
+            </ul>
+          </details>
+          <details class="nav-group" open>
+            <summary>Proof</summary>
+            <ul class="nav-list">
+            <li><a href="../benchmark/">Benchmark</a></li>
+            <li><a href="../safety/">Safety</a></li>
+            </ul>
+          </details>
+    </nav>
   <nav class="docs-toc" aria-label="On this page">
 <p class="toc-title">On this page</p>
 <ul class="toc-list">
@@ -172,16 +178,97 @@ npm install -g ./inferathon-migration-agent-0.1.0.tgz</code></pre></div>
 <li class="toc-h2"><a href="#cli">CLI</a></li>
 </ul>
   </nav>
+  </aside>
+</div>
+
+<details class="menu">
+  <summary aria-label="Menu">
+    <svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#menu"></use></svg>
+    <svg class="icon icon-close" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#close"></use></svg>
+    <span aria-hidden="true">Menu</span>
+  </summary>
+  <div class="menu-panel">
+    <nav class="menu-nav" aria-label="Docs pages (menu)">
+          <ul class="nav-list">
+            <li><a href="../../">Twinport</a></li>
+            <li><a href="../getting-started/">Getting started</a></li>
+            <li><a href="../install/" aria-current="page">Install</a>
+              <ul class="nav-toc">
+                <li class="toc-h2"><a href="#claude-code">Claude Code</a></li>
+                <li class="toc-h2"><a href="#codex">Codex</a></li>
+                <li class="toc-h3"><a href="#plugin">Plugin</a></li>
+                <li class="toc-h3"><a href="#repo-local-skills">Repo-local skills</a></li>
+                <li class="toc-h2"><a href="#cursor">Cursor</a></li>
+                <li class="toc-h3"><a href="#project-configuration">Project configuration</a></li>
+                <li class="toc-h3"><a href="#global-configuration">Global configuration</a></li>
+                <li class="toc-h2"><a href="#mcp">MCP</a></li>
+                <li class="toc-h2"><a href="#cli">CLI</a></li>
+              </ul>
+            </li>
+          </ul>
+          <details class="nav-group" open>
+            <summary>Reference</summary>
+            <ul class="nav-list">
+            <li><a href="../catalog/">Skills and agents catalog</a></li>
+            <li><a href="../language-pairs/">Language pairs</a></li>
+            <li><a href="../parity-engine/">Parity engine</a></li>
+            </ul>
+          </details>
+          <details class="nav-group" open>
+            <summary>Proof</summary>
+            <ul class="nav-list">
+            <li><a href="../benchmark/">Benchmark</a></li>
+            <li><a href="../safety/">Safety</a></li>
+            </ul>
+          </details>
+    </nav>
+  </div>
+</details>
+
+<div id="search" class="search" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Find a page">
+    <label for="search-input">Find a page or a section</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false">
+    <ul class="search-results"></ul>
+    <p class="search-empty" hidden>No page or section matches. Try a shorter word.</p>
+  </div>
 </div>
 
 <footer class="site-footer">
-  <div class="wrap site-footer-inner">
-    <p>Twinport docs. Open source under the MIT license.</p>
-    <ul class="footer-links">
-      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/LICENSE">MIT license</a></li>
-      <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">Repository</a></li>
-      <li><a href="../../llms.txt">llms.txt</a></li>
-    </ul>
+  <div class="site-footer-inner">
+    <div class="footer-brand">
+      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" width="224" height="28" alt="Twinport">
+      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" width="224" height="28" alt="Twinport">
+      <p>Built for the <a href="https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked">Infer-a-thon</a> on <a href="https://superlinked.com/docs">Superlinked SIE</a>.</p>
+    </div>
+    <div class="footer-col">
+      <h2>Docs</h2>
+      <ul>
+        <li><a href="../../docs/getting-started/">Getting started</a></li>
+        <li><a href="../../docs/install/">Install</a></li>
+        <li><a href="../../docs/catalog/">Catalog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Proof</h2>
+      <ul>
+        <li><a href="../../docs/language-pairs/">Language pairs</a></li>
+        <li><a href="../../docs/benchmark/">Benchmark</a></li>
+        <li><a href="../../docs/safety/">Safety</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a></li>
+        <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/LICENSE">MIT license</a></li>
+        <li><a href="../../llms.txt">llms.txt</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer-bar">
+    <p>Twinport docs, open source under the MIT license.</p>
+    <a href="#top">Top</a>
   </div>
 </footer>
 <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>

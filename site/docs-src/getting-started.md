@@ -5,19 +5,19 @@ summary: Replay a committed TypeScript-to-Go example and read the parity verdict
 
 # Getting started
 
-Twinport checks that a port matches its source on recorded and fuzzed cases.
+![Terminal recording: Twinport replays recorded cases against a port and prints the parity verdict.](../../assets/demo.gif)
+
+Twinport records what your source function returns, replays the same inputs against your port and blocks the port if any answer changes. This page walks you through one committed example.
 
 ## Set up the CLI
 
-Follow the [CLI install steps](../install/#cli). For the example, install Go and make it available on your path.
+Follow the [CLI install steps](../install/#cli). The example port is in Go, so install Go and put it on your path.
 
 ## Check a port
 
-Replay the committed date-fns `isValid` trace against the Go port. Use the [date-fns revision recorded in the evidence](https://github.com/date-fns/date-fns/tree/a9739fb3e5384a810e90d7376446f6d84ecc5029).
+You will replay the committed date-fns `isValid` trace against its Go port. Check out the [date-fns revision recorded in the evidence](https://github.com/date-fns/date-fns/tree/a9739fb3e5384a810e90d7376446f6d84ecc5029) into `vendor/date-fns`.
 
-Place the checkout in `vendor/date-fns` and run from the Twinport repository root.
-
-This exact command line is marked **not run** in the command index. See the [recorded gate run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/ts-go/isValid/README.md).
+Run the command from the Twinport repository root. The command index marks this exact command line **not run**; the [recorded gate run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/ts-go/isValid/README.md) shows the same check.
 
 ```bash
 twinport gate --pair "typescript->go" --unit "pkgs/core/src/isValid/index.ts#isValid" --repo vendor/date-fns --trace docs/evidence/pairs/ts-go/isValid/record-run/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.trace --port-dir docs/evidence/pairs/ts-go/isValid/port --budget 100 --approve
@@ -25,9 +25,9 @@ twinport gate --pair "typescript->go" --unit "pkgs/core/src/isValid/index.ts#isV
 
 ## Read the verdict
 
-Open the parity report path printed by the command. Read the case origins and any differences in returned values, errors or output.
+The command prints the path of a parity report. Open it to see where each case came from and any difference in return values, errors or output.
 
-A `parity` verdict means the port passed the recorded and fuzzed cases. See the [parity gate](../parity-engine/#parity-gate) for its other checks.
+A `parity` verdict means the port gave the same answer on every recorded and fuzzed case. The [parity gate](../parity-engine/#parity-gate) section lists the other checks it runs.
 
 ## Port your own unit
 
