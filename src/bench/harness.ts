@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
-import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { basename, delimiter, dirname, join, relative, resolve } from "node:path";
 import { createDefaultRegistry } from "../adapters/index.js";
 import { approvalMatches, effectiveApproval, validateOwnerApproval, validatePriceTable, type DriverConfig, type ModelPrice, type OwnerApproval, type PriceTable } from "./approval.js";
@@ -318,7 +318,7 @@ export function assertNoLiveCodexForBenchmark(list?: ProcessLister): void {
 const TOOLKIT_PLUGIN_ID = "twinport@twinport";
 const TOOLKIT_MCP_NAME = "twinport";
 /** Static config entries of the Toolkit_Arm home: the plugin (its MCP server comes from the plugin's .mcp.json). */
-const toolkitEntries: readonly ArmEntry[] = [{ scope: "user", kind: "plugin", name: TOOLKIT_PLUGIN_ID }];
+const toolkitEntries: readonly ArmEntry[] = [{ scope: "user", kind: "plugin", name: TOOLKIT_PLUGIN_ID }, { scope: "user", kind: "mcp", name: TOOLKIT_MCP_NAME }];
 
 function git(cwd: string, args: string[], publicRemote = false): string | undefined {
   const env = { ...process.env, GIT_TERMINAL_PROMPT: "0", GCM_INTERACTIVE: "Never" };
@@ -599,6 +599,8 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
     cpSync(join(root, ".agents", "plugins"), join(marketplaceRoot, ".agents", "plugins"), { recursive: true });
     const pluginSource = join(root, "plugins", "codex");
     cpSync(pluginSource, join(marketplaceRoot, "plugins", "codex"), { recursive: true });
+    // The server is registered once in the arm home (below), so the plugin copy declares none.
+    writeFileSync(join(marketplaceRoot, "plugins", "codex", ".mcp.json"), JSON.stringify({ mcpServers: {} }, null, 2) + "\n");
     const checkouts = new Map<string, string>();
     const checkoutProblems: string[] = [];
     for (const task of selected) {
@@ -695,6 +697,11 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
             arm: "toolkit", codexHome, forbiddenRoots: [root, staging], heldOutPaths: [paths.private], env,
             toolkit: { marketplaceRoot, pluginId: TOOLKIT_PLUGIN_ID, mcpName: TOOLKIT_MCP_NAME },
           });
+          // The Toolkit's MCP server, registered once at user level with its tools pre-approved:
+          // codex exec cannot answer an approval prompt ("MCP tool call requires approval, but
+          // approval policy is never"), so without this every Twinport tool call is refused.
+          appendFileSync(join(armHome.codexHome, "config.toml"),
+            `\n[mcp_servers.${TOOLKIT_MCP_NAME}]\ncommand = "twinport-mcp"\nargs = []\ndefault_tools_approval_mode = "approve"\n`);
         }
         const { inventory, problem } = probe(snapshot, armHome.codexHome, env);
         return {
