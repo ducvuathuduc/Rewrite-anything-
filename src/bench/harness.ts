@@ -498,7 +498,8 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
   const raw: unknown = JSON.parse(committed(root, head, "bench/owner-approval.json", "missing approval: owner approval"));
   const approvalProblems = validateOwnerApproval(raw);
   if (approvalProblems.length > 0) throw new Error(`missing approval: ${approvalProblems.join(", ")}`);
-  const approval = effectiveApproval(raw as OwnerApproval);
+  const approved = raw as OwnerApproval;
+  const approval = effectiveApproval(approved);
   const paths = benchPaths();
   const recordsPath = join(paths.runs, "run-records.jsonl");
   if (Date.now() >= Date.parse(approval.mergeGateDeadline)) return { records: [], unpaired: [], stopped: "deadline", recordsPath };
@@ -508,7 +509,7 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
   const detected = version.status === 0 ? /^codex-cli\s+(\S+)\s*$/.exec(version.stdout)?.[1] : undefined;
   if (!detected) throw new Error("missing approval: installed Codex CLI version could not be verified");
   const config = { codingAgent: "codex", version: detected, model: approval.model, reasoningEffort: approval.reasoningEffort };
-  requireApproval({ approval, config });
+  requireApproval({ approval: approved, config });
 
   const rawPrices: unknown = JSON.parse(committed(root, head, approval.priceTable, "price table"));
   const priceProblems = validatePriceTable(rawPrices);
@@ -650,7 +651,7 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
       return { inventory: [], problem };
     };
     const result = await runBenchmark({
-      config, approval, price, tasks, select, taskSetDigest, toolkitCommit: head, iteration: o.iteration ?? 1,
+      config, approval: approved, price, tasks, select, taskSetDigest, toolkitCommit: head, iteration: o.iteration ?? 1,
       repetitions: o.repetitions ?? 1, toolkitEntries: [...toolkitEntries, ...loadedAdditions],
       toolkitSkills: [...skillsAt(join(pluginSource, "skills"), "user"), ...loadedAdditions.filter((e) => e.kind === "skill")],
       arms: o.arms, concurrency: o.concurrency, log,
