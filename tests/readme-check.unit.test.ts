@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { htmlVisibleText, runReadmeCheck } from "../scripts/readme-check.js";
 
-const Q = "style=for-the-badge&labelColor=0B0B0C";
+const Q = "style=flat";
 const badge = (path: string, alt: string): string => `  <img src="https://img.shields.io/badge/${path}?${Q}" alt="${alt}">`;
 
 /** A README that passes every structure, style and offline link rule (same shape as readme-structure tests). */
@@ -13,7 +13,7 @@ function goodReadme(development = "See the [notes](docs/notes.md)."): string {
     "The idea": [
       "![Architecture diagram of the migrate and verify loop](docs/assets/architecture.svg)",
       "",
-      "| Decision | Typical migration agent | This agent |",
+      "| Decision | Typical migration | Twinport |",
       "|---|---|---|",
       "| Proof | Reads the diff | Runs go test |",
       "| Scope | Whole repo | One function |",
@@ -50,12 +50,10 @@ function goodReadme(development = "See the [notes](docs/notes.md)."): string {
     "</p>",
     "",
     '<p align="center">',
-    badge("demo%20video-watch-C62828", "Demo video"),
-    badge("Infer--a--thon-entry-6A1B9A", "Infer-a-thon entry"),
-    badge("node-%3E%3D20-339933", "Node version"),
-    badge("go-1.22-00ADD8", "Go version"),
-    badge("tests-120%20passing-2E7D32", "Tests"),
+    badge("project_page-Twinport-ff80d9", "Project page"),
     badge("license-MIT-1565C0", "License"),
+    badge("node-%3E%3D20-339933", "Node version"),
+    badge("tests-120%20passing-2E7D32", "Tests"),
     "</p>",
     "",
     "# Verifiable Migration Agent",

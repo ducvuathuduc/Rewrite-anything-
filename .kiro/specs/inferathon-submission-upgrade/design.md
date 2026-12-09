@@ -334,8 +334,8 @@ The README is rewritten to the FreeHand structure. Exact skeleton (Requirement 1
 ## News
 ## Install
 ## Quick start
-## Demo            (GIF + <sub> caption)
-## The idea        (architecture diagram + "Decision | Typical migration agent | This agent" table, >= 3 rows)
+## Demo            (Demo_GIF here or in Quick start, with a <sub> caption)
+## The idea        (architecture diagram + "Decision | Typical migration | Twinport" table, >= 3 rows)
 ## Results         (AB table, Case 1/2/3 results, "Where the numbers stop" list, ### Roadmap)
 ## Compared with other tools
 ## Models and providers
@@ -347,18 +347,16 @@ The README is rewritten to the FreeHand structure. Exact skeleton (Requirement 1
 ## License
 ```
 
-Badge row (exactly six, in order; `style=for-the-badge`, `labelColor=0B0B0C`), using shields.io static badges:
+Badge row (exactly four, in order; `style=flat`; Owner decision 09/12/2026 replaced the earlier six `for-the-badge` badges), using shields.io static badges:
 
 | # | Badge | Link target |
 |---|---|---|
-| 1 | demo video | published Demo_Video URL |
-| 2 | Infer-a-thon entry | Entry_Form / entry page |
+| 1 | project page | deployed Homepage URL recorded in `docs/evidence/deploy/` |
+| 2 | license (MIT) | `LICENSE` |
 | 3 | Node version (`>=20`, from package.json engines) | nodejs.org |
-| 4 | Go version (Verifier toolchain) | go.dev |
-| 5 | tests passing (single count, from `npm test` on the ship commit) | `#results` |
-| 6 | license (MIT) | `LICENSE` |
+| 4 | tests passing (single count, from `npm test` on the ship commit) | `#development` |
 
-Example badge URL shape (no trailing analysis needed by the checker): `https://img.shields.io/badge/tests-<N>%20passing-2E7D32?style=for-the-badge&labelColor=0B0B0C`.
+Example badge URL shape (no trailing analysis needed by the checker): `https://img.shields.io/badge/tests-<N>%20passing-2E7D32?style=flat`.
 
 Themed header via GitHub's supported `<picture>` + `prefers-color-scheme` (confirmed from GitHub docs): a `<source media="(prefers-color-scheme: dark)" srcset="docs/assets/header-dark.svg">`, a light `<source>`, and an `<img ... alt="...">` fallback. The `#gh-dark-mode-only` URL-fragment method is deprecated and is not used.
 
@@ -580,7 +578,7 @@ All scripts exit 0 on success and non-zero on any problem, printing a machine-re
 
 - **Integration tests (1–3 examples, no 100-iteration loops)** cover the external and I/O surfaces: one live-LLM `isValid` run end to end when a key is present (skipped when absent); the `format` live path recording a "failed" status on empty content (3.4/3.7); the SIE smoke path. These use the recorded/mock clients where a key is absent so `npm test` stays green offline.
 
-- **Smoke / structural tests** check one-shot facts: README heading order and count (10.2), six badges with `style=for-the-badge` and `labelColor=0B0B0C` (10.4), the `<picture>` element with both `prefers-color-scheme` sources and non-empty alt text (10.11, 10.13), community files present and non-empty (14.1), and the link-check accept rules (10.10, 12.10).
+- **Smoke / structural tests** check one-shot facts: README heading order and count (10.2), four badges with `style=flat` (10.4), the `<picture>` element with both `prefers-color-scheme` sources and non-empty alt text (10.11, 10.13), community files present and non-empty (14.1), and the link-check accept rules (10.10, 12.10).
 
 - **Manual review, recorded in the Submission_Checklist** covers what cannot be asserted in code: the Demo_Video and GIF watched at 1x for keys on screen and for number agreement (5.7–5.9), the live Entry_Form fields (16.1), the README body prose pass (12.6), and competitor-source re-checks on submission day (13.6).
 

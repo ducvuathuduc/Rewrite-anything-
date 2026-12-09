@@ -8,47 +8,45 @@
 </p>
 
 <p align="center">
-  <a href="#demo"><img alt="Demo recording" src="https://img.shields.io/badge/demo-recording-FF8A2A?style=for-the-badge&labelColor=0B0B0C"></a>
-  <a href="https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked"><img alt="Infer-a-thon entry" src="https://img.shields.io/badge/Infer--a--thon-entry-D43DD0?style=for-the-badge&labelColor=0B0B0C"></a>
-  <a href="https://nodejs.org/"><img alt="Node 20+" src="https://img.shields.io/badge/node-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=0B0B0C"></a>
-  <a href="https://go.dev/"><img alt="Go 1.23+" src="https://img.shields.io/badge/go-1.23%2B-00ADD8?style=for-the-badge&logo=go&logoColor=white&labelColor=0B0B0C"></a>
-  <a href="#development"><img alt="Tests: 1489 passing" src="https://img.shields.io/badge/tests-1489%20passing-2E7D32?style=for-the-badge&labelColor=0B0B0C"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3A78FF?style=for-the-badge&labelColor=0B0B0C"></a>
+  <a href="https://twinport-preview.twinport.pages.dev/"><img alt="Project page" src="https://img.shields.io/badge/project_page-Twinport-ff80d9?style=flat"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-bb9cff?style=flat"></a>
+  <a href="https://nodejs.org/"><img alt="Node 20+" src="https://img.shields.io/badge/node-%3E%3D20-339933?style=flat&logo=nodedotjs&logoColor=white"></a>
+  <a href="#development"><img alt="Tests: 1531 passing" src="https://img.shields.io/badge/tests-1531%20passing-2E7D32?style=flat"></a>
 </p>
 
 # Twinport
 
-> Built for the [Infer-a-thon](https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked) (Agentic Engineering track) on [Superlinked SIE](https://superlinked.com/docs).
+> Twinport was called Verifiable Migration Agent. It is an entry in the [Infer-a-thon](https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked) (Agentic Engineering track), built on [Superlinked SIE](https://superlinked.com/docs).
 
-**Twinport, formerly Verifiable Migration Agent, ports deterministic functions between languages and checks the target against the source.**
+**A port that changes one recorded or fuzzed answer does not land.**
 
-In live LLM runs with StepFun step-5 pinned, both arms of the `isValid` A/B pass 5<!--@ab-isValid-with-sie-run-mxegkwb4-416397-tests-passed-->/5<!--@ab-isValid-with-sie-run-mxegkwb4-416397-tests-total--> Go tests in every run, and the with-SIE prompt costs 3,888<!--@ab-isValid-with-sie-run-mxegkwb4-416397-input-tokens--> input tokens against 801<!--@ab-isValid-without-sie-run-mxegkwb6-4a8691-input-tokens--> without SIE. On `format`, the hard case, no run passes every test after 3<!--@ab-format-with-sie-run-mxegllvt-730b55-repairs--> repairs, and the with-SIE pass share swings from run to run. Each arm has fewer than five runs, so these are single observations, not a measured effect.
+Twinport records what a function returns, throws and prints, has an LLM port it, then replays and fuzzes the port against the original. In live runs with StepFun step-5, 13<!--@live-pairs-total-parity-->/14<!--@live-pairs-total-attempted--> units across four language pairs reached verdict "parity" with zero hand edits. A Go port of date-fns `isValid` that passed 5<!--@gif-run-mxendsfx-d594f5-tests-passed-->/5<!--@gif-run-mxendsfx-d594f5-tests-total--> of its own Go tests was blocked with 10<!--@legacy-port-caught-divergences--> divergences.
 
-**Use it with a live SIE key, a live LLM provider and a Go toolchain.** The target is date-fns pinned at commit `a9739fb3e5384a810e90d7376446f6d84ecc5029`. The legacy demo also has an offline mock LLM mode for rehearsals ([Results](#results)).
+**Use it with a live LLM provider and the toolchain of each language you port.** SIE context is optional for `twinport`. The TypeScript-to-Go A/B numbers hold only with a live SIE key, a live LLM, Go 1.23 or later and date-fns at commit `a9739fb3e5384a810e90d7376446f6d84ecc5029` ([Results](#results)).
 
-[Quick start](#quick-start) · [Results](#results) · [The idea](#the-idea) · [Usage](docs/usage.md) · [Evidence](docs/evidence/README.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+[Quick start](#quick-start) · [Docs](https://twinport-preview.twinport.pages.dev/docs/getting-started/) · [Benchmark](#benchmark) · [Security](#security) · [Changelog](#news)
 
-> Alpha. The agent runs `go build` and `go test` on model-written Go code with your user permissions. Writes go to the sandbox output directory and each one needs `--approve`. Mock-LLM results published in this file: none. The results label live LLM runs and local replays.
+> Alpha. Twinport runs the source program, `go build`, `go test` and the other pair toolchains with your user permissions. Every write goes to a sandbox directory and needs `--approve`. No result in this file comes from the mock LLM.
 
 <p align="center">
-  <img src="docs/assets/results-chart.svg" width="900" alt="Results chart with three panels, tests passed (passed of total), total tokens (input plus output) and verify time in seconds, comparing the with-SIE arm against the without-SIE arm. isValid, N = 3 per arm. isValid, with SIE run 1: tests passed 5/5; total tokens 4,622; verify time 8.052 s. isValid, with SIE run 2: tests passed 5/5; total tokens 4,603; verify time 1.542 s. isValid, with SIE run 3: tests passed 5/5; total tokens 4,484; verify time 1.192 s. isValid, without SIE run 1: tests passed 5/5; total tokens 1,234; verify time 1.145 s. isValid, without SIE run 2: tests passed 5/5; total tokens 1,573; verify time 1.324 s. isValid, without SIE run 3: tests passed 5/5; total tokens 1,658; verify time 1.175 s. format, N = 4 per arm. format, with SIE run 1: tests passed 61/85; total tokens 42,730; verify time 1.427 s. format, with SIE run 2: tests passed 147/168; total tokens 42,078; verify time 2.091 s. format, with SIE run 3: tests passed 17/87; total tokens 42,688; verify time 2.276 s. format, with SIE run 4: tests passed 47/68; total tokens 43,127; verify time 2.146 s. format, without SIE run 1: tests passed 45/88; total tokens 36,816; verify time 1.489 s. format, without SIE run 2: tests passed failed; total tokens failed; verify time failed. format, without SIE run 3: tests passed 45/85; total tokens 38,514; verify time 2.238 s. format, without SIE run 4: tests passed 44/88; total tokens 37,952; verify time 2.093 s.">
+  <img src="docs/assets/readme-header-results.png" width="900" alt="Left panel: live LLM ports with StepFun step-5 and zero hand edits that reached verdict parity, 13 of 14 units: TypeScript to Go 4 of 4, Python to Go 3 of 3, JavaScript to TypeScript 3 of 3, Python to TypeScript 3 of 4 with 1 failed. Right panel: a Go port of date-fns isValid passed 5 of 5 of its own go tests, then the Twinport parity gate replayed 118 cases, found 10 divergences and blocked it."><br>
+  <sub>Source: <a href="docs/evidence/pairs/verdict-counts.json">pairs/verdict-counts.json</a> and <a href="docs/evidence/pairs/ts-go/isValid/legacy-port-caught/README.md">legacy-port-caught</a>, drawn by <code>scripts/readme-figures.ts</code>.</sub>
 </p>
 
 ## News
 
-- **[2026.12.09]** Twinport added source recording and parity checks for the [language pairs](#language-pairs) below.
-- **[2026.12.08]** The TypeScript-to-Go trial pinned StepFun step-5 for the comparable arms. See [Results](#results).
+- **[2026.12.09]** Twinport records, ports and gates functions across four [language pairs](#language-pairs), with an MCP server and plugins for Claude Code, Codex and Cursor.
+- **[2026.12.08]** The TypeScript-to-Go A/B trial pinned StepFun step-5 for both arms. See [Results](#typescript-to-go).
 
 ## Install
 
-Use Node.js 20 or later and Git. To replay a Go port, use Go 1.23 or later. Twinport looks for `GO_BIN`, then `~/.local/go/bin/go`, then `go` on `PATH`.
-
-Clone the repository and follow the CLI instructions before connecting an agent.
+Use Node.js 20 or later and Git, plus the toolchain of each language you port: Go 1.23 or later for Go, Python for Python sources. Twinport looks for Go at `GO_BIN`, then `~/.local/go/bin/go`, then `go` on `PATH`.
 
 ```bash
-git clone https://github.com/ducvuathuduc/inferathon-migration-agent.git
-cd inferathon-migration-agent
+git clone -b feat/submission-upgrade https://github.com/ducvuathuduc/inferathon-migration-agent.git twinport && cd twinport && npm ci && npm run build && npm install -g .
 ```
+
+This puts `twinport` and `twinport-mcp` on your path. The GitHub form above is **not run**. The same steps from a local clone are recorded in the [one-line install transcript](docs/evidence/install/one-line-2026-12-09.txt).
 
 ### Install in your agent
 
@@ -170,7 +168,17 @@ Registry installation and `npx twinport` are **not verified**.
 
 ## Quick start
 
-Replay the committed TypeScript-to-Go trace against the Go port. The source revision is date-fns `a9739fb3e5384a810e90d7376446f6d84ecc5029`.
+```bash
+twinport pairs                                          # the four language pairs, with type and error maps
+twinport plan --pair "typescript->go" --repo .          # units in a source checkout, with signatures
+twinport gate --pair "typescript->go" --unit isValid --port-dir port --approve
+                                                        # record, replay, fuzz; exits 0 only at "parity"
+twinport port --pair "typescript->go" --unit isValid --port-dir port --approve
+                                                        # the LLM writes the port, then the same gate runs
+twinport audit verify --audit <run-dir>/audit.jsonl     # check the run's SHA-256 hash chain
+```
+
+Every flag is in `twinport <command> --help`. To replay committed evidence, gate the recorded `isValid` trace against its committed Go port:
 
 ```bash
 git clone https://github.com/date-fns/date-fns.git vendor/date-fns
@@ -178,67 +186,67 @@ git -C vendor/date-fns checkout a9739fb3e5384a810e90d7376446f6d84ecc5029
 twinport gate --pair "typescript->go" --unit "pkgs/core/src/isValid/index.ts#isValid" --repo vendor/date-fns --trace docs/evidence/pairs/ts-go/isValid/record-run/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.trace --port-dir docs/evidence/pairs/ts-go/isValid/port --budget 100 --approve
 ```
 
-The parity report lists the recorded and fuzzed cases, any divergences, and the verdict. See the [recorded gate run](docs/evidence/pairs/ts-go/isValid/README.md).
-
-For the original SIE trial, use `node dist/cli.js`. Set `SIE_API_KEY` and `STEPFUN_API_KEY` or `FIREWORKS_API_KEY` outside tracked files before a live run. See [legacy usage](docs/usage.md).
+<p align="center">
+  <img src="docs/assets/demo.gif" width="900" alt="Terminal runs node dist/toolkit-cli.js gate for javascript-to-typescript index.js#escapeHtml. The verifier reports parity after replaying recorded and fuzzed cases, with zero divergences."><br>
+  <sub>Run <code>cli-20261209-070857-6aaf7f</code>: the gate replays 135<!--@demo-gate-escapeHtml-replayed--> cases of a StepFun step-5 port and finds 0<!--@demo-gate-escapeHtml-divergences--> divergences. The wait before the verdict is trimmed. Source: <a href="docs/evidence/cli-20261209-070857-6aaf7f/index.js_escapeHtml-ebc5ff98e839.parity.md">parity report</a>, <a href="demo/gif-cast.cast">terminal cast</a>.</sub>
+</p>
 
 ## Demo
 
-<img src="docs/assets/demo.gif" alt="Terminal runs node dist/toolkit-cli.js gate for javascript-to-typescript index.js#escapeHtml. The verifier reports parity after replaying recorded and fuzzed cases, with zero divergences.">
+The GIF in [Quick start](#quick-start) is the Owner-approved recording of one gate run. The full demo video is not published yet; the [Roadmap](#roadmap) lists it.
 
-The GIF shows run `cli-20261209-070857-6aaf7f`. Twinport replayed 135<!--@demo-gate-escapeHtml-replayed--> cases and found 0<!--@demo-gate-escapeHtml-divergences--> divergences. The gate ran locally on a port generated by StepFun `step-5` (live LLM). The recording trims the wait before the verdict. [Parity report](docs/evidence/cli-20261209-070857-6aaf7f/index.js_escapeHtml-ebc5ff98e839.parity.md) · [Terminal cast](demo/gif-cast.cast)
-
-The earlier TypeScript-to-Go run with SIE and StepFun `step-5` (live LLM) passed 5<!--@gif-run-mxendsfx-d594f5-tests-passed-->/5<!--@gif-run-mxendsfx-d594f5-tests-total--> Go tests with 0<!--@gif-run-mxendsfx-d594f5-repairs--> repairs. [Run report](docs/evidence/run-mxendsfx-d594f5/report.md) · [Terminal cast](docs/demo-recording/isvalid.cast)
-
-The full demo video is pending. The [shot list](docs/demo-video-script.md) records the original TypeScript-to-Go sequence. Its live results are in [Results](#results).
+The original TypeScript-to-Go agent is still in the repository as `migration-agent` (`node dist/cli.js`). Its recorded run `run-mxendsfx-d594f5` wrote the Go `isValid` port with 0<!--@gif-run-mxendsfx-d594f5-repairs--> repairs, and Twinport later blocked that port ([run report](docs/evidence/run-mxendsfx-d594f5/report.md), [terminal cast](docs/demo-recording/isvalid.cast), [legacy usage](docs/usage.md)).
 
 ## The idea
 
-Twinport records the original function, replays the same inputs against the port and fuzzes both with fresh inputs. The parity gate reports differences in returned values, error kinds and output. The diagram shows the original TypeScript-to-Go migration loop used for the SIE trial.
+Twinport treats the original program as the specification. It records the original, ports one unit, replays every recorded case against the port, fuzzes both with fresh inputs, and lands the port only at verdict "parity".
 
 <p align="center">
-  <img src="docs/assets/architecture.svg" width="900" alt="Run loop in nine steps: plan, classify (SIE), context (SIE), generate (LLM), guard, write, verify, repair (LLM) and audit log. A dashed arrow loops from repair back to guard, at most three times. Blue marks SIE steps, amber marks LLM steps, grey marks local steps.">
+  <img src="docs/assets/how-it-works.png" width="900" alt="Five steps from left to right: Record the original on real inputs and Edge_Set values into a Trace_File; Port, where the LLM writes the target with optional SIE rerank and extract context and the Guard checks each action; Replay every recorded Case and diff values, error kinds and output; Fuzz both programs with seeded inputs and shrink each difference; Gate, verdict parity only when nothing differs. Parity means twinport gate exits 0 and the port lands. Failed means the port is blocked and the report names each Case with both outputs. The Refuse_Path stops nondeterministic units before the port step, and the Audit_Log records every step in a SHA-256 hash chain."><br>
+  <sub>The <code>twinport port</code> pipeline, as implemented in <code>src/engine/</code>. Drawn by <code>scripts/readme-figures.ts</code>.</sub>
 </p>
 
-| Decision | Typical migration agent | This agent |
+| Decision | Typical migration | Twinport |
 |---|---|---|
-| What to port, in what order | the model's pick, or a fixed list | an AST dependency graph over the date-fns core module (`plan.json`) |
-| What context the model sees | the source file, or a grep dump | in the with-SIE arm, SIE retrieve, rerank and extract over the code base, then the source |
-| When a port is done | the model says so | `go build` and `go test` exit codes, plus a stub check for TODO markers and copied test answers |
+| When a port is done | the model says so, or the port's own tests pass | every recorded and fuzzed case matches the original's return value, error kind and output |
+| Which inputs are checked | the tests someone wrote for the port | real inputs from the source tests, Edge_Set values and seeded random cases |
+| What context the model sees | the source file, or a grep dump | the source, plus SIE rerank and extract results when an SIE key is set |
+| What to do with a nondeterministic unit | port it anyway | refuse it before the port step, write zero files, and log the reason |
 | Whether an action runs | the model runs it | a local guard checks every action; writes need `--approve`; `git push` is denied |
-| What to do with an unclear function | port it anyway | refuse it, write zero files, and log the reason |
 | What happened, in order | a chat transcript | an append-only JSONL audit log with a SHA-256 hash chain |
 
-Twinport reads the source checkout and writes approved output to its sandbox. The audit log records the gate verdict and guard decisions.
+Twinport ships as a CLI, an MCP server with 9<!--@mcp-tools-count--> tools ([tool list](docs/evidence/mcp/tools-list-2026-12-09.json)), and plugins for Claude Code, Codex and Cursor.
 
 ## Results
 
-Twinport checks single-process deterministic units. The refusal path stops units with a nondeterminism signal before the port step. Concurrency parity remains outside the checks.
+Twinport checks single-process deterministic units only. Units with a nondeterminism signal go to the refusal path before the port step. Concurrency parity is not checked.
 
 ### Language pairs
 
-These live LLM ports used StepFun step-5. The counts are distinct units with a final parity verdict over distinct units run. Each link opens a run report. The [pair evidence index](docs/evidence/pairs/README.md) lists the attempts and final verdicts.
+Every port below came from `twinport port` with StepFun step-5 and has zero hand edits. The [pair evidence index](docs/evidence/pairs/README.md) lists every attempt, its verdict, tokens and cost.
 
 | Language pair | Status | Units at parity / units run | Evidence |
 |---|---|---|---|
-| TypeScript to Go | verified | 4/4 | [date-fns isValid](docs/evidence/pairs/ts-go/isValid/README.md) |
-| Python to Go | verified | 3/3 | [inflection ordinal](docs/evidence/pairs/py-go/ordinal/README.md) |
-| JavaScript to TypeScript | verified | 3/3 | [escapeHtml](docs/evidence/pairs/js-ts/escapeHtml/README.md) |
-| Python to TypeScript | verified | 3/4 | [inflection ordinal](docs/evidence/pairs/py-ts/ordinal/README.md) |
+| TypeScript to Go | verified | 4<!--@live-pairs-ts-go-parity-->/4<!--@live-pairs-ts-go-attempted--> | [date-fns isValid](docs/evidence/pairs/ts-go/isValid/README.md) |
+| Python to Go | verified | 3<!--@live-pairs-py-go-parity-->/3<!--@live-pairs-py-go-attempted--> | [inflection ordinal](docs/evidence/pairs/py-go/ordinal/README.md) |
+| JavaScript to TypeScript | verified | 3<!--@live-pairs-js-ts-parity-->/3<!--@live-pairs-js-ts-attempted--> | [escapeHtml](docs/evidence/pairs/js-ts/escapeHtml/README.md) |
+| Python to TypeScript | verified | 3<!--@live-pairs-py-ts-parity-->/4<!--@live-pairs-py-ts-attempted--> | [inflection ordinal (failed)](docs/evidence/pairs/py-ts/ordinal/README.md) |
 
-### Codex benchmark
+### A port that passed its own tests
 
-A scored comparison requires paired baseline and Toolkit runs on the held-out split. The scored benchmark was **not run**. There are no paired scores or failed scored runs to report.
+The legacy agent's Go port of `isValid` built and passed 5<!--@gif-run-mxendsfx-d594f5-tests-passed-->/5<!--@gif-run-mxendsfx-d594f5-tests-total--> of the Go tests it wrote. Twinport replayed 118<!--@legacy-port-caught-replayed--> cases against it and found 10<!--@legacy-port-caught-divergences--> divergences, so the gate blocked it. Every divergence is a float timestamp beyond the JavaScript date range: the original returns `false` and the port returns `true` ([evidence](docs/evidence/pairs/ts-go/isValid/legacy-port-caught/README.md)).
 
-The TypeScript-to-Go trial below links measured results to the individual live runs and to the [Evidence Index](docs/evidence/evidence-index.json). `npm run evidence-check` compares marked values with their source files and verifies audit chains.
+### Benchmark
+
+A scored two-arm run on the held-out split of [bench/task-set.json](bench/task-set.json) is in progress: a coding agent alone against the same agent with Twinport. Results will be published in [docs/evidence/bench/](docs/evidence/bench/README.md). This file prints no benchmark number until then.
 
 ### TypeScript to Go
 
 #### With SIE against without SIE
 
-The live LLM results below come from [docs/evidence/ab-table.md](docs/evidence/ab-table.md), which `npm run ab-table` generates. Group 2 is the comparable one: both arms used StepFun step-5. The chart above plots that group.
+These live LLM runs used the original `migration-agent` on date-fns. [docs/evidence/ab-table.md](docs/evidence/ab-table.md) holds the same rows, generated by `npm run ab-table`. Group 2 is the comparable one: both arms used StepFun step-5.
 
-N is the number of live runs each row summarises. Every run is listed with its own run id and token limit. Rows with N below 5 are single observations: a difference between the with-SIE and without-SIE arms of such a function is one observation, not an effect measured over repeated runs. A row marked failed got a provider error or no Go code; the reason follows the word failed, and its compile, test and verify-time cells are left empty, not set to zero. Verify time is the wall time of go build plus go test for the final attempt. A function whose two arms report different model names is marked "not comparable: model mismatch", and no difference is stated for it. SIE shows the credit SIE reported for the with-SIE run, or its call count per capability with the label credit not reported; the without-SIE arm makes 0 SIE calls. Rows run under different shared settings (requested model, template, temperature, output-token limit) are in separate groups.
+N is the number of live runs each row summarises. With N below 5, every row is a single observation. A failed row got a provider error or no Go code, and its empty cells are not zeros. Verify time is the wall time of `go build` plus `go test` for the final attempt. The without-SIE arm makes 0 SIE calls.
 
 Settings group 1 of 2: requested model `fireworks/nexus-auto`; template `tpl-c2d1c97f4344`; temperature and token limit are in the row cells.
 
@@ -285,13 +293,15 @@ Demo run `run-mxelt85a-03dabe`, live LLM (StepFun step-5), without-SIE context, 
 
 ### Where the numbers stop
 
-- **The SIE classifier does not separate difficulty on this code.** The full classify job over all 248<!--@demo-run-mxelt85a-03dabe-classify-entries--> functions labelled every function but one "medium". The exception, `endOfToday`, came out "ambiguous" by a narrow margin over "medium" ([results.jsonl](sie-jobs/classify-253/results.jsonl)). That is why Case 3 comes from a labelled heuristic.
-- **Failed rows stay in the table.** Both Fireworks `format` arms stopped with finish reason `length` after spending the whole 65,536<!--@ab-format-with-sie-run-mxe8vvpm-516290-output-tokens--> output-token budget, and one step-5 without-SIE `format` run (`run-mxehl0in-76fed5`) returned no Go content. Their cells are empty, not zero.
-- **The Fireworks rows are not comparable.** The `auto` router answered the with-SIE `isValid` arm with deepseek-v4p1-flash-1017-ultrafast and the without-SIE arm with glm-5p3, so that pair is marked "not comparable: model mismatch". StepFun step-5 was pinned for group 2 for this reason.
-- **Token counts cover the final LLM call only.** Repair calls are not added in, so a `format` run with repairs used more tokens than its row shows.
-- **The `format` test suites differ per run.** The model writes its own Go tests, so totals range from 68<!--@ab-format-with-sie-run-mxehutth-2ea376-tests-total--> to 168<!--@ab-format-with-sie-run-mxehl0ij-45963a-tests-total-->, and a higher pass share can mean an easier suite.
-- **Case 2 failed the Go test suite in live LLM run `run-mxelt85a-03dabe`.** The StepFun step-5 calls returned Go code, and the run report records the remaining test failures. The mock LLM `format` fixture is for offline rehearsal.
-- **The Python-to-TypeScript trial has a failed unit.** The integer edge cases for `ordinal` exceeded the configured target range. Its next attempt failed to build. See [the failed unit run](docs/evidence/pairs/py-ts/ordinal/README.md).
+- **No benchmark number yet.** The scored two-arm run has not finished, so no metric of either arm is published.
+- **One unit failed.** Python to TypeScript `ordinal` has an `int` parameter whose Edge_Set values fall outside the TypeScript `number` range, so it cannot reach parity on that pair ([run](docs/evidence/pairs/py-ts/ordinal/README.md)).
+- **Python ports ran without SIE.** SIE extract returned HTTP 500 on `inflection/__init__.py`, so every Python run used "no SIE" ([pair index](docs/evidence/pairs/README.md)).
+- **The SIE classifier does not separate difficulty on this code.** The classify job over all 248<!--@demo-run-mxelt85a-03dabe-classify-entries--> date-fns functions labelled every function but one "medium" ([results.jsonl](sie-jobs/classify-253/results.jsonl)). Case 3 therefore comes from a labelled heuristic.
+- **Failed A/B rows stay in the table.** Both Fireworks `format` arms stopped at the 65,536<!--@ab-format-with-sie-run-mxe8vvpm-516290-output-tokens--> output-token limit, and step-5 run `run-mxehl0in-76fed5` returned no Go content.
+- **The Fireworks rows are not comparable.** The `auto` router answered the two `isValid` arms with different models.
+- **A/B token counts cover the final LLM call only.** Repair calls are not added in.
+- **The `format` test suites differ per run.** The model writes its own Go tests, so totals range from 68<!--@ab-format-with-sie-run-mxehutth-2ea376-tests-total--> to 168<!--@ab-format-with-sie-run-mxehl0ij-45963a-tests-total-->.
+- **Case 2 failed in live LLM run `run-mxelt85a-03dabe`.** The run report lists the remaining test failures.
 
 ### Roadmap
 
@@ -309,53 +319,49 @@ Demo run `run-mxelt85a-03dabe`, live LLM (StepFun step-5), without-SIE context, 
 
 ## Compared with other tools
 
-The closest open-source project is [go-anything](https://github.com/boracomet/go-anything), which also moves code to Go and checks the port against the original (source: [go-anything README](https://github.com/boracomet/go-anything), read 08/12/2026). It does three things better than this project:
+The closest open-source project is [go-anything](https://github.com/boracomet/go-anything), which also moves code to Go and checks the port against the original (source: [go-anything README](https://github.com/boracomet/go-anything), read 08/12/2026). It does more than Twinport in three areas:
 
-- **Libraries ported.** Its README lists seven real-world ports, among them Prettier 3.10.1 with 59/59 real files matching byte for byte at 4.6% fallback, and ESLint 10.15.0 with its 90 rules at 11,149/11,149 identical runs and 3.4% fallback (source: [go-anything README, Real-world ports](https://github.com/boracomet/go-anything#real-world-ports), read 08/12/2026).
-- **Record/replay differential checks.** Its `record` command runs the original on generated and given inputs and saves what each call returns, throws and prints, `diff` replays every recorded case against the Go port, and for a whole app `app replay` checks that every recorded case matches as the project removes fallbacks (source: [go-anything README](https://github.com/boracomet/go-anything), read 08/12/2026).
-- **Fuzzing.** Its `fuzz` command sends fresh inputs from a new seed through both the original and the port, and exits 1 when a fresh case differs (source: [go-anything docs/how-it-works.md](https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md), read 08/12/2026).
+- **Libraries ported.** Its README lists seven real-world ports, among them Prettier 3.10.1 with 59/59 real files matching byte for byte at 4.6% fallback, and ESLint 10.15.0 with 11,149/11,149 identical runs and 3.4% fallback (source: [go-anything README, Real-world ports](https://github.com/boracomet/go-anything#real-world-ports), read 08/12/2026).
+- **Whole-app replay.** Its `app replay` checks every recorded case of a whole app while fallbacks are removed (source: [go-anything README](https://github.com/boracomet/go-anything), read 08/12/2026). Twinport gates one unit at a time.
+- **Scale of fuzzing.** Its `fuzz` command runs fresh seeds against ports of whole libraries (source: [go-anything docs/how-it-works.md](https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md), read 08/12/2026).
 
-Two other tools change code in bulk:
+[OpenRewrite](https://docs.openrewrite.org/) runs refactoring recipes on Lossless Semantic Trees, with Java as its original focus, and [Codemod](https://docs.codemod.com/introduction) runs large code maintenance work such as framework upgrades (sources: [docs.openrewrite.org](https://docs.openrewrite.org/), [docs.codemod.com](https://docs.codemod.com/introduction), read 08/12/2026). Neither page describes a behaviour check against the original program.
 
-- [OpenRewrite](https://docs.openrewrite.org/) runs refactoring recipes on Lossless Semantic Trees for framework migrations, security fixes and style changes, and its docs name Java as its original focus (source: [docs.openrewrite.org](https://docs.openrewrite.org/), read 08/12/2026).
-- [Codemod](https://docs.codemod.com/introduction) offers a CLI and a platform for large code maintenance work such as framework upgrades and design-system migrations (source: [docs.codemod.com](https://docs.codemod.com/introduction), read 08/12/2026).
+Twinport carries four controls that the go-anything, OpenRewrite and Codemod pages above do not describe (same sources, read 08/12/2026):
 
-The original TypeScript-to-Go trial and Twinport carry four controls that the go-anything, OpenRewrite and Codemod pages above do not describe (sources: [go-anything](https://github.com/boracomet/go-anything), [go-anything docs/how-it-works.md](https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md), [OpenRewrite](https://docs.openrewrite.org/), [Codemod](https://docs.codemod.com/introduction), read 08/12/2026):
-
-- **Measured with-SIE against without-SIE runs.** The same function is ported with SIE context and without it, every run is listed with its run id, and in the comparable group both arms use the pinned StepFun step-5 model. Evidence: [With SIE against without SIE](#with-sie-against-without-sie), generated from [docs/evidence/evidence-index.json](docs/evidence/evidence-index.json) entries such as `ab-isValid-with-sie-run-mxegkwb4-416397-input-tokens` and `ab-isValid-without-sie-run-mxegkwb6-4a8691-input-tokens`.
-- **A refuse path before porting.** A function marked ambiguous is refused before any LLM call, and no file is written. The demo's Case 3 gets that mark from the Composite_Signal heuristic. go-anything refuses later in its loop: `enable` refuses while a recorded case differs, and `gate` refuses a port that fails a check (source: [go-anything docs/how-it-works.md](https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md), read 08/12/2026). Evidence: test "ambiguous function is refused and writes zero files" in [tests/run.test.ts](tests/run.test.ts), and Evidence_Index entries `demo-run-mxelt85a-03dabe-case3-output-files` and `demo-run-mxelt85a-03dabe-case3-llm-calls`.
-- **A guard with an approval gate.** A local guard checks each write, command, git and network action against its rules. Writes outside the sandbox output directory are denied, and writes inside it wait for `--approve`. Evidence: tests "7. write without --approve is gated, not denied" and "2. write outside the sandbox denied" in [tests/guard.test.ts](tests/guard.test.ts), and the demo's denied `git push` under `G-DENY-3` in [its audit log](docs/evidence/run-mxelt85a-03dabe/audit.jsonl).
-- **A SHA-256 audit chain.** Each audit line stores the SHA-256 of the previous line's hash plus its own event, so an edited line breaks the chain and the check names that line. go-anything also keeps a `go/audit.jsonl` log that its commands append to, and its docs do not describe hashing its lines (source: [go-anything docs/how-it-works.md](https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md), read 08/12/2026). Evidence: tests "appends JSON lines with a hash chain" and "detects a tampered line and names it" in [tests/audit.test.ts](tests/audit.test.ts).
+- **Four language pairs behind one gate.** TypeScript to Go, Python to Go, JavaScript to TypeScript and Python to TypeScript share one record, replay, fuzz and gate engine. Evidence: [Language pairs](#language-pairs) and the offline parity tests in `tests/pairs/`.
+- **A refuse path before porting.** A unit with a nondeterminism signal is refused before any LLM call, and no file is written. go-anything refuses later in its loop: `enable` refuses while a recorded case differs (source: [go-anything docs/how-it-works.md](https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md), read 08/12/2026). Evidence: test "ambiguous function is refused and writes zero files" in [tests/run.test.ts](tests/run.test.ts).
+- **A guard with an approval gate.** Writes outside the sandbox output directory are denied, and writes inside it wait for `--approve`. Evidence: [tests/guard.test.ts](tests/guard.test.ts) and the denied `git push` under `G-DENY-3` in [this audit log](docs/evidence/run-mxelt85a-03dabe/audit.jsonl).
+- **A SHA-256 audit chain.** Each audit line stores the hash of the previous line plus its own event, so an edited line breaks the chain and `twinport audit verify` names it. go-anything keeps a `go/audit.jsonl` log, and its docs do not describe hashing its lines (source: [go-anything docs/how-it-works.md](https://github.com/boracomet/go-anything/blob/main/docs/how-it-works.md), read 08/12/2026). Evidence: [tests/audit.test.ts](tests/audit.test.ts).
 
 ## Models and providers
 
-The original migration CLI calls SIE through one dispatcher in `src/sie/client.ts`. Endpoint shapes are in [docs/sie-api-notes.md](docs/sie-api-notes.md).
+SIE is called through one client, `src/sie/client.ts`. Endpoint shapes are in [docs/sie-api-notes.md](docs/sie-api-notes.md). The audit logs in `docs/evidence/` record the model id of every SIE call.
 
-| Capability | SIE model | Used for |
-|---|---|---|
-| retrieve | `BAAI/bge-m3` | embeddings over the date-fns code base |
-| rerank | `Qwen/Qwen3-Reranker-4B` | ordering retrieved chunks for the prompt |
-| classify | `knowledgator/gliclass-instruct-large-v1.0` | the stored difficulty job (see Where the numbers stop) |
-| extract | `fastino/gliner2-large-v1` | function and parameter entities |
-| guard check | `Qwen/Qwen3Guard-Gen-4B` | a second opinion on actions; the local guard decides |
+| SIE capability | Model | Where it is called | Recorded in |
+|---|---|---|---|
+| rerank | `Qwen/Qwen3-Reranker-4B` | `twinport port` (`src/engine/port.ts`) and the legacy with-SIE arm (`src/researcher.ts`) | TypeScript-to-Go and JavaScript-to-TypeScript port runs, every with-SIE A/B run |
+| extract | `fastino/gliner2-large-v1` | the same two places | the same runs; it returned HTTP 500 on the Python source |
+| retrieve | `BAAI/bge-m3` | the legacy with-SIE arm only (`src/researcher.ts`) | every with-SIE A/B run |
+| classify | `knowledgator/gliclass-instruct-large-v1.0` | `migration-agent classify` (`src/sie/classify-job.ts`) | the stored job in `sie-jobs/classify-253/` |
+| guard check | `Qwen/Qwen3Guard-Gen-4B` | defined in the client; no recorded run calls it | none (0 calls in every A/B row) |
 
 | LLM provider | Model | Role |
 |---|---|---|
-| StepFun Step Plan (`--stepfun-llm`, `STEPFUN_API_KEY`) | `step-5`, pinned | the comparable A/B group and the demo run, on a paid Step Plan the owner approved on 08/12/2026 |
-| Fireworks Nexus (`--fireworks-llm`, `FIREWORKS_API_KEY`) | `auto` router | A/B group 1; it returned different models per arm, so those rows are not comparable |
-| Lebrel (`LEBREL_API_KEY`) | DeepSeek | the original client; its credits ran out on 08/12/2026 |
-| Mock LLM (`--mock-llm`) | fixtures for `isValid` and `format` | offline rehearsal only; no result published here |
+| StepFun Step Plan (`STEPFUN_API_KEY`) | `step-5`, pinned | every Twinport port, A/B group 2 and the demo run |
+| Fireworks Nexus (`FIREWORKS_API_KEY`) | `auto` router | A/B group 1, not comparable |
+| Mock LLM (`--mock-llm`, legacy CLI) | fixtures for `isValid` and `format` | offline rehearsal only; no result published here |
 
-`--model <id>` overrides the provider default. A model the provider rejects stops the run with exit code 1 and no Go file.
+Without `SIE_API_KEY`, `twinport port` runs with local context only and labels the run "no SIE" in its report, cost ledger and audit log.
 
 ## Security
 
-Twinport runs locally with your permissions. The guard checks writes and commands before the engine acts. The legacy CLI applies its own guard to the Go verifier and provider calls.
+Twinport runs locally with your permissions. The guard checks writes and commands before the engine acts.
 
-- Writes outside the sandbox output directory are denied. Writes inside it wait for `--approve`; `--dry-run` writes nothing.
-- `git push` is denied, a push or pull request to upstream date-fns is denied under `G-DENY-8`, and only `go build`, `go test`, `git status` and `git diff` may run.
+- Writes outside the sandbox output directory are denied. Writes inside it wait for `--approve`.
+- `git push` is denied, and a push or pull request to an upstream source repository is denied.
 - Network calls go to the configured SIE and LLM hosts only. Reading `.env` and other secret files is denied.
-- Keys come from the environment or a gitignored `.env`. Logs, reports and provider errors are redacted, and `npm run secret-scan` checks the tree and the full git history.
+- Keys come from the environment or a gitignored `.env`. Logs, traces and reports are redacted, and `npm run secret-scan` checks the tree and the git history.
 
 Every rule by id, and how to report a vulnerability privately, are in [SECURITY.md](SECURITY.md).
 
@@ -367,16 +373,14 @@ npm run typecheck
 npm test                 # vitest
 npm run build
 npm run build:scripts
-npm run checks           # typecheck, tests, secret scan, README check, evidence check
+npm run checks           # typecheck, tests, secret scan, README check, evidence check, catalog check
 ```
 
-Twinport has 37 Skills and 6 Subagents in its generated Catalog. The parity engine, language adapters, MCP server and legacy migration CLI live under `src/`. The Catalog and evidence tooling live under `scripts/`. The rules for a change, including the honesty rules for published numbers, are in [CONTRIBUTING.md](CONTRIBUTING.md).
+The suite has 1531 passing tests. Twinport has 37<!--@homepage-catalog-skills--> Skills and 6<!--@homepage-catalog-subagents--> Subagents in its generated Catalog. The parity engine, language adapters, MCP server and legacy CLI live under `src/`. The Catalog, evidence and README tooling live under `scripts/`; `node dist-scripts/scripts/readme-figures.js` redraws the two README figures from evidence. The rules for a change, including the honesty rules for published numbers, are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Infer-a-thon
 
-Solo entry by Ung Quan Hy (Huynh Dieu Thanh) for the [Infer-a-thon](https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked), Agentic Engineering track, built on Superlinked SIE. The submission deadline is 9 Dec 2026. The state of every submission asset is tracked in [docs/submission-checklist.md](docs/submission-checklist.md).
-
-The original submission homepage is at [verifiable-migration-agent.pages.dev](https://verifiable-migration-agent.pages.dev/). The pitch deck is [docs/pitch-deck.pdf](docs/pitch-deck.pdf), built from [docs/pitch-deck/slides.md](docs/pitch-deck/slides.md).
+Solo entry by Ung Quan Hy (Huynh Dieu Thanh) for the [Infer-a-thon](https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked), Agentic Engineering track, built on Superlinked SIE. The submission deadline is 9 Dec 2026. The state of every submission asset is in [docs/submission-checklist.md](docs/submission-checklist.md). The original submission homepage is at [verifiable-migration-agent.pages.dev](https://verifiable-migration-agent.pages.dev/), and the pitch deck is [docs/pitch-deck.pdf](docs/pitch-deck.pdf).
 
 ## Contributing
 
@@ -384,7 +388,7 @@ Contributions and issues are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and
 
 ## Trademarks
 
-date-fns, Superlinked, StepFun, Fireworks, DeepSeek, GLM, Qwen and Go are names of their owners and appear here only to describe what the agent uses. This project is not affiliated with or endorsed by any of them.
+date-fns, Superlinked, StepFun, Fireworks, DeepSeek, GLM, Qwen, Go, Claude Code, Codex and Cursor are names of their owners and appear here only to describe what Twinport uses or supports. This project is not affiliated with or endorsed by any of them.
 
 ## License
 

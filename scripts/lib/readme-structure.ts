@@ -24,9 +24,9 @@
  *               "Centered" means the block carries `align="center"`.
  *   h2          exactly the H2 list in `EXPECTED_H2`, in that order.
  *   badge-count / badge-order / badge-style
- *               six shields.io badges in the badge row, identified by label
- *               (see `badgeLabel`), each with `style=for-the-badge` and
- *               `labelColor=0B0B0C` in the query string.
+ *               four shields.io badges in the badge row, identified by label
+ *               (see `badgeLabel`), each with `style=flat` in the query
+ *               string (Owner decision 09/12/2026).
  *   picture     the `<picture>` has a `<source>` whose media is
  *               `(prefers-color-scheme: dark)` and one for `light`.
  *   alt         every `![alt](...)` / `![alt][ref]` and every `<img>` has
@@ -35,7 +35,7 @@
  *               `opts.vitest.numPassedTests`; no badge says "passing" when
  *               `opts.vitest.numFailedTests > 0`.
  *   idea-table  "The idea" holds a table with header
- *               `Decision | Typical migration agent | This agent` and >= 3 rows.
+ *               `Decision | Typical migration | Twinport` and >= 3 rows.
  *   roadmap     exactly one `### Roadmap`, inside Results, after the
  *               "Where the numbers stop" list; required roadmap entries,
  *               at most 30 words each, and no number with a
@@ -89,13 +89,14 @@ export const EXPECTED_H2 = [
  * lowercased before matching the patterns below, in order.
  */
 export const EXPECTED_BADGES: ReadonlyArray<{ name: string; label: RegExp }> = [
-  { name: "demo video", label: /\bdemo\b/ },
-  { name: "Infer-a-thon entry", label: /infer-?a-?thon/ },
-  { name: "Node version", label: /\bnode(\.?js)?\b/ },
-  { name: "Go version", label: /\bgo(lang)?\b/ },
-  { name: "tests", label: /\btests?\b/ },
+  { name: "project page", label: /\b(?:project(?: page)?|homepage|website|site)\b/ },
   { name: "license", label: /\blicen[cs]e\b/ },
+  { name: "Node version", label: /\bnode(\.?js)?\b/ },
+  { name: "tests", label: /\btests?\b/ },
 ];
+
+/** Query-string style every badge must carry (Requirement 10.4 as amended 09/12/2026). */
+export const BADGE_STYLE = "flat";
 
 const MONTHS =
   "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
@@ -367,11 +368,8 @@ function checkBadges(blocks: Block[], problems: StructureProblem[]): ParsedBadge
     if (want && !want.label.test(b.label)) {
       problems.push({ line, rule: "badge-order", detail: `badge ${i + 1} label "${b.label}" is not ${want.name}` });
     }
-    if (b.params.get("style") !== "for-the-badge") {
-      problems.push({ line, rule: "badge-style", detail: `badge ${i + 1} ("${b.label}") lacks style=for-the-badge` });
-    }
-    if ((b.params.get("labelColor") ?? "").toUpperCase() !== "0B0B0C") {
-      problems.push({ line, rule: "badge-style", detail: `badge ${i + 1} ("${b.label}") lacks labelColor=0B0B0C` });
+    if (b.params.get("style") !== BADGE_STYLE) {
+      problems.push({ line, rule: "badge-style", detail: `badge ${i + 1} ("${b.label}") lacks style=${BADGE_STYLE}` });
     }
   });
   return badges;
@@ -497,12 +495,14 @@ function cells(l: string): string[] {
     .map((c) => c.trim());
 }
 
+const IDEA_HEADER = "Decision|Typical migration|Twinport";
+
 function checkIdea(lines: string[], h2: Heading[], problems: StructureProblem[]): void {
   const r = sectionRange(h2, "The idea", lines.length);
   if (!r) return; // the h2 rule already reports the missing section
   for (let i = r[0]; i < r[1]; i++) {
     const c = cells(lines[i]);
-    if (c.join("|") !== "Decision|Typical migration agent|This agent") continue;
+    if (c.join("|") !== IDEA_HEADER) continue;
     if (i + 1 >= r[1] || !/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(lines[i + 1])) {
       problems.push({ line: i + 1, rule: "idea-table", detail: "decision table header has no separator row" });
       return;
@@ -512,7 +512,7 @@ function checkIdea(lines: string[], h2: Heading[], problems: StructureProblem[])
     if (rows < 3) problems.push({ line: i + 1, rule: "idea-table", detail: `decision table has ${rows} rows, expected at least 3` });
     return;
   }
-  problems.push({ line: h2.find((h) => h.text === "The idea")!.line + 1, rule: "idea-table", detail: 'no "Decision | Typical migration agent | This agent" table' });
+  problems.push({ line: h2.find((h) => h.text === "The idea")!.line + 1, rule: "idea-table", detail: 'no "Decision | Typical migration | Twinport" table' });
 }
 
 function roadmapEntryProblems(raw: string, publicAttempt: boolean): string[] {

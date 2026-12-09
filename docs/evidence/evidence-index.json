@@ -2013,6 +2013,13 @@
       "runId": "cli-20261209-103535-1c5aee",
       "file": "demo-video/cli-20261209-103535-1c5aee/output/reports/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
       "field": "divergenceCount"
+    },
+    {
+      "id": "mcp-tools-count",
+      "number": "9",
+      "runId": "mcp-tools-list",
+      "file": "mcp/tools-list-2026-12-09.json",
+      "field": "toolCount"
     }
   ]
 }
