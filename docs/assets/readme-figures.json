@@ -1,0 +1,137 @@
+{
+  "generatedBy": "scripts/readme-figures.ts",
+  "models": [
+    "step-5"
+  ],
+  "pairs": [
+    {
+      "key": "ts-go",
+      "label": "TypeScript → Go",
+      "parity": {
+        "value": 4,
+        "entry": "live-pairs-ts-go-parity",
+        "file": "docs/evidence/pairs/verdict-counts.json",
+        "field": "pairs.ts-go.parity"
+      },
+      "attempted": {
+        "value": 4,
+        "entry": "live-pairs-ts-go-attempted",
+        "file": "docs/evidence/pairs/verdict-counts.json",
+        "field": "pairs.ts-go.attempted"
+      },
+      "failed": {
+        "value": 0,
+        "entry": "live-pairs-ts-go-failed",
+        "file": "docs/evidence/pairs/verdict-counts.json",
+        "field": "pairs.ts-go.failed"
+      }
+    },
+    {
+      "key": "py-go",
+      "label": "Python → Go",
+      "parity": {
+        "value": 3,
+        "entry": "live-pairs-py-go-parity",
+        "file": "docs/evidence/pairs/verdict-counts.json",
+        "field": "pairs.py-go.parity"
+      },
+      "attempted": {
+        "value": 3,
+        "entry": "live-pairs-py-go-attempted",
+        "file": "docs/evidence/pairs/verdict-counts.json",
+        "field": "pairs.py-go.attempted"
+      },
+      "failed": {
+        "value": 0,
+        "entry": "live-pairs-py-go-failed",
+        "file": "docs/evidence/pairs/verdict-counts.json",
+        "field": "pairs.py-go.failed"
+      }
+    },
+    {
+      "key": "js-ts",
+      "label": "JavaScript → TypeScript",
+      "parity": {
+        "value": 3,
+        "entry": "live-pairs-js-ts-parity",
+        "file": "docs/evidence/pairs/verdict-counts.json",
+        "field": "pairs.js-ts.parity"
+      },
+      "attempted": {
+        "value": 3,
+        "entry": "live-pairs-js-ts-attempted",
+        "file": "docs/evidence/pairs/verdict-counts.json",
+        "field": "pairs.js-ts.attempted"
+      },
+      "failed": {
+        "value": 0,
+        "entry": "live-pairs-js-ts-failed",
+        "file": "docs/evidence/pairs/verdict-counts.json",
+        "field": "pairs.js-ts.failed"
+      }
+    },
+    {
+      "key": "py-ts",
+      "label": "Python → TypeScript",
+      "parity": {
+        "value": 3,
+        "entry": "live-pairs-py-ts-parity",
+        "file": "docs/evidence/pairs/verdict-counts.json",
+        "field": "pairs.py-ts.parity"
+      },
+      "attempted": {
+        "value": 4,
+        "entry": "live-pairs-py-ts-attempted",
+        "file": "docs/evidence/pairs/verdict-counts.json",
+        "field": "pairs.py-ts.attempted"
+      },
+      "failed": {
+        "value": 1,
+        "entry": "live-pairs-py-ts-failed",
+        "file": "docs/evidence/pairs/verdict-counts.json",
+        "field": "pairs.py-ts.failed"
+      }
+    }
+  ],
+  "total": {
+    "parity": {
+      "value": 13,
+      "entry": "live-pairs-total-parity",
+      "file": "docs/evidence/pairs/verdict-counts.json",
+      "field": "totals.parity"
+    },
+    "attempted": {
+      "value": 14,
+      "entry": "live-pairs-total-attempted",
+      "file": "docs/evidence/pairs/verdict-counts.json",
+      "field": "totals.attempted"
+    }
+  },
+  "caught": {
+    "testsPassed": {
+      "value": 5,
+      "entry": "gif-run-mxendsfx-d594f5-tests-passed",
+      "file": "docs/evidence/run-mxendsfx-d594f5/results.json",
+      "field": "verdict.testsPassed"
+    },
+    "testsTotal": {
+      "value": 5,
+      "entry": "gif-run-mxendsfx-d594f5-tests-total",
+      "file": "docs/evidence/run-mxendsfx-d594f5/results.json",
+      "field": "verdict.testsTotal"
+    },
+    "divergences": {
+      "value": 10,
+      "entry": "legacy-caught-isValid-divergences",
+      "file": "docs/evidence/pairs/ts-go/isValid/legacy-port-caught/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
+      "field": "divergenceCount"
+    },
+    "replayed": {
+      "value": 118,
+      "entry": "legacy-caught-isValid-replayed",
+      "file": "docs/evidence/pairs/ts-go/isValid/legacy-port-caught/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
+      "field": "counts.replayed"
+    },
+    "verdict": "failed"
+  }
+}

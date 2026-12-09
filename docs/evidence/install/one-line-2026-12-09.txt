@@ -1,0 +1,41 @@
+# Evidence: one-line install from a clone (README Install)
+ran: 2026-12-09T19:20+07:00 on win32, node v22.23.5, npm 10.9.9, git 2.56.0.windows.3
+result: verified. Every command below exited 0, and the installed twinport --help exited 0.
+isolation: NPM_CONFIG_PREFIX pointed at a throwaway <sandbox>\prefix, so nothing was installed into the real global prefix; <sandbox> is a temporary directory.
+substitution: the clone source was the local checkout <repo> on branch feat/twinport instead of the GitHub URL in the README. The GitHub URL form is not run.
+
+source=<repo> branch=feat/twinport head=3b5bba1f9ec185eb9e259cfac8a59211bb59d619
+
+$ git clone -q -b feat/twinport "<repo>" twinport
+exit 0
+
+$ cd twinport
+exit 0
+
+$ npm ci --no-audit --no-fund
+
+added 145 packages in 6s
+exit 0
+
+$ npm run build
+
+> inferathon-migration-agent@0.1.0 build
+> tsc -p tsconfig.json
+
+exit 0
+
+$ npm install -g .
+
+added 1 package in 296ms
+exit 0
+
+$ twinport --help
+exit 0
+Twinport: check that a port behaves like the original.
+
+Usage: twinport [--help] [--version] <command> [flags]
+
+Flags:
+  -h, --help     Print this help and exit.
+  -V, --version  Print the version and exit.
+

@@ -1,0 +1,23 @@
+{
+  "id": "mcp-tools-list",
+  "command": "node dist/mcp/main.js (stdio), MCP tools/list",
+  "ranAt": "2026-12-09T12:23:30.960Z",
+  "server": {
+    "name": "twinport-mcp",
+    "version": "0.1.0"
+  },
+  "toolCount": 9,
+  "tools": [
+    "list_pairs",
+    "plan",
+    "record",
+    "replay",
+    "fuzz",
+    "gate",
+    "parity_report",
+    "audit_verify",
+    "evidence_check"
+  ],
+  "commit": "ee0729e0a38aa9b1dd2c85abe38457a9ade208e5",
+  "note": "Run from a built checkout of tw/readme2 with the MCP SDK client; no key was set, and listing tools makes no SIE or LLM call."
+}

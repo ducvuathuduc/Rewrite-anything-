@@ -1,16 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { checkReadmeStructure } from "../scripts/lib/readme-structure.js";
 
-const Q = "style=for-the-badge&labelColor=0B0B0C";
-const badge = (path: string, alt: string): string => `  <img src="https://img.shields.io/badge/${path}?${Q}" alt="${alt}">`;
+const Q = "style=flat";
+const badge = (path: string, alt: string, q: string = Q): string => `  <img src="https://img.shields.io/badge/${path}?${q}" alt="${alt}">`;
 
 const BADGES = [
-  badge("demo%20video-watch-C62828", "Demo video"),
-  badge("Infer--a--thon-entry-6A1B9A", "Infer-a-thon entry"),
-  badge("node-%3E%3D20-339933", "Node version"),
-  badge("go-1.22-00ADD8", "Go version"),
-  badge("tests-120%20passing-2E7D32", "Tests"),
+  badge("project_page-Twinport-ff80d9", "Project page"),
   badge("license-MIT-1565C0", "License"),
+  badge("node-%3E%3D20-339933", "Node version"),
+  badge("tests-120%20passing-2E7D32", "Tests"),
 ];
 
 function readme(o: { badges?: string[]; picture?: string; h2?: string[]; roadmap?: string[]; extra?: string } = {}): string {
@@ -27,7 +25,7 @@ function readme(o: { badges?: string[]; picture?: string; h2?: string[]; roadmap
     "The idea": [
       "![Architecture diagram of the migrate and verify loop](docs/assets/architecture.svg)",
       "",
-      "| Decision | Typical migration agent | This agent |",
+      "| Decision | Typical migration | Twinport |",
       "|---|---|---|",
       "| Proof | Reads the diff | Runs go test |",
       "| Scope | Whole repo | One function |",
@@ -99,9 +97,20 @@ describe("checkReadmeStructure", () => {
     expect(rules(readme({ h2 }))).toContain("h2");
   });
 
-  it("flags a badge row with five badges", () => {
-    const p = checkReadmeStructure(readme({ badges: BADGES.slice(0, 5) }), OK);
+  it("flags a badge row with three badges", () => {
+    const p = checkReadmeStructure(readme({ badges: BADGES.slice(0, 3) }), OK);
     expect(p.some((x) => x.rule === "badge-count")).toBe(true);
+  });
+
+  it("flags a for-the-badge badge", () => {
+    const badges = [...BADGES.slice(0, 3), badge("tests-120%20passing-2E7D32", "Tests", "style=for-the-badge&labelColor=0B0B0C")];
+    const p = checkReadmeStructure(readme({ badges }), OK);
+    expect(p.find((x) => x.rule === "badge-style")?.detail).toMatch(/badge 4 .*style=flat/);
+  });
+
+  it("flags the old decision table header", () => {
+    const md = readme().replace("| Decision | Typical migration | Twinport |", "| Decision | Typical migration agent | This agent |");
+    expect(rules(md)).toContain("idea-table");
   });
 
   it("flags a <picture> without a dark source", () => {

@@ -1919,6 +1919,27 @@
       "runId": "live-pair-evidence",
       "file": "pairs/verdict-counts.json",
       "field": "totals.attempted"
+    },
+    {
+      "id": "legacy-caught-isValid-divergences",
+      "number": "10",
+      "runId": "cli-20261209-013720-5ba510",
+      "file": "pairs/ts-go/isValid/legacy-port-caught/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
+      "field": "divergenceCount"
+    },
+    {
+      "id": "legacy-caught-isValid-replayed",
+      "number": "118",
+      "runId": "cli-20261209-013720-5ba510",
+      "file": "pairs/ts-go/isValid/legacy-port-caught/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
+      "field": "counts.replayed"
+    },
+    {
+      "id": "mcp-tools-count",
+      "number": "9",
+      "runId": "mcp-tools-list",
+      "file": "mcp/tools-list-2026-12-09.json",
+      "field": "toolCount"
     }
   ]
 }
