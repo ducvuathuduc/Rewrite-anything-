@@ -353,7 +353,17 @@ function treeDigest(root: string): string {
   return hash.digest("hex");
 }
 
-function publicCheckout(task: BenchmarkTask, destination: string, cwd: string): void {
+function publicCheckout(task: BenchmarkTask, destination: string, cwd: string, cacheRoot?: string): void {
+  // The pinned checkout the Held_Out_Traces were recorded from, when present (`<owner>-<repo>-<commit 12>` + `.ready`).
+  if (cacheRoot !== undefined) {
+    const m = /^https:\/\/github\.com\/([^/]+)\/([^/]+?)(?:\.git)?$/.exec(task.repo);
+    const cached = m ? join(cacheRoot, `${m[1]}-${m[2]}-${task.commit.slice(0, 12)}`) : undefined;
+    if (cached && existsSync(`${cached}.ready`) && readFileSync(`${cached}.ready`, "utf8").trim() === task.commit
+      && git(cached, ["rev-parse", "HEAD"])?.trim() === task.commit) {
+      cpSync(cached, destination, { recursive: true, verbatimSymlinks: true, filter: (file) => !isInside(join(cached, ".git"), file) });
+      return;
+    }
+  }
   for (const args of [
     ["clone", "--quiet", "--no-checkout", "--filter=blob:none", "--depth=1", "--", task.repo, destination],
     ["-C", destination, "fetch", "--quiet", "--depth=1", "origin", task.commit],
@@ -592,7 +602,7 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
         if (!checkout) {
           checkout = join(staging, `source-${fileDigest(identity).slice(0, 20)}`);
           log(`cloning ${task.repo} at ${task.commit.slice(0, 12)}`);
-          publicCheckout(task, checkout, staging);
+          publicCheckout(task, checkout, staging, paths.cache);
           checkouts.set(identity, checkout);
         }
         const checkoutRoot = checkout;
