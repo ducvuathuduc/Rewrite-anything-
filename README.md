@@ -11,7 +11,7 @@ Twinport records what a function returns, throws and prints, lets your agent wri
 [![GitHub stars](https://img.shields.io/github/stars/ducvuathuduc/inferathon-migration-agent?style=flat-square&logo=github)](https://github.com/ducvuathuduc/inferathon-migration-agent)
 [![npm version](https://img.shields.io/npm/v/twinport?style=flat-square&label=npm)](#get-started)
 [![MIT license](https://img.shields.io/badge/license-MIT-bb9cff?style=flat-square)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-1530%20passing-2E7D32?style=flat-square)](CONTRIBUTING.md)
+[![Tests](https://img.shields.io/badge/tests-1532%20passing-2E7D32?style=flat-square)](CONTRIBUTING.md)
 
 <a href="https://preview.twinport.pages.dev/docs/getting-started/"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-ff80d9?style=for-the-badge" height="40"></a> <a href="https://preview.twinport.pages.dev/"><img alt="Docs" src="https://img.shields.io/badge/Docs-bb9cff?style=for-the-badge" height="40"></a> <a href="https://preview.twinport.pages.dev/docs/benchmark/"><img alt="Benchmark" src="https://img.shields.io/badge/Benchmark-16151c?style=for-the-badge" height="40"></a>
 
