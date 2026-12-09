@@ -62,24 +62,6 @@
    .docs-shell .docs-nav .docs-main .docs-toc .toc-mobile .prose .pager .site-footer
 */
 
-@font-face {
-  font-family: "Inter";
-  src: url("fonts/inter-latin-var.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014,
-    U+2018-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+20AC, U+2122, U+2190-2193, U+2212, U+2713, U+2715;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("fonts/jetbrains-mono-latin-var.woff2") format("woff2");
-  font-weight: 100 800;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* ---------- Tokens ---------- */
 
 :root {
@@ -113,8 +95,8 @@
   --shadow-glow: 0 2rem 4rem -2.5rem #7c4dff;
 
   /* type */
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
   --text-xs: 0.8125rem;   /* 13 px: chips, table heads */
   --text-sm: 0.875rem;    /* 14 px: code, TOC */
   --text-base: 1rem;      /* 16 px: body */
