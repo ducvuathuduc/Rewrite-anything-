@@ -1,0 +1,1895 @@
+{
+  "about": "Every number printed in benchmark-table.md, with the run ids of docs/evidence/bench/run-records.jsonl it is computed from (src/bench/table.ts).",
+  "iteration": 1,
+  "toolkitCommit": "40cca41decb64b9ca843af4ef99de2336182d505",
+  "numbers": {
+    "benchmark_both_total_iteration": {
+      "value": "1",
+      "metric": "iteration",
+      "arm": "both",
+      "pair": "All pairs",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_baseline_javascript-to-typescript_n": {
+      "value": "3",
+      "metric": "n",
+      "arm": "baseline",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a"
+      ]
+    },
+    "benchmark_baseline_javascript-to-typescript_parity-count": {
+      "value": "3",
+      "metric": "parity-count",
+      "arm": "baseline",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a"
+      ]
+    },
+    "benchmark_baseline_javascript-to-typescript_parity-n": {
+      "value": "3",
+      "metric": "parity-n",
+      "arm": "baseline",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a"
+      ]
+    },
+    "benchmark_baseline_javascript-to-typescript_parity-rate": {
+      "value": "1.00",
+      "metric": "parity-rate",
+      "arm": "baseline",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a"
+      ]
+    },
+    "benchmark_baseline_javascript-to-typescript_compile-count": {
+      "value": "3",
+      "metric": "compile-count",
+      "arm": "baseline",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a"
+      ]
+    },
+    "benchmark_baseline_javascript-to-typescript_compile-n": {
+      "value": "3",
+      "metric": "compile-n",
+      "arm": "baseline",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a"
+      ]
+    },
+    "benchmark_baseline_javascript-to-typescript_compile-rate": {
+      "value": "1.00",
+      "metric": "compile-rate",
+      "arm": "baseline",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a"
+      ]
+    },
+    "benchmark_baseline_javascript-to-typescript_tests-passed": {
+      "value": "0",
+      "metric": "tests-passed",
+      "arm": "baseline",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a"
+      ]
+    },
+    "benchmark_baseline_javascript-to-typescript_tests-total": {
+      "value": "0",
+      "metric": "tests-total",
+      "arm": "baseline",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a"
+      ]
+    },
+    "benchmark_baseline_javascript-to-typescript_escaped-divergences": {
+      "value": "0",
+      "metric": "escaped-divergences",
+      "arm": "baseline",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a"
+      ]
+    },
+    "benchmark_baseline_javascript-to-typescript_input-tokens": {
+      "value": "2986102",
+      "metric": "input-tokens",
+      "arm": "baseline",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a"
+      ]
+    },
+    "benchmark_baseline_javascript-to-typescript_output-tokens": {
+      "value": "19137",
+      "metric": "output-tokens",
+      "arm": "baseline",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a"
+      ]
+    },
+    "benchmark_baseline_javascript-to-typescript_cost-usd": {
+      "value": "0.7779",
+      "metric": "cost-usd",
+      "arm": "baseline",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a"
+      ]
+    },
+    "benchmark_baseline_javascript-to-typescript_wall-seconds": {
+      "value": "1331",
+      "metric": "wall-seconds",
+      "arm": "baseline",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a"
+      ]
+    },
+    "benchmark_toolkit_javascript-to-typescript_n": {
+      "value": "3",
+      "metric": "n",
+      "arm": "toolkit",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0"
+      ]
+    },
+    "benchmark_toolkit_javascript-to-typescript_parity-count": {
+      "value": "3",
+      "metric": "parity-count",
+      "arm": "toolkit",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0"
+      ]
+    },
+    "benchmark_toolkit_javascript-to-typescript_parity-n": {
+      "value": "3",
+      "metric": "parity-n",
+      "arm": "toolkit",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0"
+      ]
+    },
+    "benchmark_toolkit_javascript-to-typescript_parity-rate": {
+      "value": "1.00",
+      "metric": "parity-rate",
+      "arm": "toolkit",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0"
+      ]
+    },
+    "benchmark_toolkit_javascript-to-typescript_compile-count": {
+      "value": "3",
+      "metric": "compile-count",
+      "arm": "toolkit",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0"
+      ]
+    },
+    "benchmark_toolkit_javascript-to-typescript_compile-n": {
+      "value": "3",
+      "metric": "compile-n",
+      "arm": "toolkit",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0"
+      ]
+    },
+    "benchmark_toolkit_javascript-to-typescript_compile-rate": {
+      "value": "1.00",
+      "metric": "compile-rate",
+      "arm": "toolkit",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0"
+      ]
+    },
+    "benchmark_toolkit_javascript-to-typescript_tests-passed": {
+      "value": "0",
+      "metric": "tests-passed",
+      "arm": "toolkit",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0"
+      ]
+    },
+    "benchmark_toolkit_javascript-to-typescript_tests-total": {
+      "value": "0",
+      "metric": "tests-total",
+      "arm": "toolkit",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0"
+      ]
+    },
+    "benchmark_toolkit_javascript-to-typescript_divergences-caught": {
+      "value": "0",
+      "metric": "divergences-caught",
+      "arm": "toolkit",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0"
+      ]
+    },
+    "benchmark_toolkit_javascript-to-typescript_escaped-divergences": {
+      "value": "0",
+      "metric": "escaped-divergences",
+      "arm": "toolkit",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0"
+      ]
+    },
+    "benchmark_toolkit_javascript-to-typescript_input-tokens": {
+      "value": "10138139",
+      "metric": "input-tokens",
+      "arm": "toolkit",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0"
+      ]
+    },
+    "benchmark_toolkit_javascript-to-typescript_output-tokens": {
+      "value": "29513",
+      "metric": "output-tokens",
+      "arm": "toolkit",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0"
+      ]
+    },
+    "benchmark_toolkit_javascript-to-typescript_cost-usd": {
+      "value": "1.8248",
+      "metric": "cost-usd",
+      "arm": "toolkit",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0"
+      ]
+    },
+    "benchmark_toolkit_javascript-to-typescript_wall-seconds": {
+      "value": "1517",
+      "metric": "wall-seconds",
+      "arm": "toolkit",
+      "pair": "javascript->typescript",
+      "runIds": [
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0"
+      ]
+    },
+    "benchmark_baseline_python-to-go_n": {
+      "value": "3",
+      "metric": "n",
+      "arm": "baseline",
+      "pair": "python->go",
+      "runIds": [
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_python-to-go_parity-count": {
+      "value": "0",
+      "metric": "parity-count",
+      "arm": "baseline",
+      "pair": "python->go",
+      "runIds": [
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_python-to-go_parity-n": {
+      "value": "3",
+      "metric": "parity-n",
+      "arm": "baseline",
+      "pair": "python->go",
+      "runIds": [
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_python-to-go_parity-rate": {
+      "value": "0.00",
+      "metric": "parity-rate",
+      "arm": "baseline",
+      "pair": "python->go",
+      "runIds": [
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_python-to-go_compile-count": {
+      "value": "3",
+      "metric": "compile-count",
+      "arm": "baseline",
+      "pair": "python->go",
+      "runIds": [
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_python-to-go_compile-n": {
+      "value": "3",
+      "metric": "compile-n",
+      "arm": "baseline",
+      "pair": "python->go",
+      "runIds": [
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_python-to-go_compile-rate": {
+      "value": "1.00",
+      "metric": "compile-rate",
+      "arm": "baseline",
+      "pair": "python->go",
+      "runIds": [
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_python-to-go_tests-passed": {
+      "value": "0",
+      "metric": "tests-passed",
+      "arm": "baseline",
+      "pair": "python->go",
+      "runIds": [
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_python-to-go_tests-total": {
+      "value": "0",
+      "metric": "tests-total",
+      "arm": "baseline",
+      "pair": "python->go",
+      "runIds": [
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_python-to-go_escaped-divergences": {
+      "value": "772",
+      "metric": "escaped-divergences",
+      "arm": "baseline",
+      "pair": "python->go",
+      "runIds": [
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_python-to-go_input-tokens": {
+      "value": "3701620",
+      "metric": "input-tokens",
+      "arm": "baseline",
+      "pair": "python->go",
+      "runIds": [
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_python-to-go_output-tokens": {
+      "value": "21589",
+      "metric": "output-tokens",
+      "arm": "baseline",
+      "pair": "python->go",
+      "runIds": [
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_python-to-go_cost-usd": {
+      "value": "0.8625",
+      "metric": "cost-usd",
+      "arm": "baseline",
+      "pair": "python->go",
+      "runIds": [
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_python-to-go_wall-seconds": {
+      "value": "984",
+      "metric": "wall-seconds",
+      "arm": "baseline",
+      "pair": "python->go",
+      "runIds": [
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_toolkit_python-to-go_n": {
+      "value": "3",
+      "metric": "n",
+      "arm": "toolkit",
+      "pair": "python->go",
+      "runIds": [
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_python-to-go_parity-count": {
+      "value": "1",
+      "metric": "parity-count",
+      "arm": "toolkit",
+      "pair": "python->go",
+      "runIds": [
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_python-to-go_parity-n": {
+      "value": "3",
+      "metric": "parity-n",
+      "arm": "toolkit",
+      "pair": "python->go",
+      "runIds": [
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_python-to-go_parity-rate": {
+      "value": "0.33",
+      "metric": "parity-rate",
+      "arm": "toolkit",
+      "pair": "python->go",
+      "runIds": [
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_python-to-go_compile-count": {
+      "value": "3",
+      "metric": "compile-count",
+      "arm": "toolkit",
+      "pair": "python->go",
+      "runIds": [
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_python-to-go_compile-n": {
+      "value": "3",
+      "metric": "compile-n",
+      "arm": "toolkit",
+      "pair": "python->go",
+      "runIds": [
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_python-to-go_compile-rate": {
+      "value": "1.00",
+      "metric": "compile-rate",
+      "arm": "toolkit",
+      "pair": "python->go",
+      "runIds": [
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_python-to-go_tests-passed": {
+      "value": "0",
+      "metric": "tests-passed",
+      "arm": "toolkit",
+      "pair": "python->go",
+      "runIds": [
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_python-to-go_tests-total": {
+      "value": "0",
+      "metric": "tests-total",
+      "arm": "toolkit",
+      "pair": "python->go",
+      "runIds": [
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_python-to-go_divergences-caught": {
+      "value": "0",
+      "metric": "divergences-caught",
+      "arm": "toolkit",
+      "pair": "python->go",
+      "runIds": [
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_python-to-go_escaped-divergences": {
+      "value": "468",
+      "metric": "escaped-divergences",
+      "arm": "toolkit",
+      "pair": "python->go",
+      "runIds": [
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_python-to-go_input-tokens": {
+      "value": "12026557",
+      "metric": "input-tokens",
+      "arm": "toolkit",
+      "pair": "python->go",
+      "runIds": [
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_python-to-go_output-tokens": {
+      "value": "36020",
+      "metric": "output-tokens",
+      "arm": "toolkit",
+      "pair": "python->go",
+      "runIds": [
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_python-to-go_cost-usd": {
+      "value": "2.0187",
+      "metric": "cost-usd",
+      "arm": "toolkit",
+      "pair": "python->go",
+      "runIds": [
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_python-to-go_wall-seconds": {
+      "value": "2300",
+      "metric": "wall-seconds",
+      "arm": "toolkit",
+      "pair": "python->go",
+      "runIds": [
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_baseline_python-to-typescript_n": {
+      "value": "3",
+      "metric": "n",
+      "arm": "baseline",
+      "pair": "python->typescript",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c"
+      ]
+    },
+    "benchmark_baseline_python-to-typescript_parity-count": {
+      "value": "0",
+      "metric": "parity-count",
+      "arm": "baseline",
+      "pair": "python->typescript",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c"
+      ]
+    },
+    "benchmark_baseline_python-to-typescript_parity-n": {
+      "value": "3",
+      "metric": "parity-n",
+      "arm": "baseline",
+      "pair": "python->typescript",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c"
+      ]
+    },
+    "benchmark_baseline_python-to-typescript_parity-rate": {
+      "value": "0.00",
+      "metric": "parity-rate",
+      "arm": "baseline",
+      "pair": "python->typescript",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c"
+      ]
+    },
+    "benchmark_baseline_python-to-typescript_compile-count": {
+      "value": "3",
+      "metric": "compile-count",
+      "arm": "baseline",
+      "pair": "python->typescript",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c"
+      ]
+    },
+    "benchmark_baseline_python-to-typescript_compile-n": {
+      "value": "3",
+      "metric": "compile-n",
+      "arm": "baseline",
+      "pair": "python->typescript",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c"
+      ]
+    },
+    "benchmark_baseline_python-to-typescript_compile-rate": {
+      "value": "1.00",
+      "metric": "compile-rate",
+      "arm": "baseline",
+      "pair": "python->typescript",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c"
+      ]
+    },
+    "benchmark_baseline_python-to-typescript_tests-passed": {
+      "value": "0",
+      "metric": "tests-passed",
+      "arm": "baseline",
+      "pair": "python->typescript",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c"
+      ]
+    },
+    "benchmark_baseline_python-to-typescript_tests-total": {
+      "value": "0",
+      "metric": "tests-total",
+      "arm": "baseline",
+      "pair": "python->typescript",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c"
+      ]
+    },
+    "benchmark_baseline_python-to-typescript_escaped-divergences": {
+      "value": "144",
+      "metric": "escaped-divergences",
+      "arm": "baseline",
+      "pair": "python->typescript",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c"
+      ]
+    },
+    "benchmark_baseline_python-to-typescript_input-tokens": {
+      "value": "5815393",
+      "metric": "input-tokens",
+      "arm": "baseline",
+      "pair": "python->typescript",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c"
+      ]
+    },
+    "benchmark_baseline_python-to-typescript_output-tokens": {
+      "value": "28817",
+      "metric": "output-tokens",
+      "arm": "baseline",
+      "pair": "python->typescript",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c"
+      ]
+    },
+    "benchmark_baseline_python-to-typescript_cost-usd": {
+      "value": "1.1865",
+      "metric": "cost-usd",
+      "arm": "baseline",
+      "pair": "python->typescript",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c"
+      ]
+    },
+    "benchmark_baseline_python-to-typescript_wall-seconds": {
+      "value": "1689",
+      "metric": "wall-seconds",
+      "arm": "baseline",
+      "pair": "python->typescript",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c"
+      ]
+    },
+    "benchmark_toolkit_python-to-typescript_n": {
+      "value": "3",
+      "metric": "n",
+      "arm": "toolkit",
+      "pair": "python->typescript",
+      "runIds": [
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3"
+      ]
+    },
+    "benchmark_toolkit_python-to-typescript_parity-count": {
+      "value": "0",
+      "metric": "parity-count",
+      "arm": "toolkit",
+      "pair": "python->typescript",
+      "runIds": [
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3"
+      ]
+    },
+    "benchmark_toolkit_python-to-typescript_parity-n": {
+      "value": "3",
+      "metric": "parity-n",
+      "arm": "toolkit",
+      "pair": "python->typescript",
+      "runIds": [
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3"
+      ]
+    },
+    "benchmark_toolkit_python-to-typescript_parity-rate": {
+      "value": "0.00",
+      "metric": "parity-rate",
+      "arm": "toolkit",
+      "pair": "python->typescript",
+      "runIds": [
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3"
+      ]
+    },
+    "benchmark_toolkit_python-to-typescript_compile-count": {
+      "value": "3",
+      "metric": "compile-count",
+      "arm": "toolkit",
+      "pair": "python->typescript",
+      "runIds": [
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3"
+      ]
+    },
+    "benchmark_toolkit_python-to-typescript_compile-n": {
+      "value": "3",
+      "metric": "compile-n",
+      "arm": "toolkit",
+      "pair": "python->typescript",
+      "runIds": [
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3"
+      ]
+    },
+    "benchmark_toolkit_python-to-typescript_compile-rate": {
+      "value": "1.00",
+      "metric": "compile-rate",
+      "arm": "toolkit",
+      "pair": "python->typescript",
+      "runIds": [
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3"
+      ]
+    },
+    "benchmark_toolkit_python-to-typescript_tests-passed": {
+      "value": "0",
+      "metric": "tests-passed",
+      "arm": "toolkit",
+      "pair": "python->typescript",
+      "runIds": [
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3"
+      ]
+    },
+    "benchmark_toolkit_python-to-typescript_tests-total": {
+      "value": "0",
+      "metric": "tests-total",
+      "arm": "toolkit",
+      "pair": "python->typescript",
+      "runIds": [
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3"
+      ]
+    },
+    "benchmark_toolkit_python-to-typescript_divergences-caught": {
+      "value": "0",
+      "metric": "divergences-caught",
+      "arm": "toolkit",
+      "pair": "python->typescript",
+      "runIds": [
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3"
+      ]
+    },
+    "benchmark_toolkit_python-to-typescript_escaped-divergences": {
+      "value": "142",
+      "metric": "escaped-divergences",
+      "arm": "toolkit",
+      "pair": "python->typescript",
+      "runIds": [
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3"
+      ]
+    },
+    "benchmark_toolkit_python-to-typescript_input-tokens": {
+      "value": "11299149",
+      "metric": "input-tokens",
+      "arm": "toolkit",
+      "pair": "python->typescript",
+      "runIds": [
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3"
+      ]
+    },
+    "benchmark_toolkit_python-to-typescript_output-tokens": {
+      "value": "35540",
+      "metric": "output-tokens",
+      "arm": "toolkit",
+      "pair": "python->typescript",
+      "runIds": [
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3"
+      ]
+    },
+    "benchmark_toolkit_python-to-typescript_cost-usd": {
+      "value": "2.0307",
+      "metric": "cost-usd",
+      "arm": "toolkit",
+      "pair": "python->typescript",
+      "runIds": [
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3"
+      ]
+    },
+    "benchmark_toolkit_python-to-typescript_wall-seconds": {
+      "value": "1923",
+      "metric": "wall-seconds",
+      "arm": "toolkit",
+      "pair": "python->typescript",
+      "runIds": [
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3"
+      ]
+    },
+    "benchmark_baseline_typescript-to-go_n": {
+      "value": "3",
+      "metric": "n",
+      "arm": "baseline",
+      "pair": "typescript->go",
+      "runIds": [
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030"
+      ]
+    },
+    "benchmark_baseline_typescript-to-go_parity-count": {
+      "value": "1",
+      "metric": "parity-count",
+      "arm": "baseline",
+      "pair": "typescript->go",
+      "runIds": [
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030"
+      ]
+    },
+    "benchmark_baseline_typescript-to-go_parity-n": {
+      "value": "3",
+      "metric": "parity-n",
+      "arm": "baseline",
+      "pair": "typescript->go",
+      "runIds": [
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030"
+      ]
+    },
+    "benchmark_baseline_typescript-to-go_parity-rate": {
+      "value": "0.33",
+      "metric": "parity-rate",
+      "arm": "baseline",
+      "pair": "typescript->go",
+      "runIds": [
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030"
+      ]
+    },
+    "benchmark_baseline_typescript-to-go_compile-count": {
+      "value": "3",
+      "metric": "compile-count",
+      "arm": "baseline",
+      "pair": "typescript->go",
+      "runIds": [
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030"
+      ]
+    },
+    "benchmark_baseline_typescript-to-go_compile-n": {
+      "value": "3",
+      "metric": "compile-n",
+      "arm": "baseline",
+      "pair": "typescript->go",
+      "runIds": [
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030"
+      ]
+    },
+    "benchmark_baseline_typescript-to-go_compile-rate": {
+      "value": "1.00",
+      "metric": "compile-rate",
+      "arm": "baseline",
+      "pair": "typescript->go",
+      "runIds": [
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030"
+      ]
+    },
+    "benchmark_baseline_typescript-to-go_tests-passed": {
+      "value": "0",
+      "metric": "tests-passed",
+      "arm": "baseline",
+      "pair": "typescript->go",
+      "runIds": [
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030"
+      ]
+    },
+    "benchmark_baseline_typescript-to-go_tests-total": {
+      "value": "0",
+      "metric": "tests-total",
+      "arm": "baseline",
+      "pair": "typescript->go",
+      "runIds": [
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030"
+      ]
+    },
+    "benchmark_baseline_typescript-to-go_escaped-divergences": {
+      "value": "275",
+      "metric": "escaped-divergences",
+      "arm": "baseline",
+      "pair": "typescript->go",
+      "runIds": [
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030"
+      ]
+    },
+    "benchmark_baseline_typescript-to-go_input-tokens": {
+      "value": "6006159",
+      "metric": "input-tokens",
+      "arm": "baseline",
+      "pair": "typescript->go",
+      "runIds": [
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030"
+      ]
+    },
+    "benchmark_baseline_typescript-to-go_output-tokens": {
+      "value": "60574",
+      "metric": "output-tokens",
+      "arm": "baseline",
+      "pair": "typescript->go",
+      "runIds": [
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030"
+      ]
+    },
+    "benchmark_baseline_typescript-to-go_cost-usd": {
+      "value": "1.6595",
+      "metric": "cost-usd",
+      "arm": "baseline",
+      "pair": "typescript->go",
+      "runIds": [
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030"
+      ]
+    },
+    "benchmark_baseline_typescript-to-go_wall-seconds": {
+      "value": "1840",
+      "metric": "wall-seconds",
+      "arm": "baseline",
+      "pair": "typescript->go",
+      "runIds": [
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030"
+      ]
+    },
+    "benchmark_toolkit_typescript-to-go_n": {
+      "value": "3",
+      "metric": "n",
+      "arm": "toolkit",
+      "pair": "typescript->go",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a"
+      ]
+    },
+    "benchmark_toolkit_typescript-to-go_parity-count": {
+      "value": "3",
+      "metric": "parity-count",
+      "arm": "toolkit",
+      "pair": "typescript->go",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a"
+      ]
+    },
+    "benchmark_toolkit_typescript-to-go_parity-n": {
+      "value": "3",
+      "metric": "parity-n",
+      "arm": "toolkit",
+      "pair": "typescript->go",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a"
+      ]
+    },
+    "benchmark_toolkit_typescript-to-go_parity-rate": {
+      "value": "1.00",
+      "metric": "parity-rate",
+      "arm": "toolkit",
+      "pair": "typescript->go",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a"
+      ]
+    },
+    "benchmark_toolkit_typescript-to-go_compile-count": {
+      "value": "3",
+      "metric": "compile-count",
+      "arm": "toolkit",
+      "pair": "typescript->go",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a"
+      ]
+    },
+    "benchmark_toolkit_typescript-to-go_compile-n": {
+      "value": "3",
+      "metric": "compile-n",
+      "arm": "toolkit",
+      "pair": "typescript->go",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a"
+      ]
+    },
+    "benchmark_toolkit_typescript-to-go_compile-rate": {
+      "value": "1.00",
+      "metric": "compile-rate",
+      "arm": "toolkit",
+      "pair": "typescript->go",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a"
+      ]
+    },
+    "benchmark_toolkit_typescript-to-go_tests-passed": {
+      "value": "0",
+      "metric": "tests-passed",
+      "arm": "toolkit",
+      "pair": "typescript->go",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a"
+      ]
+    },
+    "benchmark_toolkit_typescript-to-go_tests-total": {
+      "value": "0",
+      "metric": "tests-total",
+      "arm": "toolkit",
+      "pair": "typescript->go",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a"
+      ]
+    },
+    "benchmark_toolkit_typescript-to-go_divergences-caught": {
+      "value": "0",
+      "metric": "divergences-caught",
+      "arm": "toolkit",
+      "pair": "typescript->go",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a"
+      ]
+    },
+    "benchmark_toolkit_typescript-to-go_escaped-divergences": {
+      "value": "0",
+      "metric": "escaped-divergences",
+      "arm": "toolkit",
+      "pair": "typescript->go",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a"
+      ]
+    },
+    "benchmark_toolkit_typescript-to-go_input-tokens": {
+      "value": "10189464",
+      "metric": "input-tokens",
+      "arm": "toolkit",
+      "pair": "typescript->go",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a"
+      ]
+    },
+    "benchmark_toolkit_typescript-to-go_output-tokens": {
+      "value": "69103",
+      "metric": "output-tokens",
+      "arm": "toolkit",
+      "pair": "typescript->go",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a"
+      ]
+    },
+    "benchmark_toolkit_typescript-to-go_cost-usd": {
+      "value": "2.1770",
+      "metric": "cost-usd",
+      "arm": "toolkit",
+      "pair": "typescript->go",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a"
+      ]
+    },
+    "benchmark_toolkit_typescript-to-go_wall-seconds": {
+      "value": "2122",
+      "metric": "wall-seconds",
+      "arm": "toolkit",
+      "pair": "typescript->go",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a"
+      ]
+    },
+    "benchmark_baseline_total_n": {
+      "value": "12",
+      "metric": "n",
+      "arm": "baseline",
+      "pair": "All pairs",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_total_parity-count": {
+      "value": "4",
+      "metric": "parity-count",
+      "arm": "baseline",
+      "pair": "All pairs",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_total_parity-n": {
+      "value": "12",
+      "metric": "parity-n",
+      "arm": "baseline",
+      "pair": "All pairs",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_total_parity-rate": {
+      "value": "0.33",
+      "metric": "parity-rate",
+      "arm": "baseline",
+      "pair": "All pairs",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_total_compile-count": {
+      "value": "12",
+      "metric": "compile-count",
+      "arm": "baseline",
+      "pair": "All pairs",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_total_compile-n": {
+      "value": "12",
+      "metric": "compile-n",
+      "arm": "baseline",
+      "pair": "All pairs",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_total_compile-rate": {
+      "value": "1.00",
+      "metric": "compile-rate",
+      "arm": "baseline",
+      "pair": "All pairs",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_total_tests-passed": {
+      "value": "0",
+      "metric": "tests-passed",
+      "arm": "baseline",
+      "pair": "All pairs",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_total_tests-total": {
+      "value": "0",
+      "metric": "tests-total",
+      "arm": "baseline",
+      "pair": "All pairs",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_total_escaped-divergences": {
+      "value": "1191",
+      "metric": "escaped-divergences",
+      "arm": "baseline",
+      "pair": "All pairs",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_total_input-tokens": {
+      "value": "18509274",
+      "metric": "input-tokens",
+      "arm": "baseline",
+      "pair": "All pairs",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_total_output-tokens": {
+      "value": "130117",
+      "metric": "output-tokens",
+      "arm": "baseline",
+      "pair": "All pairs",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_total_cost-usd": {
+      "value": "4.4865",
+      "metric": "cost-usd",
+      "arm": "baseline",
+      "pair": "All pairs",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_baseline_total_wall-seconds": {
+      "value": "5844",
+      "metric": "wall-seconds",
+      "arm": "baseline",
+      "pair": "All pairs",
+      "runIds": [
+        "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+        "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+        "52b62cc8-69df-429f-9f11-3433d255ffa3",
+        "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+        "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+        "9fd620bc-c356-4e60-b508-34c4c6d6c76c",
+        "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+        "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+        "c3306f7f-6d8e-456a-8f33-4b3954265030",
+        "c358c6fa-09bc-4c6b-9ced-030aff4f544a",
+        "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+        "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0"
+      ]
+    },
+    "benchmark_toolkit_total_n": {
+      "value": "12",
+      "metric": "n",
+      "arm": "toolkit",
+      "pair": "All pairs",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_total_parity-count": {
+      "value": "7",
+      "metric": "parity-count",
+      "arm": "toolkit",
+      "pair": "All pairs",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_total_parity-n": {
+      "value": "12",
+      "metric": "parity-n",
+      "arm": "toolkit",
+      "pair": "All pairs",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_total_parity-rate": {
+      "value": "0.58",
+      "metric": "parity-rate",
+      "arm": "toolkit",
+      "pair": "All pairs",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_total_compile-count": {
+      "value": "12",
+      "metric": "compile-count",
+      "arm": "toolkit",
+      "pair": "All pairs",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_total_compile-n": {
+      "value": "12",
+      "metric": "compile-n",
+      "arm": "toolkit",
+      "pair": "All pairs",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_total_compile-rate": {
+      "value": "1.00",
+      "metric": "compile-rate",
+      "arm": "toolkit",
+      "pair": "All pairs",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_total_tests-passed": {
+      "value": "0",
+      "metric": "tests-passed",
+      "arm": "toolkit",
+      "pair": "All pairs",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_total_tests-total": {
+      "value": "0",
+      "metric": "tests-total",
+      "arm": "toolkit",
+      "pair": "All pairs",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_total_divergences-caught": {
+      "value": "0",
+      "metric": "divergences-caught",
+      "arm": "toolkit",
+      "pair": "All pairs",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_total_escaped-divergences": {
+      "value": "610",
+      "metric": "escaped-divergences",
+      "arm": "toolkit",
+      "pair": "All pairs",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_total_input-tokens": {
+      "value": "43653309",
+      "metric": "input-tokens",
+      "arm": "toolkit",
+      "pair": "All pairs",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_total_output-tokens": {
+      "value": "170176",
+      "metric": "output-tokens",
+      "arm": "toolkit",
+      "pair": "All pairs",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_total_cost-usd": {
+      "value": "8.0512",
+      "metric": "cost-usd",
+      "arm": "toolkit",
+      "pair": "All pairs",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    },
+    "benchmark_toolkit_total_wall-seconds": {
+      "value": "7862",
+      "metric": "wall-seconds",
+      "arm": "toolkit",
+      "pair": "All pairs",
+      "runIds": [
+        "1c002033-cb8d-496d-a8c1-b31a792c2572",
+        "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+        "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+        "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+        "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+        "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+        "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+        "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+        "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+        "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+        "e1858ec9-e8a3-46f2-9149-730991c92972",
+        "f3d0097f-3fbd-4477-83ef-9160f81818e1"
+      ]
+    }
+  }
+}

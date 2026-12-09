@@ -11,7 +11,7 @@
   <a href="https://twinport-preview.twinport.pages.dev/"><img alt="Project page" src="https://img.shields.io/badge/project_page-Twinport-ff80d9?style=flat"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-bb9cff?style=flat"></a>
   <a href="https://nodejs.org/"><img alt="Node 20+" src="https://img.shields.io/badge/node-%3E%3D20-339933?style=flat&logo=nodedotjs&logoColor=white"></a>
-  <a href="#development"><img alt="Tests: 1531 passing" src="https://img.shields.io/badge/tests-1531%20passing-2E7D32?style=flat"></a>
+  <a href="#development"><img alt="Tests: 1532 passing" src="https://img.shields.io/badge/tests-1532%20passing-2E7D32?style=flat"></a>
 </p>
 
 # Twinport
@@ -29,8 +29,8 @@ Twinport records what a function returns, throws and prints, has an LLM port it,
 > Alpha. Twinport runs the source program, `go build`, `go test` and the other pair toolchains with your user permissions. Every write goes to a sandbox directory and needs `--approve`. No result in this file comes from the mock LLM.
 
 <p align="center">
-  <img src="docs/assets/readme-header-results.png" width="900" alt="Left panel: live LLM ports with StepFun step-5 and zero hand edits that reached verdict parity, 13 of 14 units: TypeScript to Go 4 of 4, Python to Go 3 of 3, JavaScript to TypeScript 3 of 3, Python to TypeScript 3 of 4 with 1 failed. Right panel: a Go port of date-fns isValid passed 5 of 5 of its own go tests, then the Twinport parity gate replayed 118 cases, found 10 divergences and blocked it."><br>
-  <sub>Source: <a href="docs/evidence/pairs/verdict-counts.json">pairs/verdict-counts.json</a> and <a href="docs/evidence/pairs/ts-go/isValid/legacy-port-caught/README.md">legacy-port-caught</a>, drawn by <code>scripts/readme-figures.ts</code>.</sub>
+  <img src="docs/assets/readme-header-results.png" width="900" alt="Left panel: live LLM ports with StepFun step-5 and zero hand edits that reached verdict parity, 13 of 14 units: TypeScript to Go 4 of 4, Python to Go 3 of 3, JavaScript to TypeScript 3 of 3, Python to TypeScript 3 of 4 with 1 failed. Right panel: a Go port of date-fns isValid passed 5 of 5 of its own go tests, then the Twinport parity gate replayed 118 cases, found 10 divergences and blocked it. Bottom panel: benchmark Iteration 1 on 12 held-out tasks with one run per task in each arm; Codex with Twinport reached parity on 7 of 12 runs and Codex alone on 4 of 12; the final ports still got 610 held-out cases wrong with Twinport and 1191 without."><br>
+  <sub>Source: <a href="docs/evidence/pairs/verdict-counts.json">pairs/verdict-counts.json</a>, <a href="docs/evidence/pairs/ts-go/isValid/legacy-port-caught/README.md">legacy-port-caught</a> and <a href="docs/evidence/bench/benchmark-table.md">benchmark-table.md</a>, drawn by <code>scripts/readme-figures.ts</code>.</sub>
 </p>
 
 ## News
@@ -238,7 +238,12 @@ The legacy agent's Go port of `isValid` built and passed 5<!--@gif-run-mxendsfx-
 
 ### Benchmark
 
-A scored two-arm run on the held-out split of [bench/task-set.json](bench/task-set.json) is in progress: a coding agent alone against the same agent with Twinport. Results will be published in [docs/evidence/bench/](docs/evidence/bench/README.md). This file prints no benchmark number until then.
+Codex 0.172.0 ran each of the 12<!--@benchmark.toolkit.total.n--> held-out tasks of [bench/task-set.json](bench/task-set.json) twice, once alone and once with Twinport installed. Both arms used gpt-6.2-sol at high reasoning effort with the same prompt and time limit. The scorer then built each final port and replayed held-out cases that neither run saw. Each task got one run per arm, so N is 12<!--@benchmark.toolkit.total.n--> runs per arm. Every final port built in both arms (12<!--@benchmark.toolkit.total.compile-count-->/12<!--@benchmark.toolkit.total.compile-n--> and 12<!--@benchmark.baseline.total.compile-count-->/12<!--@benchmark.baseline.total.compile-n-->). The table below gives the totals of both arms; with one run per task, every per-task difference is a single observation. The runs belong to Iteration 1<!--@benchmark.both.total.iteration--> at Twinport commit `40cca41` and were scored with `twinport-scorer/2`; later Twinport changes are not measured. [benchmark-table.md](docs/evidence/bench/benchmark-table.md) has every metric of both arms with its caption, and [docs/evidence/bench/](docs/evidence/bench/README.md) has the run records, redacted transcripts and held-out traces.
+
+| Metric | Codex with Twinport | Codex alone |
+|---|---|---|
+| Runs at parity | 7<!--@benchmark.toolkit.total.parity-count-->/12<!--@benchmark.toolkit.total.parity-n--> (0.58<!--@benchmark.toolkit.total.parity-rate-->) | 4<!--@benchmark.baseline.total.parity-count-->/12<!--@benchmark.baseline.total.parity-n--> (0.33<!--@benchmark.baseline.total.parity-rate-->) |
+| Held-out cases the final port still gets wrong (lower is better) | 610<!--@benchmark.toolkit.total.escaped-divergences--> | 1191<!--@benchmark.baseline.total.escaped-divergences--> |
 
 ### TypeScript to Go
 
@@ -293,7 +298,8 @@ Demo run `run-mxelt85a-03dabe`, live LLM (StepFun step-5), without-SIE context, 
 
 ### Where the numbers stop
 
-- **No benchmark number yet.** The scored two-arm run has not finished, so no metric of either arm is published.
+- **Twinport makes a benchmark run more expensive.** Over 12<!--@benchmark.toolkit.total.n--> runs per arm, Codex with Twinport used 43,653,309<!--@benchmark.toolkit.total.input-tokens--> input tokens against 18,509,274<!--@benchmark.baseline.total.input-tokens--> and 170,176<!--@benchmark.toolkit.total.output-tokens--> output tokens against 130,117<!--@benchmark.baseline.total.output-tokens-->. Its estimated cost was $8.0512<!--@benchmark.toolkit.total.cost-usd--> against $4.4865<!--@benchmark.baseline.total.cost-usd-->, and its wall time 7862<!--@benchmark.toolkit.total.wall-seconds--> s against 5844<!--@benchmark.baseline.total.wall-seconds--> s.
+- **The benchmark is small.** It has one run per task per arm. No task has a ported source-test suite, so the tests column is 0<!--@benchmark.toolkit.total.tests-passed-->/0<!--@benchmark.toolkit.total.tests-total-->. The toolkit arm's Divergences caught is 0<!--@benchmark.toolkit.total.divergences-caught-->. The provider returned no model name or cost, so cost is estimated from tokens. Scorer version 1 could not call a Go port with a variadic options parameter, so every run of both arms was scored again with version 2 from its kept final port; no agent run was repeated.
 - **One unit failed.** Python to TypeScript `ordinal` has an `int` parameter whose Edge_Set values fall outside the TypeScript `number` range, so it cannot reach parity on that pair ([run](docs/evidence/pairs/py-ts/ordinal/README.md)).
 - **Python ports ran without SIE.** SIE extract returned HTTP 500 on `inflection/__init__.py`, so every Python run used "no SIE" ([pair index](docs/evidence/pairs/README.md)).
 - **The SIE classifier does not separate difficulty on this code.** The classify job over all 248<!--@demo-run-mxelt85a-03dabe-classify-entries--> date-fns functions labelled every function but one "medium" ([results.jsonl](sie-jobs/classify-253/results.jsonl)). Case 3 therefore comes from a labelled heuristic.
@@ -310,8 +316,7 @@ Demo run `run-mxelt85a-03dabe`, live LLM (StepFun step-5), without-SIE context, 
 - **Planned** Drift detection after release would identify new differences between the source and deployed port.
 - **Planned** I/O and database side-effect recording would compare external writes made by the port.
 - **P1 attempted** Public-benchmark runs on RepoTransBench did not start because P0 verification was incomplete at the benchmark deadline.
-- **Planned** Requirement 12, Python to C#, remains deferred until P0 verification.
-- **Planned** Requirement 12, Python to Rust, remains deferred pending P0 verification and approval to install rustup.
+- **Planned** Requirement 12, Python to C# and Python to Rust, remains deferred until P0 verification; Rust also needs approval to install rustup.
 - **Planned** Requirement 34, batch whole-module migration would check units in dependency order.
 - **Planned** Requirement 35, a read-only local dashboard would show run verdicts and divergences.
 - **Planned** Requirement 36, argument mutation capture would compare the post-call state of mutable inputs.
@@ -376,7 +381,7 @@ npm run build:scripts
 npm run checks           # typecheck, tests, secret scan, README check, evidence check, catalog check
 ```
 
-The suite has 1531 passing tests. Twinport has 37<!--@homepage-catalog-skills--> Skills and 6<!--@homepage-catalog-subagents--> Subagents in its generated Catalog. The parity engine, language adapters, MCP server and legacy CLI live under `src/`. The Catalog, evidence and README tooling live under `scripts/`; `node dist-scripts/scripts/readme-figures.js` redraws the two README figures from evidence. The rules for a change, including the honesty rules for published numbers, are in [CONTRIBUTING.md](CONTRIBUTING.md).
+The suite has 1532 passing tests. Twinport has 37<!--@homepage-catalog-skills--> Skills and 6<!--@homepage-catalog-subagents--> Subagents in its generated Catalog. The parity engine, language adapters, MCP server and legacy CLI live under `src/`. The Catalog, evidence and README tooling live under `scripts/`; `node dist-scripts/scripts/readme-figures.js` redraws the two README figures from evidence. The rules for a change, including the honesty rules for published numbers, are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Infer-a-thon
 

@@ -1,88 +1,154 @@
 {
-  "commit": "e45e65fe627d91187410c6be0566701f85f1d456",
-  "branch": "tw/site2",
-  "environment": "preview",
-  "pagesBranch": "preview",
-  "project": "twinport",
-  "command": "npx wrangler pages deploy site --project-name twinport --branch preview",
-  "wranglerUrl": "https://0aac23dd.twinport.pages.dev",
-  "alias": "https://preview.twinport.pages.dev",
-  "headersBaseline": "9860492",
-  "responses": [
-    {
-      "url": "https://0aac23dd.twinport.pages.dev/",
-      "status": 200,
-      "location": null,
-      "checkedAt": "2026-12-09T10:59:52Z",
-      "attempts": 1,
-      "headersMatchBaseline": true,
-      "title": "Twinport · Ports with proof",
-      "headers": {
-        "Content-Security-Policy": "default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
-        "X-Content-Type-Options": "nosniff",
-        "Referrer-Policy": "no-referrer",
-        "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
-      }
-    },
-    {
-      "url": "https://0aac23dd.twinport.pages.dev/docs/getting-started/",
-      "status": 200,
-      "location": null,
-      "checkedAt": "2026-12-09T10:59:52Z",
-      "attempts": 1,
-      "headersMatchBaseline": true,
-      "title": "Getting started · Twinport docs",
-      "headers": {
-        "Content-Security-Policy": "default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
-        "X-Content-Type-Options": "nosniff",
-        "Referrer-Policy": "no-referrer",
-        "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
-      }
-    },
-    {
-      "url": "https://0aac23dd.twinport.pages.dev/docs/benchmark/",
-      "status": 200,
-      "location": null,
-      "checkedAt": "2026-12-09T10:59:53Z",
-      "attempts": 1,
-      "headersMatchBaseline": true,
-      "title": "Benchmark · Twinport docs",
-      "headers": {
-        "Content-Security-Policy": "default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
-        "X-Content-Type-Options": "nosniff",
-        "Referrer-Policy": "no-referrer",
-        "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
-      }
-    },
-    {
-      "url": "https://preview.twinport.pages.dev/",
-      "status": 200,
-      "location": null,
-      "checkedAt": "2026-12-09T10:59:54Z",
-      "attempts": 1,
-      "headersMatchBaseline": true,
-      "title": "Twinport · Ports with proof",
-      "headers": {
-        "Content-Security-Policy": "default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
-        "X-Content-Type-Options": "nosniff",
-        "Referrer-Policy": "no-referrer",
-        "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
-      }
-    },
-    {
-      "url": "https://verifiable-migration-agent.pages.dev/",
-      "status": 200,
-      "location": null,
-      "checkedAt": "2026-12-09T10:59:54Z",
-      "attempts": 1,
-      "headersMatchBaseline": true,
-      "title": "Verifiable Migration Agent: port date-fns to Go and prove each port",
-      "headers": {
-        "Content-Security-Policy": "default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
-        "X-Content-Type-Options": "nosniff",
-        "Referrer-Policy": "no-referrer",
-        "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
-      }
-    }
-  ]
+    "commit":  "177a33c6578e7b335f83fccfc41e025d1b1e1a8c",
+    "branch":  "tw/publish",
+    "environment":  "preview",
+    "pagesBranch":  "preview",
+    "project":  "twinport",
+    "command":  "npx wrangler pages deploy site --project-name twinport --branch preview --commit-dirty=true",
+    "wranglerUrl":  "https://b57a6d44.twinport.pages.dev",
+    "alias":  "https://preview.twinport.pages.dev",
+    "deployedAt":  "2026-12-09T15:11Z",
+    "viewportCheck":  "390x844: Homepage #benchmark and /docs/benchmark/ have scrollWidth 390 (no horizontal overflow)",
+    "responses":  [
+                      {
+                          "url":  "https://b57a6d44.twinport.pages.dev/",
+                          "status":  200,
+                          "checkedAt":  "2026-12-09T15:12:36Z",
+                          "title":  "Twinport · Ports with proof",
+                          "headers":  {
+                                          "Content-Security-Policy":  "default-src \u0027self\u0027; img-src \u0027self\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027; script-src \u0027self\u0027; connect-src \u0027none\u0027; font-src \u0027none\u0027; object-src \u0027none\u0027; base-uri \u0027none\u0027; form-action \u0027none\u0027; frame-ancestors \u0027none\u0027",
+                                          "X-Content-Type-Options":  "nosniff",
+                                          "Referrer-Policy":  "no-referrer",
+                                          "Permissions-Policy":  "camera=(), microphone=(), geolocation=()"
+                                      },
+                          "showsBenchmark":  true
+                      },
+                      {
+                          "url":  "https://b57a6d44.twinport.pages.dev/docs/benchmark/",
+                          "status":  200,
+                          "checkedAt":  "2026-12-09T15:12:37Z",
+                          "title":  "Benchmark · Twinport docs",
+                          "headers":  {
+                                          "Content-Security-Policy":  "default-src \u0027self\u0027; img-src \u0027self\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027; script-src \u0027self\u0027; connect-src \u0027none\u0027; font-src \u0027none\u0027; object-src \u0027none\u0027; base-uri \u0027none\u0027; form-action \u0027none\u0027; frame-ancestors \u0027none\u0027",
+                                          "X-Content-Type-Options":  "nosniff",
+                                          "Referrer-Policy":  "no-referrer",
+                                          "Permissions-Policy":  "camera=(), microphone=(), geolocation=()"
+                                      },
+                          "showsBenchmark":  true
+                      },
+                      {
+                          "url":  "https://preview.twinport.pages.dev/",
+                          "status":  200,
+                          "checkedAt":  "2026-12-09T15:12:39Z",
+                          "title":  "Twinport · Ports with proof",
+                          "headers":  {
+                                          "Content-Security-Policy":  "default-src \u0027self\u0027; img-src \u0027self\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027; script-src \u0027self\u0027; connect-src \u0027none\u0027; font-src \u0027none\u0027; object-src \u0027none\u0027; base-uri \u0027none\u0027; form-action \u0027none\u0027; frame-ancestors \u0027none\u0027",
+                                          "X-Content-Type-Options":  "nosniff",
+                                          "Referrer-Policy":  "no-referrer",
+                                          "Permissions-Policy":  "camera=(), microphone=(), geolocation=()"
+                                      },
+                          "showsBenchmark":  true
+                      },
+                      {
+                          "url":  "https://preview.twinport.pages.dev/docs/benchmark/",
+                          "status":  200,
+                          "checkedAt":  "2026-12-09T15:12:39Z",
+                          "title":  "Benchmark · Twinport docs",
+                          "headers":  {
+                                          "Content-Security-Policy":  "default-src \u0027self\u0027; img-src \u0027self\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027; script-src \u0027self\u0027; connect-src \u0027none\u0027; font-src \u0027none\u0027; object-src \u0027none\u0027; base-uri \u0027none\u0027; form-action \u0027none\u0027; frame-ancestors \u0027none\u0027",
+                                          "X-Content-Type-Options":  "nosniff",
+                                          "Referrer-Policy":  "no-referrer",
+                                          "Permissions-Policy":  "camera=(), microphone=(), geolocation=()"
+                                      },
+                          "showsBenchmark":  true
+                      }
+                  ],
+    "previous":  {
+                     "commit":  "177a33c6578e7b335f83fccfc41e025d1b1e1a8c",
+                     "branch":  "tw/site2",
+                     "environment":  "preview",
+                     "pagesBranch":  "preview",
+                     "project":  "twinport",
+                     "command":  "npx wrangler pages deploy site --project-name twinport --branch preview",
+                     "wranglerUrl":  "https://0aac23dd.twinport.pages.dev",
+                     "alias":  "https://preview.twinport.pages.dev",
+                     "headersBaseline":  "9860492",
+                     "responses":  [
+                                       {
+                                           "url":  "https://0aac23dd.twinport.pages.dev/",
+                                           "status":  200,
+                                           "location":  null,
+                                           "checkedAt":  "2026-12-09T10:59:52Z",
+                                           "attempts":  1,
+                                           "headersMatchBaseline":  true,
+                                           "title":  "Twinport Â· Ports with proof",
+                                           "headers":  {
+                                                           "Content-Security-Policy":  "default-src \u0027self\u0027; img-src \u0027self\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027; script-src \u0027self\u0027; connect-src \u0027none\u0027; font-src \u0027none\u0027; object-src \u0027none\u0027; base-uri \u0027none\u0027; form-action \u0027none\u0027; frame-ancestors \u0027none\u0027",
+                                                           "X-Content-Type-Options":  "nosniff",
+                                                           "Referrer-Policy":  "no-referrer",
+                                                           "Permissions-Policy":  "camera=(), microphone=(), geolocation=()"
+                                                       }
+                                       },
+                                       {
+                                           "url":  "https://0aac23dd.twinport.pages.dev/docs/getting-started/",
+                                           "status":  200,
+                                           "location":  null,
+                                           "checkedAt":  "2026-12-09T10:59:52Z",
+                                           "attempts":  1,
+                                           "headersMatchBaseline":  true,
+                                           "title":  "Getting started Â· Twinport docs",
+                                           "headers":  {
+                                                           "Content-Security-Policy":  "default-src \u0027self\u0027; img-src \u0027self\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027; script-src \u0027self\u0027; connect-src \u0027none\u0027; font-src \u0027none\u0027; object-src \u0027none\u0027; base-uri \u0027none\u0027; form-action \u0027none\u0027; frame-ancestors \u0027none\u0027",
+                                                           "X-Content-Type-Options":  "nosniff",
+                                                           "Referrer-Policy":  "no-referrer",
+                                                           "Permissions-Policy":  "camera=(), microphone=(), geolocation=()"
+                                                       }
+                                       },
+                                       {
+                                           "url":  "https://0aac23dd.twinport.pages.dev/docs/benchmark/",
+                                           "status":  200,
+                                           "location":  null,
+                                           "checkedAt":  "2026-12-09T10:59:53Z",
+                                           "attempts":  1,
+                                           "headersMatchBaseline":  true,
+                                           "title":  "Benchmark Â· Twinport docs",
+                                           "headers":  {
+                                                           "Content-Security-Policy":  "default-src \u0027self\u0027; img-src \u0027self\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027; script-src \u0027self\u0027; connect-src \u0027none\u0027; font-src \u0027none\u0027; object-src \u0027none\u0027; base-uri \u0027none\u0027; form-action \u0027none\u0027; frame-ancestors \u0027none\u0027",
+                                                           "X-Content-Type-Options":  "nosniff",
+                                                           "Referrer-Policy":  "no-referrer",
+                                                           "Permissions-Policy":  "camera=(), microphone=(), geolocation=()"
+                                                       }
+                                       },
+                                       {
+                                           "url":  "https://preview.twinport.pages.dev/",
+                                           "status":  200,
+                                           "location":  null,
+                                           "checkedAt":  "2026-12-09T10:59:54Z",
+                                           "attempts":  1,
+                                           "headersMatchBaseline":  true,
+                                           "title":  "Twinport Â· Ports with proof",
+                                           "headers":  {
+                                                           "Content-Security-Policy":  "default-src \u0027self\u0027; img-src \u0027self\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027; script-src \u0027self\u0027; connect-src \u0027none\u0027; font-src \u0027none\u0027; object-src \u0027none\u0027; base-uri \u0027none\u0027; form-action \u0027none\u0027; frame-ancestors \u0027none\u0027",
+                                                           "X-Content-Type-Options":  "nosniff",
+                                                           "Referrer-Policy":  "no-referrer",
+                                                           "Permissions-Policy":  "camera=(), microphone=(), geolocation=()"
+                                                       }
+                                       },
+                                       {
+                                           "url":  "https://verifiable-migration-agent.pages.dev/",
+                                           "status":  200,
+                                           "location":  null,
+                                           "checkedAt":  "2026-12-09T10:59:54Z",
+                                           "attempts":  1,
+                                           "headersMatchBaseline":  true,
+                                           "title":  "Verifiable Migration Agent: port date-fns to Go and prove each port",
+                                           "headers":  {
+                                                           "Content-Security-Policy":  "default-src \u0027self\u0027; img-src \u0027self\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027; script-src \u0027self\u0027; connect-src \u0027none\u0027; font-src \u0027none\u0027; object-src \u0027none\u0027; base-uri \u0027none\u0027; form-action \u0027none\u0027; frame-ancestors \u0027none\u0027",
+                                                           "X-Content-Type-Options":  "nosniff",
+                                                           "Referrer-Policy":  "no-referrer",
+                                                           "Permissions-Policy":  "camera=(), microphone=(), geolocation=()"
+                                                       }
+                                       }
+                                   ]
+                 }
 }

@@ -1,24 +1,59 @@
 ---
 title: Benchmark
-summary: Read the benchmark status and see how a scored comparison will be reproduced.
+summary: Codex alone against Codex with Twinport on 12 held-out tasks, with every metric of both arms.
 ---
 
 # Benchmark
 
-No scored benchmark run exists yet.
+The benchmark runs the same coding agent twice on each task: once alone (the baseline arm) and once with Twinport installed (the toolkit arm). Both arms get the same task prompt, snapshot, model, reasoning effort and time limit. After the agent exits, the scorer builds its final port and replays held-out cases that the agent never saw.
+
+## Results
+
+Iteration 1<!--@benchmark.both.total.iteration--> ran the held-out split of the committed [task set](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/7e8618d/bench/task-set.json): 12<!--@benchmark.toolkit.total.n--> tasks across four language pairs, one run per task in each arm. On those runs, Codex with Twinport reached parity on 7<!--@benchmark.toolkit.total.parity-count--> of 12<!--@benchmark.toolkit.total.parity-n--> and Codex alone on 4<!--@benchmark.baseline.total.parity-count--> of 12<!--@benchmark.baseline.total.parity-n-->. Every port built in both arms. The toolkit arm used more input tokens, output tokens, estimated cost and wall time, as the table shows.
+
+Each task has one run per arm, so every per-task and per-pair difference is a single observation. Read only the two All pairs rows as measured counts.
+
+These results were measured at Twinport commit `40cca41`. Later Twinport changes are not measured.
+
+### Caption
+
+Iteration 1<!--@benchmark.both.total.iteration-->. Toolkit commit `40cca41decb64b9ca843af4ef99de2336182d505`. Task set SHA-256 `caa2025d256b3db7c238590cf3cd8aa90e752872dd65c150549eb04eba666324`.
+
+Agent codex 0.172.0. Requested model gpt-6.2-sol, reasoning effort high. Provider model not reported. Scorer twinport-scorer/2.
+
+Run dates 2026-12-09 to 2026-12-09 UTC.
+
+The scorer version changed after the runs. Version 1 could not call a Go port with a variadic options parameter, so it scored such date-fns ports as failing in both arms. Every run of both arms was scored again with `twinport-scorer/2` from the final port kept when the run ended. No agent run was repeated.
+
+### Table
+
+| Arm | Language pair | N | Parity rate | Compile rate | Tests passed / total | Divergences caught | Escaped divergences | Input tokens | Output tokens | Estimated cost (USD) | Wall time (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| baseline | javascript->typescript | 3<!--@benchmark.baseline.javascript-to-typescript.n--> | 3<!--@benchmark.baseline.javascript-to-typescript.parity-count-->/3<!--@benchmark.baseline.javascript-to-typescript.parity-n--> (1.00<!--@benchmark.baseline.javascript-to-typescript.parity-rate-->) | 3<!--@benchmark.baseline.javascript-to-typescript.compile-count-->/3<!--@benchmark.baseline.javascript-to-typescript.compile-n--> (1.00<!--@benchmark.baseline.javascript-to-typescript.compile-rate-->) | 0<!--@benchmark.baseline.javascript-to-typescript.tests-passed-->/0<!--@benchmark.baseline.javascript-to-typescript.tests-total--> | not applicable | 0<!--@benchmark.baseline.javascript-to-typescript.escaped-divergences--> | 2986102<!--@benchmark.baseline.javascript-to-typescript.input-tokens--> | 19137<!--@benchmark.baseline.javascript-to-typescript.output-tokens--> | 0.7779<!--@benchmark.baseline.javascript-to-typescript.cost-usd--> | 1331<!--@benchmark.baseline.javascript-to-typescript.wall-seconds--> |
+| toolkit | javascript->typescript | 3<!--@benchmark.toolkit.javascript-to-typescript.n--> | 3<!--@benchmark.toolkit.javascript-to-typescript.parity-count-->/3<!--@benchmark.toolkit.javascript-to-typescript.parity-n--> (1.00<!--@benchmark.toolkit.javascript-to-typescript.parity-rate-->) | 3<!--@benchmark.toolkit.javascript-to-typescript.compile-count-->/3<!--@benchmark.toolkit.javascript-to-typescript.compile-n--> (1.00<!--@benchmark.toolkit.javascript-to-typescript.compile-rate-->) | 0<!--@benchmark.toolkit.javascript-to-typescript.tests-passed-->/0<!--@benchmark.toolkit.javascript-to-typescript.tests-total--> | 0<!--@benchmark.toolkit.javascript-to-typescript.divergences-caught--> | 0<!--@benchmark.toolkit.javascript-to-typescript.escaped-divergences--> | 10138139<!--@benchmark.toolkit.javascript-to-typescript.input-tokens--> | 29513<!--@benchmark.toolkit.javascript-to-typescript.output-tokens--> | 1.8248<!--@benchmark.toolkit.javascript-to-typescript.cost-usd--> | 1517<!--@benchmark.toolkit.javascript-to-typescript.wall-seconds--> |
+| baseline | python->go | 3<!--@benchmark.baseline.python-to-go.n--> | 0<!--@benchmark.baseline.python-to-go.parity-count-->/3<!--@benchmark.baseline.python-to-go.parity-n--> (0.00<!--@benchmark.baseline.python-to-go.parity-rate-->) | 3<!--@benchmark.baseline.python-to-go.compile-count-->/3<!--@benchmark.baseline.python-to-go.compile-n--> (1.00<!--@benchmark.baseline.python-to-go.compile-rate-->) | 0<!--@benchmark.baseline.python-to-go.tests-passed-->/0<!--@benchmark.baseline.python-to-go.tests-total--> | not applicable | 772<!--@benchmark.baseline.python-to-go.escaped-divergences--> | 3701620<!--@benchmark.baseline.python-to-go.input-tokens--> | 21589<!--@benchmark.baseline.python-to-go.output-tokens--> | 0.8625<!--@benchmark.baseline.python-to-go.cost-usd--> | 984<!--@benchmark.baseline.python-to-go.wall-seconds--> |
+| toolkit | python->go | 3<!--@benchmark.toolkit.python-to-go.n--> | 1<!--@benchmark.toolkit.python-to-go.parity-count-->/3<!--@benchmark.toolkit.python-to-go.parity-n--> (0.33<!--@benchmark.toolkit.python-to-go.parity-rate-->) | 3<!--@benchmark.toolkit.python-to-go.compile-count-->/3<!--@benchmark.toolkit.python-to-go.compile-n--> (1.00<!--@benchmark.toolkit.python-to-go.compile-rate-->) | 0<!--@benchmark.toolkit.python-to-go.tests-passed-->/0<!--@benchmark.toolkit.python-to-go.tests-total--> | 0<!--@benchmark.toolkit.python-to-go.divergences-caught--> | 468<!--@benchmark.toolkit.python-to-go.escaped-divergences--> | 12026557<!--@benchmark.toolkit.python-to-go.input-tokens--> | 36020<!--@benchmark.toolkit.python-to-go.output-tokens--> | 2.0187<!--@benchmark.toolkit.python-to-go.cost-usd--> | 2300<!--@benchmark.toolkit.python-to-go.wall-seconds--> |
+| baseline | python->typescript | 3<!--@benchmark.baseline.python-to-typescript.n--> | 0<!--@benchmark.baseline.python-to-typescript.parity-count-->/3<!--@benchmark.baseline.python-to-typescript.parity-n--> (0.00<!--@benchmark.baseline.python-to-typescript.parity-rate-->) | 3<!--@benchmark.baseline.python-to-typescript.compile-count-->/3<!--@benchmark.baseline.python-to-typescript.compile-n--> (1.00<!--@benchmark.baseline.python-to-typescript.compile-rate-->) | 0<!--@benchmark.baseline.python-to-typescript.tests-passed-->/0<!--@benchmark.baseline.python-to-typescript.tests-total--> | not applicable | 144<!--@benchmark.baseline.python-to-typescript.escaped-divergences--> | 5815393<!--@benchmark.baseline.python-to-typescript.input-tokens--> | 28817<!--@benchmark.baseline.python-to-typescript.output-tokens--> | 1.1865<!--@benchmark.baseline.python-to-typescript.cost-usd--> | 1689<!--@benchmark.baseline.python-to-typescript.wall-seconds--> |
+| toolkit | python->typescript | 3<!--@benchmark.toolkit.python-to-typescript.n--> | 0<!--@benchmark.toolkit.python-to-typescript.parity-count-->/3<!--@benchmark.toolkit.python-to-typescript.parity-n--> (0.00<!--@benchmark.toolkit.python-to-typescript.parity-rate-->) | 3<!--@benchmark.toolkit.python-to-typescript.compile-count-->/3<!--@benchmark.toolkit.python-to-typescript.compile-n--> (1.00<!--@benchmark.toolkit.python-to-typescript.compile-rate-->) | 0<!--@benchmark.toolkit.python-to-typescript.tests-passed-->/0<!--@benchmark.toolkit.python-to-typescript.tests-total--> | 0<!--@benchmark.toolkit.python-to-typescript.divergences-caught--> | 142<!--@benchmark.toolkit.python-to-typescript.escaped-divergences--> | 11299149<!--@benchmark.toolkit.python-to-typescript.input-tokens--> | 35540<!--@benchmark.toolkit.python-to-typescript.output-tokens--> | 2.0307<!--@benchmark.toolkit.python-to-typescript.cost-usd--> | 1923<!--@benchmark.toolkit.python-to-typescript.wall-seconds--> |
+| baseline | typescript->go | 3<!--@benchmark.baseline.typescript-to-go.n--> | 1<!--@benchmark.baseline.typescript-to-go.parity-count-->/3<!--@benchmark.baseline.typescript-to-go.parity-n--> (0.33<!--@benchmark.baseline.typescript-to-go.parity-rate-->) | 3<!--@benchmark.baseline.typescript-to-go.compile-count-->/3<!--@benchmark.baseline.typescript-to-go.compile-n--> (1.00<!--@benchmark.baseline.typescript-to-go.compile-rate-->) | 0<!--@benchmark.baseline.typescript-to-go.tests-passed-->/0<!--@benchmark.baseline.typescript-to-go.tests-total--> | not applicable | 275<!--@benchmark.baseline.typescript-to-go.escaped-divergences--> | 6006159<!--@benchmark.baseline.typescript-to-go.input-tokens--> | 60574<!--@benchmark.baseline.typescript-to-go.output-tokens--> | 1.6595<!--@benchmark.baseline.typescript-to-go.cost-usd--> | 1840<!--@benchmark.baseline.typescript-to-go.wall-seconds--> |
+| toolkit | typescript->go | 3<!--@benchmark.toolkit.typescript-to-go.n--> | 3<!--@benchmark.toolkit.typescript-to-go.parity-count-->/3<!--@benchmark.toolkit.typescript-to-go.parity-n--> (1.00<!--@benchmark.toolkit.typescript-to-go.parity-rate-->) | 3<!--@benchmark.toolkit.typescript-to-go.compile-count-->/3<!--@benchmark.toolkit.typescript-to-go.compile-n--> (1.00<!--@benchmark.toolkit.typescript-to-go.compile-rate-->) | 0<!--@benchmark.toolkit.typescript-to-go.tests-passed-->/0<!--@benchmark.toolkit.typescript-to-go.tests-total--> | 0<!--@benchmark.toolkit.typescript-to-go.divergences-caught--> | 0<!--@benchmark.toolkit.typescript-to-go.escaped-divergences--> | 10189464<!--@benchmark.toolkit.typescript-to-go.input-tokens--> | 69103<!--@benchmark.toolkit.typescript-to-go.output-tokens--> | 2.1770<!--@benchmark.toolkit.typescript-to-go.cost-usd--> | 2122<!--@benchmark.toolkit.typescript-to-go.wall-seconds--> |
+| baseline | All pairs | 12<!--@benchmark.baseline.total.n--> | 4<!--@benchmark.baseline.total.parity-count-->/12<!--@benchmark.baseline.total.parity-n--> (0.33<!--@benchmark.baseline.total.parity-rate-->) | 12<!--@benchmark.baseline.total.compile-count-->/12<!--@benchmark.baseline.total.compile-n--> (1.00<!--@benchmark.baseline.total.compile-rate-->) | 0<!--@benchmark.baseline.total.tests-passed-->/0<!--@benchmark.baseline.total.tests-total--> | not applicable | 1191<!--@benchmark.baseline.total.escaped-divergences--> | 18509274<!--@benchmark.baseline.total.input-tokens--> | 130117<!--@benchmark.baseline.total.output-tokens--> | 4.4865<!--@benchmark.baseline.total.cost-usd--> | 5844<!--@benchmark.baseline.total.wall-seconds--> |
+| toolkit | All pairs | 12<!--@benchmark.toolkit.total.n--> | 7<!--@benchmark.toolkit.total.parity-count-->/12<!--@benchmark.toolkit.total.parity-n--> (0.58<!--@benchmark.toolkit.total.parity-rate-->) | 12<!--@benchmark.toolkit.total.compile-count-->/12<!--@benchmark.toolkit.total.compile-n--> (1.00<!--@benchmark.toolkit.total.compile-rate-->) | 0<!--@benchmark.toolkit.total.tests-passed-->/0<!--@benchmark.toolkit.total.tests-total--> | 0<!--@benchmark.toolkit.total.divergences-caught--> | 610<!--@benchmark.toolkit.total.escaped-divergences--> | 43653309<!--@benchmark.toolkit.total.input-tokens--> | 170176<!--@benchmark.toolkit.total.output-tokens--> | 8.0512<!--@benchmark.toolkit.total.cost-usd--> | 7862<!--@benchmark.toolkit.total.wall-seconds--> |
+
+Escaped divergences count the held-out cases where the final port's answer differs from the source's. Divergences caught counts the divergences that the toolkit arm's own parity gate reported on earlier ports and that are gone from the final port. It does not apply to the baseline arm. No task has a committed source-test suite yet, so the tests column is 0/0 in every row. Cost is estimated from token counts and the committed price list, because the provider reported no cost.
+
+The generated table and its notes are in [benchmark-table.md](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/7e8618d/docs/evidence/bench/benchmark-table.md). The run records, redacted agent transcripts and held-out traces are in [docs/evidence/bench](https://github.com/ducvuathuduc/inferathon-migration-agent/tree/7e8618d/docs/evidence/bench).
 
 ## Reproduce the benchmark
 
-The benchmark compares plain Codex with Codex running Twinport. Both arms get the same task, prompt, model, reasoning effort and run budget.
+Run the commands from the repository root with the toolchains of the four pairs installed and a current owner approval in `bench/owner-approval.json`.
 
-After the agent exits, the scorer replays held-out cases that the agent never saw. Read the committed [task set](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/bench/task-set.json) before you start.
-
-Run the commands from the repository root once the benchmark CLI and the table generator are built and you have current owner approval.
-
-These reproduction commands are **not run**.
+These reproduction commands are **not run** as shown.
 
 ```bash
-twinport bench --split test --repetitions 1
+twinport bench --iteration 1 --split test --concurrency 3
+node dist-scripts/scripts/bench-rescore.js --iteration 1
+node dist-scripts/scripts/bench-publish.js --iteration 1 --status completed --with-traces
 node dist-scripts/scripts/bench-table.js
 ```
 

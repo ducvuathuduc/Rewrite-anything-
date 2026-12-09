@@ -131,7 +131,19 @@
         <li><a href="docs/safety/#guard">The guard denies writes outside the sandbox, reads of credential files and git pushes.</a></li>
         <li><a href="docs/safety/#refuse-path">The refuse path stops a unit with a nondeterminism signal before any port is written.</a></li>
       </ul>
-      <!-- Benchmark slot (task 27.7): published Test_Split metrics go here, with both arm values, N and the task count. -->
+      <h3 id="benchmark">Benchmark: Codex alone and Codex with Twinport</h3>
+      <p>Both arms ran Codex with the same model, prompt and budget on <span data-ev="benchmark.toolkit.total.n">12</span><!--@benchmark.toolkit.total.n--> held-out tasks across the four pairs. Each task got one run per arm, so N is <span data-ev="benchmark.toolkit.total.n">12</span><!--@benchmark.toolkit.total.n--> runs per arm. The scorer replayed cases that neither agent saw.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Metric</th><th scope="col" class="num">Codex with Twinport</th><th scope="col" class="num">Codex alone</th></tr></thead>
+          <tbody>
+            <tr><td>Runs at parity</td><td class="num"><span data-ev="benchmark.toolkit.total.parity-count">7</span><!--@benchmark.toolkit.total.parity-count--> of <span data-ev="benchmark.toolkit.total.parity-n">12</span><!--@benchmark.toolkit.total.parity-n--> (<span data-ev="benchmark.toolkit.total.parity-rate">0.58</span><!--@benchmark.toolkit.total.parity-rate-->)</td><td class="num"><span data-ev="benchmark.baseline.total.parity-count">4</span><!--@benchmark.baseline.total.parity-count--> of <span data-ev="benchmark.baseline.total.parity-n">12</span><!--@benchmark.baseline.total.parity-n--> (<span data-ev="benchmark.baseline.total.parity-rate">0.33</span><!--@benchmark.baseline.total.parity-rate-->)</td></tr>
+            <tr><td>Runs whose port builds</td><td class="num"><span data-ev="benchmark.toolkit.total.compile-count">12</span><!--@benchmark.toolkit.total.compile-count--> of <span data-ev="benchmark.toolkit.total.compile-n">12</span><!--@benchmark.toolkit.total.compile-n--></td><td class="num"><span data-ev="benchmark.baseline.total.compile-count">12</span><!--@benchmark.baseline.total.compile-count--> of <span data-ev="benchmark.baseline.total.compile-n">12</span><!--@benchmark.baseline.total.compile-n--></td></tr>
+            <tr><td>Held-out cases the final port still gets wrong (lower is better)</td><td class="num"><span data-ev="benchmark.toolkit.total.escaped-divergences">610</span><!--@benchmark.toolkit.total.escaped-divergences--></td><td class="num"><span data-ev="benchmark.baseline.total.escaped-divergences">1191</span><!--@benchmark.baseline.total.escaped-divergences--></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Measured in Iteration <span data-ev="benchmark.both.total.iteration">1</span><!--@benchmark.both.total.iteration--> at Twinport commit <code>40cca41</code>; later changes are not measured. The <a href="docs/benchmark/">Benchmark page</a> has the full table with every metric of both arms.</p>
       <p>The <a href="docs/benchmark/">Benchmark</a> page shows how to reproduce the agent comparison from the committed task set.</p>
 
       <h2 id="safety">Safety</h2>
