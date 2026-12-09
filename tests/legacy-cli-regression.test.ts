@@ -15,7 +15,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { LEGACY_CASES, LEGACY_COMMIT, childEnv, runCase } from "../scripts/legacy-baseline.js";
+import { LEGACY_CASES, LEGACY_COMMIT, childEnv, makeSandbox, removeSandbox, runCase } from "../scripts/legacy-baseline.js";
 import type { Baseline, CaseResult, SandboxSources } from "../scripts/legacy-baseline.js";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -69,5 +69,39 @@ describe("current build against the Legacy_CLI baseline", () => {
       outputFiles: expected.outputFiles,
     });
     if (expected.group === "refuse-path") expect(r.stdout).toMatch(/: refused \(run /);
+  });
+});
+
+// Task 20.3 (Requirement 18.5): the package.json `bin` targets, run from the
+// same sandbox layout (dist/ next to a package.json, no .env, no key).
+describe("package bin entry points", () => {
+  const pkg = JSON.parse(readFileSync(join(REPO, "package.json"), "utf-8")) as { bin: Record<string, string> };
+
+  function runBin(name: string, args: string[]) {
+    const target = pkg.bin[name];
+    expect(target, `package.json bin "${name}"`).toBeTypeOf("string");
+    const root = makeSandbox(src);
+    try {
+      const entry = join(root, ...target.split("/"));
+      const r = spawnSync(process.execPath, [entry, ...args], { cwd: root, env: childEnv(process.env), encoding: "utf-8", timeout: 60_000 });
+      if (r.error) throw r.error;
+      return { code: r.status, stdout: r.stdout ?? "", stderr: r.stderr ?? "" };
+    } finally {
+      removeSandbox(root);
+    }
+  }
+
+  it("twinport --help exits 0 and prints the top-level help", () => {
+    const r = runBin("twinport", ["--help"]);
+    expect(r.code, r.stderr).toBe(0);
+    expect(r.stdout).toContain("Usage: twinport [--help] [--version] <command> [flags]");
+    expect(r.stdout).toContain("Commands:");
+  });
+
+  it("migration-agent --help still exits 1, as at commit 9860492", () => {
+    expect(pkg.bin["migration-agent"]).toBe("dist/cli.js");
+    const r = runBin("migration-agent", ["--help"]);
+    expect(r.code, `stdout:\n${r.stdout}\nstderr:\n${r.stderr}`).toBe(1);
+    expect(r.code).toBe(baseline.cases.find((c) => c.id === "help-flag")!.exitCode);
   });
 });
