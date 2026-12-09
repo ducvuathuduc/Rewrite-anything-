@@ -1,153 +1,131 @@
 import { describe, expect, it } from "vitest";
-import { checkReadmeStructure } from "../scripts/lib/readme-structure.js";
+import { checkReadmeStructure, EXPECTED_H2 } from "../scripts/lib/readme-structure.js";
 
-const Q = "style=flat";
-const badge = (path: string, alt: string, q: string = Q): string => `  <img src="https://img.shields.io/badge/${path}?${q}" alt="${alt}">`;
+const badge = (path: string, alt: string, link: string, q = "style=flat-square"): string =>
+  `[![${alt}](https://img.shields.io/${path}${path.includes("?") ? "&" : "?"}${q})](${link})`;
 
 const BADGES = [
-  badge("project_page-Twinport-ff80d9", "Project page"),
-  badge("license-MIT-1565C0", "License"),
-  badge("node-%3E%3D20-339933", "Node version"),
-  badge("tests-120%20passing-2E7D32", "Tests"),
+  badge("github/stars/owner/inferathon-migration-agent", "GitHub stars", "https://github.com/owner/inferathon-migration-agent"),
+  badge("npm/v/twinport?label=npm", "npm version", "#get-started"),
+  badge("badge/license-MIT-bb9cff", "MIT license", "LICENSE"),
+  badge("badge/tests-120%20passing-2E7D32", "Tests", "CONTRIBUTING.md"),
 ];
 
-function readme(o: { badges?: string[]; picture?: string; h2?: string[]; roadmap?: string[]; extra?: string } = {}): string {
-  const picture =
-    o.picture ??
-    [
-      "<picture>",
-      '  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/header-dark.svg">',
-      '  <source media="(prefers-color-scheme: light)" srcset="docs/assets/header-light.svg">',
-      '  <img src="docs/assets/header-light.svg" alt="Verifiable Migration Agent header" width="100%">',
-      "</picture>",
-    ].join("\n");
+const button = (label: string, href: string, q = "style=for-the-badge"): string =>
+  `<a href="${href}"><img alt="${label}" src="https://img.shields.io/badge/${encodeURIComponent(label)}-ff80d9?${q}" height="40"></a>`;
+const BUTTONS = [button("Get started", "https://example.com/start/"), button("Docs", "https://example.com/"), button("Benchmark", "https://example.com/bench/")];
+
+const card = (title: string, o: { image?: boolean; link?: boolean } = {}): string =>
+  [
+    `### ${title}`,
+    "",
+    o.image === false ? "" : `<a href="docs/evidence/x/README.md"><img src="docs/assets/readme/x.png" alt="A card" width="800" /></a>`,
+    "",
+    `One line about the case.${o.link === false ? "" : " [Read the case study](docs/evidence/x/README.md)"}`,
+  ].join("\n");
+
+const STEPS = ["1. **Twinport records** the original.", "2. **Your agent writes the port.**", "3. **Twinport replays** the cases.", "4. **The gate decides.**"];
+
+function readme(o: { badges?: string[]; buttons?: string[]; h1?: string; h2?: string[]; cards?: string[]; steps?: string[]; extra?: string } = {}): string {
   const sections: Record<string, string> = {
-    "The idea": [
-      "![Architecture diagram of the migrate and verify loop](docs/assets/architecture.svg)",
-      "",
-      "| Decision | Typical migration | Twinport |",
-      "|---|---|---|",
-      "| Proof | Reads the diff | Runs go test |",
-      "| Scope | Whole repo | One function |",
-      "| Writes | Direct | Need --approve |",
-    ].join("\n"),
-    Results: [
-      "The suite has 120 tests and all pass.",
-      "",
-      "**Where the numbers stop**",
-      "",
-      "- The SIE classifier result was negative.",
-      "",
-      "### Roadmap",
-      "",
-      ...(o.roadmap ?? [
-        "- Differential fuzz oracle (planned): replays recorded inputs against both versions.",
-        "- MCP server (planned): exposes the agent to editors.",
-        "- SIE clustering (planned): groups similar functions before migration.",
-        "- More targets (planned): adds other repositories and languages.",
-        "- Web dashboard (planned): shows runs and evidence in a browser.",
-      ]),
-    ].join("\n"),
+    Showcases: (o.cards ?? [card("A: one"), card("B: two"), card("C: three"), card("D: four")]).join("\n\n"),
+    "How Twinport works": (o.steps ?? STEPS).join("\n"),
+    Contributing: "The suite has 120 tests and all pass.",
   };
-  const h2 = o.h2 ?? [
-    "News", "Install", "Quick start", "Demo", "The idea", "Results", "Compared with other tools",
-    "Models and providers", "Security", "Development", "Infer-a-thon", "Contributing", "Trademarks", "License",
-  ];
   return [
-    '<p align="center">',
-    picture,
-    "</p>",
+    '<div align="center">',
     "",
-    '<p align="center">',
+    '<img src="docs/assets/readme/logo.png" alt="Twinport logo" width="200">',
+    "",
+    o.h1 ?? "# Twinport: port the code, prove the port",
+    "",
+    "**Let your agent port code, and block the port until it gives the same answers.**",
+    "",
+    "Twinport records what a function returns,<br />",
+    "then replays those cases against the port.",
+    "",
     ...(o.badges ?? BADGES),
-    "</p>",
     "",
-    "# Verifiable Migration Agent",
+    (o.buttons ?? BUTTONS).join(" "),
     "",
-    "> Built for the [Infer-a-thon](https://example.com/event) on [Superlinked SIE](https://example.com/sie).",
+    "<br />",
     "",
-    "**A CLI that ports date-fns functions to Go and proves each one with go test.**",
+    '<img src="docs/assets/readme/hero.png" alt="Two windows" width="1000" />',
     "",
-    "It migrated isValid and the Go tests passed. Every number links to a committed run.",
+    "<sub>Twinport checking a port.</sub>",
     "",
-    "**Use it with** a live SIE key, a live LLM, Go and the pinned commit. See [Results](#results).",
+    "</div>",
     "",
-    "[Install](#install) · [Quick start](#quick-start) · [Results](#results)",
-    "",
-    "> The agent runs go build and go test with your permissions. Writes need --approve.",
-    "",
-    '<p align="center"><img src="docs/assets/results-chart.svg" alt="Bar chart of tests passed per arm"></p>',
-    "",
-    ...h2.flatMap((h) => [`## ${h}`, "", sections[h] ?? `Text for ${h}.`, ""]),
+    ...(o.h2 ?? [...EXPECTED_H2]).flatMap((h) => [`## ${h}`, "", sections[h] ?? `Text for ${h}.`, ""]),
     o.extra ?? "",
   ].join("\n");
 }
 
 const OK = { vitest: { numPassedTests: 120, numFailedTests: 0 } };
-const rules = (md: string): string[] => checkReadmeStructure(md, OK).map((p) => p.rule);
+const problems = (md: string, opts = OK) => checkReadmeStructure(md, opts);
+const rules = (md: string): string[] => problems(md).map((p) => p.rule);
 
 describe("checkReadmeStructure", () => {
   it("accepts a minimal valid README", () => {
-    expect(checkReadmeStructure(readme(), OK)).toEqual([]);
+    expect(problems(readme())).toEqual([]);
   });
 
-  it("flags wrong H2 order", () => {
-    const h2 = ["News", "Quick start", "Install", "Demo", "The idea", "Results", "Compared with other tools",
-      "Models and providers", "Security", "Development", "Infer-a-thon", "Contributing", "Trademarks", "License"];
+  it("flags wrong H2 order and a missing H2", () => {
+    const h2 = [...EXPECTED_H2];
+    [h2[0], h2[1]] = [h2[1], h2[0]];
     expect(rules(readme({ h2 }))).toContain("h2");
+    expect(problems(readme({ h2: EXPECTED_H2.filter((h) => h !== "Questions") })).map((p) => p.detail)).toContain('missing H2 "Questions"');
   });
 
-  it("flags a badge row with three badges", () => {
-    const p = checkReadmeStructure(readme({ badges: BADGES.slice(0, 3) }), OK);
-    expect(p.some((x) => x.rule === "badge-count")).toBe(true);
+  it("flags an H1 without the Twinport: tagline form", () => {
+    expect(problems(readme({ h1: "# Twinport" })).some((p) => p.rule === "pre-h2" && /H1/.test(p.detail))).toBe(true);
   });
 
-  it("flags a for-the-badge badge", () => {
-    const badges = [...BADGES.slice(0, 3), badge("tests-120%20passing-2E7D32", "Tests", "style=for-the-badge&labelColor=0B0B0C")];
-    const p = checkReadmeStructure(readme({ badges }), OK);
-    expect(p.find((x) => x.rule === "badge-style")?.detail).toMatch(/badge 4 .*style=flat/);
+  it("flags a badge row with three badges, a wrong order and a flat badge", () => {
+    expect(rules(readme({ badges: BADGES.slice(0, 3) }))).toContain("badge-count");
+    expect(rules(readme({ badges: [BADGES[1], BADGES[0], BADGES[2], BADGES[3]] }))).toContain("badge-order");
+    const flat = [...BADGES.slice(0, 3), badge("badge/tests-120%20passing-2E7D32", "Tests", "CONTRIBUTING.md", "style=flat")];
+    expect(problems(readme({ badges: flat })).find((p) => p.rule === "badge-style")?.detail).toMatch(/badge 4 .*style=flat-square/);
   });
 
-  it("flags the old decision table header", () => {
-    const md = readme().replace("| Decision | Typical migration | Twinport |", "| Decision | Typical migration agent | This agent |");
-    expect(rules(md)).toContain("idea-table");
-  });
-
-  it("flags a <picture> without a dark source", () => {
-    const picture = [
-      "<picture>",
-      '  <source media="(prefers-color-scheme: light)" srcset="docs/assets/header-light.svg">',
-      '  <img src="docs/assets/header-light.svg" alt="Header">',
-      "</picture>",
-    ].join("\n");
-    const p = checkReadmeStructure(readme({ picture }), OK);
-    expect(p.find((x) => x.rule === "picture")?.detail).toMatch(/dark/);
+  it("flags buttons in the wrong order or style", () => {
+    expect(rules(readme({ buttons: [BUTTONS[1], BUTTONS[0], BUTTONS[2]] }))).toContain("button");
+    const flat = [BUTTONS[0], BUTTONS[1], button("Benchmark", "https://example.com/bench/", "style=flat-square")];
+    expect(problems(readme({ buttons: flat })).some((p) => p.rule === "button")).toBe(true);
   });
 
   it("flags empty alt text", () => {
-    expect(rules(readme({ extra: "![](docs/assets/architecture.svg)" }))).toContain("alt");
-    expect(rules(readme({ extra: '<img src="docs/assets/architecture.svg" alt="">' }))).toContain("alt");
+    expect(rules(readme({ extra: "![](docs/assets/x.png)" }))).toContain("alt");
+    expect(rules(readme({ extra: '<img src="docs/assets/x.png" alt="">' }))).toContain("alt");
   });
 
-  it("flags two different test counts", () => {
-    const p = checkReadmeStructure(readme({ extra: "Run all 118 tests with npm test." }), OK);
-    expect(p.filter((x) => x.rule === "test-count").length).toBeGreaterThan(0);
+  it("flags two different test counts and a passing badge when tests failed", () => {
+    expect(problems(readme({ extra: "Run all 118 tests with npm test." })).filter((p) => p.rule === "test-count").length).toBeGreaterThan(0);
+    const failed = problems(readme(), { vitest: { numPassedTests: 120, numFailedTests: 2 } });
+    expect(failed.some((p) => p.rule === "test-count" && /passing/.test(p.detail))).toBe(true);
   });
 
-  it("flags a passing badge when tests failed", () => {
-    const p = checkReadmeStructure(readme(), { vitest: { numPassedTests: 120, numFailedTests: 2 } });
-    expect(p.some((x) => x.rule === "test-count" && /passing/.test(x.detail))).toBe(true);
+  it("checks each showcase card for its title form, linked image and case study link", () => {
+    const cards = [card("No colon here"), card("B: two", { image: false }), card("C: three", { link: false }), card("D: four")];
+    const details = problems(readme({ cards })).filter((p) => p.rule === "showcase").map((p) => p.detail);
+    expect(details).toEqual([
+      expect.stringContaining('"No colon here" is not'),
+      expect.stringContaining('"B: two" has no linked image'),
+      expect.stringContaining('"C: three" has no "Read the case study"'),
+    ]);
+    expect(problems(readme({ cards: [card("A: one")] })).map((p) => p.detail)).toContain("Showcases has 1 cards, expected at least 4");
   });
 
-  it("flags a Roadmap entry with a date", () => {
-    const roadmap = [
-      "- Differential fuzz oracle (planned for 15 January): replays recorded inputs.",
-      "- MCP server (planned): exposes the agent to editors.",
-      "- SIE clustering (planned): groups similar functions before migration.",
-      "- More targets (planned): adds other repositories and languages.",
-      "- Web dashboard (planned): shows runs and evidence in a browser.",
-    ];
-    const p = checkReadmeStructure(readme({ roadmap }), OK);
-    expect(p.some((x) => x.rule === "roadmap" && /date/.test(x.detail))).toBe(true);
+  it("wants four numbered How Twinport works steps with bold leads", () => {
+    expect(problems(readme({ steps: STEPS.slice(0, 3) })).map((p) => p.detail)).toContain("found 3 numbered steps, expected 4");
+    const plain = [...STEPS.slice(0, 3), "4. The gate decides."];
+    expect(problems(readme({ steps: plain })).map((p) => p.detail)).toContain("step does not start with a bold lead");
+  });
+
+  it("flags any mention of the hackathon but allows the repository name", () => {
+    expect(rules(readme({ extra: "Clone https://github.com/owner/inferathon-migration-agent.git" }))).not.toContain("event");
+    for (const text of ["Built for the Infer-a-thon.", "A Geek Room entry.", "Our hackathon project.", "Track 2 entry.", "The inferathon demo."]) {
+      expect(rules(readme({ extra: text }))).toContain("event");
+    }
   });
 });

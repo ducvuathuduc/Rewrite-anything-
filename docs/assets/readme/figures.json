@@ -1,0 +1,253 @@
+{
+  "caught": {
+    "runId": "cli-20261209-013720-5ba510",
+    "command": "gate",
+    "pair": "typescript->go",
+    "unit": "pkgs/core/src/isValid/index.ts#isValid",
+    "exitCode": 1,
+    "verdict": "failed",
+    "reason": "10 Divergences",
+    "replayed": 118,
+    "divergences": 10,
+    "inputs": [
+      "1.7976931348623157e308",
+      "1e21",
+      "5.746320989931188e70",
+      "9.314598220104038e104",
+      "5.537131382421558e211",
+      "1.5463924896349972e236",
+      "1.3353840630150638e250",
+      "-3.759388290763052e98",
+      "7.084096660258053e102",
+      "-1.2297705726988214e101"
+    ],
+    "example": {
+      "input": "1e21",
+      "source": "false",
+      "target": "true"
+    },
+    "testsPassed": 5,
+    "testsTotal": 5,
+    "testLog": [
+      "--- PASS: TestIsValid (0.00s)",
+      "    --- PASS: TestIsValid/returns_true_if_the_given_date_is_valid (0.00s)",
+      "    --- PASS: TestIsValid/returns_false_if_the_given_date_is_invalid (0.00s)",
+      "    --- PASS: TestIsValid/accepts_a_timestamp (0.00s)",
+      "    --- PASS: TestIsValid/rejects_NaN_timestamp (0.00s)",
+      "    --- PASS: TestIsValid/treats_null_as_an_invalid_date (0.00s)",
+      "PASS",
+      "ok    datefns-port  0.535s"
+    ],
+    "code": [
+      "    case float64:",
+      "        return !math.IsNaN(value) && !math.IsInf(value, 0)"
+    ],
+    "sources": [
+      "docs/evidence/pairs/ts-go/isValid/legacy-port-caught/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
+      "docs/evidence/pairs/ts-go/isValid/legacy-port-caught/gate-run/audit.jsonl",
+      "docs/evidence/run-mxendsfx-d594f5/results.json",
+      "docs/evidence/pairs/ts-go/isValid/legacy-port-caught/port/isValid.go"
+    ]
+  },
+  "isValid": {
+    "key": "ts-go",
+    "pairLabel": "TypeScript to Go",
+    "unit": "isValid",
+    "library": "date-fns",
+    "runId": "cli-20261209-022259-b9beac",
+    "model": "step-5",
+    "context": "SIE",
+    "verdict": "parity",
+    "reason": "126 Case runs replayed with zero Divergences",
+    "replayed": 126,
+    "real": 4,
+    "generated": 122,
+    "divergences": 0,
+    "code": [
+      "    case float64:",
+      "        return !math.IsNaN(d) && !math.IsInf(d, 0) && math.Abs(d) <= 8640000000000000"
+    ],
+    "codeFile": "docs/evidence/pairs/ts-go/isValid/port/isvalid.go",
+    "cases": [],
+    "sources": [
+      "docs/evidence/pairs/ts-go/isValid/gate-run/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
+      "docs/evidence/pairs/ts-go/isValid/port-run/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.parity.json",
+      "docs/evidence/pairs/ts-go/isValid/gate-run/audit.jsonl",
+      "docs/evidence/pairs/ts-go/isValid/port-run/audit.jsonl",
+      "docs/evidence/pairs/ts-go/isValid/port/isvalid.go"
+    ],
+    "inputTokens": 2468,
+    "outputTokens": 271,
+    "llmCalls": 1,
+    "portRunId": "cli-20261209-022142-f212c7",
+    "portReplayed": 124
+  },
+  "pairs": [
+    {
+      "key": "py-go",
+      "pairLabel": "Python to Go",
+      "unit": "dasherize",
+      "library": "inflection",
+      "runId": "cli-20261209-025552-3c2132",
+      "model": "step-5",
+      "context": "no SIE",
+      "verdict": "parity",
+      "replayed": 106,
+      "real": 0,
+      "generated": 106,
+      "divergences": 0,
+      "code": [
+        "// Dasherize replaces underscores with dashes in the string.",
+        "func Dasherize(word string) string {",
+        "    return strings.ReplaceAll(word, \"_\", \"-\")",
+        "}"
+      ],
+      "codeFile": "docs/evidence/pairs/py-go/dasherize/port/dasherize.go",
+      "cases": [
+        {
+          "input": "\"\"",
+          "output": "\"\""
+        },
+        {
+          "input": "\" \"",
+          "output": "\" \""
+        },
+        {
+          "input": "\"😀\"",
+          "output": "\"😀\""
+        },
+        {
+          "input": "\"שלום\"",
+          "output": "\"שלום\""
+        },
+        {
+          "input": "\"aaaaaa\"... (10000 chars)",
+          "output": "\"aaaaaa\"... (10000 chars)"
+        }
+      ],
+      "sources": [
+        "docs/evidence/pairs/py-go/dasherize/attempt-1/inflection___init__.py_dasherize-e1e7cd97ac00.parity.json",
+        "docs/evidence/pairs/py-go/dasherize/attempt-1/inflection___init__.py_dasherize-e1e7cd97ac00.trace",
+        "docs/evidence/pairs/py-go/dasherize/attempt-1/audit.jsonl",
+        "docs/evidence/pairs/py-go/dasherize/port/dasherize.go"
+      ]
+    },
+    {
+      "key": "js-ts",
+      "pairLabel": "JavaScript to TypeScript",
+      "unit": "escapeHtml",
+      "library": "escape-html",
+      "runId": "cli-20261209-024440-ea46ed",
+      "model": "step-5",
+      "context": "SIE",
+      "verdict": "parity",
+      "replayed": 135,
+      "real": 29,
+      "generated": 106,
+      "divergences": 0,
+      "code": [
+        "    switch (str.charCodeAt(index)) {",
+        "      case 34:",
+        "        escape = '&quot;'",
+        "        break",
+        "      case 38:",
+        "        escape = '&amp;'",
+        "        break"
+      ],
+      "codeFile": "docs/evidence/pairs/js-ts/escapeHtml/port/index.ts",
+      "cases": [
+        {
+          "input": "\"\\\"\"",
+          "output": "\"&quot;\""
+        },
+        {
+          "input": "\"\\\"bar\"",
+          "output": "\"&quot;bar\""
+        },
+        {
+          "input": "\"foo\\\"\"",
+          "output": "\"foo&quot;\""
+        },
+        {
+          "input": "\"foo\\\"bar\"",
+          "output": "\"foo&quot;bar\""
+        },
+        {
+          "input": "\"foo\\\"\\\"bar\"",
+          "output": "\"foo&quot;&quot;bar\""
+        }
+      ],
+      "sources": [
+        "docs/evidence/pairs/js-ts/escapeHtml/attempt-1/index.js_escapeHtml-ebc5ff98e839.parity.json",
+        "docs/evidence/pairs/js-ts/escapeHtml/attempt-1/index.js_escapeHtml-ebc5ff98e839.trace",
+        "docs/evidence/pairs/js-ts/escapeHtml/attempt-1/audit.jsonl",
+        "docs/evidence/pairs/js-ts/escapeHtml/port/index.ts"
+      ]
+    },
+    {
+      "key": "py-ts",
+      "pairLabel": "Python to TypeScript",
+      "unit": "humanize",
+      "library": "inflection",
+      "runId": "cli-20261209-025840-ca4ac8",
+      "model": "step-5",
+      "context": "no SIE",
+      "verdict": "parity",
+      "replayed": 106,
+      "real": 0,
+      "generated": 106,
+      "divergences": 0,
+      "code": [
+        "export function humanize(word: string): string {",
+        "  word = word.replace(/_id$/, \"\");",
+        "  word = word.replace(/_/g, \" \");",
+        "  word = word.replace(/[a-z\\d]*/gi, (match) => match.toLowerCase());",
+        "  word = word.replace(/^[\\p{L}\\p{N}_]/u, (match) => match.toUpperCase());",
+        "  return word;",
+        "}"
+      ],
+      "codeFile": "docs/evidence/pairs/py-ts/humanize/port/inflection/__init__.ts",
+      "cases": [
+        {
+          "input": "\"\"",
+          "output": "\"\""
+        },
+        {
+          "input": "\" \"",
+          "output": "\" \""
+        },
+        {
+          "input": "\"😀\"",
+          "output": "\"😀\""
+        },
+        {
+          "input": "\"שלום\"",
+          "output": "\"שלום\""
+        },
+        {
+          "input": "\"aaaaaa\"... (10000 chars)",
+          "output": "\"Aaaaaa\"... (10000 chars)"
+        }
+      ],
+      "sources": [
+        "docs/evidence/pairs/py-ts/humanize/attempt-1/inflection___init__.py_humanize-b74f7614ad84.parity.json",
+        "docs/evidence/pairs/py-ts/humanize/attempt-1/inflection___init__.py_humanize-b74f7614ad84.trace",
+        "docs/evidence/pairs/py-ts/humanize/attempt-1/audit.jsonl",
+        "docs/evidence/pairs/py-ts/humanize/port/inflection/__init__.ts"
+      ]
+    }
+  ],
+  "bench": {
+    "iteration": 1,
+    "n": 12,
+    "toolkitParity": 7,
+    "baselineParity": 4,
+    "toolkitEscaped": 610,
+    "baselineEscaped": 1191,
+    "agent": "Codex 0.172.0",
+    "sources": [
+      "docs/evidence/bench/table-numbers.json",
+      "docs/evidence/bench/benchmark-table.md"
+    ]
+  }
+}

@@ -67,7 +67,7 @@ Total tokens: **3,248**<!--@isValid.with-sie.total-tokens-->
 Verify time: 120 ms<!--@isValid.with-sie.verify-time-->
 ```
 
-The general form is `<value>` followed by `<!--@id-->`. GitHub does not render the comment, so readers see only the number. The value may carry comma thousands separators and one of the unit suffixes `ms`, `s` or `tokens`. Bold, italic or code marks directly around the value are allowed. The comparison ignores separators and those suffixes, and nothing else.
+The general form is the value followed by a comment that holds `@` and the id, as in the examples above. GitHub does not render the comment, so readers see only the number. The value may carry comma thousands separators and one of the unit suffixes `ms`, `s` or `tokens`. Bold, italic or code marks directly around the value are allowed. The comparison ignores separators and those suffixes, and nothing else.
 
 Anchors inside fenced code blocks (lines between a pair of three or more backticks or tildes) are ignored. GitHub shows those as visible text, so they count as documentation, not as tagged numbers. This is why the examples on this page do not fail the check.
 
@@ -94,9 +94,20 @@ Here `<event>` is the `type` of the audit line and n is 0-based, so `llm_call[2]
 
 A `file` must be a relative path that stays inside this directory.
 
+## Legacy agent runs
+
+Before Twinport, the repository held one agent, `migration-agent` (`node dist/cli.js`), which ported date-fns functions to Go and checked them with Go tests the model wrote. Its runs are kept here, and the numbers below carry their index anchors.
+
+- Run `run-mxendsfx-d594f5` wrote the Go `isValid` port that Twinport later blocked, with 0<!--@gif-run-mxendsfx-d594f5-repairs--> repairs ([run report](run-mxendsfx-d594f5/report.md), [Twinport verdict](pairs/ts-go/isValid/legacy-port-caught/README.md)).
+- Demo run `run-mxelt85a-03dabe` used a live LLM (StepFun step-5) without SIE context ([run report](run-mxelt85a-03dabe/report.md)):
+  - Case 1, `isValid`: build pass, 5<!--@demo-run-mxelt85a-03dabe-isValid-tests-passed-->/5<!--@demo-run-mxelt85a-03dabe-isValid-tests-total--> Go tests pass, 0<!--@demo-run-mxelt85a-03dabe-isValid-repairs--> repairs.
+  - Case 2, `format`: build pass, 49<!--@demo-run-mxelt85a-03dabe-format-tests-passed-->/76<!--@demo-run-mxelt85a-03dabe-format-tests-total--> Go tests pass after 3<!--@demo-run-mxelt85a-03dabe-format-repairs--> repairs, so the case is marked fail.
+  - Case 3, `parse`: refused. The Composite_Signal heuristic picked it (ambiguity score 3<!--@demo-run-mxelt85a-03dabe-case3-ambiguity-score-->, 536<!--@demo-run-mxelt85a-03dabe-case3-source-lines--> source lines), and the refusal wrote 0<!--@demo-run-mxelt85a-03dabe-case3-output-files--> files and made 0<!--@demo-run-mxelt85a-03dabe-case3-llm-calls--> LLM calls.
+- The SIE classify job over all 248<!--@demo-run-mxelt85a-03dabe-classify-entries--> date-fns functions labelled every function but one "medium" ([results.jsonl](../../sie-jobs/classify-253/results.jsonl)).
+
 ## Checking
 
-`npm run evidence-check` reads the index and the project README and fails on any of these:
+`npm run evidence-check` reads the index, the project README, this file, `ab-table.md`, `bench/benchmark-table.md`, the Homepage, the Docs_Site pages and the demo files, and fails on any of these:
 
 - an anchor with no index entry;
 - an index entry with no anchor;

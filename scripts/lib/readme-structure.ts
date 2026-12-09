@@ -1,6 +1,6 @@
 /**
- * README structure rules (Requirements 10.1, 10.2, 10.3, 10.4, 10.8, 10.11,
- * 10.12, 10.13, 18.1, 18.2, 18.3).
+ * README structure rules (Requirements 10.1, 10.2, 10.3, 10.4, 10.8; the
+ * Owner's README layout decision of 09/12/2026, modelled on the REA README).
  *
  * `checkReadmeStructure(md, opts)` returns one `{ line, rule, detail }` per
  * problem (1-based line; line 1 when the problem is a missing element). An
@@ -8,39 +8,34 @@
  *
  * Structural parsing masks fenced code blocks and HTML comments (their
  * characters become spaces, newlines are kept), so line numbers stay exact
- * and the skeleton comments `<!-- ... -->` or evidence anchors `<!--@id-->`
- * never count as content. The Roadmap rule reads the raw text, because a
- * `<!--@` anchor inside a Roadmap entry is itself a problem (18.3).
+ * and evidence anchors `<!--@id-->` never count as content.
  *
  * Rules:
  *   pre-h2      the blocks before the first H2 (blocks are separated by blank
- *               lines) appear in this order: centered `<picture>` header;
- *               centered badge row; optional language-switch line (a block
- *               linking to a `README.<lang>.md` file); `# H1`; a one-line
- *               blockquote; a bold one-sentence description; a paragraph of
- *               at most 3 sentences; a bold "Use it with ..." paragraph that
- *               links to `#results`; a nav link row (links and separators
- *               only); a status blockquote; a centered results chart image.
- *               "Centered" means the block carries `align="center"`.
+ *               lines) appear in this order: `<div align="center">`; a logo
+ *               `<img>`; `# Twinport: <tagline>`; a bold one-sentence pitch; a
+ *               plain paragraph of at most 3 sentences; the badge row; the
+ *               button row; an optional `<br />`; the hero `<img>`; a `<sub>`
+ *               caption; `</div>`.
  *   h2          exactly the H2 list in `EXPECTED_H2`, in that order.
  *   badge-count / badge-order / badge-style
  *               four shields.io badges in the badge row, identified by label
- *               (see `badgeLabel`), each with `style=flat` in the query
- *               string (Owner decision 09/12/2026).
- *   picture     the `<picture>` has a `<source>` whose media is
- *               `(prefers-color-scheme: dark)` and one for `light`.
+ *               (see `badgeLabel`), each with `style=flat-square`.
+ *   button      the button row holds the shields.io buttons in
+ *               `EXPECTED_BUTTONS` order, each a link with `style=for-the-badge`.
  *   alt         every `![alt](...)` / `![alt][ref]` and every `<img>` has
  *               non-empty alt text.
  *   test-count  see `findTestCounts`: one value everywhere, equal to
  *               `opts.vitest.numPassedTests`; no badge says "passing" when
  *               `opts.vitest.numFailedTests > 0`.
- *   idea-table  "The idea" holds a table with header
- *               `Decision | Typical migration | Twinport` and >= 3 rows.
- *   roadmap     exactly one `### Roadmap`, inside Results, after the
- *               "Where the numbers stop" list; required roadmap entries,
- *               at most 30 words each, and no number with a
- *               unit, percentage, run id, `<!--@` anchor or date.
- *   agent-install  each surface's fenced commands match the Docs Install page.
+ *   showcase    "Showcases" holds at least `MIN_SHOWCASES` H3 cards, each
+ *               titled `<Subject>: <what happened>`, with a linked image and a
+ *               "Read the case study" link into docs/evidence/.
+ *   how-it-works "How Twinport works" holds one numbered list of exactly 4
+ *               steps, each starting with a bold lead.
+ *   event       no mention of the hackathon the project was first entered in
+ *               (Infer-a-thon, Geek Room, hackathon, Track 2); the repository
+ *               name `inferathon-migration-agent` in URLs is allowed.
  */
 
 export interface StructureProblem {
@@ -57,24 +52,19 @@ export interface VitestCounts {
 export interface ReadmeStructureOptions {
   /** Counts from `dist-scripts/vitest.json` (`npm run test:json`). Omit to skip the equality and "passing" checks. */
   vitest?: VitestCounts;
-  /** Docs Site Install source for the Twinport README. An empty source fails the install check. */
-  installDocs?: string;
 }
 
 export const EXPECTED_H2 = [
-  "News",
-  "Install",
-  "Quick start",
-  "Demo",
-  "The idea",
-  "Results",
-  "Compared with other tools",
-  "Models and providers",
-  "Security",
-  "Development",
-  "Infer-a-thon",
+  "What Twinport does",
+  "Get started",
+  "Showcases",
+  "How Twinport works",
+  "What you can port",
+  "Also in the box",
+  "Questions",
+  "Documentation",
+  "Community",
   "Contributing",
-  "Trademarks",
   "License",
 ] as const;
 
@@ -84,22 +74,27 @@ export const EXPECTED_H2 = [
  * the label. Otherwise, for a static badge `/badge/<label>-<message>-<color>`
  * (shields escapes a literal `-` as `--` and `_` as `__`), the label is the
  * first dash-separated segment; with only `<message>-<color>` there is no
- * label. For any other shields path (e.g. `/node/v/...`), the label is the
- * path itself. The label is URL-decoded, `_` becomes a space, and it is
- * lowercased before matching the patterns below, in order.
+ * label and the message is used. For any other shields path (e.g.
+ * `/github/stars/...`), the label is the path itself. The label is
+ * URL-decoded, `_` becomes a space, and it is lowercased before matching the
+ * patterns below, in order.
  */
 export const EXPECTED_BADGES: ReadonlyArray<{ name: string; label: RegExp }> = [
-  { name: "project page", label: /\b(?:project(?: page)?|homepage|website|site)\b/ },
+  { name: "GitHub stars", label: /\bstars\b/ },
+  { name: "npm version", label: /\bnpm\b/ },
   { name: "license", label: /\blicen[cs]e\b/ },
-  { name: "Node version", label: /\bnode(\.?js)?\b/ },
   { name: "tests", label: /\btests?\b/ },
 ];
 
-/** Query-string style every badge must carry (Requirement 10.4 as amended 09/12/2026). */
-export const BADGE_STYLE = "flat";
+/** Query-string style every badge must carry. */
+export const BADGE_STYLE = "flat-square";
+/** Query-string style every button must carry. */
+export const BUTTON_STYLE = "for-the-badge";
+export const EXPECTED_BUTTONS = ["get started", "docs", "benchmark"] as const;
+export const MIN_SHOWCASES = 4;
 
-const MONTHS =
-  "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
+/** Mentions of the hackathon; `inferathon-migration-agent` (the repository name) is not one. */
+const EVENT_RE = /infer-a-thon|inferathon(?!-migration-agent)|geek\s?room|hackathon|\btrack\s+2\b/gi;
 
 interface Block {
   start: number; // 0-based line index
@@ -186,13 +181,15 @@ function plainText(s: string): string {
 function sentenceCount(s: string): number {
   const t = plainText(s);
   if (t === "") return 0;
-  return t.split(/(?<=[.!?])\s+(?=[A-Z0-9"“'(\[])/).filter((x) => x.trim() !== "").length;
+  return t.split(/(?<=[.!?])\s+(?=[A-Z0-9"\u201C'(\[])/).filter((x) => x.trim() !== "").length;
 }
 
-const isCentered = (b: Block): boolean => /\balign\s*=\s*["']?center\b/i.test(b.text);
-const isBlockquote = (b: Block): boolean => b.lines.every((l) => /^\s*>/.test(l));
-const linkCount = (s: string): number =>
-  (s.match(/\[[^\]]*\]\([^)]*\)/g)?.length ?? 0) + (s.match(/<a\s[^>]*href=/gi)?.length ?? 0);
+const isShieldsRow = (b: Block, style: string): boolean => {
+  const urls = imageUrls(b.text).filter((u) => /img\.shields\.io/i.test(u));
+  return urls.length > 0 && urls.some((u) => parseBadge(u)?.params.get("style") === style);
+};
+const isSingleImg = (b: Block): boolean =>
+  /^\s*<img\b[^>]*>\s*$/i.test(b.text.replace(/\n/g, " ")) && !/img\.shields\.io/i.test(b.text);
 
 interface Step {
   name: string;
@@ -201,42 +198,24 @@ interface Step {
 }
 
 const PRE_H2_STEPS: Step[] = [
-  { name: "centered <picture> header", test: (b) => isCentered(b) && /<picture\b/i.test(b.text) },
-  { name: "centered badge row", test: (b) => isCentered(b) && /img\.shields\.io/i.test(b.text) },
-  { name: "language-switch line", optional: true, test: (b) => /README\.[A-Za-z-]+\.md/.test(b.text) },
-  { name: "H1 title", test: (b) => b.lines.length === 1 && (/^#\s+\S/.test(b.lines[0]) || /^\s*<h1\b/i.test(b.lines[0])) },
-  { name: "one-line blockquote", test: (b) => b.lines.length === 1 && isBlockquote(b) },
+  { name: '<div align="center">', test: (b) => /^\s*<div\s+align\s*=\s*["']center["']\s*>\s*$/i.test(b.text) },
+  { name: "logo <img>", test: isSingleImg },
+  { name: 'H1 "Twinport: <tagline>"', test: (b) => b.lines.length === 1 && /^#\s+Twinport:\s+\S/.test(b.lines[0]) },
   {
-    name: "bold one-sentence description",
-    test: (b) => /^\*\*[^*]+\*\*[.!]?$/.test(b.text.replace(/\s*\n\s*/g, " ").trim()) && sentenceCount(b.text) === 1,
+    name: "bold one-sentence pitch",
+    test: (b) => /^\*\*[^*]+\*\*$/.test(b.text.replace(/\s*\n\s*/g, " ").trim()) && sentenceCount(b.text) === 1,
   },
   {
-    name: "headline paragraph (at most 3 sentences)",
+    name: "plain paragraph (at most 3 sentences)",
     test: (b) =>
-      !/^\s*(>|<|#|\*\*|[-*+]\s|\d+[.)]\s|\|)/.test(b.lines[0]) && sentenceCount(b.text) >= 1 && sentenceCount(b.text) <= 3,
+      !/^\s*(>|<|#|\*\*|\[!|[-*+]\s|\d+[.)]\s|\|)/.test(b.lines[0]) && sentenceCount(b.text) >= 1 && sentenceCount(b.text) <= 3,
   },
-  {
-    name: 'bold "Use it with ..." paragraph linking to #results',
-    test: (b) => /^\s*\*\*Use it with\b/.test(b.text) && /(\]\(#results\)|href=["']#results["'])/i.test(b.text),
-  },
-  {
-    name: "nav link row",
-    test: (b) => {
-      if (isBlockquote(b) || linkCount(b.text) < 2) return false;
-      const rest = b.text
-        .replace(/<a\s[^>]*>[\s\S]*?<\/a>/gi, "")
-        .replace(/\[[^\]]*\]\([^)]*\)/g, "")
-        .replace(/<[^>]+>/g, "")
-        .replace(/[\s·•|\-–—/]+/g, "");
-      return rest === "";
-    },
-  },
-  { name: "status blockquote", test: (b) => isBlockquote(b) },
-  {
-    name: "centered results chart",
-    test: (b) =>
-      isCentered(b) && /(<img\b|!\[)/i.test(b.text) && !/img\.shields\.io/i.test(b.text) && !/<picture\b/i.test(b.text),
-  },
+  { name: `badge row (style=${BADGE_STYLE})`, test: (b) => isShieldsRow(b, BADGE_STYLE) },
+  { name: `button row (style=${BUTTON_STYLE})`, test: (b) => isShieldsRow(b, BUTTON_STYLE) },
+  { name: "<br />", optional: true, test: (b) => /^\s*<br\s*\/?>\s*$/i.test(b.text) },
+  { name: "hero <img>", test: isSingleImg },
+  { name: "<sub> caption", test: (b) => /^\s*<sub>[\s\S]*<\/sub>\s*$/i.test(b.text) },
+  { name: "</div>", test: (b) => /^\s*<\/div>\s*$/i.test(b.text) },
 ];
 
 function checkPreH2(blocks: Block[], problems: StructureProblem[]): void {
@@ -269,7 +248,7 @@ function checkPreH2(blocks: Block[], problems: StructureProblem[]): void {
     problems.push({ line: at, rule: "pre-h2", detail: `missing: ${PRE_H2_STEPS[s].name}` });
   }
   for (; i < blocks.length; i++) {
-    problems.push({ line: blocks[i].start + 1, rule: "pre-h2", detail: "unexpected element after the results chart, before first H2" });
+    problems.push({ line: blocks[i].start + 1, rule: "pre-h2", detail: "unexpected element after </div>, before first H2" });
   }
 }
 
@@ -350,15 +329,19 @@ function imageUrls(s: string): string[] {
   return out;
 }
 
+function shieldsOf(b: Block): ParsedBadge[] {
+  return imageUrls(b.text)
+    .map(parseBadge)
+    .filter((x): x is ParsedBadge => x !== null);
+}
+
 function checkBadges(blocks: Block[], problems: StructureProblem[]): ParsedBadge[] {
-  const row = blocks.find((b) => isCentered(b) && /img\.shields\.io/i.test(b.text));
+  const row = blocks.find((b) => isShieldsRow(b, BADGE_STYLE)) ?? blocks.find((b) => /img\.shields\.io/i.test(b.text) && !isShieldsRow(b, BUTTON_STYLE));
   if (!row) {
-    problems.push({ line: 1, rule: "badge-count", detail: "no centered shields.io badge row before the first H2" });
+    problems.push({ line: 1, rule: "badge-count", detail: "no shields.io badge row before the first H2" });
     return [];
   }
-  const badges = imageUrls(row.text)
-    .map(parseBadge)
-    .filter((b): b is ParsedBadge => b !== null);
+  const badges = shieldsOf(row);
   const line = row.start + 1;
   if (badges.length !== EXPECTED_BADGES.length) {
     problems.push({ line, rule: "badge-count", detail: `badge row has ${badges.length} shields.io badges, expected ${EXPECTED_BADGES.length}` });
@@ -375,18 +358,27 @@ function checkBadges(blocks: Block[], problems: StructureProblem[]): ParsedBadge
   return badges;
 }
 
-function checkPicture(masked: string, lineOf: (idx: number) => number, problems: StructureProblem[]): void {
-  const m = /<picture\b[\s\S]*?<\/picture>/i.exec(masked);
-  if (!m) {
-    problems.push({ line: 1, rule: "picture", detail: "no <picture> header element" });
+function checkButtons(blocks: Block[], problems: StructureProblem[]): void {
+  const row = blocks.find((b) => isShieldsRow(b, BUTTON_STYLE));
+  if (!row) {
+    problems.push({ line: 1, rule: "button", detail: `no ${BUTTON_STYLE} button row before the first H2` });
     return;
   }
-  const sources = [...m[0].matchAll(/<source\b[^>]*>/gi)].map((s) => s[0]);
-  const has = (scheme: string): boolean =>
-    sources.some((s) => new RegExp(`media\\s*=\\s*["'][^"']*prefers-color-scheme\\s*:\\s*${scheme}\\b`, "i").test(s));
-  const line = lineOf(m.index);
-  if (!has("dark")) problems.push({ line, rule: "picture", detail: "<picture> has no (prefers-color-scheme: dark) source" });
-  if (!has("light")) problems.push({ line, rule: "picture", detail: "<picture> has no (prefers-color-scheme: light) source" });
+  const line = row.start + 1;
+  const links = [...row.text.matchAll(/<a\s[^>]*href\s*=\s*["'][^"']+["'][^>]*>\s*(<img\b[^>]*>)\s*<\/a>/gi)].map((m) => m[1]);
+  const buttons = links.map((img) => parseBadge(/\bsrc\s*=\s*["']([^"']+)["']/i.exec(img)?.[1] ?? "")).filter((x): x is ParsedBadge => x !== null);
+  if (buttons.length !== shieldsOf(row).length) {
+    problems.push({ line, rule: "button", detail: "every button must be an <a href> around one shields.io <img>" });
+  }
+  const names = buttons.map((b) => b.label || b.message.toLowerCase());
+  if (names.join("|") !== EXPECTED_BUTTONS.join("|")) {
+    problems.push({ line, rule: "button", detail: `buttons are "${names.join(", ")}", expected "${EXPECTED_BUTTONS.join(", ")}"` });
+  }
+  buttons.forEach((b, i) => {
+    if (b.params.get("style") !== BUTTON_STYLE) {
+      problems.push({ line, rule: "button", detail: `button ${i + 1} lacks style=${BUTTON_STYLE}` });
+    }
+  });
 }
 
 function checkAlt(lines: string[], problems: StructureProblem[]): void {
@@ -486,197 +478,64 @@ function sectionRange(h2: Heading[], name: string, total: number): [number, numb
   return [h2[i].line + 1, i + 1 < h2.length ? h2[i + 1].line : total];
 }
 
-function cells(l: string): string[] {
-  return l
-    .trim()
-    .replace(/^\|/, "")
-    .replace(/\|$/, "")
-    .split("|")
-    .map((c) => c.trim());
-}
-
-const IDEA_HEADER = "Decision|Typical migration|Twinport";
-
-function checkIdea(lines: string[], h2: Heading[], problems: StructureProblem[]): void {
-  const r = sectionRange(h2, "The idea", lines.length);
+function checkShowcases(lines: string[], all: Heading[], h2: Heading[], problems: StructureProblem[]): void {
+  const r = sectionRange(h2, "Showcases", lines.length);
   if (!r) return; // the h2 rule already reports the missing section
+  const cards = all.filter((h) => h.level === 3 && h.line >= r[0] && h.line < r[1]);
+  if (cards.length < MIN_SHOWCASES) {
+    problems.push({ line: r[0], rule: "showcase", detail: `Showcases has ${cards.length} cards, expected at least ${MIN_SHOWCASES}` });
+  }
+  cards.forEach((card, i) => {
+    const end = i + 1 < cards.length ? cards[i + 1].line : r[1];
+    const text = lines.slice(card.line + 1, end).join("\n");
+    const at = card.line + 1;
+    if (!/^[^:]+:\s+\S/.test(card.text)) problems.push({ line: at, rule: "showcase", detail: `card title "${card.text}" is not "<Subject>: <what happened>"` });
+    if (!/<a\s[^>]*href\s*=\s*["'][^"']+["'][^>]*>\s*<img\b/i.test(text)) problems.push({ line: at, rule: "showcase", detail: `card "${card.text}" has no linked image` });
+    if (!/\[Read the case study\]\((?:\.\/)?docs\/evidence\/[^)]+\)/.test(text)) {
+      problems.push({ line: at, rule: "showcase", detail: `card "${card.text}" has no "Read the case study" link into docs/evidence/` });
+    }
+  });
+}
+
+function checkHowItWorks(lines: string[], h2: Heading[], problems: StructureProblem[]): void {
+  const r = sectionRange(h2, "How Twinport works", lines.length);
+  if (!r) return;
+  const steps: Array<{ line: number; text: string }> = [];
   for (let i = r[0]; i < r[1]; i++) {
-    const c = cells(lines[i]);
-    if (c.join("|") !== IDEA_HEADER) continue;
-    if (i + 1 >= r[1] || !/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(lines[i + 1])) {
-      problems.push({ line: i + 1, rule: "idea-table", detail: "decision table header has no separator row" });
-      return;
-    }
-    let rows = 0;
-    for (let j = i + 2; j < r[1] && /\|/.test(lines[j]) && lines[j].trim() !== ""; j++) rows++;
-    if (rows < 3) problems.push({ line: i + 1, rule: "idea-table", detail: `decision table has ${rows} rows, expected at least 3` });
-    return;
+    const m = /^(\d+)[.)]\s+(.*)$/.exec(lines[i]);
+    if (m) steps.push({ line: i + 1, text: m[2] });
   }
-  problems.push({ line: h2.find((h) => h.text === "The idea")!.line + 1, rule: "idea-table", detail: 'no "Decision | Typical migration | Twinport" table' });
-}
-
-function roadmapEntryProblems(raw: string, publicAttempt: boolean): string[] {
-  const out: string[] = [];
-  const text = plainText(raw.replace(/<!--[\s\S]*?-->/g, " "));
-  if (!publicAttempt && !/\bplanned\b/i.test(raw)) out.push('lacks the word "planned"');
-  const words = text.split(/\s+/).filter((w) => w !== "").length;
-  if (words > 30) out.push(`${words} words, more than 30`);
-  if (/<!--\s*@/.test(raw)) out.push("contains an evidence anchor <!--@");
-  if (/\d\s*%|\bper\s?cent\b/i.test(raw)) out.push("contains a percentage");
-  if (/\brun-[a-z0-9-]*\d[a-z0-9-]*/i.test(raw)) out.push("contains a run id");
-  if (
-    /\b\d+(?:[.,]\d+)?\s*(?:ms|s|secs?|seconds?|mins?|minutes?|h|hrs?|hours?|days?|weeks?|months?|years?|x|×|kb|mb|gb|tb|tokens?|requests?|calls?|usd|dollars?|functions?|repos?|repositories|tests?|languages?|lines?|loc|cases?)\b/i.test(text) ||
-    /\$\s?\d/.test(text)
-  ) {
-    out.push("contains a number with a unit");
-  }
-  const date = new RegExp(
-    [
-      String.raw`\b\d{4}-\d{2}(?:-\d{2})?\b`,
-      String.raw`\b\d{1,2}[/.]\d{1,2}[/.]\d{2,4}\b`,
-      String.raw`\b\d{1,2}(?:st|nd|rd|th)?\s+(?:${MONTHS})\b`,
-      String.raw`\b(?:${MONTHS})\.?\s+\d{1,4}\b`,
-      String.raw`\b(?:19|20)\d{2}\b`,
-      String.raw`\bQ[1-4]\b`,
-    ].join("|"),
-    "i",
-  );
-  if (date.test(text)) out.push("contains a date");
-  return out;
-}
-
-const PUBLIC_ATTEMPT = /\bP1 attempted\b/i;
-const PUBLIC_BENCHMARK = /\b(?:RepoTransBench|RustRepoTrans)\b/i;
-const PLANNED = /\bplanned\b/i;
-const ROADMAP_ITEMS: ReadonlyArray<{ name: string; matches: (raw: string) => boolean }> = [
-  {
-    name: "concurrency parity and its Refuse_Path (planned)",
-    matches: (raw) => PLANNED.test(raw) && /\bconcurrency parity\b/i.test(raw) &&
-      /\bNondeterminism[_ ]Signal\b/i.test(raw) && /\bRefuse[_ ]Path\b/i.test(raw),
-  },
-  { name: "shadow-mode traffic replay (planned)", matches: (raw) => PLANNED.test(raw) && /\bshadow[- ]mode traffic replay\b/i.test(raw) },
-  { name: "drift detection after release (planned)", matches: (raw) => PLANNED.test(raw) && /\bdrift detection after release\b/i.test(raw) },
-  { name: "I/O and database side-effect recording (planned)", matches: (raw) => PLANNED.test(raw) && /\bI\/O and database side[- ]effect recording\b/i.test(raw) },
-  {
-    name: "public-benchmark runs with outcome (P1 attempted)",
-    matches: (raw) => PUBLIC_ATTEMPT.test(raw) && PUBLIC_BENCHMARK.test(raw) &&
-      (/\[[^\]]+\]\([^)]+\)/.test(raw) || /\bbecause\s+\S/i.test(raw)),
-  },
-];
-
-function checkRoadmap(
-  rawLines: string[], lines: string[], all: Heading[], h2: Heading[], twinport: boolean, problems: StructureProblem[],
-): void {
-  const roadmaps = all.filter((h) => h.text === "Roadmap");
-  const rm = roadmaps.find((h) => h.level === 3);
-  if (roadmaps.length !== 1 || !rm) {
-    problems.push({
-      line: roadmaps[1]?.line ?? 0,
-      rule: "roadmap",
-      detail: `found ${roadmaps.length} "Roadmap" headings, expected one at H3`,
-    });
-  }
-  if (!rm) return;
-  const r = sectionRange(h2, "Results", lines.length);
-  if (!r || rm.line < r[0] || rm.line >= r[1]) {
-    problems.push({ line: rm.line + 1, rule: "roadmap", detail: "### Roadmap is not inside the Results section" });
-  } else {
-    let where = -1;
-    for (let i = r[0]; i < rm.line; i++) if (/Where the numbers stop/i.test(lines[i])) where = i;
-    const listAfter = where >= 0 && lines.slice(where + 1, rm.line).some((l) => /^\s*(?:[-*+]|\d+[.)])\s+/.test(l));
-    if (!listAfter) {
-      problems.push({ line: rm.line + 1, rule: "roadmap", detail: '### Roadmap does not follow the "Where the numbers stop" list' });
-    }
-  }
-  const next = all.find((h) => h.line > rm.line && h.level <= 3);
-  const end = next ? next.line : lines.length;
-  const entries: Array<{ line: number; raw: string }> = [];
-  for (let i = rm.line + 1; i < end; i++) {
-    if (/^(?:[-*+]|\d+[.)])\s+/.test(lines[i])) {
-      entries.push({ line: i, raw: rawLines[i].replace(/^(?:[-*+]|\d+[.)])\s+/, "") });
-    } else if (entries.length > 0 && /^\s+\S/.test(lines[i])) {
-      entries[entries.length - 1].raw += " " + rawLines[i].trim();
-    }
-  }
-  if (twinport) {
-    const used = new Set<number>();
-    for (const item of ROADMAP_ITEMS) {
-      const i = entries.findIndex((entry, index) => !used.has(index) && item.matches(entry.raw));
-      if (i === -1) problems.push({ line: rm.line + 1, rule: "roadmap", detail: `missing Roadmap item: ${item.name}` });
-      else used.add(i);
-    }
-  } else if (entries.length !== 5) {
-    problems.push({ line: rm.line + 1, rule: "roadmap", detail: `Roadmap has ${entries.length} entries, expected 5` });
-  }
-  for (const e of entries) {
-    const publicAttempt = twinport && PUBLIC_ATTEMPT.test(e.raw) && PUBLIC_BENCHMARK.test(e.raw);
-    for (const d of roadmapEntryProblems(e.raw, publicAttempt)) {
-      problems.push({ line: e.line + 1, rule: "roadmap", detail: `entry ${d}` });
-    }
+  if (steps.length !== 4) problems.push({ line: r[0], rule: "how-it-works", detail: `found ${steps.length} numbered steps, expected 4` });
+  for (const s of steps) {
+    if (!/^\*\*[^*]+\*\*/.test(s.text)) problems.push({ line: s.line, rule: "how-it-works", detail: "step does not start with a bold lead" });
   }
 }
 
-const AGENT_SURFACES = ["Claude Code", "Codex", "Cursor", "MCP", "CLI"];
-
-function fencedCommands(lines: string[], heads: Heading[], start: Heading, end: number): string[] {
-  const stop = heads.find((h) => h.line > start.line && h.level <= start.level)?.line ?? end;
-  const text = lines.slice(start.line + 1, Math.min(end, stop)).join("\n");
-  return [...text.matchAll(/^ {0,3}(`{3,}|~{3,})[^\n]*\n([\s\S]*?)^ {0,3}\1[ \t]*$/gm)].map((m) => m[2]);
-}
-
-function checkAgentInstall(raw: string[], all: Heading[], end: number, docs: string, problems: StructureProblem[]): void {
-  const report = (line: number, detail: string) => problems.push({ line: line + 1, rule: "agent-install", detail });
-  const install = all.find((h) => h.level === 2 && h.text === "Install");
-  if (!install) return;
-  const endInstall = all.find((h) => h.line > install.line && h.level <= 2)?.line ?? end;
-  const groups = all.filter((h) => h.level === 3 && h.text === "Install in your agent" && h.line > install.line && h.line < endInstall);
-  if (groups.length !== 1) {
-    report(install.line, 'expected one "### Install in your agent" inside Install');
-    return;
-  }
-  const [group] = groups;
-  const stop = all.find((h) => h.line > group.line && h.level <= group.level)?.line ?? endInstall;
-  const docsText = docs.replace(/\r\n?/g, "\n");
-  const docsLines = docsText.split("\n");
-  const docsHeads = headings(maskReadme(docsText).split("\n"));
-  for (const name of AGENT_SURFACES) {
-    const readmeHead = all.filter((h) => h.text === name && h.level === 4 && h.line > group.line && h.line < stop);
-    const docsHead = docsHeads.filter((h) => h.text === name && h.level === 2);
-    if (readmeHead.length !== 1) {
-      report(group.line, readmeHead.length === 0 ? `missing subsection: ${name}` : `duplicate subsection: ${name}`);
-      continue;
-    }
-    const [head] = readmeHead;
-    const actual = fencedCommands(raw, all, head, stop);
-    const expected = docsHead.length === 1 ? fencedCommands(docsLines, docsHeads, docsHead[0], docsLines.length) : [];
-    if (expected.length === 0) report(head.line, `Docs Install page is missing commands for ${name}`);
-    else if (actual.length !== expected.length || actual.some((block, i) => block !== expected[i])) {
-      report(head.line, `${name} commands differ from the Docs Install page`);
-    }
-  }
+function checkEvent(lines: string[], problems: StructureProblem[]): void {
+  lines.forEach((l, i) => {
+    for (const m of l.matchAll(EVENT_RE)) problems.push({ line: i + 1, rule: "event", detail: `mentions "${m[0]}"` });
+  });
 }
 
 export function checkReadmeStructure(md: string, opts: ReadmeStructureOptions = {}): StructureProblem[] {
   const problems: StructureProblem[] = [];
   const src = md.replace(/\r\n?/g, "\n");
   const masked = maskReadme(src);
-  const rawLines = src.split("\n");
   const lines = masked.split("\n");
   const all = headings(lines);
   const h2 = all.filter((h) => h.level === 2);
   const firstH2 = h2.length > 0 ? h2[0].line : lines.length;
-  const lineOf = (idx: number): number => masked.slice(0, idx).split("\n").length;
 
   const pre = blocksOf(lines, 0, firstH2);
   checkPreH2(pre, problems);
   checkH2(h2, problems);
   const badges = checkBadges(pre, problems);
-  checkPicture(masked, lineOf, problems);
+  checkButtons(pre, problems);
   checkAlt(lines, problems);
   checkTestCount(masked, badges, opts, problems);
-  checkIdea(lines, h2, problems);
-  checkRoadmap(rawLines, lines, all, h2, opts.installDocs !== undefined, problems);
-  if (opts.installDocs !== undefined) checkAgentInstall(rawLines, all, lines.length, opts.installDocs, problems);
+  checkShowcases(lines, all, h2, problems);
+  checkHowItWorks(lines, h2, problems);
+  checkEvent(src.split("\n"), problems);
 
   return problems.sort((a, b) => a.line - b.line);
 }
