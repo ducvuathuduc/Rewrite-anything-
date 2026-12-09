@@ -58,6 +58,13 @@ export interface FigureData {
   pairs: Array<{ key: string; label: string; parity: Figure; attempted: Figure; failed: Figure }>;
   total: { parity: Figure; attempted: Figure };
   caught: { testsPassed: Figure; testsTotal: Figure; divergences: Figure; replayed: Figure; verdict: string };
+  /** Totals rows of the published benchmark table (docs/evidence/bench/table-numbers.json); absent before publication. */
+  benchmark?: {
+    iteration: Figure;
+    n: Figure;
+    toolkit: { parity: Figure; escaped: Figure };
+    baseline: { parity: Figure; escaped: Figure };
+  };
 }
 
 interface IndexEntry {
@@ -107,10 +114,12 @@ export function buildData(root: string): FigureData {
   const entries = index.entries ?? [];
   const cache = new Map<string, unknown>();
 
-  const figure = (file: string, path: string): Figure => {
+  const figure = (file: string, path: string, numeric = false): Figure => {
     const shown = `${EVIDENCE}/${file}`;
     if (!cache.has(file)) cache.set(file, readJson(join(ev, file), shown));
-    const raw = field(cache.get(file), path, shown);
+    let raw = field(cache.get(file), path, shown);
+    // table-numbers.json stores each printed number as its printed string.
+    if (numeric && typeof raw === "string" && /^-?\d+(\.\d+)?$/.test(raw)) raw = Number(raw);
     if (typeof raw !== "number" || !Number.isFinite(raw)) throw new FigureError(`${shown} field ${path} is not a number`);
     const entry = entries.find((e) => e.file === file && e.field === path);
     if (!entry) throw new FigureError(`no Evidence_Index entry cites ${file} field ${path}`);
@@ -139,6 +148,20 @@ export function buildData(root: string): FigureData {
     }
   }
 
+  const tableNumbers = "bench/table-numbers.json";
+  const bench = (id: string): Figure => figure(tableNumbers, `numbers.${id.replace(/\./g, "_")}.value`, true);
+  const benchmark = existsSync(join(ev, tableNumbers))
+    ? {
+      iteration: bench("benchmark.both.total.iteration"),
+      n: bench("benchmark.toolkit.total.n"),
+      toolkit: { parity: bench("benchmark.toolkit.total.parity-count"), escaped: bench("benchmark.toolkit.total.escaped-divergences") },
+      baseline: { parity: bench("benchmark.baseline.total.parity-count"), escaped: bench("benchmark.baseline.total.escaped-divergences") },
+    }
+    : undefined;
+  if (benchmark && bench("benchmark.baseline.total.n").value !== benchmark.n.value) {
+    throw new FigureError(`${EVIDENCE}/${tableNumbers}: the two arms have different N`);
+  }
+
   return {
     generatedBy: "scripts/readme-figures.ts",
     models: [...models].sort(),
@@ -160,6 +183,7 @@ export function buildData(root: string): FigureData {
       replayed: figure(caughtFile, "counts.replayed"),
       verdict: "failed",
     },
+    ...(benchmark ? { benchmark } : {}),
   };
 }
 
@@ -193,9 +217,39 @@ export function headerHtml(d: FigureData): string {
     })
     .join("");
   const model = d.models.map((m) => (/^(stepfun\/)?step-/.test(m) ? `StepFun ${m.replace(/^stepfun\//, "")}` : m)).join(", ");
+  const b = d.benchmark;
+  const bar = (label: string, value: number, max: number, text: string, own: boolean) => `
+        <div class="brow">
+          <div class="barm">${esc(label)}</div>
+          <div class="track"><div class="${own ? "ok" : "base"}" style="width:${((value / max) * 100).toFixed(3)}%"></div></div>
+          <div class="bval">${text}</div>
+        </div>`;
+  const benchPanel = !b ? "" : `
+  <div class="panel bench">
+    <div class="kicker">Benchmark · Iteration ${b.iteration.value} · ${b.n.value} held-out tasks · one run per task in each arm</div>
+    <div class="bgrid">
+      <div>
+        <h3>Runs that reached parity on held-out cases</h3>
+        ${bar("Codex with Twinport", b.toolkit.parity.value, b.n.value, `<b>${b.toolkit.parity.value}</b><span class="muted">/${b.n.value}</span>`, true)}
+        ${bar("Codex alone", b.baseline.parity.value, b.n.value, `<b>${b.baseline.parity.value}</b><span class="muted">/${b.n.value}</span>`, false)}
+      </div>
+      <div>
+        <h3>Held-out cases the final ports still get wrong</h3>
+        ${bar("Codex with Twinport", b.toolkit.escaped.value, Math.max(b.toolkit.escaped.value, b.baseline.escaped.value), `<b>${b.toolkit.escaped.value}</b>`, true)}
+        ${bar("Codex alone", b.baseline.escaped.value, Math.max(b.toolkit.escaped.value, b.baseline.escaped.value), `<b>${b.baseline.escaped.value}</b>`, false)}
+      </div>
+    </div>
+  </div>`;
   return `<!doctype html><html><head><meta charset="utf-8"><style>${BASE_CSS}
-  .wrap { width: 1600px; height: 600px; padding: 44px 56px 36px; display: flex; flex-direction: column; }
+  .wrap { width: 1600px; height: ${headerHeight(d)}px; padding: 44px 56px 36px; display: flex; flex-direction: column; }
   .panels { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; flex: 1; }
+  .panel.bench { margin-top: 28px; padding: 26px 40px 28px; flex: none; }
+  .bgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 10px; }
+  .bench h3 { font-size: 22px; font-weight: 700; margin: 8px 0 14px; }
+  .brow { display: grid; grid-template-columns: 210px 1fr 80px; align-items: center; gap: 16px; margin-top: 12px; }
+  .barm { font-size: 19px; font-weight: 600; }
+  .base { background: #cfc8da; }
+  .bval { font-size: 24px; text-align: right; }
   .panel { border: 1px solid #ebe6f2; border-radius: 22px; padding: 34px 40px; background: #fcfbfe; display: flex; flex-direction: column; }
   .kicker { font-size: 17px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8a5fe0; }
   h2 { font-size: 30px; font-weight: 700; margin-top: 8px; letter-spacing: -.01em; }
@@ -247,9 +301,14 @@ export function headerHtml(d: FigureData): string {
         <div class="why">The Go port accepts timestamps that JavaScript dates reject. None of its own tests used one.</div>
       </div>
     </div>
-  </div>
-  <div class="foot mono">Sources: docs/evidence/pairs/verdict-counts.json · docs/evidence/${esc(CAUGHT_DIR)}/ · docs/evidence/${esc(LEGACY_RUN)}</div>
+  </div>${benchPanel}
+  <div class="foot mono">Sources: docs/evidence/pairs/verdict-counts.json · docs/evidence/${esc(CAUGHT_DIR)}/ · docs/evidence/${esc(LEGACY_RUN)}${b ? " · docs/evidence/bench/table-numbers.json" : ""}</div>
   </div></body></html>`;
+}
+
+/** Header image height: 600 px, plus the benchmark strip once a table is published. */
+export function headerHeight(d: FigureData): number {
+  return d.benchmark ? 860 : 600;
 }
 
 const ICONS: Record<string, string> = {
@@ -375,7 +434,7 @@ export async function main(argv: readonly string[] = process.argv.slice(2)): Pro
     writeFileSync(dataAbs, json);
     if (!dataOnly) {
       await render(root, [
-        { html: headerHtml(data), out: HEADER_PNG, width: 1600, height: 600 },
+        { html: headerHtml(data), out: HEADER_PNG, width: 1600, height: headerHeight(data) },
         { html: howHtml(), out: HOW_PNG, width: 1600, height: 516 },
       ]);
     }

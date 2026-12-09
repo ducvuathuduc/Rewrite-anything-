@@ -133,5 +133,47 @@
       "field": "counts.replayed"
     },
     "verdict": "failed"
+  },
+  "benchmark": {
+    "iteration": {
+      "value": 1,
+      "entry": "benchmark.both.total.iteration",
+      "file": "docs/evidence/bench/table-numbers.json",
+      "field": "numbers.benchmark_both_total_iteration.value"
+    },
+    "n": {
+      "value": 12,
+      "entry": "benchmark.toolkit.total.n",
+      "file": "docs/evidence/bench/table-numbers.json",
+      "field": "numbers.benchmark_toolkit_total_n.value"
+    },
+    "toolkit": {
+      "parity": {
+        "value": 7,
+        "entry": "benchmark.toolkit.total.parity-count",
+        "file": "docs/evidence/bench/table-numbers.json",
+        "field": "numbers.benchmark_toolkit_total_parity-count.value"
+      },
+      "escaped": {
+        "value": 610,
+        "entry": "benchmark.toolkit.total.escaped-divergences",
+        "file": "docs/evidence/bench/table-numbers.json",
+        "field": "numbers.benchmark_toolkit_total_escaped-divergences.value"
+      }
+    },
+    "baseline": {
+      "parity": {
+        "value": 4,
+        "entry": "benchmark.baseline.total.parity-count",
+        "file": "docs/evidence/bench/table-numbers.json",
+        "field": "numbers.benchmark_baseline_total_parity-count.value"
+      },
+      "escaped": {
+        "value": 1191,
+        "entry": "benchmark.baseline.total.escaped-divergences",
+        "file": "docs/evidence/bench/table-numbers.json",
+        "field": "numbers.benchmark_baseline_total_escaped-divergences.value"
+      }
+    }
   }
 }

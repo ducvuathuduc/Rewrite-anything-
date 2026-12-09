@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Benchmark · Twinport docs</title>
-<meta name="description" content="Read the benchmark status and see how a scored comparison will be reproduced.">
+<meta name="description" content="Codex alone against Codex with Twinport on 12 held-out tasks, with every metric of both arms.">
 <link rel="canonical" href="https://twinport.pages.dev/docs/benchmark/">
 <link rel="icon" href="../../assets/logo-dark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../styles.css">
@@ -41,21 +41,53 @@
 <div class="page">
   <main id="main" class="main">
     <h1>Benchmark</h1>
-    <p class="lede">Read the benchmark status and see how a scored comparison will be reproduced.</p>
+    <p class="lede">Codex alone against Codex with Twinport on 12 held-out tasks, with every metric of both arms.</p>
     <div class="prose">
-<p>No scored benchmark run exists yet.</p>
+<p>The benchmark runs the same coding agent twice on each task: once alone (the baseline arm) and once with Twinport installed (the toolkit arm). Both arms get the same task prompt, snapshot, model, reasoning effort and time limit. After the agent exits, the scorer builds its final port and replays held-out cases that the agent never saw.</p>
 <details class="toc-mobile">
 <summary>On this page</summary>
 <ul class="toc-list">
+<li class="toc-h2"><a href="#results">Results</a></li>
+<li class="toc-h3"><a href="#caption">Caption</a></li>
+<li class="toc-h3"><a href="#table">Table</a></li>
 <li class="toc-h2"><a href="#reproduce-the-benchmark">Reproduce the benchmark</a></li>
 </ul>
 </details>
+<h2 id="results">Results</h2>
+<p>Iteration 1<!--@benchmark.both.total.iteration--> ran the held-out split of the committed <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/7e8618d/bench/task-set.json">task set</a>: 12<!--@benchmark.toolkit.total.n--> tasks across four language pairs, one run per task in each arm. On those runs, Codex with Twinport reached parity on 7<!--@benchmark.toolkit.total.parity-count--> of 12<!--@benchmark.toolkit.total.parity-n--> and Codex alone on 4<!--@benchmark.baseline.total.parity-count--> of 12<!--@benchmark.baseline.total.parity-n-->. Every port built in both arms. The toolkit arm used more input tokens, output tokens, estimated cost and wall time, as the table shows.</p>
+<p>Each task has one run per arm, so every per-task and per-pair difference is a single observation. Read only the two All pairs rows as measured counts.</p>
+<p>These results were measured at Twinport commit <code>40cca41</code>. Later Twinport changes are not measured.</p>
+<h3 id="caption">Caption</h3>
+<p>Iteration 1<!--@benchmark.both.total.iteration-->. Toolkit commit <code>40cca41decb64b9ca843af4ef99de2336182d505</code>. Task set SHA-256 <code>caa2025d256b3db7c238590cf3cd8aa90e752872dd65c150549eb04eba666324</code>.</p>
+<p>Agent codex 0.172.0. Requested model gpt-6.2-sol, reasoning effort high. Provider model not reported. Scorer twinport-scorer/2.</p>
+<p>Run dates 2026-12-09 to 2026-12-09 UTC.</p>
+<p>The scorer version changed after the runs. Version 1 could not call a Go port with a variadic options parameter, so it scored such date-fns ports as failing in both arms. Every run of both arms was scored again with <code>twinport-scorer/2</code> from the final port kept when the run ended. No agent run was repeated.</p>
+<h3 id="table">Table</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Arm</th><th scope="col">Language pair</th><th scope="col" class="num">N</th><th scope="col" class="num">Parity rate</th><th scope="col" class="num">Compile rate</th><th scope="col" class="num">Tests passed / total</th><th scope="col" class="num">Divergences caught</th><th scope="col" class="num">Escaped divergences</th><th scope="col" class="num">Input tokens</th><th scope="col" class="num">Output tokens</th><th scope="col" class="num">Estimated cost (USD)</th><th scope="col" class="num">Wall time (s)</th></tr></thead>
+<tbody>
+<tr><td>baseline</td><td>javascript-&gt;typescript</td><td class="num">3<!--@benchmark.baseline.javascript-to-typescript.n--></td><td class="num">3<!--@benchmark.baseline.javascript-to-typescript.parity-count-->/3<!--@benchmark.baseline.javascript-to-typescript.parity-n--> (1.00<!--@benchmark.baseline.javascript-to-typescript.parity-rate-->)</td><td class="num">3<!--@benchmark.baseline.javascript-to-typescript.compile-count-->/3<!--@benchmark.baseline.javascript-to-typescript.compile-n--> (1.00<!--@benchmark.baseline.javascript-to-typescript.compile-rate-->)</td><td class="num">0<!--@benchmark.baseline.javascript-to-typescript.tests-passed-->/0<!--@benchmark.baseline.javascript-to-typescript.tests-total--></td><td class="num">not applicable</td><td class="num">0<!--@benchmark.baseline.javascript-to-typescript.escaped-divergences--></td><td class="num">2986102<!--@benchmark.baseline.javascript-to-typescript.input-tokens--></td><td class="num">19137<!--@benchmark.baseline.javascript-to-typescript.output-tokens--></td><td class="num">0.7779<!--@benchmark.baseline.javascript-to-typescript.cost-usd--></td><td class="num">1331<!--@benchmark.baseline.javascript-to-typescript.wall-seconds--></td></tr>
+<tr><td>toolkit</td><td>javascript-&gt;typescript</td><td class="num">3<!--@benchmark.toolkit.javascript-to-typescript.n--></td><td class="num">3<!--@benchmark.toolkit.javascript-to-typescript.parity-count-->/3<!--@benchmark.toolkit.javascript-to-typescript.parity-n--> (1.00<!--@benchmark.toolkit.javascript-to-typescript.parity-rate-->)</td><td class="num">3<!--@benchmark.toolkit.javascript-to-typescript.compile-count-->/3<!--@benchmark.toolkit.javascript-to-typescript.compile-n--> (1.00<!--@benchmark.toolkit.javascript-to-typescript.compile-rate-->)</td><td class="num">0<!--@benchmark.toolkit.javascript-to-typescript.tests-passed-->/0<!--@benchmark.toolkit.javascript-to-typescript.tests-total--></td><td class="num">0<!--@benchmark.toolkit.javascript-to-typescript.divergences-caught--></td><td class="num">0<!--@benchmark.toolkit.javascript-to-typescript.escaped-divergences--></td><td class="num">10138139<!--@benchmark.toolkit.javascript-to-typescript.input-tokens--></td><td class="num">29513<!--@benchmark.toolkit.javascript-to-typescript.output-tokens--></td><td class="num">1.8248<!--@benchmark.toolkit.javascript-to-typescript.cost-usd--></td><td class="num">1517<!--@benchmark.toolkit.javascript-to-typescript.wall-seconds--></td></tr>
+<tr><td>baseline</td><td>python-&gt;go</td><td class="num">3<!--@benchmark.baseline.python-to-go.n--></td><td class="num">0<!--@benchmark.baseline.python-to-go.parity-count-->/3<!--@benchmark.baseline.python-to-go.parity-n--> (0.00<!--@benchmark.baseline.python-to-go.parity-rate-->)</td><td class="num">3<!--@benchmark.baseline.python-to-go.compile-count-->/3<!--@benchmark.baseline.python-to-go.compile-n--> (1.00<!--@benchmark.baseline.python-to-go.compile-rate-->)</td><td class="num">0<!--@benchmark.baseline.python-to-go.tests-passed-->/0<!--@benchmark.baseline.python-to-go.tests-total--></td><td class="num">not applicable</td><td class="num">772<!--@benchmark.baseline.python-to-go.escaped-divergences--></td><td class="num">3701620<!--@benchmark.baseline.python-to-go.input-tokens--></td><td class="num">21589<!--@benchmark.baseline.python-to-go.output-tokens--></td><td class="num">0.8625<!--@benchmark.baseline.python-to-go.cost-usd--></td><td class="num">984<!--@benchmark.baseline.python-to-go.wall-seconds--></td></tr>
+<tr><td>toolkit</td><td>python-&gt;go</td><td class="num">3<!--@benchmark.toolkit.python-to-go.n--></td><td class="num">1<!--@benchmark.toolkit.python-to-go.parity-count-->/3<!--@benchmark.toolkit.python-to-go.parity-n--> (0.33<!--@benchmark.toolkit.python-to-go.parity-rate-->)</td><td class="num">3<!--@benchmark.toolkit.python-to-go.compile-count-->/3<!--@benchmark.toolkit.python-to-go.compile-n--> (1.00<!--@benchmark.toolkit.python-to-go.compile-rate-->)</td><td class="num">0<!--@benchmark.toolkit.python-to-go.tests-passed-->/0<!--@benchmark.toolkit.python-to-go.tests-total--></td><td class="num">0<!--@benchmark.toolkit.python-to-go.divergences-caught--></td><td class="num">468<!--@benchmark.toolkit.python-to-go.escaped-divergences--></td><td class="num">12026557<!--@benchmark.toolkit.python-to-go.input-tokens--></td><td class="num">36020<!--@benchmark.toolkit.python-to-go.output-tokens--></td><td class="num">2.0187<!--@benchmark.toolkit.python-to-go.cost-usd--></td><td class="num">2300<!--@benchmark.toolkit.python-to-go.wall-seconds--></td></tr>
+<tr><td>baseline</td><td>python-&gt;typescript</td><td class="num">3<!--@benchmark.baseline.python-to-typescript.n--></td><td class="num">0<!--@benchmark.baseline.python-to-typescript.parity-count-->/3<!--@benchmark.baseline.python-to-typescript.parity-n--> (0.00<!--@benchmark.baseline.python-to-typescript.parity-rate-->)</td><td class="num">3<!--@benchmark.baseline.python-to-typescript.compile-count-->/3<!--@benchmark.baseline.python-to-typescript.compile-n--> (1.00<!--@benchmark.baseline.python-to-typescript.compile-rate-->)</td><td class="num">0<!--@benchmark.baseline.python-to-typescript.tests-passed-->/0<!--@benchmark.baseline.python-to-typescript.tests-total--></td><td class="num">not applicable</td><td class="num">144<!--@benchmark.baseline.python-to-typescript.escaped-divergences--></td><td class="num">5815393<!--@benchmark.baseline.python-to-typescript.input-tokens--></td><td class="num">28817<!--@benchmark.baseline.python-to-typescript.output-tokens--></td><td class="num">1.1865<!--@benchmark.baseline.python-to-typescript.cost-usd--></td><td class="num">1689<!--@benchmark.baseline.python-to-typescript.wall-seconds--></td></tr>
+<tr><td>toolkit</td><td>python-&gt;typescript</td><td class="num">3<!--@benchmark.toolkit.python-to-typescript.n--></td><td class="num">0<!--@benchmark.toolkit.python-to-typescript.parity-count-->/3<!--@benchmark.toolkit.python-to-typescript.parity-n--> (0.00<!--@benchmark.toolkit.python-to-typescript.parity-rate-->)</td><td class="num">3<!--@benchmark.toolkit.python-to-typescript.compile-count-->/3<!--@benchmark.toolkit.python-to-typescript.compile-n--> (1.00<!--@benchmark.toolkit.python-to-typescript.compile-rate-->)</td><td class="num">0<!--@benchmark.toolkit.python-to-typescript.tests-passed-->/0<!--@benchmark.toolkit.python-to-typescript.tests-total--></td><td class="num">0<!--@benchmark.toolkit.python-to-typescript.divergences-caught--></td><td class="num">142<!--@benchmark.toolkit.python-to-typescript.escaped-divergences--></td><td class="num">11299149<!--@benchmark.toolkit.python-to-typescript.input-tokens--></td><td class="num">35540<!--@benchmark.toolkit.python-to-typescript.output-tokens--></td><td class="num">2.0307<!--@benchmark.toolkit.python-to-typescript.cost-usd--></td><td class="num">1923<!--@benchmark.toolkit.python-to-typescript.wall-seconds--></td></tr>
+<tr><td>baseline</td><td>typescript-&gt;go</td><td class="num">3<!--@benchmark.baseline.typescript-to-go.n--></td><td class="num">1<!--@benchmark.baseline.typescript-to-go.parity-count-->/3<!--@benchmark.baseline.typescript-to-go.parity-n--> (0.33<!--@benchmark.baseline.typescript-to-go.parity-rate-->)</td><td class="num">3<!--@benchmark.baseline.typescript-to-go.compile-count-->/3<!--@benchmark.baseline.typescript-to-go.compile-n--> (1.00<!--@benchmark.baseline.typescript-to-go.compile-rate-->)</td><td class="num">0<!--@benchmark.baseline.typescript-to-go.tests-passed-->/0<!--@benchmark.baseline.typescript-to-go.tests-total--></td><td class="num">not applicable</td><td class="num">275<!--@benchmark.baseline.typescript-to-go.escaped-divergences--></td><td class="num">6006159<!--@benchmark.baseline.typescript-to-go.input-tokens--></td><td class="num">60574<!--@benchmark.baseline.typescript-to-go.output-tokens--></td><td class="num">1.6595<!--@benchmark.baseline.typescript-to-go.cost-usd--></td><td class="num">1840<!--@benchmark.baseline.typescript-to-go.wall-seconds--></td></tr>
+<tr><td>toolkit</td><td>typescript-&gt;go</td><td class="num">3<!--@benchmark.toolkit.typescript-to-go.n--></td><td class="num">3<!--@benchmark.toolkit.typescript-to-go.parity-count-->/3<!--@benchmark.toolkit.typescript-to-go.parity-n--> (1.00<!--@benchmark.toolkit.typescript-to-go.parity-rate-->)</td><td class="num">3<!--@benchmark.toolkit.typescript-to-go.compile-count-->/3<!--@benchmark.toolkit.typescript-to-go.compile-n--> (1.00<!--@benchmark.toolkit.typescript-to-go.compile-rate-->)</td><td class="num">0<!--@benchmark.toolkit.typescript-to-go.tests-passed-->/0<!--@benchmark.toolkit.typescript-to-go.tests-total--></td><td class="num">0<!--@benchmark.toolkit.typescript-to-go.divergences-caught--></td><td class="num">0<!--@benchmark.toolkit.typescript-to-go.escaped-divergences--></td><td class="num">10189464<!--@benchmark.toolkit.typescript-to-go.input-tokens--></td><td class="num">69103<!--@benchmark.toolkit.typescript-to-go.output-tokens--></td><td class="num">2.1770<!--@benchmark.toolkit.typescript-to-go.cost-usd--></td><td class="num">2122<!--@benchmark.toolkit.typescript-to-go.wall-seconds--></td></tr>
+<tr><td>baseline</td><td>All pairs</td><td class="num">12<!--@benchmark.baseline.total.n--></td><td class="num">4<!--@benchmark.baseline.total.parity-count-->/12<!--@benchmark.baseline.total.parity-n--> (0.33<!--@benchmark.baseline.total.parity-rate-->)</td><td class="num">12<!--@benchmark.baseline.total.compile-count-->/12<!--@benchmark.baseline.total.compile-n--> (1.00<!--@benchmark.baseline.total.compile-rate-->)</td><td class="num">0<!--@benchmark.baseline.total.tests-passed-->/0<!--@benchmark.baseline.total.tests-total--></td><td class="num">not applicable</td><td class="num">1191<!--@benchmark.baseline.total.escaped-divergences--></td><td class="num">18509274<!--@benchmark.baseline.total.input-tokens--></td><td class="num">130117<!--@benchmark.baseline.total.output-tokens--></td><td class="num">4.4865<!--@benchmark.baseline.total.cost-usd--></td><td class="num">5844<!--@benchmark.baseline.total.wall-seconds--></td></tr>
+<tr><td>toolkit</td><td>All pairs</td><td class="num">12<!--@benchmark.toolkit.total.n--></td><td class="num">7<!--@benchmark.toolkit.total.parity-count-->/12<!--@benchmark.toolkit.total.parity-n--> (0.58<!--@benchmark.toolkit.total.parity-rate-->)</td><td class="num">12<!--@benchmark.toolkit.total.compile-count-->/12<!--@benchmark.toolkit.total.compile-n--> (1.00<!--@benchmark.toolkit.total.compile-rate-->)</td><td class="num">0<!--@benchmark.toolkit.total.tests-passed-->/0<!--@benchmark.toolkit.total.tests-total--></td><td class="num">0<!--@benchmark.toolkit.total.divergences-caught--></td><td class="num">610<!--@benchmark.toolkit.total.escaped-divergences--></td><td class="num">43653309<!--@benchmark.toolkit.total.input-tokens--></td><td class="num">170176<!--@benchmark.toolkit.total.output-tokens--></td><td class="num">8.0512<!--@benchmark.toolkit.total.cost-usd--></td><td class="num">7862<!--@benchmark.toolkit.total.wall-seconds--></td></tr>
+</tbody>
+</table>
+</div>
+<p>Escaped divergences count the held-out cases where the final port's answer differs from the source's. Divergences caught counts the divergences that the toolkit arm's own parity gate reported on earlier ports and that are gone from the final port. It does not apply to the baseline arm. No task has a committed source-test suite yet, so the tests column is 0/0 in every row. Cost is estimated from token counts and the committed price list, because the provider reported no cost.</p>
+<p>The generated table and its notes are in <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/7e8618d/docs/evidence/bench/benchmark-table.md">benchmark-table.md</a>. The run records, redacted agent transcripts and held-out traces are in <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/tree/7e8618d/docs/evidence/bench">docs/evidence/bench</a>.</p>
 <h2 id="reproduce-the-benchmark">Reproduce the benchmark</h2>
-<p>The benchmark compares plain Codex with Codex running Twinport. Both arms get the same task, prompt, model, reasoning effort and run budget.</p>
-<p>After the agent exits, the scorer replays held-out cases that the agent never saw. Read the committed <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/bench/task-set.json">task set</a> before you start.</p>
-<p>Run the commands from the repository root once the benchmark CLI and the table generator are built and you have current owner approval.</p>
-<p>These reproduction commands are <strong>not run</strong>.</p>
-<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy" type="button" data-copy="docs-code-1" hidden>Copy</button></div><pre><code id="docs-code-1" class="language-bash">twinport bench --split test --repetitions 1
+<p>Run the commands from the repository root with the toolchains of the four pairs installed and a current owner approval in <code>bench/owner-approval.json</code>.</p>
+<p>These reproduction commands are <strong>not run</strong> as shown.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy" type="button" data-copy="docs-code-1" hidden>Copy</button></div><pre><code id="docs-code-1" class="language-bash">twinport bench --iteration 1 --split test --concurrency 3
+node dist-scripts/scripts/bench-rescore.js --iteration 1
+node dist-scripts/scripts/bench-publish.js --iteration 1 --status completed --with-traces
 node dist-scripts/scripts/bench-table.js</code></pre></div>
 <p>The <a href="../language-pairs/">language pair evidence</a> has the live ports and their gate reports.</p>
     </div>
@@ -85,6 +117,9 @@ node dist-scripts/scripts/bench-table.js</code></pre></div>
             <ul class="nav-list">
             <li><a href="../benchmark/" aria-current="page">Benchmark</a>
               <ul class="nav-toc">
+                <li class="toc-h2"><a href="#results">Results</a></li>
+                <li class="toc-h3"><a href="#caption">Caption</a></li>
+                <li class="toc-h3"><a href="#table">Table</a></li>
                 <li class="toc-h2"><a href="#reproduce-the-benchmark">Reproduce the benchmark</a></li>
               </ul>
             </li>
@@ -95,6 +130,9 @@ node dist-scripts/scripts/bench-table.js</code></pre></div>
   <nav class="docs-toc" aria-label="On this page">
 <p class="toc-title">On this page</p>
 <ul class="toc-list">
+<li class="toc-h2"><a href="#results">Results</a></li>
+<li class="toc-h3"><a href="#caption">Caption</a></li>
+<li class="toc-h3"><a href="#table">Table</a></li>
 <li class="toc-h2"><a href="#reproduce-the-benchmark">Reproduce the benchmark</a></li>
 </ul>
   </nav>
@@ -127,6 +165,9 @@ node dist-scripts/scripts/bench-table.js</code></pre></div>
             <ul class="nav-list">
             <li><a href="../benchmark/" aria-current="page">Benchmark</a>
               <ul class="nav-toc">
+                <li class="toc-h2"><a href="#results">Results</a></li>
+                <li class="toc-h3"><a href="#caption">Caption</a></li>
+                <li class="toc-h3"><a href="#table">Table</a></li>
                 <li class="toc-h2"><a href="#reproduce-the-benchmark">Reproduce the benchmark</a></li>
               </ul>
             </li>
