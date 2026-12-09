@@ -54,8 +54,6 @@ export class FixtureError extends Error {
 
 export type UnitImpl = (args: Canonical[], env: CaseEnv) => Canonical;
 
-export type BehaviourKind = "correct" | "mutant" | "alternating" | "throw" | "timeout" | "missing";
-
 export type Behaviour =
   | { kind: "correct" }
   | { kind: "mutant" }

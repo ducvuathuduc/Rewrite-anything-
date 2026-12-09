@@ -4,10 +4,9 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import fc from "fast-check";
-import type { ABRow } from "../src/ab.js";
+import { type ABRow, loadAbRows } from "../src/ab.js";
 import {
   type PatchInput,
-  loadAbRows,
   renderPatch,
   renderPrBody,
   unifiedDiff,

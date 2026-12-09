@@ -256,8 +256,3 @@ export function diffValues(s: Canonical, t: Canonical, policy: NumericPolicy, pa
       return leaf(canonicalEquals(s, t));
   }
 }
-
-/** True when the two values are equal under the policy. */
-export function valuesEqual(s: Canonical, t: Canonical, policy: NumericPolicy): boolean {
-  return diffValues(s, t, policy) === undefined;
-}

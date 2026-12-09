@@ -3,9 +3,8 @@
  * run wrote plus a markdown pull-request body a human can open. The agent
  * never pushes or opens a pull request.
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { parseAbTable } from "./ab.js";
 import type { ABRow } from "./ab.js";
 
 export interface PatchInput {
@@ -264,16 +263,6 @@ export function renderPrBody(input: PatchInput): string {
     ].join("\n"),
     CLOSING_LINE,
   ].join("\n\n");
-}
-
-/** AB_Table rows from disk; [] when the file does not exist. */
-export function loadAbRows(file = "docs/evidence/ab-table.md"): ABRow[] {
-  try {
-    return parseAbTable(readFileSync(file, "utf8"));
-  } catch (e) {
-    if ((e as NodeJS.ErrnoException).code === "ENOENT") return [];
-    throw e;
-  }
 }
 
 /** Writes exactly changes.patch and pr-body.md into `runDir` (created when

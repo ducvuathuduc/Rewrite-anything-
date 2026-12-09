@@ -1,6 +1,10 @@
 node_modules/
-dist/
-dist-scripts/
+# Build output: dist/, dist-scripts/ and any other dist*/ folder
+dist*/
+# npm pack tarballs
+*.tgz
+# Wrangler local state
+.wrangler/
 runs/
 .env
 .env.*
@@ -31,8 +35,8 @@ bin/
 *.exe
 *.zip
 demo-video/
-# Demo_Tool smoke renders (Requirement 29.6); results are recorded in docs/evidence/demo-tools/*.json
-media/smoke/
+# Generated media, including Demo_Tool smoke renders (Requirement 29.6); results are recorded in docs/evidence/demo-tools/*.json
+media/
 
 # Python bytecode (harness self-tests and py_compile checks)
 __pycache__/

@@ -14,7 +14,7 @@
 import type { DefaultRegistry } from "../adapters/index.js";
 import type { Product } from "../product.js";
 
-export { parseFlags, type ParseResult } from "./args.js";
+export { parseFlags } from "./args.js";
 export { commandHelp, commandUsage } from "./help.js";
 
 /** Exit code for a usage error (Requirement 18.6). */
