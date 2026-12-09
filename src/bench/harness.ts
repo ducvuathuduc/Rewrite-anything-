@@ -725,7 +725,15 @@ export async function runApprovedBenchmark(o: ApprovedBenchmarkOptions): Promise
           portDir, runStatus: record.status, claimedDone: record.exitCode === 0,
           testsTotal: sourceTests.total, toolkitGateReports,
           heldOutDigest: digests.get(task.id)!,
-        }, { vault: { paths, key: vaultKey, liveProcesses: () => processes.live(task.id) } });
+        }, {
+          vault: { paths, key: vaultKey, liveProcesses: () => processes.live(task.id) },
+          onDivergences: (divergences) => {
+            // Private: Dev_Split under runs/ (read by the analysis step), Test_Split under test-split/ (never read by it).
+            const dir = join(task.split === "test" ? paths.testSplit : paths.runs, record.runId);
+            mkdirSync(dir, { recursive: true });
+            writeFileSync(join(dir, "held-out-divergences.json"), JSON.stringify({ runId: record.runId, taskId: task.id, divergences }, null, 2) + "\n");
+          },
+        });
         if (score.build === "passed" && sourceTests.total > 0) {
           const passed = await sourceTests.run(portDir);
           if (!Number.isSafeInteger(passed) || passed < 0 || passed > sourceTests.total) {
