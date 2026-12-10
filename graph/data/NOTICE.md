@@ -7,8 +7,8 @@ clone without cloning the source repositories.
 
 | File | Source | Commit | Licence |
 |---|---|---|---|
-| `date-fns.callgraph.json` | https://github.com/date-fns/date-fns (`pkgs/core/src/*/index.ts`, `_lib/*/index.ts`) | `a9739fb3e5384a810e90d7376446f6d84ecc5029` | MIT, Copyright (c) 2021 Sasha Koss and Lesha Koss |
-| `inflection.callgraph.json` | https://github.com/jpvanhal/inflection (`inflection/__init__.py`) | `1d1699df2a988bc3038326d1663ee2510df33a69` | MIT, Copyright (C) 2012-2020 Janne Vanhala |
+| `date-fns.callgraph.json` | https://github.com/date-fns/date-fns (`pkgs/core/src/*/index.ts`, `_lib/*/index.ts`) | `a9739fb3e5384a810e90d7376446f6d84ecc5029` | MIT (LICENSE.md at that commit) |
+| `inflection.callgraph.json` | https://github.com/jpvanhal/inflection (`inflection/__init__.py`) | `1d1699df2a988bc3038326d1663ee2510df33a69` | MIT (LICENSE at that commit) |
 
 Regenerate from a checkout:
 
