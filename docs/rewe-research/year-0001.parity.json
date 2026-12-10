@@ -1,0 +1,96 @@
+{
+  "unit": "pkgs/core/src/isValid/index.ts#isValid",
+  "pair": "typescript->go",
+  "verdict": "failed",
+  "failingCheck": "divergence",
+  "reason": "1 Divergence",
+  "counts": {
+    "real": 5,
+    "generated": 22,
+    "unrecordable": 0,
+    "replayed": 27,
+    "notReplayed": 0
+  },
+  "replayedByOrigin": {
+    "real": 5,
+    "generated": 22
+  },
+  "byCombo": [
+    {
+      "zone": "UTC",
+      "locale": "en-US",
+      "real": 5,
+      "generated": 22,
+      "replayed": 27
+    }
+  ],
+  "numericPolicy": {
+    "kind": "exact"
+  },
+  "numericPolicyText": "exact",
+  "seed": 1,
+  "fuzz": {
+    "seed": 1,
+    "edgeCases": 22,
+    "tupleCases": 0,
+    "randomCases": 0,
+    "unrepresentable": 0
+  },
+  "traceDigest": "796b3541798c8b8111af15920e6f6887348c496313e1413fc3c1840db5ded053",
+  "skippedRealInputs": 0,
+  "duplicateRealInputs": 0,
+  "unrecordable": [],
+  "notReplayed": [],
+  "nondeterminism": [],
+  "stubHits": [],
+  "divergences": [
+    {
+      "case": [
+        {
+          "t": "datetime",
+          "v": {
+            "ms": "-62135596800000"
+          }
+        }
+      ],
+      "origin": "real",
+      "zone": "UTC",
+      "locale": "en-US",
+      "kind": "value",
+      "fields": [
+        "value"
+      ],
+      "source": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": true
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "target": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": false
+        },
+        "stdout": "",
+        "mutated": []
+      },
+      "detail": {
+        "value": {
+          "path": "value",
+          "sourceType": "bool",
+          "targetType": "bool",
+          "sourceText": "{\"t\":\"bool\",\"v\":true}",
+          "targetText": "{\"t\":\"bool\",\"v\":false}"
+        }
+      }
+    }
+  ],
+  "divergenceCount": 1,
+  "buildExitCode": 0,
+  "context": "SIE",
+  "notes": []
+}
