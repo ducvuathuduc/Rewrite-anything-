@@ -1,0 +1,13 @@
+{
+  "about": "Parity_Reports outside docs/evidence that the Behaviour Graph ingests. Paths are relative to the repository root.",
+  "reports": [
+    {
+      "report": "docs/rewe-research/year-0001.parity.json",
+      "runId": "rewe-year-0001",
+      "ts": "2026-12-10T00:00:00Z",
+      "port": "docs/evidence/pairs/ts-go/isValid",
+      "source": "docs/rewe-research (owner's notes, section 2: 4 real fixtures + datetime ms=-62135596800000, --budget 0)",
+      "note": "Replay of the live Go port of isValid (docs/evidence/pairs/ts-go/isValid/port/isvalid.go) with one extra real input, 0001-01-01T00:00:00Z. The report has no run id or wall-clock time; the date is the day of the notes."
+    }
+  ]
+}
