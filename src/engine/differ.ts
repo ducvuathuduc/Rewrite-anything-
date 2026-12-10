@@ -27,14 +27,20 @@
 
 import type { AdapterPair, ErrorMapRow } from "../adapters/types.js";
 import type { Canonical } from "./canonical.js";
+import { errorRowsFor, matchErrorKind } from "./error-hierarchy.js";
 import { type NumericPolicy, type ValueDiff, diffValues, intBoundsFromTypeMap } from "./numeric-policy.js";
 import { type RunConfig, matchesMessages } from "./run-config.js";
 import { encodeCanonical } from "./trace-codec.js";
 import type { CaseOrigin, Divergence, DivergenceDetail, DivergenceKind, MutatedArg, Observation, ObservationView } from "./types.js";
 
 export interface DifferOptions {
-  /** The Adapter_Pair's Error_Map; source kinds match by exact type name (Requirement 9.5). */
+  /**
+   * The Error_Map rows for the Unit (its own rows first). A source kind matches
+   * its exact row, else the row of its nearest ancestor (`./error-hierarchy.ts`).
+   */
   errorMap: readonly ErrorMapRow[];
+  /** Match a subclass to its ancestor's row (default true); false keeps exact-name matching only (scorer v2). */
+  errorHierarchy?: boolean;
   policy: NumericPolicy;
   /** Message matching set for the Unit in the run configuration (Requirement 9.4). */
   messageMatching: boolean;
@@ -45,7 +51,7 @@ export function differOptions(pair: Pick<AdapterPair, "typeMap" | "errorMap">, c
   const t = config.floatTolerance[unit];
   const intBounds = intBoundsFromTypeMap(pair.typeMap);
   return {
-    errorMap: pair.errorMap,
+    errorMap: errorRowsFor(pair.errorMap, unit, config.errorMap?.[unit]),
     policy: {
       ...(t === undefined ? {} : { tolerance: { kind: t.kind, value: t.value } }),
       ...(intBounds === undefined ? {} : { intBounds }),
@@ -70,9 +76,9 @@ export function normalizeStdout(s: string): string {
   return s.replace(/\r\n/g, "\n");
 }
 
-/** Target kind the Error_Map gives for a source kind (exact type name), or undefined when unmapped. */
-export function expectedTargetKind(errorMap: readonly ErrorMapRow[], sourceKind: string): string | undefined {
-  return errorMap.find((r) => r.source === sourceKind)?.target;
+/** Target kind the Error_Map gives for a source kind (exact row, then the nearest mapped ancestor), or undefined when unmapped. */
+export function expectedTargetKind(errorMap: readonly ErrorMapRow[], sourceKind: string, bases?: readonly string[]): string | undefined {
+  return matchErrorKind(errorMap, sourceKind, bases)?.target;
 }
 
 /** Trace_Codec text of a value (Requirement 8.9). */
@@ -136,7 +142,12 @@ export function compareCase(c: CaseComparison, opts: DifferOptions): Divergence 
   if (tgt.kind === "missing" || tgt.kind !== src.kind) hit("outcome", "outcome");
 
   // Errors (Requirements 9.3-9.5).
-  const expected = src.kind === "throw" ? expectedTargetKind(opts.errorMap, src.error.kind) : undefined;
+  const expected =
+    src.kind !== "throw"
+      ? undefined
+      : opts.errorHierarchy === false
+        ? opts.errorMap.find((r) => r.source === src.error.kind)?.target
+        : expectedTargetKind(opts.errorMap, src.error.kind, src.error.bases);
   if (src.kind === "throw" && tgt.kind === "throw") {
     if (expected === undefined) hit("error kind", "unmapped error");
     else if (expected !== tgt.error.kind) hit("error kind", "error kind");

@@ -38,6 +38,8 @@ export interface UnitSignature {
   omitted?: string[];
   /** Parameters typed `any`/`unknown` whose Canonical type was inferred from Real_Input values. */
   inferred?: string[];
+  /** Parameters with no type in the source (dynamic); their input contract is inferred (`./contract.ts`). */
+  untyped?: string[];
 }
 
 export type CaseOrigin = "real" | "generated";
@@ -79,6 +81,8 @@ export interface ObservedError {
   kind: string;
   /** The Error_Map target kind, when the map was applied (design writes it as "RangeError->panic"). */
   mappedKind?: string;
+  /** Ancestor error kinds, nearest first (a Python exception's MRO), when the harness reports them. */
+  bases?: string[];
   message: string;
 }
 
@@ -285,4 +289,6 @@ export interface ParityReport {
   context: "SIE" | "no SIE";
   /** Other facts the run met (a shrink that could not be recorded, a trace error). */
   notes: string[];
+  /** The inferred input contract and the replayed Cases outside it (counted, never gated). */
+  contract?: import("./contract.js").ContractSummary;
 }

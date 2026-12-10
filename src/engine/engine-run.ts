@@ -47,6 +47,7 @@ import type { AdapterPair, SourceAdapter, TargetAdapter } from "../adapters/type
 import { currentKeyValues } from "../config.js";
 import { type CostEntry, SIE_CAPABILITIES, type SieCapability, formatUsd6, parseUsd6, readCostEntries } from "../cost.js";
 import { renderParityPatchArtifact } from "../patch.js";
+import { type ContractSummary, type InputContract, contractText, inferContract, outsideContract, outsideText } from "./contract.js";
 import { type DifferOptions, differOptions } from "./differ.js";
 import { fixtureEvidence } from "./fixture-file.js";
 import { type FuzzPlan, Fuzzer, unrepresentableDivergences } from "./fuzzer.js";
@@ -328,6 +329,7 @@ async function runEngineSteps(opts: EngineRunOptions): Promise<EngineRunResult> 
       stubHits?: StubHit[];
       buildExitCode?: number;
       buildTail?: string;
+      contract?: ContractSummary;
     },
   ): Promise<EngineRunResult> => {
     const final = traceText === undefined ? undefined : entriesOf(traceText);
@@ -362,6 +364,7 @@ async function runEngineSteps(opts: EngineRunOptions): Promise<EngineRunResult> 
       ...(rr?.status === "trace tampered" ? { tampered: { expectedDigest: rr.expectedDigest, computedDigest: rr.computedDigest } } : {}),
       sieConfigured,
       notes,
+      ...(facts.contract === undefined ? {} : { contract: facts.contract }),
     });
 
     // One verdict entry per verdict (Requirement 10.2).
@@ -556,13 +559,22 @@ async function runEngineSteps(opts: EngineRunOptions): Promise<EngineRunResult> 
     return finish(gate.verdict, gate, { plan, replayRes, stubHits: hits, buildExitCode: replayRes.buildExitCode, buildTail: replayRes.buildTail });
   }
 
+  // ---- 4b. input contract: Cases outside it are reported, never gated -----
+  const contract = unitContract(opts, signature, traceText, portAbs, id);
+  const isOutside = (args: Divergence["case"]): boolean => outsideContract(contract, args) !== undefined;
+  const outsideComparisons = replayRes.comparisons.filter((c) => isOutside(c.case));
+  const insideDivergences = replayRes.divergences.filter((d) => !isOutside(d.case));
+  const outsideDivergences = replayRes.divergences.filter((d) => isOutside(d.case));
+  const unrep = unrepresentableDivergences(plan, combos);
+  const contractSummary = summarizeContract(contract, outsideComparisons.map((c) => c.case), outsideDivergences.length + unrep.filter((d) => isOutside(d.case)).length);
+
   // ---- 5. fuzz: unrepresentable Cases and shrinking ------------------------
-  const divergences: Divergence[] = [...replayRes.divergences, ...unrepresentableDivergences(plan, combos)];
+  const divergences: Divergence[] = [...insideDivergences, ...unrep.filter((d) => !isOutside(d.case))];
   if (opts.shrink !== false && tracePath !== undefined) {
     const s = opts.shrink ?? {};
     const maxCases = s.maxCases ?? Number.POSITIVE_INFINITY;
     let shrunkCases = 0;
-    for (const d of replayRes.divergences) {
+    for (const d of insideDivergences) {
       if (shrunkCases >= maxCases) {
         notes.push(`shrinking stopped after ${maxCases} diverging Case(s) (run option)`);
         break;
@@ -587,7 +599,7 @@ async function runEngineSteps(opts: EngineRunOptions): Promise<EngineRunResult> 
         ...(s.timeLimitMs === undefined ? {} : { timeLimitMs: s.timeLimitMs }),
         ...(s.now === undefined ? {} : { now: s.now }),
       });
-      if (sr.shrunk === undefined) continue;
+      if (sr.shrunk === undefined || isOutside(sr.shrunk.case)) continue;
       divergences.push(sr.shrunk);
       if (sr.record?.status === "recorded") traceText = sr.record.text;
       else if (sr.record !== undefined) notes.push(`shrunk Case not recorded into the Trace_File: ${sr.record.message}`);
@@ -599,9 +611,54 @@ async function runEngineSteps(opts: EngineRunOptions): Promise<EngineRunResult> 
   const gate = decideVerdict({
     ...gateBase,
     buildExitCode: replayRes.buildExitCode,
-    replayed: replayRes.counts.replayed,
+    replayed: replayRes.counts.replayed - outsideComparisons.length,
     divergences: divergences.length,
     nondeterminism: targetSignals.length,
   });
-  return finish(gate.verdict, gate, { plan, replayRes, divergences, nondeterminism: targetSignals, stubHits: hits, buildExitCode: replayRes.buildExitCode });
+  return finish(gate.verdict, gate, {
+    plan,
+    replayRes,
+    divergences,
+    nondeterminism: targetSignals,
+    stubHits: hits,
+    buildExitCode: replayRes.buildExitCode,
+    ...(contractSummary === undefined ? {} : { contract: contractSummary }),
+  });
+}
+
+/** The Unit's input contract from its signature, the trace's Real_Inputs, the port signature and the run configuration. */
+function unitContract(opts: EngineRunOptions, signature: UnitSignature, traceText: string | undefined, portAbs: string, id: string): InputContract {
+  const realCases = traceText === undefined ? [] : (entriesOf(traceText)?.entries ?? []).filter((e) => e.origin === "real").map((e) => e.args);
+  let portParams;
+  try {
+    portParams = opts.target.portParams?.(portAbs, opts.unit.symbol);
+  } catch {
+    portParams = undefined;
+  }
+  return inferContract({ signature, realCases, ...(portParams === undefined ? {} : { portParams }), ...(opts.config.contracts?.[id] === undefined ? {} : { config: opts.config.contracts[id] }) });
+}
+
+/** Report block for the contract; undefined when it restricts nothing and nothing was outside. */
+export function summarizeContract(contract: InputContract, outsideCases: readonly Divergence["case"][], outsideDiffering: number): ContractSummary | undefined {
+  const restricts = !contract.preserveTypes && contract.params.some((p) => p.accepts !== "any");
+  if (!restricts && !contract.preserveTypes) return undefined;
+  const examples: ContractSummary["examples"] = [];
+  const seen = new Set<string>();
+  for (const args of outsideCases) {
+    const r = outsideContract(contract, args);
+    if (r === undefined) continue;
+    const key = `${r.position}:${r.got}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    examples.push({ args: [...args], reason: outsideText(r) });
+    if (examples.length >= 3) break;
+  }
+  return {
+    text: contractText(contract),
+    params: contract.params,
+    preserveTypes: contract.preserveTypes,
+    outsideCases: outsideCases.length,
+    outsideDiffering,
+    examples,
+  };
 }

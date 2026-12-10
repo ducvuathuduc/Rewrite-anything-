@@ -48,6 +48,8 @@ import { tmpdir } from "node:os";
 import { dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as ts from "typescript";
+import type { PortParam } from "../../engine/contract.js";
+import { readTsPortParams } from "../port-signature.js";
 import { CANONICAL_TAGS, type Canonical, type CanonicalTag, floatText, parseFloatText } from "../../engine/canonical.js";
 import { childEnv, runCaseInChild, runChild } from "../../engine/child-runner.js";
 import type { Case, CanonicalType, ObservationView, ParamSignature, UnitRef, UnitSignature } from "../../engine/types.js";
@@ -1450,6 +1452,11 @@ export class NodeTargetAdapter implements TargetAdapter {
       case "spawn error":
         return { exitCode: 127, output: `tsc did not start: ${run.message}` };
     }
+  }
+
+  /** Parameter types the TypeScript port declares (input contract). */
+  portParams(portDir: string, symbol: string): PortParam[] | undefined {
+    return readTsPortParams(portDir, symbol);
   }
 
   async runCase(portDir: string, signature: UnitSignature, cs: Case, env: CaseEnv): Promise<CaseResult> {

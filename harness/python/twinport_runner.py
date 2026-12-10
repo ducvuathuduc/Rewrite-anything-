@@ -274,6 +274,15 @@ def load_unit(root: str, unit: dict):
     return target
 
 
+def _error(e: BaseException) -> dict:
+    """Throw outcome: class name, message and the ancestor class names (MRO, nearest first)."""
+    bases = [c.__name__ for c in type(e).__mro__[1:] if c not in (BaseException, object)]
+    out = {"kind": type(e).__name__, "message": str(e)}
+    if bases:
+        out["bases"] = bases[:32]
+    return out
+
+
 # --- one Case ----------------------------------------------------------------------------
 
 def _emit(obs: dict) -> None:
@@ -307,7 +316,7 @@ def run(root: str) -> dict:
             result = asyncio.run(result)
         outcome = {"kind": "return", "value": None, "result": result}
     except BaseException as e:  # noqa: BLE001  (every Unit exception is an outcome)
-        outcome = {"kind": "throw", "error": {"kind": type(e).__name__, "message": str(e)}}
+        outcome = {"kind": "throw", "error": _error(e)}
     finally:
         sys.stdout = real_stdout
 

@@ -294,14 +294,17 @@ function normalizeObservation(x: unknown, r: Redactor): Observation {
   if (x.kind === "throw") {
     if (!keysOk(x, ["kind", "error", "stdout", "mutated"])) throw bad("throw obs needs kind, error, stdout and mutated");
     const e = x.error;
-    if (!isObj(e) || !keysOk(e, ["kind", "message"], ["mappedKind"])) throw bad("obs.error needs kind and message");
+    if (!isObj(e) || !keysOk(e, ["kind", "message"], ["mappedKind", "bases"])) throw bad("obs.error needs kind and message");
     if (typeof e.kind !== "string" || typeof e.message !== "string") throw bad("obs.error kind and message must be strings");
     const hasMapped = Object.prototype.hasOwnProperty.call(e, "mappedKind");
     if (hasMapped && typeof e.mappedKind !== "string") throw bad("obs.error.mappedKind is not a string");
-    // Fixed key order: kind, mappedKind, message.
+    const hasBases = Object.prototype.hasOwnProperty.call(e, "bases");
+    if (hasBases && (!Array.isArray(e.bases) || e.bases.some((b) => typeof b !== "string"))) throw bad("obs.error.bases is not a list of strings");
+    // Fixed key order: kind, mappedKind, bases, message.
     const error: ObservedError = {
       kind: e.kind,
       ...(hasMapped ? { mappedKind: e.mappedKind as string } : {}),
+      ...(hasBases && (e.bases as string[]).length > 0 ? { bases: [...(e.bases as string[])] } : {}),
       message: r(e.message),
     };
     return { kind: "throw", error, stdout: r(x.stdout), mutated: normalizeMutated(x.mutated) };

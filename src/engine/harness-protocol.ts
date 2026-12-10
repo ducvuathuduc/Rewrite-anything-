@@ -15,6 +15,7 @@
 // Observation line (harness -> parent), one JSON object, then LF (CRLF accepted):
 //   {"v":1,"kind":"return","value":<Canonical>,"stdout":"...","mutated":[{"position":0,"value":<Canonical>}]}
 //   {"v":1,"kind":"throw","error":{"kind":"RangeError","message":"..."},"stdout":"...","mutated":[]}
+//     (optional "bases":["ValueError","Exception"] in "error": ancestor kinds, nearest first)
 //   {"v":1,"kind":"unbuildable","reason":"..."}   the input cannot be built in the language's type
 // Optional on return/throw: "stdoutOverflow":true when the harness stopped
 // capturing the Unit's stdout at the cap; the parent then reports the Case as
@@ -200,7 +201,7 @@ export const observationLineSchema = z.discriminatedUnion("kind", [
     .object({
       v: z.literal(PROTOCOL_VERSION),
       kind: z.literal("throw"),
-      error: z.object({ kind: z.string().min(1), message: z.string() }).strict(),
+      error: z.object({ kind: z.string().min(1), message: z.string(), bases: z.array(z.string().min(1)).max(32).optional() }).strict(),
       stdout: z.string(),
       mutated: z.array(mutatedSchema),
       stdoutOverflow: z.boolean().optional(),
@@ -270,5 +271,10 @@ export function observationFromLine(
   }));
   return line.kind === "return"
     ? { kind: "return", value: line.value, stdout: line.stdout, mutated }
-    : { kind: "throw", error: { kind: line.error.kind, message: line.error.message }, stdout: line.stdout, mutated };
+    : {
+        kind: "throw",
+        error: { kind: line.error.kind, ...(line.error.bases !== undefined && line.error.bases.length > 0 ? { bases: line.error.bases } : {}), message: line.error.message },
+        stdout: line.stdout,
+        mutated,
+      };
 }

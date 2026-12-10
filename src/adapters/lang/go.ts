@@ -33,6 +33,7 @@ import { join, resolve } from "node:path";
 import { PROJECT_ROOT, currentKeyValues, goBin } from "../../config.js";
 import { childEnv, runCaseInChild, runChild } from "../../engine/child-runner.js";
 import type { Case, ObservationView, UnitSignature } from "../../engine/types.js";
+import { readGoPortParams } from "../port-signature.js";
 import type { BuildResult, CaseEnv, ErrorMapRow, TargetAdapter, ToolchainReq } from "../types.js";
 
 /** Lines of build output kept on a failed build (Requirement 5.9). */
@@ -424,6 +425,7 @@ export function createGoTargetAdapter(opts: GoTargetOptions): GoTargetAdapter {
   };
 
   return {
+    portParams: (portDir: string, symbol: string) => readGoPortParams(portDir, symbol),
     async build(portDirIn: string): Promise<BuildResult> {
       const portDir = resolve(portDirIn);
       forget(portDir);

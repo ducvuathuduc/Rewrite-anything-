@@ -13,10 +13,15 @@
 //     "caseBudget": 200,
 //     "fuzzSeed": 1,
 //     "floatTolerance": { "src/a.ts#f": { "absolute": 1e-9, "reason": "..." } },
-//     "messageMatching": ["src/a.ts#f"]
+//     "messageMatching": ["src/a.ts#f"],
+//     "contracts": { "src/a.py#f": { "preserveTypes": true } },          (optional)
+//     "errorMap": { "src/a.py#f": [{ "source": "MyError", "target": "ErrValue" }] }  (optional)
 //   }
 
 import { ConfigError, type ConfigIssue, type EnvSupport, type SecretTest, isValidSeed, resolvePinnedEnv, showValue, SEED_MAX } from "./pinned-env.js";
+import type { ErrorMapRow } from "../adapters/types.js";
+import { CANONICAL_TAGS, type CanonicalTag } from "./canonical.js";
+import type { ContractConfig } from "./contract.js";
 import type { PinnedEnv, UnitRef } from "./types.js";
 
 export const CASE_BUDGET_MIN = 0;
@@ -24,7 +29,7 @@ export const CASE_BUDGET_MAX = 100_000;
 export const DEFAULT_CASE_BUDGET = 200;
 export const TOLERANCE_REASON_MAX_CHARS = 500;
 
-const RUN_FIELDS = ["pinned", "caseBudget", "fuzzSeed", "floatTolerance", "messageMatching"] as const;
+const RUN_FIELDS = ["pinned", "caseBudget", "fuzzSeed", "floatTolerance", "messageMatching", "contracts", "errorMap"] as const;
 
 /** Unit identifier used in the run configuration and reports: `<file>#<symbol>`. */
 export function unitId(ref: UnitRef): string {
@@ -49,6 +54,10 @@ export interface RunConfig {
   floatTolerance: Record<string, FloatTolerance>;
   /** Unit identifiers whose error messages are compared (Requirement 9.4). */
   messageMatching: string[];
+  /** Input contract settings by Unit identifier (`./contract.ts`); absent = inferred. */
+  contracts?: Record<string, ContractConfig>;
+  /** Extra Error_Map rows by Unit identifier; they win over the pair's rows (`./error-hierarchy.ts`). */
+  errorMap?: Record<string, ErrorMapRow[]>;
 }
 
 export interface RunConfigOptions {
@@ -58,7 +67,7 @@ export interface RunConfigOptions {
   /** Unit identifiers in the run; a tolerance or matching entry for any other Unit is rejected (Requirement 8.7). */
   units: readonly string[];
   /** CLI overrides (`--cases`, `--seed`), validated by the same rules as the file values. */
-  overrides?: { caseBudget?: unknown; fuzzSeed?: unknown };
+  overrides?: { caseBudget?: unknown; fuzzSeed?: unknown; strictTypes?: boolean };
 }
 
 export type RunConfigResult = { ok: true; config: RunConfig } | { ok: false; issues: ConfigIssue[] };
@@ -153,6 +162,63 @@ function checkMessageMatching(raw: unknown, units: ReadonlySet<string>, secret: 
   return ok ? [...seen] : undefined;
 }
 
+const isObj = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
+
+function checkContracts(raw: unknown, units: ReadonlySet<string>, issues: ConfigIssue[]): Record<string, ContractConfig> {
+  const out: Record<string, ContractConfig> = {};
+  if (raw === undefined) return out;
+  if (!isObj(raw)) {
+    issues.push({ field: "contracts", rule: "must be an object of Unit identifiers to contract settings" });
+    return out;
+  }
+  for (const [id, v] of Object.entries(raw)) {
+    const field = `contracts[${JSON.stringify(id)}]`;
+    if (!units.has(id)) continue; // settings for other Units of a shared file are ignored
+    if (!isObj(v)) {
+      issues.push({ field, rule: "must be an object with preserveTypes and/or params" });
+      continue;
+    }
+    const c: ContractConfig = {};
+    if (v.preserveTypes !== undefined) {
+      if (typeof v.preserveTypes !== "boolean") issues.push({ field: `${field}.preserveTypes`, rule: "must be true or false" });
+      else c.preserveTypes = v.preserveTypes;
+    }
+    if (v.params !== undefined) {
+      if (!isObj(v.params)) issues.push({ field: `${field}.params`, rule: "must map parameter names to lists of Canonical types" });
+      else {
+        const params: Record<string, CanonicalTag[]> = {};
+        for (const [name, tags] of Object.entries(v.params)) {
+          if (!Array.isArray(tags) || tags.some((t) => !(CANONICAL_TAGS as readonly string[]).includes(t as string))) {
+            issues.push({ field: `${field}.params.${name}`, rule: `must be a list of Canonical types (${CANONICAL_TAGS.join(", ")})` });
+          } else params[name] = tags as CanonicalTag[];
+        }
+        c.params = params;
+      }
+    }
+    out[id] = c;
+  }
+  return out;
+}
+
+function checkErrorMap(raw: unknown, units: ReadonlySet<string>, issues: ConfigIssue[]): Record<string, ErrorMapRow[]> {
+  const out: Record<string, ErrorMapRow[]> = {};
+  if (raw === undefined) return out;
+  if (!isObj(raw)) {
+    issues.push({ field: "errorMap", rule: "must be an object of Unit identifiers to lists of {source, target} rows" });
+    return out;
+  }
+  for (const [id, rows] of Object.entries(raw)) {
+    if (!units.has(id)) continue;
+    const field = `errorMap[${JSON.stringify(id)}]`;
+    if (!Array.isArray(rows) || rows.some((r) => !isObj(r) || typeof r.source !== "string" || typeof r.target !== "string" || r.source === "" || r.target === "")) {
+      issues.push({ field, rule: "must be a list of {source, target} rows with non-empty strings" });
+      continue;
+    }
+    out[id] = rows.map((r) => ({ source: (r as { source: string }).source, target: (r as { target: string }).target }));
+  }
+  return out;
+}
+
 /** Validates a parsed run configuration file (undefined when there is none) and fills defaults. */
 export function resolveRunConfig(raw: unknown, opts: RunConfigOptions): RunConfigResult {
   if (raw !== undefined && !isPlainObject(raw)) {
@@ -188,10 +254,24 @@ export function resolveRunConfig(raw: unknown, opts: RunConfigOptions): RunConfi
   const floatTolerance = checkTolerances(input.floatTolerance, units, opts.secret, issues);
   const messageMatching = checkMessageMatching(input.messageMatching, units, opts.secret, issues);
 
+  const contracts = checkContracts(input.contracts, units, issues);
+  const errorMap = checkErrorMap(input.errorMap, units, issues);
+  if (opts.overrides?.strictTypes === true) {
+    for (const id of units) contracts[id] = { ...(contracts[id] ?? {}), preserveTypes: true };
+  }
+
   if (issues.length > 0 || !pinned.ok || floatTolerance === undefined || messageMatching === undefined) return { ok: false, issues };
   return {
     ok: true,
-    config: { pinned: pinned.env, caseBudget: caseBudget as number, fuzzSeed: fuzzSeed as number, floatTolerance, messageMatching },
+    config: {
+      pinned: pinned.env,
+      caseBudget: caseBudget as number,
+      fuzzSeed: fuzzSeed as number,
+      floatTolerance,
+      messageMatching,
+      ...(Object.keys(contracts).length === 0 ? {} : { contracts }),
+      ...(Object.keys(errorMap).length === 0 ? {} : { errorMap }),
+    },
   };
 }
 

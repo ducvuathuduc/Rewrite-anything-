@@ -8,6 +8,7 @@
 
 import type { CanonicalTag } from "../engine/canonical.js";
 import type { Scanner } from "../engine/refuse.js";
+import type { PortParam } from "../engine/contract.js";
 import type { Case, ObservationView, UnitRef, UnitSignature } from "../engine/types.js";
 
 /**
@@ -77,6 +78,11 @@ export interface TargetAdapter {
   runCase(portDir: string, signature: UnitSignature, cs: Case, env: CaseEnv): Promise<CaseResult>;
   /** Releases temporary build directories and caches; the adapter is not used afterwards. */
   dispose?(): void;
+  /**
+   * The parameter types the port declares for the Unit's symbol, as Canonical
+   * tags (input contract, `src/engine/contract.ts`); undefined when unknown.
+   */
+  portParams?(portDir: string, symbol: string): PortParam[] | undefined;
 }
 
 /** Marks a Canonical_Value type the language cannot hold. */
@@ -106,6 +112,8 @@ export interface TypeMapRow {
 export interface ErrorMapRow {
   source: string;
   target: string;
+  /** Only for this Unit (`<file>#<symbol>`); a row with a unit wins over the pair-wide rows. */
+  unit?: string;
 }
 
 /** A toolchain an adapter needs, with the version query run before any LLM call (Requirement 2.3). */

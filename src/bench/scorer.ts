@@ -38,7 +38,10 @@ import { join, resolve } from "node:path";
 import { type DefaultRegistry, createDefaultRegistry } from "../adapters/index.js";
 import type { AdapterPair, CaseEnv, TargetAdapter } from "../adapters/types.js";
 import type { AuditEvent, AuditEventType } from "../audit.js";
+import { type ContractConfig, type InputContract, inferContract, outsideContract } from "../engine/contract.js";
 import { type DifferOptions, compareCases } from "../engine/differ.js";
+import { errorRowsFor } from "../engine/error-hierarchy.js";
+import { parseTrace } from "../engine/trace-codec.js";
 import { fixtureEvidence } from "../engine/fixture-file.js";
 import { intBoundsFromTypeMap } from "../engine/numeric-policy.js";
 import { decideVerdict } from "../engine/parity-gate.js";
@@ -53,7 +56,21 @@ import { type HeldOutOptions, withHeldOutTrace } from "./held-out-vault.js";
  * zero value for an absent trailing pointer, interface, slice, map or func parameter; version 1
  * scored such ports "input cannot be built". Every run of a table is scored with one version.
  */
-export const SCORER_VERSION = "twinport-scorer/2";
+export const SCORER_VERSION_V2 = "twinport-scorer/2";
+/**
+ * 3 (2026-12-10): contract-typed inputs and hierarchy-aware error matching. A held-out Case
+ * whose argument type is outside the parameter's inferred input contract (typed source
+ * signature, else the types of the trace's Real_Inputs widened by the port's own parameter
+ * types; `src/engine/contract.ts`) is counted in `outsideContract`, not as a held-out
+ * Divergence. A source error kind matches the Error_Map row of its nearest ancestor
+ * (`src/engine/error-hierarchy.ts`, e.g. IllegalMonthError -> ValueError). Version 2 stays
+ * selectable through `ScoreOptions.scorerVersion`.
+ */
+export const SCORER_VERSION_V3 = "twinport-scorer/3";
+export const SCORER_VERSIONS = [SCORER_VERSION_V2, SCORER_VERSION_V3] as const;
+export type ScorerVersion = (typeof SCORER_VERSIONS)[number];
+/** Default scorer version. */
+export const SCORER_VERSION: ScorerVersion = SCORER_VERSION_V3;
 
 export type BenchArm = "baseline" | "toolkit";
 
@@ -126,6 +143,8 @@ export interface ScoreRecord {
   /** "not applicable" in the Baseline_Arm. */
   divergencesCaught: number | "not applicable";
   escapedDivergences: number;
+  /** v3: replayed held-out Case runs outside the input contract (not counted as Divergences), and how many of them differ. */
+  outsideContract?: { cases: number; differing: number; contract: string };
 }
 
 export interface ScoreOptions {
@@ -135,12 +154,18 @@ export interface ScoreOptions {
   vault?: Omit<HeldOutOptions, "expectedDigest">;
   /** Receives the Held_Out_Trace Divergences of the final port (kept in private storage by the harness, never in the run record). */
   onDivergences?: (divergences: readonly Divergence[]) => void;
+  /** Scoring rule; default SCORER_VERSION (v3). Every run of one table must use one version. */
+  scorerVersion?: ScorerVersion;
+  /** v3 only: contract settings for the Unit (e.g. `{ preserveTypes: true }` when the task requires dynamic types). */
+  contract?: ContractConfig;
 }
 
-/** Differ options of the scorer policy for a pair (see the header). */
-export function scorerDifferOptions(pair: Pick<AdapterPair, "typeMap" | "errorMap">): DifferOptions {
+/** Differ options of the scorer policy for a pair (see the header). v2: exact error names; v3: Unit rows + hierarchy. */
+export function scorerDifferOptions(pair: Pick<AdapterPair, "typeMap" | "errorMap">, version: ScorerVersion = SCORER_VERSION, unit?: string): DifferOptions {
   const intBounds = intBoundsFromTypeMap(pair.typeMap);
-  return { errorMap: pair.errorMap, policy: intBounds === undefined ? {} : { intBounds }, messageMatching: false };
+  const policy = intBounds === undefined ? {} : { intBounds };
+  if (version === SCORER_VERSION_V2) return { errorMap: pair.errorMap.filter((r) => r.unit === undefined), errorHierarchy: false, policy, messageMatching: false };
+  return { errorMap: errorRowsFor(pair.errorMap, unit), errorHierarchy: true, policy, messageMatching: false };
 }
 
 /** True when `dir` exists and holds at least one file outside dot-directories and `node_modules`. */
@@ -189,12 +214,40 @@ async function caughtCount(reports: readonly ToolkitGateReport[], target: Target
   return caught;
 }
 
+const contractTextOf = (c: InputContract): string =>
+  c.preserveTypes ? "dynamic types preserved" : c.params.map((p) => `${p.name}: ${p.accepts === "any" ? "any" : p.accepts.join("|")}`).join("; ");
+
+/**
+ * The v3 input contract of a held-out trace: the Unit signature, the trace's
+ * Real_Input entries and the port's own parameter types (`src/engine/contract.ts`).
+ */
+export function scorerContract(
+  trace: string | Uint8Array,
+  signature: UnitSignature,
+  target: TargetAdapter,
+  portDir: string | undefined,
+  symbol: string,
+  config?: ContractConfig,
+): InputContract {
+  const parsed = parseTrace(typeof trace === "string" ? trace : Buffer.from(trace).toString("utf8"));
+  const realCases = parsed.ok ? parsed.entries.filter((e) => e.origin === "real").map((e) => e.args) : [];
+  let portParams;
+  try {
+    portParams = portDir === undefined ? undefined : target.portParams?.(portDir, symbol);
+  } catch {
+    portParams = undefined;
+  }
+  return inferContract({ signature, realCases, ...(portParams === undefined ? {} : { portParams }), ...(config === undefined ? {} : { config }) });
+}
+
 /** Scores one run (see the header). */
 export async function scoreRun(input: ScoreInput, opts: ScoreOptions = {}): Promise<ScoreRecord> {
   checkTests(input);
   const id = unitId(input.unit);
+  const version: ScorerVersion = opts.scorerVersion ?? SCORER_VERSION;
+  if (!(SCORER_VERSIONS as readonly string[]).includes(version)) throw new ScorerError(`unknown scorer version ${version}`);
   const base = {
-    scorerVersion: SCORER_VERSION,
+    scorerVersion: version,
     runId: input.runId,
     taskId: input.taskId,
     arm: input.arm,
@@ -234,15 +287,20 @@ export async function scoreRun(input: ScoreInput, opts: ScoreOptions = {}): Prom
         return pair.source().readSignature(input.repoRoot, input.unit, input.fixtureText === undefined ? undefined : fixtureEvidence(input.fixtureText));
       })());
     const target = pair.target();
-    const differ = scorerDifferOptions(pair);
+    const differ = scorerDifferOptions(pair, version, id);
     // Replayer events stay in memory: they can name held-out Cases, so no log file gets them.
     const audit = {
       append: (engine: string, type: AuditEventType, detail: Record<string, unknown>): AuditEvent => ({ ts: "", runId: input.runId, engine, type, detail, hash: "" }),
     };
 
+    let contract: InputContract | undefined;
     const rr = await withHeldOutTrace(
       input.taskId,
-      async (tracePath) => replay({ trace: readFileSync(tracePath), signature, adapter: target, portDir, differ, audit }),
+      async (tracePath) => {
+        const bytes = readFileSync(tracePath);
+        if (version !== SCORER_VERSION_V2) contract = scorerContract(bytes, signature, target, portDir, input.unit.symbol, opts.contract);
+        return replay({ trace: bytes, signature, adapter: target, portDir, differ, audit });
+      },
       { ...opts.vault, expectedDigest: input.heldOutDigest },
     );
 
@@ -266,14 +324,18 @@ export async function scoreRun(input: ScoreInput, opts: ScoreOptions = {}): Prom
       };
     }
 
+    const isOutside = (args: Divergence["case"]): boolean => contract !== undefined && outsideContract(contract, args) !== undefined;
+    const outsideCases = rr.comparisons.filter((c) => isOutside(c.case)).length;
+    const inside = rr.divergences.filter((d) => !isOutside(d.case));
+    const outsideDiffering = rr.divergences.length - inside.length;
     const gate = decideVerdict({
       buildExitCode: 0,
       stubHits: [],
-      replayed: rr.counts.replayed,
-      divergences: rr.divergences.length,
+      replayed: rr.counts.replayed - outsideCases,
+      divergences: inside.length,
       nondeterminism: rr.nondeterminism.length,
     });
-    opts.onDivergences?.(rr.divergences);
+    opts.onDivergences?.(inside);
     const caught = notApplicable ?? (await caughtCount(input.toolkitGateReports ?? [], target, portDir, signature, differ));
     return {
       ...base,
@@ -281,13 +343,14 @@ export async function scoreRun(input: ScoreInput, opts: ScoreOptions = {}): Prom
       build: "passed",
       buildExitCode: 0,
       casesReplayed: rr.counts.replayed,
-      heldOutDivergences: rr.divergences.length,
+      heldOutDivergences: inside.length,
       nondeterminism: rr.nondeterminism.length,
       atParity: gate.verdict === "parity",
       reason: gate.reason,
       tests: input.testResults === undefined ? zeroTests : { passed: input.testResults.passed, total: input.testResults.total, source: "run" },
       divergencesCaught: caught,
-      escapedDivergences: input.claimedDone ? rr.divergences.length : 0,
+      escapedDivergences: input.claimedDone ? inside.length : 0,
+      ...(contract === undefined ? {} : { outsideContract: { cases: outsideCases, differing: outsideDiffering, contract: contractTextOf(contract) } }),
     };
   } finally {
     if (opts.registry === undefined) registry.disposeAll();

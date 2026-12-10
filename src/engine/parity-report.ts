@@ -68,6 +68,7 @@ export interface ReportInput {
   tampered?: { expectedDigest: string; computedDigest: string };
   sieConfigured: boolean;
   notes?: readonly string[];
+  contract?: ParityReport["contract"];
 }
 
 /** Assembles the Parity_Report (see the header). */
@@ -127,6 +128,7 @@ export function buildParityReport(input: ReportInput): ParityReport {
     ...(input.tampered === undefined ? {} : { tampered: { ...input.tampered } }),
     context: input.sieConfigured ? "SIE" : "no SIE",
     notes: [...(input.notes ?? [])],
+    ...(input.contract === undefined ? {} : { contract: input.contract }),
   };
 }
 
@@ -258,6 +260,16 @@ export function renderParityReportMarkdown(report: ParityReport, keyValues: read
     ...r.byCombo.map((c) => `| ${cell(c.zone)} | ${cell(c.locale)} | ${c.real} | ${c.generated} | ${c.replayed} |`),
     "",
   ];
+  if (r.contract !== undefined) {
+    lines.push(
+      "## Input contract",
+      "",
+      `- Contract: ${inline(r.contract.text)}`,
+      `- Replayed Case runs outside the contract: ${r.contract.outsideCases} (${r.contract.outsideDiffering} with a different outcome); counted, not gated.`,
+      ...r.contract.examples.map((e) => `- Outside: \`${inline(argsText(e.args))}\` (${inline(e.reason)})`),
+      "",
+    );
+  }
   if (r.fuzz !== undefined) {
     lines.push(
       "## Fuzzer",

@@ -248,12 +248,15 @@ export function createPythonSource(opts: PythonAdapterOptions = {}): PythonSourc
 
     readSignatureDetail,
 
-    // `evidence` (fixture Cases) is accepted for signature compatibility only;
-    // the Python signature rules do not infer types from values.
+    // Un-annotated parameters keep the dynamic type (the Fuzzer still sends
+    // every scalar) and are listed in `untyped`: the gate infers their input
+    // contract from Real_Inputs and the port signature (src/engine/contract.ts).
+    // `evidence` (fixture Cases) is not used to narrow the type itself.
     async readSignature(repoRoot: string, unit: UnitRef, _evidence?: readonly Case[]): Promise<UnitSignature> {
       const d = await readSignatureDetail(repoRoot, unit);
       const params: ParamSignature[] = d.params.map((p) => (p.mutable ? { name: p.name, type: p.type, mutable: true } : { name: p.name, type: p.type }));
-      return { unit: { file: d.unit.file, symbol: d.unit.symbol }, params, returns: d.returns };
+      const untyped = d.untyped.filter((n) => n !== "<return>" && params.some((p) => p.name === n));
+      return { unit: { file: d.unit.file, symbol: d.unit.symbol }, params, returns: d.returns, ...(untyped.length === 0 ? {} : { untyped }) };
     },
 
     harvestDetail,
