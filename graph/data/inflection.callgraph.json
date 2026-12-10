@@ -1,0 +1,32 @@
+{
+  "schema": "twinport.callgraph/v1",
+  "repo": "inflection",
+  "url": "https://github.com/jpvanhal/inflection",
+  "commit": "1d1699df2a988bc3038326d1663ee2510df33a69",
+  "license": "MIT",
+  "language": "python",
+  "extractor": "twinport graph extract --lang py (top-level defs + identifier calls)",
+  "functions": [
+    {"unit":"inflection/__init__.py#_irregular","name":"_irregular","module":"inflection/__init__.py","loc":51,"exported":false},
+    {"unit":"inflection/__init__.py#camelize","name":"camelize","module":"inflection/__init__.py","loc":25,"exported":true},
+    {"unit":"inflection/__init__.py#dasherize","name":"dasherize","module":"inflection/__init__.py","loc":10,"exported":true},
+    {"unit":"inflection/__init__.py#humanize","name":"humanize","module":"inflection/__init__.py","loc":19,"exported":true},
+    {"unit":"inflection/__init__.py#ordinal","name":"ordinal","module":"inflection/__init__.py","loc":30,"exported":true},
+    {"unit":"inflection/__init__.py#ordinalize","name":"ordinalize","module":"inflection/__init__.py","loc":22,"exported":true},
+    {"unit":"inflection/__init__.py#parameterize","name":"parameterize","module":"inflection/__init__.py","loc":22,"exported":true},
+    {"unit":"inflection/__init__.py#pluralize","name":"pluralize","module":"inflection/__init__.py","loc":23,"exported":true},
+    {"unit":"inflection/__init__.py#singularize","name":"singularize","module":"inflection/__init__.py","loc":26,"exported":true},
+    {"unit":"inflection/__init__.py#tableize","name":"tableize","module":"inflection/__init__.py","loc":15,"exported":true},
+    {"unit":"inflection/__init__.py#titleize","name":"titleize","module":"inflection/__init__.py","loc":28,"exported":true},
+    {"unit":"inflection/__init__.py#transliterate","name":"transliterate","module":"inflection/__init__.py","loc":16,"exported":true},
+    {"unit":"inflection/__init__.py#underscore","name":"underscore","module":"inflection/__init__.py","loc":20,"exported":true}
+  ],
+  "calls": [
+    ["inflection/__init__.py#ordinalize","inflection/__init__.py#ordinal"],
+    ["inflection/__init__.py#parameterize","inflection/__init__.py#transliterate"],
+    ["inflection/__init__.py#tableize","inflection/__init__.py#pluralize"],
+    ["inflection/__init__.py#tableize","inflection/__init__.py#underscore"],
+    ["inflection/__init__.py#titleize","inflection/__init__.py#humanize"],
+    ["inflection/__init__.py#titleize","inflection/__init__.py#underscore"]
+  ]
+}
